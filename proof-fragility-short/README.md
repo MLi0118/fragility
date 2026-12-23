@@ -1,5 +1,11 @@
 # Proof fragility on short Lean proofs
 
+## Restart experiments
+
+See [the experimental guide](trajectory_flow/README.md) and [the proof with budget comparisons](trajectory_flow/RESTART.md). The new study distinguishes a fixed prefix from an adaptive repair and compares equal retries with equal generated actions. It includes educational pseudocode, synthetic and Lean checks, and a replay of the two recorded Workbook harvests. The [DeepSeek Q8 pilot](trajectory_flow/remote/README.md) passed, and the full run launched on the shared workstation.
+
+## Original localization study
+
 Counterfactual supervision for *"which step broke this proof?"* on
 DeepSeek-Prover-V2-7B proofs averaging **13.9 lines**.
 
