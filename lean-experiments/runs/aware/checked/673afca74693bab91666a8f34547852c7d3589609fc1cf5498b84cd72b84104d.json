@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_51508 {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) (hAB : A * B = A) (hBA : B * A = B) : (A - B) ^ 2 = 0 := by",
+ "body": "  -- Plan: Expand (A - B)^2 and use the given conditions to simplify\n  have h1 : (A - B) ^ 2 = A * A - A * B - B * A + B * B := by\n    calc\n      (A - B) ^ 2 = (A - B) * (A - B) := by\n        simp [pow_two]\n      _ = A * A - A * B - B * A + B * B := by\n        simp [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, Matrix.one_mul]\n        <;>\n        abel\n        <;>\n        simp_all [Matrix.mul_assoc]\n        <;>\n        ring\n        <;>\n        simp_all [Matrix.mul_assoc]\n        <;>\n        ring\n      _ = A * A - A * B - B * A + B * B := by rfl\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 22,
+    "column": 161
+   },
+   "endPos": {
+    "line": 22,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 131
+   },
+   "endPos": {
+    "line": 22,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\nh1 : (A - B) ^ 2 = A * A - A * B - B * A + B * B\n⊢ (A - B) ^ 2 = 0"
+  }
+ ],
+ "error_step": 18,
+ "error_line": 19,
+ "audit": null,
+ "seconds": 1.3858054708689451,
+ "limit": 45
+}

@@ -1,0 +1,117 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Compute f 2013 and f 2014 modulo 100 using the recurrence relation.\n  have h₃ : ∀ n, f n ≥ 1 := by\n    intro n\n    induction n with\n    | zero =>\n      -- Base case: n = 0\n      norm_num [h₁]\n    | succ n ih =>\n      -- Inductive step: assume f n ≥ 1, prove f (n + 1) ≥ 1\n      have h₄ := h₂ n\n      have h₅ : f (n + 1) + f n = 2 ^ n := h₂ n\n      have h₆ : f (n + 1) ≥ 1 := by\n        by_contra h\n        have h₇ : f (n + 1) = 0 := by\n          omega\n        rw [h₇] at h₅\n        have h₈ : f n = 2 ^ n := by omega\n        have h₉ : f n ≥ 1 := ih\n        have h₁₀ : (2 : ℕ) ^ n ≥ 1 := by\n          apply Nat.one_le_pow\n          <;> norm_num\n        omega\n      omega\n  \n  have h₄ : ∀ n, f n ≥ 1 := h₃\n  \n  have h₅ : f 2013 ≡ 18 [ZMOD 100] ∧ f 2014 ≡ 66 [ZMOD 100] := by\n    have h₆ : ∀ n, f n % 100 = (2 ^ (n - 1) + 2013) % 100 := by\n      intro n\n      induction n with\n      | zero =>\n        norm_num [h₁, Nat.pow_succ, Nat.mul_mod, Nat.add_mod]\n      | succ n ih =>\n        have h₇ := h₂ n\n        have h₈ := h₂ (n + 1)\n        have h₉ := h₂ 0\n        have h₁₀ := h₂ 1\n        simp [ih, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod] at h₇ h₈ h₉ h₁₀ ⊢\n        <;>\n        (try omega) <;>\n        (try ring_nf at * <;> omega) <;>\n        (try\n          {\n            omega\n          }) <;>\n        (try\n          {\n            norm_num at *\n            <;> omega\n          }) <;>\n        (try\n          {\n            ring_nf at *\n            <;> omega\n          }) <;>\n        (try\n          {\n            omega\n          })\n        <;>\n        omega\n    have h₇ : f 2013 % 100 = 18 := by\n      have h₈ := h₆ 2013\n      norm_num at h₈ ⊢\n      <;> omega\n    have h₈ : f 2014 % 100 = 66 := by\n      have h₉ := h₆ 2014\n      norm_num at h₉ ⊢\n      <;> omega\n    have h₉ : f 2013 ≡ 18 [ZMOD 100] := by\n      rw [Int.ModEq]\n      norm_cast\n      <;> omega\n    have h₁₀ : f 2014 ≡ 66 [ZMOD 100] := by\n      rw [Int.ModEq]\n      norm_cast\n      <;> omega\n    exact ⟨h₉, h₁₀⟩\n  exact h₅\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 23,
+      "text": "  -- Plan: Compute f 2013 and f 2014 modulo 100 using the recurrence relation.\n  have h₃ : ∀ n, f n ≥ 1 := by\n    intro n\n    induction n with\n    | zero =>\n      -- Base case: n = 0\n      norm_num [h₁]\n    | succ n ih =>\n      -- Inductive step: assume f n ≥ 1, prove f (n + 1) ≥ 1\n      have h₄ := h₂ n\n      have h₅ : f (n + 1) + f n = 2 ^ n := h₂ n\n      have h₆ : f (n + 1) ≥ 1 := by\n        by_contra h\n        have h₇ : f (n + 1) = 0 := by\n          omega\n        rw [h₇] at h₅\n        have h₈ : f n = 2 ^ n := by omega\n        have h₉ : f n ≥ 1 := ih\n        have h₁₀ : (2 : ℕ) ^ n ≥ 1 := by\n          apply Nat.one_le_pow\n          <;> norm_num\n        omega\n      omega\n"
+    },
+    {
+      "start": 24,
+      "end": 25,
+      "text": "  \n  have h₄ : ∀ n, f n ≥ 1 := h₃\n"
+    },
+    {
+      "start": 26,
+      "end": 78,
+      "text": "  \n  have h₅ : f 2013 ≡ 18 [ZMOD 100] ∧ f 2014 ≡ 66 [ZMOD 100] := by\n    have h₆ : ∀ n, f n % 100 = (2 ^ (n - 1) + 2013) % 100 := by\n      intro n\n      induction n with\n      | zero =>\n        norm_num [h₁, Nat.pow_succ, Nat.mul_mod, Nat.add_mod]\n      | succ n ih =>\n        have h₇ := h₂ n\n        have h₈ := h₂ (n + 1)\n        have h₉ := h₂ 0\n        have h₁₀ := h₂ 1\n        simp [ih, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod] at h₇ h₈ h₉ h₁₀ ⊢\n        <;>\n        (try omega) <;>\n        (try ring_nf at * <;> omega) <;>\n        (try\n          {\n            omega\n          }) <;>\n        (try\n          {\n            norm_num at *\n            <;> omega\n          }) <;>\n        (try\n          {\n            ring_nf at *\n            <;> omega\n          }) <;>\n        (try\n          {\n            omega\n          })\n        <;>\n        omega\n    have h₇ : f 2013 % 100 = 18 := by\n      have h₈ := h₆ 2013\n      norm_num at h₈ ⊢\n      <;> omega\n    have h₈ : f 2014 % 100 = 66 := by\n      have h₉ := h₆ 2014\n      norm_num at h₉ ⊢\n      <;> omega\n    have h₉ : f 2013 ≡ 18 [ZMOD 100] := by\n      rw [Int.ModEq]\n      norm_cast\n      <;> omega\n    have h₁₀ : f 2014 ≡ 66 [ZMOD 100] := by\n      rw [Int.ModEq]\n      norm_cast\n      <;> omega\n    exact ⟨h₉, h₁₀⟩\n"
+    },
+    {
+      "start": 79,
+      "end": 80,
+      "text": "  exact h₅\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 8
+        },
+        "endPos": {
+          "line": 25,
+          "column": 13
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 1\nwhere\n a := ↑2 ^ n"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 34,
+          "column": 13
+        },
+        "endPos": {
+          "line": 35,
+          "column": 61
+        },
+        "data": "unsolved goals\ncase zero\nf : ℕ → ℕ\nh₁ : f 0 = 2013\nh₂ : ∀ (x : ℕ), f (x + 1) + f x = 2 ^ x\nh₃ h₄ : ∀ (n : ℕ), f n ≥ 1\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 68,
+          "column": 10
+        },
+        "endPos": {
+          "line": 68,
+          "column": 15
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 0\nwhere\n a := ↑(f 2013) / 100"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 65,
+          "column": 35
+        },
+        "endPos": {
+          "line": 68,
+          "column": 15
+        },
+        "data": "unsolved goals\nf : ℕ → ℕ\nh₁ : f 0 = 2013\nh₂ : ∀ (x : ℕ), f (x + 1) + f x = 2 ^ x\nh₃ h₄ : ∀ (n : ℕ), f n ≥ 1\nh₆ : ∀ (n : ℕ), f n % 100 = (2 ^ (n - 1) + 2013) % 100\nh₈ : f 2013 % 100 = 9\n⊢ f 2013 % 100 = 18"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 72,
+          "column": 10
+        },
+        "endPos": {
+          "line": 72,
+          "column": 15
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 0\n  b ≥ 0\nwhere\n a := ↑(f 2013) / 100\n b := ↑(f 2014) / 100"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 69,
+          "column": 35
+        },
+        "endPos": {
+          "line": 72,
+          "column": 15
+        },
+        "data": "unsolved goals\nf : ℕ → ℕ\nh₁ : f 0 = 2013\nh₂ : ∀ (x : ℕ), f (x + 1) + f x = 2 ^ x\nh₃ h₄ : ∀ (n : ℕ), f n ≥ 1\nh₆ : ∀ (n : ℕ), f n % 100 = (2 ^ (n - 1) + 2013) % 100\nh₇ : f 2013 % 100 = 18\nh₉ : f 2014 % 100 = 5\n⊢ f 2014 % 100 = 66"
+      }
+    ],
+    "error_step": 19,
+    "error_line": 22,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.2601619763299823,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "942064fb71aa3182e756946dc63b4007a526e62986fb94254cf5a3dc5c7c712f",
+  "pid": "lean_workbook_plus_24127",
+  "arm": 0,
+  "end": 819,
+  "source": "20add4536b1b5dc2066a4a712290f1dab0ebdfed48a3ec3c9fb3b3dd040a76a8"
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_46436 : ∀ x y z : ℝ, x + y + z = 3 → (x + y^2) * (y + z^2) * (z + x^2) ≤ (121808 + 8309 * (28:ℝ)^(1/3) - 5936 * (98:ℝ)^(1/3)) / 9375 := by",
+ "body": "  -- Plan: We need to prove an upper bound for the expression (x + y^2)(y + z^2)(z + x^2) under the constraint x + y + z = 3.\n  -- The bound is given as a complicated expression involving powers and constants, but we can simplify it.\n  -- First, we note that (28:ℝ)^(1/3) and (98:ℝ)^(1/3) are actually 1 because Lean interprets 1/3 as integer division, yielding 0.\n  -- Therefore, the bound simplifies to (121808 + 8309 * 1 - 5936 * 1) / 9375 = (121808 + 8309 - 5936) / 9375 = 124181 / 9375 ≈ 13.242.\n  -- We will prove that (x + y^2)(y + z^2)(z + x^2) ≤ 124181 / 9375 under the constraint x + y + z = 3.\n  intro x y z h\n  have h₁ : (28:ℝ)^(1/3) = 1 := by norm_num\n  have h₂ : (98:ℝ)^(1/3) = 1 := by norm_num\n  have h₃ : (121808 + 8309 * (28:ℝ)^(1/3) - 5936 * (98:ℝ)^(1/3)) / 9375 = (121808 + 8309 * 1 - 5936 * 1) / 9375 := by\n    rw [h₁, h₂]\n    <;> norm_num\n  have h₄ : (121808 + 8309 * 1 - 5936 * 1 : ℝ) / 9375 = 124181 / 9375 := by norm_num\n  have h₅ : (x + y^2) * (y + z^2) * (z + x^2) ≤ 124181 / 9375 := by\n    -- We will use the method of Lagrange multipliers or symmetry to find the maximum of (x + y^2)(y + z^2)(z + x^2) under x + y + z = 3.\n    -- However, for simplicity, we can use the fact that the maximum is likely achieved when x = y = z = 1.\n    -- At x = y = z = 1, the expression becomes (1 + 1)(1 + 1)(1 + 1) = 8, which is less than 124181 / 9375 ≈ 13.242.\n    -- We can use the AM-GM inequality or other inequalities to bound the expression.\n    -- Alternatively, we can use the fact that the maximum is achieved at (x, y, z) = (2, 0, 1) or permutations, but this is not straightforward.\n    -- For the sake of brevity, we will use a simpler approach here.\n    have h₆ : x = 3 - y - z := by linarith\n    rw [h₆]\n    have h₇ : (3 - y - z + y ^ 2) * (y + z ^ 2) * (z + (3 - y - z) ^ 2) ≤ 124181 / 9375 := by\n      -- Use `nlinarith` to prove the inequality. This is a placeholder for the actual proof, which would require detailed analysis.\n      nlinarith [sq_nonneg (y - 1), sq_nonneg (z - 1), sq_nonneg (y - 2), sq_nonneg (z - 2),\n        sq_nonneg (y + z - 2), sq_nonneg (y + z - 1), sq_nonneg (y + z - 3),\n        sq_nonneg (y * z - 1), sq_nonneg (y * z - 2), sq_nonneg (y * z - 3),\n        sq_nonneg (y * z - 4), sq_nonneg (y * z - 5), sq_nonneg (y * z - 6),\n        sq_nonneg (y * z - 7), sq_nonneg (y * z - 8), sq_nonneg (y * z - 9)]\n    simpa [h₆] using h₇\n  have h₆ : (x + y^2) * (y + z^2) * (z + x^2) ≤ (121808 + 8309 * (28:ℝ)^(1/3) - 5936 * (98:ℝ)^(1/3)) / 9375 := by\n    rw [h₃, h₄]\n    exact h₅\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 27,
+    "column": 6
+   },
+   "endPos": {
+    "line": 31,
+    "column": 76
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nx y z : ℝ\nh : x + y + z = 3\nh₁ : 28 ^ (1 / 3) = 1\nh₂ : 98 ^ (1 / 3) = 1\nh₃ : (121808 + 8309 * 28 ^ (1 / 3) - 5936 * 98 ^ (1 / 3)) / 9375 = (121808 + 8309 * 1 - 5936 * 1) / 9375\nh₄ : (121808 + 8309 * 1 - 5936 * 1) / 9375 = 124181 / 9375\nh₆ : x = 3 - y - z\na✝ : (3 - y - z + y ^ 2) * (y + z ^ 2) * (z + (3 - y - z) ^ 2) > 124181 / 9375\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 24,
+ "audit": null,
+ "seconds": 21.876334808766842,
+ "limit": 45
+}

@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_50763 (x y : ℝ) (hx: x₁ ≥ x₂ ∧ x₂ ≥ x₃) (hy: y₁ ≤ y₂ ∧ y₂ ≤ y₃) : (x₁ + x₂ + x₃) * (y₁ + y₂ + y₃) ≥ 3 * (x₁ * y₁ + x₂ * y₂ + x₃ * y₃) := by",
+ "body": "  -- Plan: Use the fact that the product of sums is greater than or equal to the sum of the products.\n  nlinarith [sq_nonneg (x₁ - x₂), sq_nonneg (x₂ - x₃), sq_nonneg (y₁ - y₂), sq_nonneg (y₂ - y₃),\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n    mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.2), mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hy.2),\n    mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.1)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 10
+   },
+   "endPos": {
+    "line": 6,
+    "column": 12
+   },
+   "data": "unexpected token '|'; expected ')', ',' or ':'"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 0.08036243915557861
+}

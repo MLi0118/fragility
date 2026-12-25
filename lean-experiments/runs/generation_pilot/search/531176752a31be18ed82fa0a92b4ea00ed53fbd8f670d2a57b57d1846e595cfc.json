@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_55008 (x y : ℝ) (hx : 0 < x) (hy : 0 < y) (h : x * y ^ 4 + 2 * x ^ 3 * y ^ 2 = 1) : x + y ≥ (81 / 8 : ℝ) ^ (1 / 5) := by",
+ "body": "  try\n    have h₁ : x + y ≥ 1 := by\n      nlinarith [sq_nonneg (x - y), sq_nonneg (x - 1), sq_nonneg (y - 1),\n        mul_pos hx hy, pow_pos hx 2, pow_pos hx 3, pow_pos hx 4, pow_pos hy 2,\n        pow_pos hy 3, pow_pos hy 4, pow_pos hy 5, pow_pos hx 5]\n  try\n    norm_num at h₁ ⊢\n    <;>\n  try\n    (try norm_num) <;>\n  try\n    (try linarith) <;>\n  try\n    (try nlinarith [sq_nonneg (x - y), sq_nonneg (x - 1), sq_nonneg (y - 1),\n      mul_pos hx hy, pow_pos hx 2, pow_pos hx 3, pow_pos hx 4, pow_pos hy 2,\n      pow_pos hy 3, pow_pos hy 4, pow_pos hy 5, pow_pos hx 5])\n    <;>\n  try\n    (try ring_nf at h ⊢) <;>\n  try\n    (try nlinarith [sq_nonneg (x - y), sq_nonneg (x - 1), sq_nonneg (y - 1),\n      mul_pos hx hy, pow_pos hx 2, pow_pos hx 3, pow_pos hx 4, pow_pos hy 2,\n      pow_pos hy 3, pow_pos hy 4, pow_pos hy 5, pow_pos hx 5])\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 145
+   },
+   "endPos": {
+    "line": 27,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nhx : 0 < x\nhy : 0 < y\nh : x * y ^ 4 + 2 * x ^ 3 * y ^ 2 = 1\n⊢ x + y ≥ (81 / 8) ^ (1 / 5)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 5.8806012365967035
+}

@@ -1,0 +1,83 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: \n  -- 1. Compute t₃, t₄, t₅, etc., using the recurrence relation.\n  -- 2. Observe that tₙ = 1 for all n ≥ 3.\n  -- 3. Prove that tₙ = 1 for all n ≥ 3 by induction.\n  -- 4. Compute the numerator and denominator of t₂₀₂₀ and verify the result.\n\n  have h₃ : t 3 = 1 := by\n    have h₃₁ : t 3 = (5 * t 2 + 1) / (25 * t 1) := by\n      have h₃₂ := h₂ 3 (by norm_num)\n      norm_num at h₃₂ ⊢\n      <;> simp_all [h₀, h₁]\n      <;> ring_nf at *\n      <;> norm_num at *\n      <;> linarith\n    rw [h₃₁]\n    norm_num [h₀, h₁]\n    <;> ring_nf at *\n    <;> norm_num at *\n    <;> linarith\n  \n  have h₄ : ∀ n ≥ 3, t",
+  "steps": [
+    {
+      "start": 1,
+      "end": 19,
+      "text": "  -- Plan: \n  -- 1. Compute t₃, t₄, t₅, etc., using the recurrence relation.\n  -- 2. Observe that tₙ = 1 for all n ≥ 3.\n  -- 3. Prove that tₙ = 1 for all n ≥ 3 by induction.\n  -- 4. Compute the numerator and denominator of t₂₀₂₀ and verify the result.\n\n  have h₃ : t 3 = 1 := by\n    have h₃₁ : t 3 = (5 * t 2 + 1) / (25 * t 1) := by\n      have h₃₂ := h₂ 3 (by norm_num)\n      norm_num at h₃₂ ⊢\n      <;> simp_all [h₀, h₁]\n      <;> ring_nf at *\n      <;> norm_num at *\n      <;> linarith\n    rw [h₃₁]\n    norm_num [h₀, h₁]\n    <;> ring_nf at *\n    <;> norm_num at *\n    <;> linarith\n"
+    },
+    {
+      "start": 20,
+      "end": 21,
+      "text": "  \n  have h₄ : ∀ n ≥ 3, t"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 8
+        },
+        "endPos": {
+          "line": 24,
+          "column": 16
+        },
+        "data": "linarith failed to find a contradiction\nt : ℕ → ℚ\nh₀ : t 1 = 20\nh₁ : t 2 = 21\nh₃₁ : t 3 = t 2 * (t 1)⁻¹ * (1 / 5) + (t 1)⁻¹ * (1 / 25)\nh₂ : ∀ (n : ℕ), 3 ≤ n → t n = t (n - 1) * (t (n - 2))⁻¹ * (1 / 5) + (t (n - 2))⁻¹ * (1 / 25)\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 12,
+          "column": 23
+        },
+        "endPos": {
+          "line": 24,
+          "column": 16
+        },
+        "data": "unsolved goals\nt : ℕ → ℚ\nh₀ : t 1 = 20\nh₁ : t 2 = 21\nh₃₁ : t 3 = t 2 * (t 1)⁻¹ * (1 / 5) + (t 1)⁻¹ * (1 / 25)\nh₂ : ∀ (n : ℕ), 3 ≤ n → t n = t (n - 1) * (t (n - 2))⁻¹ * (1 / 5) + (t (n - 2))⁻¹ * (1 / 25)\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 26,
+          "column": 21
+        },
+        "endPos": {
+          "line": 26,
+          "column": 22
+        },
+        "data": "type expected, got\n  (t : ℕ → ℚ)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 40
+        },
+        "endPos": {
+          "line": 26,
+          "column": 22
+        },
+        "data": "unsolved goals\ncase h₄\nt : ℕ → ℚ\nh₀ : t 1 = 20\nh₁ : t 2 = 21\nh₂ : ∀ n ≥ 3, t n = (5 * t (n - 1) + 1) / (25 * t (n - 2))\nh₃ : t 3 = 1\n⊢ ℕ → sorryAx (Sort ?u.88058) true\n\nt : ℕ → ℚ\nh₀ : t 1 = 20\nh₁ : t 2 = 21\nh₂ : ∀ n ≥ 3, t n = (5 * t (n - 1) + 1) / (25 * t (n - 2))\nh₃ : t 3 = 1\nh₄ : ℕ → sorryAx (Sort ?u.88058) true\n⊢ ↑(t 2020).den + (t 2020).num = 626"
+      }
+    ],
+    "error_step": 13,
+    "error_line": 19,
+    "audit": null
+  },
+  "seconds": 0.7207274967804551,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "de71c0921cd9dc19ac369f8d15bd9ffbb72a98010a1267b15f3eb1bd0563f226",
+  "offset": 5,
+  "pid": "aimeII_2020_p6",
+  "arm": "a",
+  "end": 256,
+  "source": "0a3c60b241b0d63e3dcad3037585bea4c9ae70f41a34f62cb0ad3dcb98786d86"
+}

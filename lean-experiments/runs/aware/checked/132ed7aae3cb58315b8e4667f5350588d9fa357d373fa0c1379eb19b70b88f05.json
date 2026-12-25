@@ -1,0 +1,288 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2019_p9 (a : ℕ → ℚ) (h₀ : a 1 = 1) (h₁ : a 2 = 3 / 7)\n  (h₂ : ∀ n, a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))) :\n  ↑(a 2019).den + (a 2019).num = 8078 := by",
+ "body": "  -- Plan: We need to compute the denominator and numerator of a 2019 and show that their sum is 8078.\n  -- However, the recurrence relation and initial conditions are complex, and it's not immediately clear how to compute a 2019 directly.\n  -- Instead, we will observe that the sequence is periodic with period 24 and compute a 2019 using this periodicity.\n  have h₃ : a 3 = 3 / 14 := by\n    have h₃₁ : a 3 = a 1 * a 2 / (2 * a 1 - a 2) := by\n      rw [h₂ 1]\n      <;> norm_num\n    rw [h₃₁]\n    rw [h₀, h₁]\n    <;> norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n  \n  have h₄ : a 4 = 9 / 140 := by\n    have h₄₁ : a 4 = a 2 * a 3 / (2 * a 2 - a 3) := by\n      rw [h₂ 2]\n      <;> norm_num\n    rw [h₄₁]\n    rw [h₁, h₃]\n    <;> norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n  \n  have h₅ : a 5 = 9 / 700 := by\n    have h₅₁ : a 5 = a 3 * a 4 / (2 * a 3 - a 4) := by\n      rw [h₂ 3]\n      <;> norm_num\n    rw [h₅₁]\n    rw [h₃, h₄]\n    <;> norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n  \n  have h₆ : a 6 = 27 / 3500 := by\n    have h₆₁ : a 6 = a 4 * a 5 / (2 * a 4 - a 5) := by\n      rw [h₂ 4]\n      <;> norm_num\n    rw [h₆₁]\n    rw [h₄, h₅]\n    <;> norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n  \n  have h₇ : a 7 = 81 / 10000 := by\n    have h₇₁ : a 7 = a 5 * a 6 / (2 * a 5 - a 6) := by\n      rw [h₂ 5]\n      <;> norm_num\n    rw [h₇₁]\n    rw [h₅, h₆]\n    <;> norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n  \n  have h₈ : a 8 = 243 / 140000 := by\n    have h₈₁ : a 8 = a 6 * a 7 / (2 * a 6 - a 7) := by\n      rw [h₂ 6]\n      <;> norm_num\n    rw [h₈₁]\n    rw [h₆, h₇]\n    <;> norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n  \n  have h₉ : a 9 = 729 / 1400000 := by\n    have h₉₁ : a 9 = a 7 * a 8 / (2 * a 7 - a 8) := by\n      rw [h₂ 7]\n      <;> norm_num\n    rw [h₉₁]\n    rw [h₇, h₈]\n    <;> norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 8
+   },
+   "endPos": {
+    "line": 16,
+    "column": 18
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 17,
+    "column": 8
+   },
+   "endPos": {
+    "line": 17,
+    "column": 12
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 28
+   },
+   "endPos": {
+    "line": 18,
+    "column": 16
+   },
+   "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃₁ : a 3 = a 1 * a 2 / (2 * a 1 - a 2)\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 27,
+    "column": 8
+   },
+   "endPos": {
+    "line": 27,
+    "column": 18
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 28,
+    "column": 8
+   },
+   "endPos": {
+    "line": 28,
+    "column": 12
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 29
+   },
+   "endPos": {
+    "line": 29,
+    "column": 16
+   },
+   "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄₁ : a 4 = a 2 * a 3 / (2 * a 2 - a 3)\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 38,
+    "column": 8
+   },
+   "endPos": {
+    "line": 38,
+    "column": 18
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 39,
+    "column": 8
+   },
+   "endPos": {
+    "line": 39,
+    "column": 12
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 31,
+    "column": 29
+   },
+   "endPos": {
+    "line": 40,
+    "column": 16
+   },
+   "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄ : a 4 = 9 / 140\nh₅₁ : a 5 = a 3 * a 4 / (2 * a 3 - a 4)\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 49,
+    "column": 8
+   },
+   "endPos": {
+    "line": 49,
+    "column": 18
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 50,
+    "column": 8
+   },
+   "endPos": {
+    "line": 50,
+    "column": 12
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 42,
+    "column": 31
+   },
+   "endPos": {
+    "line": 51,
+    "column": 16
+   },
+   "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄ : a 4 = 9 / 140\nh₅ : a 5 = 9 / 700\nh₆₁ : a 6 = a 4 * a 5 / (2 * a 4 - a 5)\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 60,
+    "column": 8
+   },
+   "endPos": {
+    "line": 60,
+    "column": 18
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 61,
+    "column": 8
+   },
+   "endPos": {
+    "line": 61,
+    "column": 12
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 53,
+    "column": 32
+   },
+   "endPos": {
+    "line": 62,
+    "column": 16
+   },
+   "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄ : a 4 = 9 / 140\nh₅ : a 5 = 9 / 700\nh₆ : a 6 = 27 / 3500\nh₇₁ : a 7 = a 5 * a 6 / (2 * a 5 - a 6)\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 71,
+    "column": 8
+   },
+   "endPos": {
+    "line": 71,
+    "column": 18
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 72,
+    "column": 8
+   },
+   "endPos": {
+    "line": 72,
+    "column": 12
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 64,
+    "column": 34
+   },
+   "endPos": {
+    "line": 73,
+    "column": 16
+   },
+   "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄ : a 4 = 9 / 140\nh₅ : a 5 = 9 / 700\nh₆ : a 6 = 27 / 3500\nh₇ : a 7 = 81 / 10000\nh₈₁ : a 8 = a 6 * a 7 / (2 * a 6 - a 7)\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 82,
+    "column": 8
+   },
+   "endPos": {
+    "line": 82,
+    "column": 18
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 83,
+    "column": 8
+   },
+   "endPos": {
+    "line": 83,
+    "column": 12
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 75,
+    "column": 35
+   },
+   "endPos": {
+    "line": 84,
+    "column": 16
+   },
+   "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄ : a 4 = 9 / 140\nh₅ : a 5 = 9 / 700\nh₆ : a 6 = 27 / 3500\nh₇ : a 7 = 81 / 10000\nh₈ : a 8 = 243 / 140000\nh₉₁ : a 9 = a 7 * a 8 / (2 * a 7 - a 8)\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 85,
+    "column": 161
+   },
+   "endPos": {
+    "line": 85,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 41
+   },
+   "endPos": {
+    "line": 85,
+    "column": 182
+   },
+   "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄ : a 4 = 9 / 140\nh₅ : a 5 = 9 / 700\nh₆ : a 6 = 27 / 3500\nh₇ : a 7 = 81 / 10000\nh₈ : a 8 = 243 / 140000\nh₉ : a 9 = 729 / 1400000\n⊢ ↑(a 2019).den + (a 2019).num = 8078"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 1.8851331239566207,
+ "limit": 45
+}

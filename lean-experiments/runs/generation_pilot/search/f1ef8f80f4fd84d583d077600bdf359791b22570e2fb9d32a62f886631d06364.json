@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_18966 (f : ℝ → ℝ) (hf: f = fun x ↦ x) : ∀ x y, f (f x - x * f y) + x * y = 2 * f x := by",
+ "body": "  try\n    have h_main : ∀ x y, f (f x - x * f y) + x * y = 2 * f x := by\n      intro x y\n      rw [hf]\n      <;> simp [hf]\n      <;> ring\n      <;> norm_num\n      <;> linarith\n  try\n    exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 113
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nhf : f = fun x => x\n⊢ ∀ (x y : ℝ), f (f x - x * f y) + x * y = 2 * f x"
+  }
+ ],
+ "error_step": 11,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 0.5652041910216212
+}

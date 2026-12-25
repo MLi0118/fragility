@@ -1,0 +1,102 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove that 1/x + 1/y + 1/z ≤ 3 by considering the cases where a, b, c are zero or not.\n  have h₅ : (1 / x + 1 / y + 1 / z) ≤ 3 := by\n    -- Consider the cases where a, b, c are zero or not.\n    by_cases h₅ : a = 0\n    · -- Case: a = 0\n      have h₆ : x = 1 / a := h₂\n      have h₇ : a = 0 := h₅\n      have h₈ : x = 0 := by\n        rw [h₆]\n        rw [h₇]\n        norm_num\n      have h₉ : 1 / x = 0 := by\n        rw [h₈]\n        norm_num\n      have h₁₀ : 1 / x + 1 / y + 1 / z ≤ 3 := by\n        rw [h₉]\n        have h₁₁ : 1 / y + 1 / z ≤ 3 := by\n          -- Use the fact that a + b + c = 1 and a = 0 to find bounds for y and z.\n          have h₁₂ : b + c = 1 := by linarith\n          have h₁₃ : y = 1 / b := h₃\n          have h₁₄ : z = 1 / c := h₄\n          have h₁₅ : b ≠ 0 → c ≠ 0 → 1 / y + 1 / z ≤ 3 := by\n            intro h₁₅ h₁₆\n            have h₁₇ : y = 1 / b := h₃\n            have h₁₈ : z = 1 / c := h₄\n            have h₁₉ : 1 / y = b := by\n              rw [h₁₇]\n              field_simp [h₁₅]\n              <;> ring_nf\n              <;> nlinarith\n            have h₂₀ : 1 / z = c := by\n              rw [h₁₈]\n              field_simp [h₁₆]\n              <;> ring_nf\n              <;> nlinarith\n            have h₂₁ : 1 / y + 1 / z = b + c := by\n              rw [h₁₉, h₂₀]\n              <;> ring_nf\n            rw [h₂₁]\n            nlinarith\n          by_cases h₁₅ : b = 0\n          · -- Subcase: b = 0\n            have h₁₆ : y = 0 := by\n              rw [h₃]\n              rw [h₁₅]\n              norm_num\n            have h₁₇ : 1 / y = 0 := by\n              rw [h₁₆]\n              norm_num\n            have h₁₈ : 1 / y + 1 / z ≤ 3 := by\n              rw [h₁₇]\n              have h₁₉ : z = 1 / c := h₄\n              have h₂₀ : 1 / z = c := by\n                rw [h₁₉]\n                by_cases h₂₁ : c = 0\n                · -- Subcase: c = 0\n                  simp [h₂₁]\n                  <;> norm_num\n                · -- Subcase: c ≠ 0\n                  field_simp [h₂₁]\n                  <;> ring_nf\n                  <;> nlinarith\n              have h₂₁ : 1 / z ≤ 3 := by\n                rw [h₂₀]\n                have h₂₂ : c ≤ 3 := by\n                  nlinarith\n                nlinarith\n              nlinarith\n            exact h₁₈\n          · -- Subcase: b ≠ 0\n            have h₁₆ : c ≠ 0 → 1 / y + 1 / z ≤ 3 := by\n              intro h₁₇\n              exact h₁₅ h₁₅ h₁₇\n            by_cases h₁₇ : c = 0\n            · -- Subcase: c = 0\n              have h₁₈ : z = 0 := by\n                rw [h₄]\n                rw [h₁₇]\n                norm_num\n              have h₁₉ : 1 / z = 0 := by\n                rw [h₁₈]\n                norm_num\n              have h₂₀ : 1 / y + 1 / z ≤ 3 := by\n                rw [h₁₉]\n                have h₂₁ : y = 1 / b := h₃\n                have h₂₂ : 1 / y = b := by\n                  rw [h₂₁]\n                  field_simp [h₁₅]\n                  <;> ring_nf\n                  <;> nlinarith\n                have h₂₃ : 1 / y ≤ 3 := by\n                  rw [h₂₂]\n                  have h₂₄ : b ≤ 3 := by\n                    nlinarith\n                  nlinarith\n                nlinarith\n              exact h₂₀\n            · -- Subcase: c ≠ 0\n              have h₁₈ : 1 / y + 1 / z ≤ 3 := by\n                exact h₁₆ h₁₇\n              exact h₁₈\n        nlinarith\n      exact h₁₀\n    · -- Case: a ≠ 0\n      have h₆ : a ≠ 0 := h₅\n      have h₇ : x = 1 / a := h₂\n      have h₈ : 1 / x = a := by\n        rw [h₇]\n        field_simp [h₆]\n        <;> ring_nf\n        <;> nlinarith\n      have h₉ : 1 / x + 1 / y + 1 / z ≤ 3 := by\n        rw [h₈]\n        have h₁₀ : a + 1 / y + 1 / z ≤ 3 := by\n          -- Use the fact that a + b + c = 1 to find bounds for y and z.\n          have h₁₁ : b + c = 1 - a := by linarith\n          have h₁₂ : y = 1 / b := h₃\n          have h₁₃ : z = 1 / c := h₄\n          have h₁₄ : b ≠ 0 → c ≠ 0 → a + 1 / y + 1 / z ≤ 3 := by\n            intro h₁₄ h₁₅\n            have h₁₆ : y = 1 / b := h₃\n            have h₁₇ : z = 1 / c := h₄\n            have h₁₈ : 1 / y = b := by\n              rw [h₁₆]\n              field_simp [h₁₄]\n              <;> ring",
+  "steps": [
+    {
+      "start": 1,
+      "end": 126,
+      "text": "  -- Plan: We will prove that 1/x + 1/y + 1/z ≤ 3 by considering the cases where a, b, c are zero or not.\n  have h₅ : (1 / x + 1 / y + 1 / z) ≤ 3 := by\n    -- Consider the cases where a, b, c are zero or not.\n    by_cases h₅ : a = 0\n    · -- Case: a = 0\n      have h₆ : x = 1 / a := h₂\n      have h₇ : a = 0 := h₅\n      have h₈ : x = 0 := by\n        rw [h₆]\n        rw [h₇]\n        norm_num\n      have h₉ : 1 / x = 0 := by\n        rw [h₈]\n        norm_num\n      have h₁₀ : 1 / x + 1 / y + 1 / z ≤ 3 := by\n        rw [h₉]\n        have h₁₁ : 1 / y + 1 / z ≤ 3 := by\n          -- Use the fact that a + b + c = 1 and a = 0 to find bounds for y and z.\n          have h₁₂ : b + c = 1 := by linarith\n          have h₁₃ : y = 1 / b := h₃\n          have h₁₄ : z = 1 / c := h₄\n          have h₁₅ : b ≠ 0 → c ≠ 0 → 1 / y + 1 / z ≤ 3 := by\n            intro h₁₅ h₁₆\n            have h₁₇ : y = 1 / b := h₃\n            have h₁₈ : z = 1 / c := h₄\n            have h₁₉ : 1 / y = b := by\n              rw [h₁₇]\n              field_simp [h₁₅]\n              <;> ring_nf\n              <;> nlinarith\n            have h₂₀ : 1 / z = c := by\n              rw [h₁₈]\n              field_simp [h₁₆]\n              <;> ring_nf\n              <;> nlinarith\n            have h₂₁ : 1 / y + 1 / z = b + c := by\n              rw [h₁₉, h₂₀]\n              <;> ring_nf\n            rw [h₂₁]\n            nlinarith\n          by_cases h₁₅ : b = 0\n          · -- Subcase: b = 0\n            have h₁₆ : y = 0 := by\n              rw [h₃]\n              rw [h₁₅]\n              norm_num\n            have h₁₇ : 1 / y = 0 := by\n              rw [h₁₆]\n              norm_num\n            have h₁₈ : 1 / y + 1 / z ≤ 3 := by\n              rw [h₁₇]\n              have h₁₉ : z = 1 / c := h₄\n              have h₂₀ : 1 / z = c := by\n                rw [h₁₉]\n                by_cases h₂₁ : c = 0\n                · -- Subcase: c = 0\n                  simp [h₂₁]\n                  <;> norm_num\n                · -- Subcase: c ≠ 0\n                  field_simp [h₂₁]\n                  <;> ring_nf\n                  <;> nlinarith\n              have h₂₁ : 1 / z ≤ 3 := by\n                rw [h₂₀]\n                have h₂₂ : c ≤ 3 := by\n                  nlinarith\n                nlinarith\n              nlinarith\n            exact h₁₈\n          · -- Subcase: b ≠ 0\n            have h₁₆ : c ≠ 0 → 1 / y + 1 / z ≤ 3 := by\n              intro h₁₇\n              exact h₁₅ h₁₅ h₁₇\n            by_cases h₁₇ : c = 0\n            · -- Subcase: c = 0\n              have h₁₈ : z = 0 := by\n                rw [h₄]\n                rw [h₁₇]\n                norm_num\n              have h₁₉ : 1 / z = 0 := by\n                rw [h₁₈]\n                norm_num\n              have h₂₀ : 1 / y + 1 / z ≤ 3 := by\n                rw [h₁₉]\n                have h₂₁ : y = 1 / b := h₃\n                have h₂₂ : 1 / y = b := by\n                  rw [h₂₁]\n                  field_simp [h₁₅]\n                  <;> ring_nf\n                  <;> nlinarith\n                have h₂₃ : 1 / y ≤ 3 := by\n                  rw [h₂₂]\n                  have h₂₄ : b ≤ 3 := by\n                    nlinarith\n                  nlinarith\n                nlinarith\n              exact h₂₀\n            · -- Subcase: c ≠ 0\n              have h₁₈ : 1 / y + 1 / z ≤ 3 := by\n                exact h₁₆ h₁₇\n              exact h₁₈\n        nlinarith\n      exact h₁₀\n    · -- Case: a ≠ 0\n      have h₆ : a ≠ 0 := h₅\n      have h₇ : x = 1 / a := h₂\n      have h₈ : 1 / x = a := by\n        rw [h₇]\n        field_simp [h₆]\n        <;> ring_nf\n        <;> nlinarith\n      have h₉ : 1 / x + 1 / y + 1 / z ≤ 3 := by\n        rw [h₈]\n        have h₁₀ : a + 1 / y + 1 / z ≤ 3 := by\n          -- Use the fact that a + b + c = 1 to find bounds for y and z.\n          have h₁₁ : b + c = 1 - a := by linarith\n          have h₁₂ : y = 1 / b := h₃\n          have h₁₃ : z = 1 / c := h₄\n          have h₁₄ : b ≠ 0 → c ≠ 0 → a + 1 / y + 1 / z ≤ 3 := by\n            intro h₁₄ h₁₅\n            have h₁₆ : y = 1 / b := h₃\n            have h₁₇ : z = 1 / c := h₄\n            have h₁₈ : 1 / y = b := by\n              rw [h₁₆]\n              field_simp [h₁₄]\n              <;> ring"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 76,
+          "column": 24
+        },
+        "endPos": {
+          "line": 76,
+          "column": 27
+        },
+        "data": "application type mismatch\n  h₁₅ h₁₅\nargument\n  h₁₅\nhas type\n  ¬b = 0 : Prop\nbut is expected to have type\n  b = 0 : Prop"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 122,
+          "column": 62
+        },
+        "endPos": {
+          "line": 129,
+          "column": 22
+        },
+        "data": "unsolved goals\na b c x y z : ℝ\nh₁ : a + b + c = 1\nh₂ : x = 1 / a\nh₃ : y = 1 / b\nh₄ : z = 1 / c\nh₅ : ¬a = 0\nh₆ : a ≠ 0\nh₇ : x = 1 / a\nh₈ : 1 / x = a\nh₁₁ : b + c = 1 - a\nh₁₂ : y = 1 / b\nh₁₃ : z = 1 / c\nh₁₄ : b ≠ 0\nh₁₅ : c ≠ 0\nh₁₆ : y = 1 / b\nh₁₇ : z = 1 / c\nh₁₈ : 1 / y = b\n⊢ a + 1 / y + 1 / z ≤ 3"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 117,
+          "column": 44
+        },
+        "endPos": {
+          "line": 129,
+          "column": 22
+        },
+        "data": "unsolved goals\na b c x y z : ℝ\nh₁ : a + b + c = 1\nh₂ : x = 1 / a\nh₃ : y = 1 / b\nh₄ : z = 1 / c\nh₅ : ¬a = 0\nh₆ : a ≠ 0\nh₇ : x = 1 / a\nh₈ : 1 / x = a\nh₁₁ : b + c = 1 - a\nh₁₂ : y = 1 / b\nh₁₃ : z = 1 / c\nh₁₄ : b ≠ 0 → c ≠ 0 → a + 1 / y + 1 / z ≤ 3\n⊢ a + 1 / y + 1 / z ≤ 3"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 115,
+          "column": 45
+        },
+        "endPos": {
+          "line": 129,
+          "column": 22
+        },
+        "data": "unsolved goals\na b c x y z : ℝ\nh₁ : a + b + c = 1\nh₂ : x = 1 / a\nh₃ : y = 1 / b\nh₄ : z = 1 / c\nh₅ : ¬a = 0\nh₆ : a ≠ 0\nh₇ : x = 1 / a\nh₈ : 1 / x = a\nh₁₀ : a + 1 / y + 1 / z ≤ 3\n⊢ a + 1 / y + 1 / z ≤ 3"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 107,
+          "column": 4
+        },
+        "endPos": {
+          "line": 107,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase neg\na b c x y z : ℝ\nh₁ : a + b + c = 1\nh₂ : x = 1 / a\nh₃ : y = 1 / b\nh₄ : z = 1 / c\nh₅ : ¬a = 0\nh₆ : a ≠ 0\nh₇ : x = 1 / a\nh₈ : 1 / x = a\nh₉ : 1 / x + 1 / y + 1 / z ≤ 3\n⊢ 1 / x + 1 / y + 1 / z ≤ 3"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 156
+        },
+        "endPos": {
+          "line": 129,
+          "column": 22
+        },
+        "data": "unsolved goals\na b c x y z : ℝ\nh₁ : a + b + c = 1\nh₂ : x = 1 / a\nh₃ : y = 1 / b\nh₄ : z = 1 / c\nh₅ : 1 / x + 1 / y + 1 / z ≤ 3\n⊢ 1 / x + 1 / y + 1 / z ≤ 3"
+      }
+    ],
+    "error_step": 70,
+    "error_line": 73,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 5.251250073313713,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "cc7472502a6bda5a8f6ee4f62d325c39ef4a7ed11b2c0a69481a5fc639153731",
+  "pid": "lean_workbook_plus_33576",
+  "arm": 1,
+  "end": 1536,
+  "source": "39287df4ec8bbcbefd77cb5140a0b95dd7491322baa9d01ca714aeb7400d98f5"
+}

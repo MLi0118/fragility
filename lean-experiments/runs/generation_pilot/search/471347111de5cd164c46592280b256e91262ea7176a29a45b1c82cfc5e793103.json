@@ -1,0 +1,59 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_43222 (x y z : ℝ) :\n  Real.sqrt ((x ^ 2 + y ^ 2 + z ^ 2) ^ 3) ≥ x ^ 3 + y ^ 3 + z ^ 3 - 3 * x * y * z := by",
+ "body": "  -- Plan: Use the fact that the square root of a non-negative number is non-negative and apply the inequality involving squares and cubes.\n  have h₁ : (x ^ 2 + y ^ 2 + z ^ 2) ^ 3 ≥ (x ^ 3 + y ^ 3 + z ^ 3 - 3 * x * y * z) ^ 2 := by\n    -- Use non-linear arithmetic to prove the inequality.\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      sq_nonneg (x + y), sq_nonneg (y + z), sq_nonneg (z + x),\n      sq_nonneg (x + y + z), sq_nonneg (x - y + z), sq_nonneg (x + y - z),\n      sq_nonneg (x - y - z), sq_nonneg (x ^ 2 - y ^ 2), sq_nonneg (y ^ 2 - z ^ 2),\n      sq_nonneg (z ^ 2 - x ^ 2), sq_nonneg (x ^ 2 + y ^ 2 - z ^ 2),\n      sq_nonneg (y ^ 2 + z ^ 2 - x ^ 2), sq_nonneg (z ^ 2 + x ^ 2 - y ^ 2)]\n  -- Use the fact that the square root of a non-negative number is non-negative and apply the inequality involving squares and cubes.\n  have h₂ : Real.sqrt ((x ^ 2 + y ^ 2 + z ^ 2) ^ 3) ≥ x ^ 3 + y ^ 3 + z ^ 3 - 3 * x * y * z := by\n    apply Real.le_sqrt_of_sq_le\n    nlinarith\n  exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 8,
+    "column": 168
+   },
+   "endPos": {
+    "line": 8,
+    "column": 172
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 5
+   },
+   "endPos": {
+    "line": 8,
+    "column": 173
+   },
+   "data": "unsolved goals\nx y z : ℝ\n⊢ -(x * y * z ^ 4 * 6) - x * y ^ 4 * z * 6 + x ^ 2 * y ^ 2 * z ^ 2 * 9 + x ^ 3 * y ^ 3 * 2 +\n              (x ^ 3 * z ^ 3 * 2 - x ^ 4 * y * z * 6) +\n            x ^ 6 +\n          y ^ 3 * z ^ 3 * 2 +\n        y ^ 6 +\n      z ^ 6 ≤\n    x ^ 2 * y ^ 2 * z ^ 2 * 6 + x ^ 2 * y ^ 4 * 3 + x ^ 2 * z ^ 4 * 3 + x ^ 4 * y ^ 2 * 3 + x ^ 4 * z ^ 2 * 3 + x ^ 6 +\n            y ^ 2 * z ^ 4 * 3 +\n          y ^ 4 * z ^ 2 * 3 +\n        y ^ 6 +\n      z ^ 6"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 85
+   },
+   "endPos": {
+    "line": 8,
+    "column": 174
+   },
+   "data": "unsolved goals\nx y z : ℝ\nh₁ : (x ^ 2 + y ^ 2 + z ^ 2) ^ 3 ≥ (x ^ 3 + y ^ 3 + z ^ 3 - 3 * x * y * z) ^ 2\n⊢ √((x ^ 2 + y ^ 2 + z ^ 2) ^ 3) ≥ x ^ 3 + y ^ 3 + z ^ 3 - 3 * x * y * z"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 6
+   },
+   "endPos": {
+    "line": 9,
+    "column": 15
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 1.01753718405962
+}

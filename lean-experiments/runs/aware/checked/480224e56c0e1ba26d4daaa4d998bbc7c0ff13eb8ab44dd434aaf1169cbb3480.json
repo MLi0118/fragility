@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2003_p17 (x y : ℝ) (h₀ : 0 < x ∧ 0 < y) (h₁ : Real.log (x * y ^ 3) = 1)\n  (h₂ : Real.log (x ^ 2 * y) = 1) : Real.log (x * y) = 3 / 5 := by",
+ "body": "  -- Plan: Use the properties of logarithms to derive equations for x and y.\n  have h₃ : Real.log x + 3 * Real.log y = 1 := by\n    have h₃₁ : Real.log (x * y ^ 3) = Real.log x + Real.log (y ^ 3) := by\n      rw [Real.log_mul (by linarith) (by\n        have h₃₂ : 0 < y ^ 3 := by\n          exact pow_pos h₀.2 3\n        linarith)]\n      <;> simp [Real.log_pow]\n      <;> ring\n    rw [h₃₁] at h₁\n    have h₃₂ : Real.log (y ^ 3) = 3 * Real.log y := by\n      rw [Real.log_pow]\n      <;> ring\n    rw [h₃₂] at h₁\n    linarith\n  \n  have h₄ : 2 * Real.log x + Real.log y = 1 := by\n    have h₄₁ : Real.log (x ^ 2 * y) = Real.log (x ^ 2) + Real.log y := by\n      rw [Real.log_mul (by\n        have h₄₂ : 0 < x ^ 2 := by\n          exact pow_pos h₀.1 2\n        linarith) (by linarith)]\n      <;> simp [Real.log_pow]\n      <;> ring\n    rw [h₄₁] at h₂\n    have h₄₂ : Real.log (x ^ 2) = 2 * Real.log x := by\n      rw [Real.log_pow]\n      <;> ring\n    rw [h₄₂] at h₂\n    linarith\n  \n  have h₅ : Real.log x = 2 / 5 := by\n    have h₅₁ : Real.log x = 2 / 5 := by\n      linarith\n    exact h₅₁\n  \n  have h₆ : Real.log y = 1 / 5 := by\n    have h₆₁ : Real.log y = 1 / 5 := by\n      linarith\n    exact h₆₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 64
+   },
+   "endPos": {
+    "line": 45,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₀ : 0 < x ∧ 0 < y\nh₁ : (x * y ^ 3).log = 1\nh₂ : (x ^ 2 * y).log = 1\nh₃ : x.log + 3 * y.log = 1\nh₄ : 2 * x.log + y.log = 1\nh₅ : x.log = 2 / 5\nh₆ : y.log = 1 / 5\n⊢ (x * y).log = 3 / 5"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.218194610439241,
+ "limit": 45
+}

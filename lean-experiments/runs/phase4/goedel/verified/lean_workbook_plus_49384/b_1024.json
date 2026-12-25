@@ -1,0 +1,63 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will choose `l = 1` and show that the sequence converges to `1`.\n  have h_main : ∃ l : ℝ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, n ≥ N → |(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) - l| < ε := by\n    use 1\n    intro ε εpos\n    use 1\n    intro n hn\n    have h₁ : (n.choose 0 : ℝ) = 1 := by\n      norm_num [Nat.choose_zero_right]\n    have h₂ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n      have h₃ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n        have h₄ : ∀ k : ℕ, k ∈ Finset.range (n + 1) → (n.choose k : ℝ) ≥ 0 := by\n          intro k hk\n          exact Nat.cast_nonneg _\n        have h₅ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n          calc\n            (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ ∏ k in Finset.range (n + 1), (1 : ℝ) := by\n              apply Finset.prod_le_prod\n              · intro i _\n                exact by positivity\n              · intro i _\n                have h₆ : (n.choose i : ℝ) ≥ 1 := by\n                  have h₇ : n.choose i ≥ 1 := by\n                    have h₈ : i < n + 1 := Finset.mem_range.mp ‹_›\n                    have h₉ : i ≤ n := by linarith\n                    have h₁₀ : n.choose i ≥ 1 := by\n                      apply Nat.succ_le_of_lt\n                      apply Nat.choose_pos\n                      omega\n                    exact h₁₀\n                  exact_mod_cast h₇\n                linarith\n            _ = 1 := by simp\n        exact h₅\n      exact h₃\n    have h₃ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := by\n      exact h₂\n    have h₄ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := by\n      exact h₃\n    have h₅ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := by\n      exact h₄\n    -- Simplify the expression inside the absolute value\n    have h₆ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ^ (1 / (n + 1)) = 1 := by\n      rcases n with (_ | _ | n) <;>\n      (try simp_all [Finset.prod_range_succ', Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try ring_nf) <;>\n      (try norm_num) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try norm_num) <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try norm_num) <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try norm_num) <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try norm_num) <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try norm_num) <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try norm_num)\n      <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div",
+  "steps": [
+    {
+      "start": 1,
+      "end": 66,
+      "text": "  -- Plan: We will choose `l = 1` and show that the sequence converges to `1`.\n  have h_main : ∃ l : ℝ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, n ≥ N → |(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) - l| < ε := by\n    use 1\n    intro ε εpos\n    use 1\n    intro n hn\n    have h₁ : (n.choose 0 : ℝ) = 1 := by\n      norm_num [Nat.choose_zero_right]\n    have h₂ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n      have h₃ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n        have h₄ : ∀ k : ℕ, k ∈ Finset.range (n + 1) → (n.choose k : ℝ) ≥ 0 := by\n          intro k hk\n          exact Nat.cast_nonneg _\n        have h₅ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n          calc\n            (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ ∏ k in Finset.range (n + 1), (1 : ℝ) := by\n              apply Finset.prod_le_prod\n              · intro i _\n                exact by positivity\n              · intro i _\n                have h₆ : (n.choose i : ℝ) ≥ 1 := by\n                  have h₇ : n.choose i ≥ 1 := by\n                    have h₈ : i < n + 1 := Finset.mem_range.mp ‹_›\n                    have h₉ : i ≤ n := by linarith\n                    have h₁₀ : n.choose i ≥ 1 := by\n                      apply Nat.succ_le_of_lt\n                      apply Nat.choose_pos\n                      omega\n                    exact h₁₀\n                  exact_mod_cast h₇\n                linarith\n            _ = 1 := by simp\n        exact h₅\n      exact h₃\n    have h₃ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := by\n      exact h₂\n    have h₄ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := by\n      exact h₃\n    have h₅ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := by\n      exact h₄\n    -- Simplify the expression inside the absolute value\n    have h₆ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ^ (1 / (n + 1)) = 1 := by\n      rcases n with (_ | _ | n) <;>\n      (try simp_all [Finset.prod_range_succ', Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try ring_nf) <;>\n      (try norm_num) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try norm_num) <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try norm_num) <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try norm_num) <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try norm_num) <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try norm_num) <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt]) <;>\n      (try norm_num)\n      <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 69,
+          "column": 64
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 133
+        },
+        "endPos": {
+          "line": 69,
+          "column": 64
+        },
+        "data": "unsolved goals\ncase h\nε : ℝ\nεpos : 0 < ε\nn : ℕ\nhn : n ≥ 1\nh₁ : ↑(n.choose 0) = 1\nh₂ : ∏ k ∈ Finset.range (n + 1), ↑(n.choose k) ≥ 1\nh₃ h₄ h₅ : 1 ≤ ∏ k ∈ Finset.range (n + 1), ↑(n.choose k)\nh₆ : (∏ k ∈ Finset.range (n + 1), ↑(n.choose k)) ^ (1 / (n + 1)) = 1\n⊢ |↑(∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) - 1| < ε"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 152
+        },
+        "endPos": {
+          "line": 69,
+          "column": 64
+        },
+        "data": "unsolved goals\nh_main : ∃ l, ∀ (ε : ℝ), 0 < ε → ∃ N, ∀ n ≥ N, |↑(∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) - l| < ε\n⊢ ∃ l, ∀ (ε : ℝ), 0 < ε → ∃ N, ∀ n ≥ N, |↑(∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) - l| < ε"
+      }
+    ],
+    "error_step": 64,
+    "error_line": 66,
+    "audit": null
+  },
+  "seconds": 1.1318220905959606,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "60507d60b22f08a7deef39bf3c0d0452a4b4f1025b4bddd93f595b8d351b3eab",
+  "offset": 3,
+  "pid": "lean_workbook_plus_49384",
+  "arm": "b",
+  "end": 1024,
+  "source": "26e9aca0ca92b2c7080a7cbc28b1a76d6b5bc2916ea3581fd3b56d2ae1bede83"
+}

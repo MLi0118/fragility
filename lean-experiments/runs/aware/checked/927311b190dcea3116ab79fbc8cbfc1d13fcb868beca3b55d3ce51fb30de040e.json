@@ -1,0 +1,45 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_76042 : ∀ n : ℕ, 2 / n > n / (n ^ 2 - n + 1) → (n - 1) ^ 2 + 1 > 0 := by",
+ "body": "  -- Plan: We will prove this by considering the cases for n.\n  have h_main : ∀ n : ℕ, 2 / n > n / (n ^ 2 - n + 1) → (n - 1) ^ 2 + 1 > 0 := by\n    intro n hn\n    -- Case 1: n = 0\n    cases n with\n    | zero =>\n      -- For n = 0, the condition 2 / n > n / (n ^ 2 - n + 1) simplifies to 2 / 0 > 0 / (0 - 0 + 1), which is undefined.\n      -- However, in Lean, 2 / 0 = 0 and 0 / (0 - 0 + 1) = 0 / 1 = 0. Thus, the condition becomes 0 > 0, which is false.\n      -- Therefore, the implication is vacuously true.\n      norm_num at hn ⊢\n      <;> simp_all [Nat.div_eq_of_lt]\n      <;> norm_num\n      <;> omega\n    | succ n =>\n      cases n with\n      | zero =>\n        -- For n = 1,",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 21
+   },
+   "endPos": null,
+   "data": "unexpected end of input; expected '?', '_' or '{'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 13
+   },
+   "endPos": {
+    "line": 19,
+    "column": 15
+   },
+   "data": "unsolved goals\ncase succ.zero\nhn : 2 / (0 + 1) > (0 + 1) / ((0 + 1) ^ 2 - (0 + 1) + 1)\n⊢ (0 + 1 - 1) ^ 2 + 1 > 0"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 97
+   },
+   "endPos": {
+    "line": 19,
+    "column": 15
+   },
+   "data": "unsolved goals\nh_main : ∀ (n : ℕ), 2 / n > n / (n ^ 2 - n + 1) → (n - 1) ^ 2 + 1 > 0\n⊢ ∀ (n : ℕ), 2 / n > n / (n ^ 2 - n + 1) → (n - 1) ^ 2 + 1 > 0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 17,
+ "audit": null,
+ "seconds": 0.09536313265562057,
+ "limit": 45
+}

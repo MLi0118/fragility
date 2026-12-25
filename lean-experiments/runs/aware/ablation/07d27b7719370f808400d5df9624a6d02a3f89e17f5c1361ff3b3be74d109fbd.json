@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_21953 (a : ℝ)\n  (h₀ : 0 < a)\n  (h₁ : Real.sqrt (a * (a + 8)) = 15 / 2) :\n  (a + (a + 8)) / 2 = 17 / 2 := by",
+ "body": "  -- Plan: We will use the given equation to solve for `a` and then verify the goal.\n  have h₂ : a * (a + 8) = (15 / 2) ^ 2 := by\n    have h₂₁ : Real.sqrt (a * (a + 8)) = 15 / 2 := h₁\n    have h₂₂ : 0 ≤ a * (a + 8) := by\n      by_contra h\n      have h₂₃ : a * (a + 8) < 0 := by linarith\n      have h₂₄ : Real.sqrt (a * (a + 8)) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      rw [h₂₄] at h₂₁\n      norm_num at h₂₁ ⊢ <;> linarith\n    have h₂₃ : Real.sqrt (a * (a + 8)) ^ 2 = a * (a + 8) := by\n      rw [Real.sq_sqrt] <;> nlinarith\n    nlinarith",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 32
+   },
+   "endPos": {
+    "line": 19,
+    "column": 13
+   },
+   "data": "unsolved goals\na : ℝ\nh₀ : 0 < a\nh₁ : √(a * (a + 8)) = 15 / 2\nh₂ : a * (a + 8) = (15 / 2) ^ 2\n⊢ (a + (a + 8)) / 2 = 17 / 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.5615056622773409,
+ "limit": 45
+}

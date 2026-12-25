@@ -1,0 +1,142 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove that (k - 1)! * (n + k - 1)! / (k - 1)! = (n + k - 1)! under the given conditions.\n  -- First, we note that (k - 1)! is a positive integer since k > 0.\n  -- The division is exact because (k - 1)! divides (k - 1)! * (n + k - 1)!.\n  -- Therefore, we can simplify the division to get (n + k - 1)!.\n  have h₁ : 0 < k := by linarith\n  have h₂ : 0 < n := by linarith\n  have h₃ : (k - 1)! * (n + k - 1)! / (k - 1)! = (n + k - 1)! := by\n    have h₄ : (k - 1)! ∣ (k - 1)! * (n + k - 1)! := by\n      -- Prove that (k - 1)! divides (k - 1)! * (n + k - 1)!\n      apply Nat.dvd_mul_right\n    have h₅ : (k - 1)! * (n + k - 1)! / (k - 1)! = (n + k - 1)! := by\n      -- Use the fact that (k - 1)! divides (k - 1)! * (n + k - 1)! to simplify the division\n      have h₆ : (k - 1)! * (n + k - 1)! = (k - 1)! * (n + k - 1)! := rfl\n      rw [h₆]\n      -- Use the property of division and multiplication to simplify\n      have h₇ : 0 < (k - 1)! := Nat.factorial_pos (k - 1)\n      have h₈ : (k - 1)! * (n + k - 1)! / (k - 1)! = (n + k - 1)! := by\n        apply Nat.div_eq_of_eq_mul_left h₇\n        <;> ring_nf\n        <;> simp [Nat.mul_div_cancel_left, h₇]\n        <;> ring_nf\n        <;> simp_all [Nat.mul_div_cancel_left]\n      exact h₈\n    exact h₅\n  exact h₃\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: We need to prove that (k - 1)! * (n + k - 1)! / (k - 1)! = (n + k - 1)! under the given conditions.\n  -- First, we note that (k - 1)! is a positive integer since k > 0.\n  -- The division is exact because (k - 1)! divides (k - 1)! * (n + k - 1)!.\n  -- Therefore, we can simplify the division to get (n + k - 1)!.\n  have h₁ : 0 < k := by linarith\n"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "text": "  have h₂ : 0 < n := by linarith\n"
+    },
+    {
+      "start": 7,
+      "end": 24,
+      "text": "  have h₃ : (k - 1)! * (n + k - 1)! / (k - 1)! = (n + k - 1)! := by\n    have h₄ : (k - 1)! ∣ (k - 1)! * (n + k - 1)! := by\n      -- Prove that (k - 1)! divides (k - 1)! * (n + k - 1)!\n      apply Nat.dvd_mul_right\n    have h₅ : (k - 1)! * (n + k - 1)! / (k - 1)! = (n + k - 1)! := by\n      -- Use the fact that (k - 1)! divides (k - 1)! * (n + k - 1)! to simplify the division\n      have h₆ : (k - 1)! * (n + k - 1)! = (k - 1)! * (n + k - 1)! := rfl\n      rw [h₆]\n      -- Use the property of division and multiplication to simplify\n      have h₇ : 0 < (k - 1)! := Nat.factorial_pos (k - 1)\n      have h₈ : (k - 1)! * (n + k - 1)! / (k - 1)! = (n + k - 1)! := by\n        apply Nat.div_eq_of_eq_mul_left h₇\n        <;> ring_nf\n        <;> simp [Nat.mul_div_cancel_left, h₇]\n        <;> ring_nf\n        <;> simp_all [Nat.mul_div_cancel_left]\n      exact h₈\n    exact h₅\n"
+    },
+    {
+      "start": 25,
+      "end": 26,
+      "text": "  exact h₃\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 7
+        },
+        "endPos": {
+          "line": 10,
+          "column": 9
+        },
+        "data": "unused variable `h₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 11,
+          "column": 7
+        },
+        "endPos": {
+          "line": 11,
+          "column": 9
+        },
+        "data": "unused variable `h₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 9
+        },
+        "endPos": {
+          "line": 13,
+          "column": 11
+        },
+        "data": "unused variable `h₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 12
+        },
+        "endPos": {
+          "line": 25,
+          "column": 46
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 12
+        },
+        "endPos": {
+          "line": 26,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 12
+        },
+        "endPos": {
+          "line": 27,
+          "column": 46
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 24,
+          "column": 8
+        },
+        "endPos": {
+          "line": 24,
+          "column": 11
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_11471' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 0.3362940810620785,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "29837a99445bcc351a3bfeaca6e4cde29058f395931f309e8fc635f366661d93",
+  "offset": 5,
+  "pid": "lean_workbook_plus_11471",
+  "arm": "a",
+  "end": 523,
+  "source": "27a66b2e822269c8caced0e9509f9a2de60567b797a66b65527c2312dea05c67"
+}

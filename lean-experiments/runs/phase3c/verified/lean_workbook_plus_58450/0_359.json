@@ -1,0 +1,71 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Prove the inequality by induction on n ≥ 6\n  have h_main : ∀ n ≥ 6, 7*n - 12 ≥ 2^(n-1) := by\n    intro n hn\n    have h₁ : ∀ n ≥ 6, 7*n - 12 ≥ 2^(n-1) := by\n      intro n hn\n      induction' hn with n hn IH\n      · -- Base case: n = 6\n        norm_num\n      · -- Inductive step: assume the statement holds for n, prove for n + 1\n        cases n with\n        | zero => contradiction -- n cannot be zero since hn : n ≥ 6\n        | succ n =>\n          cases n with\n          | zero => contradiction -- n cannot be one since hn : n ≥ 6\n          | succ n =>\n            cases n with\n            | zero => contradiction -- n cannot be two since hn : n ≥ 6\n            | succ n =>\n              cases n with\n              | zero => contradiction -- n cannot be three since hn : n ≥ 6\n              | succ n =>\n                cases n with\n                | zero => contradiction -- n cannot be four since hn : n ≥ 6\n                | succ n =>\n                  cases n with\n                  | zero => contradiction -- n cannot be five since hn : n ≥ 6\n                  | succ n =>\n                    cases n with\n                    | zero =>\n                      -- n = 6\n                      norm_num at *\n                    | succ n =>\n                      simp_all [Nat.pow_succ, Nat.mul_succ]\n                      <;> ring_nf at *\n                      <;> omega\n    exact h₁ n hn\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 36,
+      "text": "  -- Plan: Prove the inequality by induction on n ≥ 6\n  have h_main : ∀ n ≥ 6, 7*n - 12 ≥ 2^(n-1) := by\n    intro n hn\n    have h₁ : ∀ n ≥ 6, 7*n - 12 ≥ 2^(n-1) := by\n      intro n hn\n      induction' hn with n hn IH\n      · -- Base case: n = 6\n        norm_num\n      · -- Inductive step: assume the statement holds for n, prove for n + 1\n        cases n with\n        | zero => contradiction -- n cannot be zero since hn : n ≥ 6\n        | succ n =>\n          cases n with\n          | zero => contradiction -- n cannot be one since hn : n ≥ 6\n          | succ n =>\n            cases n with\n            | zero => contradiction -- n cannot be two since hn : n ≥ 6\n            | succ n =>\n              cases n with\n              | zero => contradiction -- n cannot be three since hn : n ≥ 6\n              | succ n =>\n                cases n with\n                | zero => contradiction -- n cannot be four since hn : n ≥ 6\n                | succ n =>\n                  cases n with\n                  | zero => contradiction -- n cannot be five since hn : n ≥ 6\n                  | succ n =>\n                    cases n with\n                    | zero =>\n                      -- n = 6\n                      norm_num at *\n                    | succ n =>\n                      simp_all [Nat.pow_succ, Nat.mul_succ]\n                      <;> ring_nf at *\n                      <;> omega\n    exact h₁ n hn\n"
+    },
+    {
+      "start": 37,
+      "end": 38,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 10,
+          "column": 6
+        },
+        "endPos": {
+          "line": 10,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase refl\nn✝ : ℕ\nhn : n✝ ≥ 6\nn : ℕ\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 26
+        },
+        "endPos": {
+          "line": 38,
+          "column": 31
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  7*b - 128*c ≤ -45\n  7*b - 64*c ≥ -37\n  b ≥ 0\n  a ≥ 6\nwhere\n a := ↑n✝¹\n b := ↑n\n c := ↑2 ^ n"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 35,
+          "column": 29
+        },
+        "endPos": {
+          "line": 38,
+          "column": 31
+        },
+        "data": "unsolved goals\ncase step.succ.succ.succ.succ.succ.succ.succ\nn✝¹ n✝ n : ℕ\nhn : 6 ≤ n✝¹\nIH : 2 ^ n * 64 ≤ 37 + n * 7\n⊢ 2 ^ n * 128 ≤ 44 + n * 7"
+      }
+    ],
+    "error_step": 6,
+    "error_line": 7,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.6449198769405484,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "d79110dd9e54817c13348e436b331d0118471d45c659c186bd87ed8642244a6e",
+  "pid": "lean_workbook_plus_58450",
+  "arm": 0,
+  "end": 359,
+  "source": "505288a7abde5908bbfe0af65ffe62e5dc9424c0c5381567487071866193e0f8"
+}

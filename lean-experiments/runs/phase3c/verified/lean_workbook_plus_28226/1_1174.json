@@ -1,0 +1,81 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Prove that for all real numbers a, b, c, the inequality holds.\n  intro a b c\n  have h₁ : Real.sqrt (4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c) ≤ Real.sqrt (15 * a ^ 3 + 1) / 3 + Real.sqrt (15 * b ^ 3 + 1) / 3 + Real.sqrt (15 * c ^ 3 + 1) / 3 := by\n    -- Prove that the square root of the left-hand side is less than or equal to the sum of the square roots of the right-hand side divided by 3.\n    have h₂ : 0 ≤ Real.sqrt (15 * a ^ 3 + 1) := Real.sqrt_nonneg _\n    have h₃ : 0 ≤ Real.sqrt (15 * b ^ 3 + 1) := Real.sqrt_nonneg _\n    have h₄ : 0 ≤ Real.sqrt (15 * c ^ 3 + 1) := Real.sqrt_nonneg _\n    have h₅ : 0 ≤ Real.sqrt (15 * a ^ 3 + 1) * Real.sqrt (15 * b ^ 3 + 1) := by positivity\n    have h₆ : 0 ≤ Real.sqrt (15 * b ^ 3 + 1) * Real.sqrt (15 * c ^ 3 + 1) := by positivity\n    have h₇ : 0 ≤ Real.sqrt (15 * c ^ 3 + 1) * Real.sqrt (15 * a ^ 3 + 1) := by positivity\n    -- Use the fact that the square of the square root is the original expression.\n    have h₈ : (Real.sqrt (4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c)) ^ 2 = 4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c := by\n      rw [Real.sq_sqrt] <;> nlinarith [sq_nonneg (a + b + c), sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)]\n    have h₉ : (Real.sqrt (15 * a ^ 3 + 1) / 3 + Real.sqrt (15 * b ^ 3 + 1) / 3 + Real.sqrt (15 * c ^ 3 + 1) / 3) ^ 2 ≥ 4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c := by\n      nlinarith [Real.sq_sqrt (show 0 ≤ 15 * a ^ 3 + 1 by nlinarith [sq_nonneg (a - 1), sq_nonneg (a + 1), sq_nonneg (a ^ 2 - 1)]),\n        Real.sq_sqrt (show 0 ≤ 15 * b ^ 3 + 1 by nlinarith [sq_nonneg (b - 1), sq_nonneg (b + 1), sq_nonneg (b ^ 2 - 1)]),\n        Real.sq_sqrt (show 0 ≤ 15 * c ^ 3 + 1 by nlinarith [sq_nonneg (c - 1), sq_nonneg (c + 1), sq_nonneg (c ^ 2 - 1)]),\n        sq_nonneg (Real.sqrt (15 * a ^ 3 + 1) - Real.sqrt (15 * b ^ 3 + 1)),\n        sq_nonneg (Real.sqrt (15 * b ^ 3 + 1) - Real.sqrt (15 * c ^ 3 + 1)),\n        sq_nonneg (Real.sqrt (15 * c ^ 3 + 1) - Real.sqrt (15 * a ^ 3 + 1))]\n    -- Use the fact that the square root of the left-hand side is less than or equal to the sum of the square roots of the right-hand side divided by 3.\n    have h₁₀ : Real.sqrt (4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c) ≤ Real.sqrt (15 * a ^ 3 + 1) / 3 + Real.sqrt (15 * b ^ 3 + 1) / 3 + Real.sqrt (15 * c ^ 3 + 1) / 3 := by\n      apply Real.sqrt_le_iff.mpr\n      constructor\n      · positivity\n      · nlinarith [h₈, h₉]\n    exact h₁₀\n  -- Combine the results to prove the final inequality.\n  have h₂ : 3 * Real.sqrt (4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c) ≤ Real.sqrt (15 * a ^ 3 + 1) + Real.sqrt (15 * b ^ 3 + 1) + Real.sqrt (15 * c ^ 3 + 1) := by\n    linarith\n  exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove that for all real numbers a, b, c, the inequality holds.\n  intro a b c\n"
+    },
+    {
+      "start": 3,
+      "end": 27,
+      "text": "  have h₁ : Real.sqrt (4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c) ≤ Real.sqrt (15 * a ^ 3 + 1) / 3 + Real.sqrt (15 * b ^ 3 + 1) / 3 + Real.sqrt (15 * c ^ 3 + 1) / 3 := by\n    -- Prove that the square root of the left-hand side is less than or equal to the sum of the square roots of the right-hand side divided by 3.\n    have h₂ : 0 ≤ Real.sqrt (15 * a ^ 3 + 1) := Real.sqrt_nonneg _\n    have h₃ : 0 ≤ Real.sqrt (15 * b ^ 3 + 1) := Real.sqrt_nonneg _\n    have h₄ : 0 ≤ Real.sqrt (15 * c ^ 3 + 1) := Real.sqrt_nonneg _\n    have h₅ : 0 ≤ Real.sqrt (15 * a ^ 3 + 1) * Real.sqrt (15 * b ^ 3 + 1) := by positivity\n    have h₆ : 0 ≤ Real.sqrt (15 * b ^ 3 + 1) * Real.sqrt (15 * c ^ 3 + 1) := by positivity\n    have h₇ : 0 ≤ Real.sqrt (15 * c ^ 3 + 1) * Real.sqrt (15 * a ^ 3 + 1) := by positivity\n    -- Use the fact that the square of the square root is the original expression.\n    have h₈ : (Real.sqrt (4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c)) ^ 2 = 4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c := by\n      rw [Real.sq_sqrt] <;> nlinarith [sq_nonneg (a + b + c), sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)]\n    have h₉ : (Real.sqrt (15 * a ^ 3 + 1) / 3 + Real.sqrt (15 * b ^ 3 + 1) / 3 + Real.sqrt (15 * c ^ 3 + 1) / 3) ^ 2 ≥ 4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c := by\n      nlinarith [Real.sq_sqrt (show 0 ≤ 15 * a ^ 3 + 1 by nlinarith [sq_nonneg (a - 1), sq_nonneg (a + 1), sq_nonneg (a ^ 2 - 1)]),\n        Real.sq_sqrt (show 0 ≤ 15 * b ^ 3 + 1 by nlinarith [sq_nonneg (b - 1), sq_nonneg (b + 1), sq_nonneg (b ^ 2 - 1)]),\n        Real.sq_sqrt (show 0 ≤ 15 * c ^ 3 + 1 by nlinarith [sq_nonneg (c - 1), sq_nonneg (c + 1), sq_nonneg (c ^ 2 - 1)]),\n        sq_nonneg (Real.sqrt (15 * a ^ 3 + 1) - Real.sqrt (15 * b ^ 3 + 1)),\n        sq_nonneg (Real.sqrt (15 * b ^ 3 + 1) - Real.sqrt (15 * c ^ 3 + 1)),\n        sq_nonneg (Real.sqrt (15 * c ^ 3 + 1) - Real.sqrt (15 * a ^ 3 + 1))]\n    -- Use the fact that the square root of the left-hand side is less than or equal to the sum of the square roots of the right-hand side divided by 3.\n    have h₁₀ : Real.sqrt (4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c) ≤ Real.sqrt (15 * a ^ 3 + 1) / 3 + Real.sqrt (15 * b ^ 3 + 1) / 3 + Real.sqrt (15 * c ^ 3 + 1) / 3 := by\n      apply Real.sqrt_le_iff.mpr\n      constructor\n      · positivity\n      · nlinarith [h₈, h₉]\n    exact h₁₀\n"
+    },
+    {
+      "start": 28,
+      "end": 30,
+      "text": "  -- Combine the results to prove the final inequality.\n  have h₂ : 3 * Real.sqrt (4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c) ≤ Real.sqrt (15 * a ^ 3 + 1) + Real.sqrt (15 * b ^ 3 + 1) + Real.sqrt (15 * c ^ 3 + 1) := by\n    linarith\n"
+    },
+    {
+      "start": 31,
+      "end": 32,
+      "text": "  exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 28
+        },
+        "endPos": {
+          "line": 16,
+          "column": 118
+        },
+        "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh₂ : 0 ≤ √(15 * a ^ 3 + 1)\nh₃ : 0 ≤ √(15 * b ^ 3 + 1)\nh₄ : 0 ≤ √(15 * c ^ 3 + 1)\nh₅ : 0 ≤ √(15 * a ^ 3 + 1) * √(15 * b ^ 3 + 1)\nh₆ : 0 ≤ √(15 * b ^ 3 + 1) * √(15 * c ^ 3 + 1)\nh₇ : 0 ≤ √(15 * c ^ 3 + 1) * √(15 * a ^ 3 + 1)\na✝ : 0 > 4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 137
+        },
+        "endPos": {
+          "line": 16,
+          "column": 118
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₂ : 0 ≤ √(15 * a ^ 3 + 1)\nh₃ : 0 ≤ √(15 * b ^ 3 + 1)\nh₄ : 0 ≤ √(15 * c ^ 3 + 1)\nh₅ : 0 ≤ √(15 * a ^ 3 + 1) * √(15 * b ^ 3 + 1)\nh₆ : 0 ≤ √(15 * b ^ 3 + 1) * √(15 * c ^ 3 + 1)\nh₇ : 0 ≤ √(15 * c ^ 3 + 1) * √(15 * a ^ 3 + 1)\n⊢ 0 ≤ 4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 18,
+          "column": 58
+        },
+        "endPos": {
+          "line": 18,
+          "column": 129
+        },
+        "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh₂ : 0 ≤ √(15 * a ^ 3 + 1)\nh₃ : 0 ≤ √(15 * b ^ 3 + 1)\nh₄ : 0 ≤ √(15 * c ^ 3 + 1)\nh₅ : 0 ≤ √(15 * a ^ 3 + 1) * √(15 * b ^ 3 + 1)\nh₆ : 0 ≤ √(15 * b ^ 3 + 1) * √(15 * c ^ 3 + 1)\nh₇ : 0 ≤ √(15 * c ^ 3 + 1) * √(15 * a ^ 3 + 1)\nh₈ : √(4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c) ^ 2 = 4 * a ^ 2 + 4 * b ^ 2 + 4 * c ^ 2 + 6 * a * b * c\na✝ : 0 > 15 * a ^ 3 + 1\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 13,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 2.8056728998199105,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "506843860870a09edd894890217fd757b8e21601bf4c46d0ad30b6a2ebce42cb",
+  "pid": "lean_workbook_plus_28226",
+  "arm": 1,
+  "end": 1174,
+  "source": "922ba2dfa7a0a60fdc0efce694f096ca74e3b3314392d9e1f3a2b6440c3c2535"
+}

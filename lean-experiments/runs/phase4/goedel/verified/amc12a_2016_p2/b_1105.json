@@ -1,0 +1,156 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to solve the equation 10^x * 100^(2x) = 1000^5 for x.\n  -- First, simplify the equation using logarithms or by expressing everything in terms of powers of 10.\n  -- Notice that 100 = 10^2 and 1000 = 10^3.\n  -- Rewrite the equation as 10^x * (10^2)^(2x) = (10^3)^5.\n  -- Simplify using exponent rules: 10^x * 10^(4x) = 10^15.\n  -- Combine the exponents on the left: 10^(5x) = 10^15.\n  -- Since the bases are equal and greater than 1, the exponents must be equal: 5x = 15.\n  -- Solve for x: x = 3.\n  have h₁ : x = 3 := by\n    -- Use the property of logarithms to solve for x.\n    have h₂ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log (1000 ^ 5) := by rw [h₀]\n    -- Use the logarithm power rule.\n    have h₃ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log ((10 : ℝ) ^ x) + Real.log (100 ^ (2 * x)) := by\n      rw [Real.log_mul (by positivity) (by positivity)]\n    rw [h₃] at h₂\n    -- Simplify the logarithms using the power rule.\n    have h₄ : Real.log ((10 : ℝ) ^ x) = x * Real.log 10 := by\n      rw [Real.log_rpow (by norm_num : (10 : ℝ) > 0)]\n    have h₅ : Real.log (100 ^ (2 * x)) = (2 * x) * Real.log 100 := by\n      rw [Real.log_rpow (by positivity : (100 : ℝ) > 0)]\n      <;> ring_nf\n    rw [h₄, h₅] at h₂\n    have h₆ : Real.log (1000 ^ 5) = 5 * Real.log 1000 := by\n      rw [Real.log_pow]\n      <;> ring_nf\n      <;> norm_num\n    rw [h₆] at h₂\n    have h₇ : Real.log 100 = 2 * Real.log 10 := by\n      have h₇₁ : Real.log 100 = Real.log (10 ^ 2) := by norm_num\n      rw [h₇₁]\n      have h₇₂ : Real.log (10 ^ 2) = 2 * Real.log 10 := by\n        rw [Real.log_pow] <;> norm_num\n      rw [h₇₂]\n    have h₈ : Real.log 1000 = 3 * Real.log 10 := by\n      have h₈₁ : Real.log 1000 = Real.log (10 ^ 3) := by norm_num\n      rw [h₈₁]\n      have h₈₂ : Real.log (10 ^ 3) = 3 * Real.log 10 := by\n        rw [Real.log_pow] <;> norm_num\n      rw [h₈₂]\n    rw [h₇, h₈] at h₂\n    -- Solve for x using linear arithmetic.\n    have h₉ : x * Real.log 10 + (2 * x) * (2 * Real.log 10) = 5 * (3 * Real.log 10) := by linarith\n    have h₁₀ : Real.log 10 > 0 := Real.log_pos (by norm_num)\n    have h₁₁ : x * Real.log 10 + (2 * x) * (2 * Real.log 10) = 5 * (3 * Real.log 10) := by linarith\n    have h₁₂ : x * Real.log 10 + 4 * x * Real.log 10 = 15 * Real.log 10 := by\n      ring_nf at h₁₁ ⊢\n      <;> linarith\n    have h₁₃ : 5 * x * Real.log 10 = 15 * Real.log 10 := by\n      ring_nf at h₁₂ ⊢\n      <;> linarith\n    have h₁₄ : 5 * x = 15 := by\n      apply mul_left_cancel₀ (show (Real.log 10 : ℝ) ≠ 0 by linarith)\n      linarith\n    have h₁₅ : x = 3 := by linarith\n    exact h₁₅\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 55,
+      "text": "  -- Plan: We need to solve the equation 10^x * 100^(2x) = 1000^5 for x.\n  -- First, simplify the equation using logarithms or by expressing everything in terms of powers of 10.\n  -- Notice that 100 = 10^2 and 1000 = 10^3.\n  -- Rewrite the equation as 10^x * (10^2)^(2x) = (10^3)^5.\n  -- Simplify using exponent rules: 10^x * 10^(4x) = 10^15.\n  -- Combine the exponents on the left: 10^(5x) = 10^15.\n  -- Since the bases are equal and greater than 1, the exponents must be equal: 5x = 15.\n  -- Solve for x: x = 3.\n  have h₁ : x = 3 := by\n    -- Use the property of logarithms to solve for x.\n    have h₂ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log (1000 ^ 5) := by rw [h₀]\n    -- Use the logarithm power rule.\n    have h₃ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log ((10 : ℝ) ^ x) + Real.log (100 ^ (2 * x)) := by\n      rw [Real.log_mul (by positivity) (by positivity)]\n    rw [h₃] at h₂\n    -- Simplify the logarithms using the power rule.\n    have h₄ : Real.log ((10 : ℝ) ^ x) = x * Real.log 10 := by\n      rw [Real.log_rpow (by norm_num : (10 : ℝ) > 0)]\n    have h₅ : Real.log (100 ^ (2 * x)) = (2 * x) * Real.log 100 := by\n      rw [Real.log_rpow (by positivity : (100 : ℝ) > 0)]\n      <;> ring_nf\n    rw [h₄, h₅] at h₂\n    have h₆ : Real.log (1000 ^ 5) = 5 * Real.log 1000 := by\n      rw [Real.log_pow]\n      <;> ring_nf\n      <;> norm_num\n    rw [h₆] at h₂\n    have h₇ : Real.log 100 = 2 * Real.log 10 := by\n      have h₇₁ : Real.log 100 = Real.log (10 ^ 2) := by norm_num\n      rw [h₇₁]\n      have h₇₂ : Real.log (10 ^ 2) = 2 * Real.log 10 := by\n        rw [Real.log_pow] <;> norm_num\n      rw [h₇₂]\n    have h₈ : Real.log 1000 = 3 * Real.log 10 := by\n      have h₈₁ : Real.log 1000 = Real.log (10 ^ 3) := by norm_num\n      rw [h₈₁]\n      have h₈₂ : Real.log (10 ^ 3) = 3 * Real.log 10 := by\n        rw [Real.log_pow] <;> norm_num\n      rw [h₈₂]\n    rw [h₇, h₈] at h₂\n    -- Solve for x using linear arithmetic.\n    have h₉ : x * Real.log 10 + (2 * x) * (2 * Real.log 10) = 5 * (3 * Real.log 10) := by linarith\n    have h₁₀ : Real.log 10 > 0 := Real.log_pos (by norm_num)\n    have h₁₁ : x * Real.log 10 + (2 * x) * (2 * Real.log 10) = 5 * (3 * Real.log 10) := by linarith\n    have h₁₂ : x * Real.log 10 + 4 * x * Real.log 10 = 15 * Real.log 10 := by\n      ring_nf at h₁₁ ⊢\n      <;> linarith\n    have h₁₃ : 5 * x * Real.log 10 = 15 * Real.log 10 := by\n      ring_nf at h₁₂ ⊢\n      <;> linarith\n    have h₁₄ : 5 * x = 15 := by\n      apply mul_left_cancel₀ (show (Real.log 10 : ℝ) ≠ 0 by linarith)\n      linarith\n    have h₁₅ : x = 3 := by linarith\n    exact h₁₅\n"
+    },
+    {
+      "start": 56,
+      "end": 57,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 45,
+          "column": 9
+        },
+        "endPos": {
+          "line": 45,
+          "column": 11
+        },
+        "data": "unused variable `h₉`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 51,
+          "column": 9
+        },
+        "endPos": {
+          "line": 51,
+          "column": 12
+        },
+        "data": "unused variable `h₁₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 24,
+          "column": 10
+        },
+        "endPos": {
+          "line": 24,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 29,
+          "column": 10
+        },
+        "endPos": {
+          "line": 29,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 6
+        },
+        "endPos": {
+          "line": 28,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 35,
+          "column": 26
+        },
+        "endPos": {
+          "line": 35,
+          "column": 29
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 41,
+          "column": 26
+        },
+        "endPos": {
+          "line": 41,
+          "column": 29
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 50,
+          "column": 6
+        },
+        "endPos": {
+          "line": 50,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 53,
+          "column": 6
+        },
+        "endPos": {
+          "line": 53,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'amc12a_2016_p2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 1.269543337635696,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "30f34e50c45429e8a336039a2fafe2056b62c27ebffe11372d5c042619e7e70f",
+  "offset": 3,
+  "pid": "amc12a_2016_p2",
+  "arm": "b",
+  "end": 1105,
+  "source": "ce9f9b0057da5e55286cca3d6f78f26aaf0a3f0e8a51ef78180a3cfc2cf1fbb1"
+}

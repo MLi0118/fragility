@@ -1,0 +1,83 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use trigonometric identities to express sin((x + y)/2) in terms of sin x, cos x, sin y, cos y.\n  have h₃ : Real.sin ((x + y) / 2) = Real.sin (x / 2 + y / 2) := by\n    ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n    <;> linarith\n  \n  rw [h₃]\n  have h₄ : Real.sin (x / 2 + y / 2) = Real.sin (x / 2) * Real.cos (y / 2) + Real.cos (x / 2) * Real.sin (y / 2) := by\n    rw [Real.sin_add]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n    <;> linarith\n  \n  rw [h₄]\n  have h₅ : (Real.sin (x / 2) * Real.cos (y / 2) + Real.cos (x / 2) * Real.sin (y / 2)) ^ 2 = 0 := by\n    have h₅₁ : Real.sin x = 2 * Real.sin (x / 2) * Real.cos (x / 2) := by\n      have h₅₁₁ : Real.sin x = Real.sin (2 * (x / 2)) := by ring\n      rw [h₅₁₁]\n      have h₅₁₂ : Real.sin (2 * (x / 2)) = 2 * Real.sin (x / 2) * Real.cos (x / 2) := by\n        rw [Real.sin_two_mul]\n        <;> ring_nf\n        <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n        <;> ring_nf\n        <;> field_simp\n        <;> linarith\n      rw [h₅₁₂]\n      <;> ring_nf\n      <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub",
+  "steps": [
+    {
+      "start": 1,
+      "end": 8,
+      "text": "  -- Plan: Use trigonometric identities to express sin((x + y)/2) in terms of sin x, cos x, sin y, cos y.\n  have h₃ : Real.sin ((x + y) / 2) = Real.sin (x / 2 + y / 2) := by\n    ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n    <;> linarith\n"
+    },
+    {
+      "start": 9,
+      "end": 10,
+      "text": "  \n  rw [h₃]\n"
+    },
+    {
+      "start": 11,
+      "end": 18,
+      "text": "  have h₄ : Real.sin (x / 2 + y / 2) = Real.sin (x / 2) * Real.cos (y / 2) + Real.cos (x / 2) * Real.sin (y / 2) := by\n    rw [Real.sin_add]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n    <;> linarith\n"
+    },
+    {
+      "start": 19,
+      "end": 20,
+      "text": "  \n  rw [h₄]\n"
+    },
+    {
+      "start": 21,
+      "end": 34,
+      "text": "  have h₅ : (Real.sin (x / 2) * Real.cos (y / 2) + Real.cos (x / 2) * Real.sin (y / 2)) ^ 2 = 0 := by\n    have h₅₁ : Real.sin x = 2 * Real.sin (x / 2) * Real.cos (x / 2) := by\n      have h₅₁₁ : Real.sin x = Real.sin (2 * (x / 2)) := by ring\n      rw [h₅₁₁]\n      have h₅₁₂ : Real.sin (2 * (x / 2)) = 2 * Real.sin (x / 2) * Real.cos (x / 2) := by\n        rw [Real.sin_two_mul]\n        <;> ring_nf\n        <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n        <;> ring_nf\n        <;> field_simp\n        <;> linarith\n      rw [h₅₁₂]\n      <;> ring_nf\n      <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 5,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 37,
+          "column": 56
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 99
+        },
+        "endPos": {
+          "line": 37,
+          "column": 56
+        },
+        "data": "unsolved goals\nx y : ℝ\nh₁ : x.cos = y.cos\nh₂ : x.sin = -y.sin\nh₃ : ((x + y) / 2).sin = (x / 2 + y / 2).sin\nh₄ : (x / 2 + y / 2).sin = (x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin\nh₅₁ : x.sin = 2 * (x / 2).sin * (x / 2).cos\n⊢ ((x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin) ^ 2 = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 142
+        },
+        "endPos": {
+          "line": 37,
+          "column": 56
+        },
+        "data": "unsolved goals\nx y : ℝ\nh₁ : x.cos = y.cos\nh₂ : x.sin = -y.sin\nh₃ : ((x + y) / 2).sin = (x / 2 + y / 2).sin\nh₄ : (x / 2 + y / 2).sin = (x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin\nh₅ : ((x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin) ^ 2 = 0\n⊢ ((x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin) ^ 2 = 0"
+      }
+    ],
+    "error_step": 31,
+    "error_line": 34,
+    "audit": null
+  },
+  "seconds": 0.19087480939924717,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "2ad599b345887cc7bf613b94a0c34430fb9d4d74747e35244fce96c6ccd6b185",
+  "offset": 3,
+  "pid": "lean_workbook_plus_71483",
+  "arm": "a",
+  "end": 512,
+  "source": "f1e115a1b437ff4797edc0bee823357967e7aec135cf30c65822159eb2d6088d"
+}

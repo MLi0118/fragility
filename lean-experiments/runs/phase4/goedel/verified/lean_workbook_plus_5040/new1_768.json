@@ -1,0 +1,102 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to prove that for all x ≥ 0, 14 + sqrt(2 - x^2) ≥ |x^4 - 9x^2|.\n  -- We will consider two cases based on the value of x:\n  -- 1. x ≤ sqrt(2) (since x ≥ 0, this is equivalent to x^2 ≤ 2)\n  -- 2. x > sqrt(2)\n  -- In each case, we will analyze the inequality and use properties of square roots and absolute values.\n  \n  intro x hx\n  have h₁ : x ^ 4 - 9 * x ^ 2 ≤ 14 := by\n    -- Prove that x^4 - 9x^2 ≤ 14 for all x ≥ 0.\n    nlinarith [sq_nonneg (x ^ 2 - 4), sq_nonneg (x ^ 2 - 1), sq_nonneg (x - 1), sq_nonneg (x + 1),\n      sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3), sq_nonneg (x - 2), sq_nonneg (x + 2),\n      sq_nonneg (x ^ 2 - 5), sq_nonneg (x ^ 2 - 6), sq_nonneg (x - 3), sq_nonneg (x + 3)]\n  \n  have h₂ : |x ^ 4 - 9 * x ^ 2| ≤ 14 := by\n    -- Prove that |x^4 - 9x^2| ≤ 14 using the previous result.\n    rw [abs_le]\n    constructor <;> nlinarith [sq_nonneg (x ^ 2 - 4), sq_nonneg (x ^ 2 - 1), sq_nonneg (x - 1), sq_nonneg (x + 1),\n      sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3), sq_nonneg (x - 2), sq_nonneg (x + 2),\n      sq_nonneg (x ^ 2 - 5), sq_nonneg (x ^ 2 - 6), sq_nonneg (x - 3), sq_nonneg (x + 3)]\n  \n  have h₃ : 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n    -- Prove the main inequality using the previous results.\n    have h₄ : Real.sqrt (2 - x ^ 2) ≥ 0 := Real.sqrt_nonneg (2 - x ^ 2)\n    have h₅ : |x ^ 4 - 9 * x ^ 2| ≤ 14 := h₂\n    have h₆ : 14 + Real.sqrt (2 - x ^ 2) ≥ 14 := by linarith\n    have h₇ : 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n      cases' le_total 0 (x ^ 4 - 9 * x ^ 2) with h h <;>\n        simp_all [abs_of_nonneg, abs_of_nonpos, le_of_lt] <;>\n        nlinarith [Real.sqrt_nonneg (2 - x ^ 2), Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n          by_contra h₈\n          have h₉",
+  "steps": [
+    {
+      "start": 1,
+      "end": 7,
+      "text": "  -- Plan: We need to prove that for all x ≥ 0, 14 + sqrt(2 - x^2) ≥ |x^4 - 9x^2|.\n  -- We will consider two cases based on the value of x:\n  -- 1. x ≤ sqrt(2) (since x ≥ 0, this is equivalent to x^2 ≤ 2)\n  -- 2. x > sqrt(2)\n  -- In each case, we will analyze the inequality and use properties of square roots and absolute values.\n  \n  intro x hx\n"
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "text": "  have h₁ : x ^ 4 - 9 * x ^ 2 ≤ 14 := by\n    -- Prove that x^4 - 9x^2 ≤ 14 for all x ≥ 0.\n    nlinarith [sq_nonneg (x ^ 2 - 4), sq_nonneg (x ^ 2 - 1), sq_nonneg (x - 1), sq_nonneg (x + 1),\n      sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3), sq_nonneg (x - 2), sq_nonneg (x + 2),\n      sq_nonneg (x ^ 2 - 5), sq_nonneg (x ^ 2 - 6), sq_nonneg (x - 3), sq_nonneg (x + 3)]\n"
+    },
+    {
+      "start": 13,
+      "end": 19,
+      "text": "  \n  have h₂ : |x ^ 4 - 9 * x ^ 2| ≤ 14 := by\n    -- Prove that |x^4 - 9x^2| ≤ 14 using the previous result.\n    rw [abs_le]\n    constructor <;> nlinarith [sq_nonneg (x ^ 2 - 4), sq_nonneg (x ^ 2 - 1), sq_nonneg (x - 1), sq_nonneg (x + 1),\n      sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3), sq_nonneg (x - 2), sq_nonneg (x + 2),\n      sq_nonneg (x ^ 2 - 5), sq_nonneg (x ^ 2 - 6), sq_nonneg (x - 3), sq_nonneg (x + 3)]\n"
+    },
+    {
+      "start": 20,
+      "end": 31,
+      "text": "  \n  have h₃ : 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n    -- Prove the main inequality using the previous results.\n    have h₄ : Real.sqrt (2 - x ^ 2) ≥ 0 := Real.sqrt_nonneg (2 - x ^ 2)\n    have h₅ : |x ^ 4 - 9 * x ^ 2| ≤ 14 := h₂\n    have h₆ : 14 + Real.sqrt (2 - x ^ 2) ≥ 14 := by linarith\n    have h₇ : 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n      cases' le_total 0 (x ^ 4 - 9 * x ^ 2) with h h <;>\n        simp_all [abs_of_nonneg, abs_of_nonpos, le_of_lt] <;>\n        nlinarith [Real.sqrt_nonneg (2 - x ^ 2), Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n          by_contra h₈\n          have h₉"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 34,
+          "column": 17
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', ',' or ':'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 40
+        },
+        "endPos": {
+          "line": 22,
+          "column": 89
+        },
+        "data": "unsolved goals\ncase left\nx : ℝ\nhx : x ≥ 0\nh₁ : x ^ 4 - 9 * x ^ 2 ≤ 14\n⊢ -14 ≤ x ^ 4 - 9 * x ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 66
+        },
+        "endPos": {
+          "line": 34,
+          "column": 17
+        },
+        "data": "unsolved goals\ncase inl\nx : ℝ\nhx : 0 ≤ x\nh₁ : x ^ 4 ≤ 14 + 9 * x ^ 2\nh₄ : 0 ≤ √(2 - x ^ 2)\nh : 9 * x ^ 2 ≤ x ^ 4\n⊢ x ^ 4 ≤ 14 + √(2 - x ^ 2) + 9 * x ^ 2\n\ncase inr\nx : ℝ\nhx : 0 ≤ x\nh₁ : x ^ 4 ≤ 14 + 9 * x ^ 2\nh₂ : 9 * x ^ 2 ≤ 14 + x ^ 4\nh₄ : 0 ≤ √(2 - x ^ 2)\nh : x ^ 4 ≤ 9 * x ^ 2\n⊢ 9 * x ^ 2 ≤ 14 + √(2 - x ^ 2) + x ^ 4"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 64
+        },
+        "endPos": {
+          "line": 34,
+          "column": 17
+        },
+        "data": "unsolved goals\nx : ℝ\nhx : x ≥ 0\nh₁ : x ^ 4 - 9 * x ^ 2 ≤ 14\nh₂ : |x ^ 4 - 9 * x ^ 2| ≤ 14\nh₄ : √(2 - x ^ 2) ≥ 0\nh₅ : |x ^ 4 - 9 * x ^ 2| ≤ 14\nh₆ : 14 + √(2 - x ^ 2) ≥ 14\nh₇ : 14 + √(2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2|\n⊢ 14 + √(2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2|"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 95
+        },
+        "endPos": {
+          "line": 34,
+          "column": 17
+        },
+        "data": "unsolved goals\nx : ℝ\nhx : x ≥ 0\nh₁ : x ^ 4 - 9 * x ^ 2 ≤ 14\nh₂ : |x ^ 4 - 9 * x ^ 2| ≤ 14\nh₃ : 14 + √(2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2|\n⊢ 14 + √(2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2|"
+      }
+    ],
+    "error_step": 20,
+    "error_line": 31,
+    "audit": null
+  },
+  "seconds": 5.151274202391505,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "a495dceb7dc1aff4556b4e29511749d34199c7cad40093c96686f09d50002a44",
+  "offset": 3,
+  "pid": "lean_workbook_plus_5040",
+  "arm": "new1",
+  "end": 768,
+  "source": "970978cbf6b4bcfcc020070387e10f10c23aebff1ed42aef34adccffd8af9573"
+}

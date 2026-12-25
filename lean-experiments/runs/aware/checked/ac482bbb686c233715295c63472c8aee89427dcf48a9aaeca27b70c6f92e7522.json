@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_24342 (p : ℕ) (hp : p.Prime) (hp_mod_4_eq_3 : p ≡ 3 [ZMOD 4]) : ¬∃ (x y z : ℕ), (x ^ 4 + p * y ^ 4 = z ^ 4) := by",
+ "body": "  -- Plan: Assume the contrary and derive a contradiction modulo 4.\n  have h₁ : p % 4 = 3 := by\n    rw [Int.ModEq] at hp_mod_4_eq_3\n    norm_cast at hp_mod_4_eq_3 ⊢\n    <;> omega\n  \n  intro h\n  rcases h with ⟨x, y, z, h⟩\n  have h₂ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4 := by\n    omega\n  have h₃ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1 := by\n    have : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n    rcases this with (h₄ | h₄ | h₄ | h₄) <;>\n    simp [h₄, pow_succ, Nat.mul_mod, Nat.add_mod, Nat.pow_mod]\n    <;>\n    (try omega) <;>\n    (try ring_nf at * <;> omega)\n  \n  have h₄ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1 := by\n    have : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n    rcases this with (h₅ | h₅ | h₅ | h₅) <;>\n    simp [h₅, pow_succ, Nat.mul_mod, Nat.add_mod, Nat.pow_mod]\n    <;>\n    (try omega) <;>\n    (try ring_nf at * <;> omega)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 29,
+    "column": 161
+   },
+   "endPos": {
+    "line": 29,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 138
+   },
+   "endPos": {
+    "line": 29,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase intro.intro.intro\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nh₁ : p % 4 = 3\nx y z : ℕ\nh : x ^ 4 + p * y ^ 4 = z ^ 4\nh₂ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₃ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1\nh₄ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1\n⊢ False"
+  }
+ ],
+ "error_step": 23,
+ "error_line": 26,
+ "audit": null,
+ "seconds": 0.8276301575824618,
+ "limit": 45
+}

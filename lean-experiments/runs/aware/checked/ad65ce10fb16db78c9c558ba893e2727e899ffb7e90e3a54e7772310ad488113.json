@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_24342 (p : ℕ) (hp : p.Prime) (hp_mod_4_eq_3 : p ≡ 3 [ZMOD 4]) : ¬∃ (x y z : ℕ), (x ^ 4 + p * y ^ 4 = z ^ 4) := by",
+ "body": "  -- Plan: We will show that no natural numbers x, y, z satisfy the equation x⁴ + p y⁴ = z⁴ for a prime p ≡ 3 mod 4.\n  have h_main : ∀ (x y z : ℕ), x ^ 4 + p * y ^ 4 = z ^ 4 → False := by\n    intro x y z h\n    have h₁ : p ≡ 3 [ZMOD 4] := hp_mod_4_eq_3\n    have h₂ : (p : ℤ) % 4 = 3 := by\n      rw [Int.ModEq] at h₁\n      norm_cast at h₁ ⊢\n      <;> omega\n    -- Use the fact that p ≡ 3 mod 4 to derive a contradiction.\n    have h₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4 := by omega\n    have h₄ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4 := by\n      have h₅ : (p : ℤ) % 4 = 3 := h₂\n      have h₆ : (p : ℕ) % 4 = 3 := by\n        norm_cast at h₅ ⊢\n        <;> omega\n      have h₇ : (p * y ^ 4 : ℕ) % 4 = (3 * y ^ 4) % 4 := by\n        rw [← Nat.mod_add_div p 4]\n        simp [h₆, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n        <;> ring_nf at *\n        <;> simp [h₆, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n        <;> omega\n      have h₈ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4 := by\n        omega\n      exact h₈\n    have h₅ : (x ^ 4 + 3 * y ^ 4) % 4 = z ^ 4 % 4 := by omega\n    -- Analyze the possible values of x⁴, y⁴, and z⁴ modulo 4.\n    have h₆ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1 := by\n      have : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₇ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1 := by\n      have : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₈ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1 := by\n      have : z % 4 = 0 ∨ z % 4 = 1 ∨ z % 4 = 2 ∨ z % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    -- Consider all combinations of x⁴, y⁴, and z⁴ modulo 4.\n    rcases h₆ with (h₆ | h₆) <;> rcases h₇ with (h₇ | h₇) <;> rcases h₈ with (h₈ | h₈) <;>\n      simp [h₆, h₇, h₈, Nat.add_mod, Nat.mul_mod, Nat.pow_mod] at h₄ h₅ ⊢ <;>\n      (try omega) <;> (try {\n        have h₉ : p > 0 := Nat.Prime.pos hp\n        have h₁₀ : x ^ 4 + p * y ^ 4 = z ^ 4 := h\n        have h₁₁ : z ^ 4 ≥ x ^ 4 := by\n          nlinarith\n        have h₁₂ : z ≥ x := by\n          by_contra h₁₂\n          have h₁₃ : z < x := by omega\n          have h₁₄ : z ^ 4 < x ^ 4 := by\n            exact Nat.pow_lt_pow_of_lt_left h₁₃ (by norm_num)\n          nlinarith\n        have h₁₅ : z ^ 4 ≥ p * y ^ 4 := by\n          nlinarith\n        have h₁₆ : z ≥ y := by\n          by_contra h₁₆\n          have h₁₇ : z < y := by omega\n          have h₁₈ : z ^ 4 < y ^ 4 := by\n            exact Nat.pow_lt_pow_of_lt_left h₁₇ (by norm_num)\n          have h₁₉ : p * y ^ 4 ≥ y ^ 4 := by\n            have h₂₀ : p ≥ 1 := by\n              have h₂₁ := Nat.Prime.one_lt hp\n              omega\n            have h₂₁ : y ^ 4 ≥ 0 := by positivity\n            nlinarith\n          nlinarith\n        have h₂₀ : z ^ 4 = x ^ 4 + p * y ^ 4 := by omega\n        have h₂₁ : p * y ^ 4 ≥ y ^ 4 := by\n          have h₂₂ : p ≥ 1 := by\n            have h₂₃ := Nat.Prime.one_lt hp\n            omega\n          have h₂₃ : y ^ 4 ≥ 0 := by positivity\n          nlinarith\n        have h₂₂ : z ^ 4 ≥ y ^ 4 := by\n          nlinarith\n        have h₂₃ : z ≥ y := by\n          by_contra h₂₃\n          have h₂₄ : z < y := by omega\n          have h₂₅ : z ^ 4 < y ^ 4 := by\n            exact Nat.pow_lt_pow_of_lt_left h₂₄ (by norm_num)\n          nlinarith\n        omega\n      })\n    <;> omega\n  -- Use the main result to conclude the proof.\n  intro h\n  rcases h with ⟨x, y, z, h⟩\n  have h₁ : False := h_main x y z h\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 84,
+    "column": 8
+   },
+   "endPos": {
+    "line": 84,
+    "column": 13
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  a ≥ 0\n  b ≥ 0\n  d ≥ 0\nwhere\n a := ↑p / 4\n b := ↑(z ^ 4) / 4\n c := ↑(x ^ 4) / 4\n d := ↑(y ^ 4) / 4"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 84,
+    "column": 8
+   },
+   "endPos": {
+    "line": 84,
+    "column": 13
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  a ≥ 0\n  b ≥ 0\n  d ≥ 0\nwhere\n a := ↑p / 4\n b := ↑(z ^ 4) / 4\n c := ↑(x ^ 4) / 4\n d := ↑(y ^ 4) / 4"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 84,
+    "column": 8
+   },
+   "endPos": {
+    "line": 84,
+    "column": 13
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  a ≥ 0\n  b ≥ 0\n  d ≥ 0\nwhere\n a := ↑p / 4\n b := ↑(z ^ 4) / 4\n c := ↑(x ^ 4) / 4\n d := ↑(y ^ 4) / 4"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 68
+   },
+   "endPos": {
+    "line": 84,
+    "column": 13
+   },
+   "data": "unsolved goals\ncase inl.inl.inl\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nh : x ^ 4 + p * y ^ 4 = z ^ 4\nh₁ : ↑p ≡ 3 [ZMOD 4]\nh₂ : ↑p % 4 = 3\nh₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₆ : x ^ 4 % 4 = 0\nh₇ : y ^ 4 % 4 = 0\nh₈ : z ^ 4 % 4 = 0\nh₄ h₅ : True\n⊢ False\n\ncase inr.inl.inr\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nh : x ^ 4 + p * y ^ 4 = z ^ 4\nh₁ : ↑p ≡ 3 [ZMOD 4]\nh₂ : ↑p % 4 = 3\nh₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₆ : x ^ 4 % 4 = 1\nh₇ : y ^ 4 % 4 = 0\nh₈ : z ^ 4 % 4 = 1\nh₄ h₅ : True\n⊢ False\n\ncase inr.inr.inl\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nh : x ^ 4 + p * y ^ 4 = z ^ 4\nh₁ : ↑p ≡ 3 [ZMOD 4]\nh₂ : ↑p % 4 = 3\nh₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₆ : x ^ 4 % 4 = 1\nh₇ : y ^ 4 % 4 = 1\nh₈ : z ^ 4 % 4 = 0\nh₄ : (1 % 4 + p % 4 % 4) % 4 = 0\nh₅ : True\n⊢ False"
+  }
+ ],
+ "error_step": 77,
+ "error_line": 81,
+ "audit": null,
+ "seconds": 2.1169747691601515,
+ "limit": 45
+}

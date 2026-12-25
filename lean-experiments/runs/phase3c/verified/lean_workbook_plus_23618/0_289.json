@@ -1,0 +1,88 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: We will use mathematical induction to prove this statement.\n  intro n\n  have h : ∑ i in Finset.range n, 2 ^ i = 2 ^ (n + 1) - 1 := by\n    -- Base case: When n = 0, the sum is 0 and 2^(0+1) - 1 = 1 - 1 = 0.\n    -- Inductive step: Assume the statement holds for n = k. We need to prove it for n = k + 1.\n    -- For n = k + 1, the sum is the sum up to k plus 2^k = (2^(k+1) - 1) + 2^k = 2^(k+2) - 1.\n    have h₁ : ∑ i in Finset.range n, 2 ^ i = 2 ^ (n + 1) - 1 := by\n      rw [Nat.sub_eq_of_eq_add]\n      induction n with\n      | zero => simp\n      | succ n ih =>\n        cases n with\n        | zero => simp [Finset.sum_range_succ]\n        | succ n =>\n          simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n          <;> ring_nf at *\n          <;> omega\n    exact h₁\n  exact h\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will use mathematical induction to prove this statement.\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 18,
+      "text": "  have h : ∑ i in Finset.range n, 2 ^ i = 2 ^ (n + 1) - 1 := by\n    -- Base case: When n = 0, the sum is 0 and 2^(0+1) - 1 = 1 - 1 = 0.\n    -- Inductive step: Assume the statement holds for n = k. We need to prove it for n = k + 1.\n    -- For n = k + 1, the sum is the sum up to k plus 2^k = (2^(k+1) - 1) + 2^k = 2^(k+2) - 1.\n    have h₁ : ∑ i in Finset.range n, 2 ^ i = 2 ^ (n + 1) - 1 := by\n      rw [Nat.sub_eq_of_eq_add]\n      induction n with\n      | zero => simp\n      | succ n ih =>\n        cases n with\n        | zero => simp [Finset.sum_range_succ]\n        | succ n =>\n          simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n          <;> ring_nf at *\n          <;> omega\n    exact h₁\n"
+    },
+    {
+      "start": 19,
+      "end": 20,
+      "text": "  exact h\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 13,
+          "column": 13
+        },
+        "endPos": {
+          "line": 13,
+          "column": 20
+        },
+        "data": "unsolved goals\ncase zero\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 15
+        },
+        "endPos": {
+          "line": 16,
+          "column": 46
+        },
+        "data": "unsolved goals\ncase succ.zero\nih : 2 ^ (0 + 1) = ∑ i ∈ Finset.range 0, 2 ^ i + 1\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 14
+        },
+        "endPos": {
+          "line": 20,
+          "column": 19
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 1\nwhere\n a := ↑2 ^ n"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 17
+        },
+        "endPos": {
+          "line": 20,
+          "column": 19
+        },
+        "data": "unsolved goals\ncase succ.succ\nn : ℕ\nih : 2 ^ n + 2 ^ n + (2 ^ n + 2 ^ n) = ∑ x ∈ Finset.range n, 2 ^ x + 2 ^ n + 1\n⊢ ∑ x ∈ Finset.range n, 2 ^ x + 2 ^ n + 1 + (∑ x ∈ Finset.range n, 2 ^ x + 2 ^ n + 1) =\n    ∑ x ∈ Finset.range n, 2 ^ x + 2 ^ n + (2 ^ n + 2 ^ n) + 1"
+      }
+    ],
+    "error_step": 6,
+    "error_line": 10,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.34302009642124176,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "09dd2899aac2319b3c7c8accdad733f9924ec5b5abedec6e11a0b7505991bc7e",
+  "pid": "lean_workbook_plus_23618",
+  "arm": 0,
+  "end": 289,
+  "source": "a4922b96d72b47688600b38c3a5b232a54e316320c0d373f00c199d78c410251"
+}

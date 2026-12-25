@@ -1,0 +1,96 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the symmetry of binomial coefficients to show that the two sums are equal.\n  have h_main : ∀ n ∈ Finset.range (k+1), choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n    intro n hn\n    have h₁ : n < k + 1 := Finset.mem_range.mp hn\n    have h₂ : n ≤ k := by linarith\n    have h₃ : choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n      -- Use the symmetry of binomial coefficients: choose a b = choose a (a - b)\n      have h₄ : choose (k + n) (2 * n) = choose (k + n) (k + n - 2 * n) := by\n        rw [choose_symm_of_eq_add]\n        <;> omega\n      rw [h₄]\n      have h₅ : k + n - 2 * n = k - n := by\n        have h₅₁ : n ≤ k := by linarith\n        have h₅₂ : 2 * n ≤ k + n := by omega\n        have h₅₃ : k + n - 2 * n = k - n := by\n          omega\n        exact h₅₃\n      rw [h₅]\n    exact h₃\n  -- Apply the main lemma to both sums\n  calc\n    ∑ n in Finset.range (k+1), choose (k + n) (2 * n) = ∑ n in Finset.range (k+1), choose (k + n) (k - n) := by\n      apply Finset.sum_congr rfl\n      intro n hn\n      exact h_main n hn\n    _ = ∑ n in Finset.range (k+1), choose (k + n) (k - n) := by rfl\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 19,
+      "text": "  -- Plan: Use the symmetry of binomial coefficients to show that the two sums are equal.\n  have h_main : ∀ n ∈ Finset.range (k+1), choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n    intro n hn\n    have h₁ : n < k + 1 := Finset.mem_range.mp hn\n    have h₂ : n ≤ k := by linarith\n    have h₃ : choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n      -- Use the symmetry of binomial coefficients: choose a b = choose a (a - b)\n      have h₄ : choose (k + n) (2 * n) = choose (k + n) (k + n - 2 * n) := by\n        rw [choose_symm_of_eq_add]\n        <;> omega\n      rw [h₄]\n      have h₅ : k + n - 2 * n = k - n := by\n        have h₅₁ : n ≤ k := by linarith\n        have h₅₂ : 2 * n ≤ k + n := by omega\n        have h₅₃ : k + n - 2 * n = k - n := by\n          omega\n        exact h₅₃\n      rw [h₅]\n    exact h₃\n"
+    },
+    {
+      "start": 20,
+      "end": 27,
+      "text": "  -- Apply the main lemma to both sums\n  calc\n    ∑ n in Finset.range (k+1), choose (k + n) (2 * n) = ∑ n in Finset.range (k+1), choose (k + n) (k - n) := by\n      apply Finset.sum_congr rfl\n      intro n hn\n      exact h_main n hn\n    _ = ∑ n in Finset.range (k+1), choose (k + n) (k - n) := by rfl\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 9
+        },
+        "endPos": {
+          "line": 8,
+          "column": 11
+        },
+        "data": "unused variable `h₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 16,
+          "column": 13
+        },
+        "endPos": {
+          "line": 16,
+          "column": 16
+        },
+        "data": "unused variable `h₅₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 13
+        },
+        "endPos": {
+          "line": 17,
+          "column": 16
+        },
+        "data": "unused variable `h₅₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 8
+        },
+        "endPos": {
+          "line": 13,
+          "column": 11
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_45385' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 0.366629371419549,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "ea5f1c27b1eb0b17f375b0fcea846397b7cc1202b3ca64bf8d5231506eac56ee",
+  "pid": "lean_workbook_plus_45385",
+  "arm": 1,
+  "end": 427,
+  "source": "0f31ff8de027391762bca53e0b88384a43523c3a224f7f3f05266bfeb27f9730"
+}

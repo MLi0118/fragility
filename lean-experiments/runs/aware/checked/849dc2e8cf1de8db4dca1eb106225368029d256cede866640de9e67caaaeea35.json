@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_35818 (n : ℕ) : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by",
+ "body": "  -- Plan: Prove by induction on n\n  have h_main : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n    intro n\n    induction n with\n    | zero =>\n      norm_num\n    | succ n ih =>\n      cases n with\n      | zero =>\n        norm_num [Finset.sum_Icc_succ_top]\n      | succ n =>\n        simp_all [Finset.sum_Icc_succ_top, Nat.div_eq_of_lt, Nat.succ_eq_add_one, Nat.add_assoc]\n        <;> ring_nf at *\n        <;> norm_num at *\n        <;>\n        (try omega) <;>\n        (try\n          {\n            cases n with\n            | zero => norm_num\n            | succ n =>\n              simp_all [Finset.sum_Icc_succ_top, Nat.div_eq_of_lt, Nat.succ_eq_add_one, Nat.add_assoc]\n              <;> ring_nf at *\n              <;> norm_num at *\n              <;> omega\n          }) <;>\n        (try\n          {\n            norm_num at *\n            <;> ring_nf at *\n            <;> norm_num at *\n            <;> omega\n          })\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 15
+   },
+   "endPos": {
+    "line": 36,
+    "column": 12
+   },
+   "data": "unsolved goals\ncase succ.succ\nn✝ n : ℕ\nih :\n  (∀ (x : ℕ), 1 ≤ x → x ≤ n → (3 + x) / (x * 3 + x ^ 2 * 4 + x ^ 3) = 0) ∧\n    (4 + n) / (8 + n * 14 + n ^ 2 * 7 + n ^ 3) = 0\n⊢ (5 + n) / (30 + n * 31 + n ^ 2 * 10 + n ^ 3) = 0"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 37,
+    "column": 161
+   },
+   "endPos": {
+    "line": 37,
+    "column": 171
+   },
+   "data": "tactic 'simp' failed, nested error:\n(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 164
+   },
+   "endPos": {
+    "line": 37,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nh_main :\n  ∀ (n : ℕ),\n    ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3))\n⊢ ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3))"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 7.419757097028196,
+ "limit": 45
+}

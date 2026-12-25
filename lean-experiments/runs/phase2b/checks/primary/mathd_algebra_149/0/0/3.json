@@ -1,0 +1,85 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: 1. Find the preimage of 10 under f. 2. Sum the elements of the preimage.\n  have h₃ : f ⁻¹' {10} = { -2, 5 } := by\n    apply Set.ext\n    intro x\n    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]\n    constructor\n    · intro h\n      have h₄ : f x = 10 := by simpa using h\n      by_cases hx : x < -5\n      · have h₅ : f x = x ^ 2 + 5 := h₀ x hx\n        rw [h₅] at h₄\n        have h₆ : x ^ 2 + 5 = 10 := by linarith\n        have h₇ : x ^ 2 = 5 := by linarith\n        have h₈ : x = Real.sqrt 5 ∨ x = -Real.sqrt 5 := by\n          apply or_iff_not_imp_left.mpr\n          intro h₉\n          apply eq_of_sub_eq_zero\n          apply mul_left_cancel₀ (sub_ne_zero.mpr h₉)\n          nlinarith [Real.sq_sqrt (show 0 ≤ 5 by norm_num), Real.sqrt_nonneg 5]\n        cases h₈ with\n        | inl h₈ =>\n          have h₉ : x = Real.sqrt 5 := h₈\n          have h₁₀ : x < -5 := hx\n          have h₁₁ : Real.sqrt 5 ≥ 0 := Real.sqrt_nonneg 5\n          nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n        | inr h₈ =>\n          have h₉ : x = -Real.sqrt 5 := h₈\n          have h₁₀ : x < -5 := hx\n          have h₁₁ : Real.sqrt 5 ≥ 0 := Real.sqrt_nonneg 5\n          nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n      · have h₅ : x ≥ -5 := by linarith\n        have h₆ : f x = 3 * x - 8 := h₁ x h₅\n        rw [h₆] at h₄\n        have h₇ : 3 * x - 8 = 10 := by linarith\n        have h₈ : 3 * x = 18 := by linarith\n        have h₉ : x = 6 := by linarith\n        rw [h₉]\n        norm_num\n    · intro h\n      cases h with\n      | inl h =>\n        have h₄ : x = -2 := h\n        rw [h₄]\n        have h₅ : f (-2 : ℝ) = 10 := by\n          have h₆ : (-2 : ℝ) ≥ -5 := by norm_num\n          have h₇ : f (-2 : ℝ) = 3 * (-2 : ℝ) - 8 := h₁ (-2 : ℝ) h₆\n          rw [h₇]\n          norm_num\n        simpa using h₅\n      | inr h =>\n        have h₄ : x = 5 := h\n        rw [h₄]\n        have h₅ : f (5 : ℝ) = 10 := by\n          have h₆ : (5 : ℝ) ≥ -5 := by norm_num\n          have h₇ : f (5 : ℝ) = 3 * (5 : ℝ) - 8 := h₁ (5 : ℝ) h₆\n          rw [h₇]\n          norm_num\n        simpa using h₅\n  have h₄ : (f ⁻¹' {10}).toFinset = { -2, 5 } := by\n    rw [Set.ext_iff] at h₃\n    have h₅ := h₃\n    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff] at h₅\n    have h₆ := h₅ (-2)\n    have h₇ := h₅ 5\n    have h₈ := h₅ 0\n    have h₉ := h₅ 1\n    have h₁₀ := h₅ (-5)\n    have h₁₁ := h₅ (-6)\n    norm_num at h₆ h₇ h₈ h₉ h₁₀ h₁₁\n    <;>\n    (try contradiction) <;>\n    (try norm_num) <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop) <;>\n    (try norm_num at *) <;>\n    (try aesop) <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop) <;>\n    (try norm_num at *) <;>\n    (try aesop)\n    <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop)\n    <;>\n    (try norm_num at *) <;>\n    (try aesop)\n    <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop)\n    <;>\n    (try norm_num at *) <;>\n    (try aesop)\n  have h₅ : (∑ k ∈ (f ⁻¹' {10}).toFinset, k) = 6 := by\n    rw [h₄]\n    norm_num\n    <;>\n    (try contradiction) <;>\n    (try norm_num) <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop) <;>\n    (try norm_num at *) <;>\n    (try aesop) <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop) <;>\n    (try norm_num at *) <;>\n    (try aesop)\n    <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop)\n    <;>\n    (try norm_num at *) <;>\n    (try aesop)\n  exact h₅\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 58,
+      "text": "  -- Plan: 1. Find the preimage of 10 under f. 2. Sum the elements of the preimage.\n  have h₃ : f ⁻¹' {10} = { -2, 5 } := by\n    apply Set.ext\n    intro x\n    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]\n    constructor\n    · intro h\n      have h₄ : f x = 10 := by simpa using h\n      by_cases hx : x < -5\n      · have h₅ : f x = x ^ 2 + 5 := h₀ x hx\n        rw [h₅] at h₄\n        have h₆ : x ^ 2 + 5 = 10 := by linarith\n        have h₇ : x ^ 2 = 5 := by linarith\n        have h₈ : x = Real.sqrt 5 ∨ x = -Real.sqrt 5 := by\n          apply or_iff_not_imp_left.mpr\n          intro h₉\n          apply eq_of_sub_eq_zero\n          apply mul_left_cancel₀ (sub_ne_zero.mpr h₉)\n          nlinarith [Real.sq_sqrt (show 0 ≤ 5 by norm_num), Real.sqrt_nonneg 5]\n        cases h₈ with\n        | inl h₈ =>\n          have h₉ : x = Real.sqrt 5 := h₈\n          have h₁₀ : x < -5 := hx\n          have h₁₁ : Real.sqrt 5 ≥ 0 := Real.sqrt_nonneg 5\n          nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n        | inr h₈ =>\n          have h₉ : x = -Real.sqrt 5 := h₈\n          have h₁₀ : x < -5 := hx\n          have h₁₁ : Real.sqrt 5 ≥ 0 := Real.sqrt_nonneg 5\n          nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n      · have h₅ : x ≥ -5 := by linarith\n        have h₆ : f x = 3 * x - 8 := h₁ x h₅\n        rw [h₆] at h₄\n        have h₇ : 3 * x - 8 = 10 := by linarith\n        have h₈ : 3 * x = 18 := by linarith\n        have h₉ : x = 6 := by linarith\n        rw [h₉]\n        norm_num\n    · intro h\n      cases h with\n      | inl h =>\n        have h₄ : x = -2 := h\n        rw [h₄]\n        have h₅ : f (-2 : ℝ) = 10 := by\n          have h₆ : (-2 : ℝ) ≥ -5 := by norm_num\n          have h₇ : f (-2 : ℝ) = 3 * (-2 : ℝ) - 8 := h₁ (-2 : ℝ) h₆\n          rw [h₇]\n          norm_num\n        simpa using h₅\n      | inr h =>\n        have h₄ : x = 5 := h\n        rw [h₄]\n        have h₅ : f (5 : ℝ) = 10 := by\n          have h₆ : (5 : ℝ) ≥ -5 := by norm_num\n          have h₇ : f (5 : ℝ) = 3 * (5 : ℝ) - 8 := h₁ (5 : ℝ) h₆\n          rw [h₇]\n          norm_num\n        simpa using h₅\n"
+    },
+    {
+      "start": 59,
+      "end": 92,
+      "text": "  have h₄ : (f ⁻¹' {10}).toFinset = { -2, 5 } := by\n    rw [Set.ext_iff] at h₃\n    have h₅ := h₃\n    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff] at h₅\n    have h₆ := h₅ (-2)\n    have h₇ := h₅ 5\n    have h₈ := h₅ 0\n    have h₉ := h₅ 1\n    have h₁₀ := h₅ (-5)\n    have h₁₁ := h₅ (-6)\n    norm_num at h₆ h₇ h₈ h₉ h₁₀ h₁₁\n    <;>\n    (try contradiction) <;>\n    (try norm_num) <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop) <;>\n    (try norm_num at *) <;>\n    (try aesop) <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop) <;>\n    (try norm_num at *) <;>\n    (try aesop)\n    <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop)\n    <;>\n    (try norm_num at *) <;>\n    (try aesop)\n    <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop)\n    <;>\n    (try norm_num at *) <;>\n    (try aesop)\n"
+    },
+    {
+      "start": 93,
+      "end": 112,
+      "text": "  have h₅ : (∑ k ∈ (f ⁻¹' {10}).toFinset, k) = 6 := by\n    rw [h₄]\n    norm_num\n    <;>\n    (try contradiction) <;>\n    (try norm_num) <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop) <;>\n    (try norm_num at *) <;>\n    (try aesop) <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop) <;>\n    (try norm_num at *) <;>\n    (try aesop)\n    <;>\n    (try simp_all [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff]) <;>\n    (try aesop)\n    <;>\n    (try norm_num at *) <;>\n    (try aesop)\n"
+    },
+    {
+      "start": 113,
+      "end": 114,
+      "text": "  exact h₅\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 6
+        },
+        "endPos": {
+          "line": 36,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase neg\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₁ : ∀ x ≥ -5, f x = 3 * x - 8\nh₂ : Fintype ↑(f ⁻¹' {10})\nx : ℝ\nh : f x = 10\nh₄ : 3 * x - 8 = 10\nhx : ¬x < -5\nh₅ : x ≥ -5\nh₆ : f x = 3 * x - 8\nh₇ : 3 * x - 8 = 10\nh₈ : 3 * x = 18\nh₉ : x = 6\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 49,
+          "column": 37
+        },
+        "endPos": {
+          "line": 53,
+          "column": 18
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₁ : ∀ x ≥ -5, f x = 3 * x - 8\nh₂ : Fintype ↑(f ⁻¹' {10})\nx : ℝ\nh h₄ : x = -2\nh₆ : -2 ≥ -5\nh₇ : f (-2) = 3 * -2 - 8\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 58,
+          "column": 36
+        },
+        "endPos": {
+          "line": 62,
+          "column": 18
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₁ : ∀ x ≥ -5, f x = 3 * x - 8\nh₂ : Fintype ↑(f ⁻¹' {10})\nx : ℝ\nh h₄ : x = 5\nh₆ : 5 ≥ -5\nh₇ : f 5 = 3 * 5 - 8\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 98,
+          "column": 52
+        },
+        "endPos": {
+          "line": 117,
+          "column": 15
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₂ : Fintype ↑(f ⁻¹' {10})\nh₁ : ∀ (x : ℝ), -5 ≤ x → f x = 3 * x - 8\nh₃ : f ⁻¹' {10} = {-2, 5}\n⊢ False"
+      }
+    ],
+    "error_step": 30,
+    "error_line": 31,
+    "audit": null
+  },
+  "source": "b31491fea41ef9f48eac9300bb858f2778344e660816c279362f9e15d9bbf4a1"
+}

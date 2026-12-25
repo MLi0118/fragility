@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_131 (a b : ℝ) (f : ℝ → ℝ) (h₀ : ∀ x, f x = 2 * x ^ 2 - 7 * x + 2)\n  (h₁ : f a = 0) (h₂ : f b = 0) (h₃ : a ≠ b) : 1 / (a - 1) + 1 / (b - 1) = -1 := by",
+ "body": "  -- Plan: Use the fact that a and b are roots of the quadratic equation to derive the sum and product of the roots.\n  -- Then, use these to find the value of the expression 1 / (a - 1) + 1 / (b - 1).\n  have h₄ : a + b = 7 / 2 := by\n    have h₄₁ : f a = 0 := h₁\n    have h₄₂ : f b = 0 := h₂\n    have h₄₃ : f a = 2 * a ^ 2 - 7 * a + 2 := by rw [h₀]\n    have h₄₄ : f b = 2 * b ^ 2 - 7 * b + 2 := by rw [h₀]\n    rw [h₄₃] at h₄₁\n    rw [h₄₄] at h₄₂\n    have h₄₅ : 2 * a ^ 2 - 7 * a + 2 = 0 := by linarith\n    have h₄₆ : 2 * b ^ 2 - 7 * b + 2 = 0 := by linarith\n    have h₄₇ : a ≠ b := h₃\n    -- Solve the quadratic equation to find the sum of the roots.\n    apply mul_left_cancel₀ (sub_ne_zero.mpr h₄₇)\n    nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr h₄₇), sq_nonneg (a - b), sq_nonneg (a + b - 7 / 2)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 161
+   },
+   "endPos": {
+    "line": 20,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 81
+   },
+   "endPos": {
+    "line": 20,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = 2 * x ^ 2 - 7 * x + 2\nh₁ : f a = 0\nh₂ : f b = 0\nh₃ : a ≠ b\nh₄ : a + b = 7 / 2\n⊢ 1 / (a - 1) + 1 / (b - 1) = -1"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 1.9437218755483627,
+ "limit": 45
+}

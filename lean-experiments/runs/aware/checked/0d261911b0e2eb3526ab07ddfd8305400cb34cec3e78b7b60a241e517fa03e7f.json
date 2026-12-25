@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_326 (n : ℤ) (h₀ : (n - 1) * n * (n + 1) = 720 ) : n + 1 = 10 := by",
+ "body": "  -- Plan: We need to solve for n in the equation (n - 1) * n * (n + 1) = 720.\n  -- First, note that 720 = 8 * 9 * 10, so n is likely to be 9 or 10.\n  -- We can test nearby integers to find the solution.\n  have h₁ : n ≤ 10 := by\n    by_contra h\n    -- Assume n > 10 and derive a contradiction.\n    have h₂ : n ≥ 11 := by linarith\n    have h₃ : (n - 1 : ℤ) * n * (n + 1) > 720 := by\n      have h₄ : (n - 1 : ℤ) ≥ 10 := by linarith\n      have h₅ : (n : ℤ) ≥ 11 := by linarith\n      have h₆ : (n + 1 : ℤ) ≥ 12 := by linarith\n      have h₇ : (n - 1 : ℤ) * n ≥ 10 * 11 := by nlinarith\n      nlinarith\n    linarith\n  \n  have h₂ : n ≥ -10 := by\n    by_contra h\n    -- Assume n < -10 and derive a contradiction.\n    have h₃ : n ≤ -11 := by linarith\n    have h₄ : (n - 1 : ℤ) * n * (n + 1) > 720 := by\n      have h₅ : (n - 1 : ℤ) ≤ -12 := by linarith\n      have h₆ : (n : ℤ) ≤ -11 := by linarith\n      have h₇ : (n + 1 : ℤ) ≤ -10 := by linarith\n      have h₈ : (n - 1 : ℤ) * n ≥ (-12 : ℤ) * (-11) := by\n        nlinarith\n      nlinarith\n    linarith\n  \n  -- We now check all possible integer values of n between -10 and 10.\n  have h₃ : n ≤ 10 := by linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 34,
+    "column": 161
+   },
+   "endPos": {
+    "line": 34,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 91
+   },
+   "endPos": {
+    "line": 34,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℤ\nh₀ : (n - 1) * n * (n + 1) = 720\nh₁ : n ≤ 10\nh₂ : n ≥ -10\nh₃ : n ≤ 10\n⊢ n + 1 = 10"
+  }
+ ],
+ "error_step": 23,
+ "error_line": 31,
+ "audit": null,
+ "seconds": 0.9721565712243319,
+ "limit": 45
+}

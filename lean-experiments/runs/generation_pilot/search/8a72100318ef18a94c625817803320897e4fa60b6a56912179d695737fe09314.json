@@ -1,0 +1,144 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_46977 (x : ℝ) (t : ℝ) (ht : t = sin x + cos x) : sin x * cos x = (t^2 - 1) / 2 ∧ |t| ≤ Real.sqrt 2 := by",
+ "body": "  -- Plan: Prove two parts: 1) sin x * cos x = (t^2 - 1) / 2, and 2) |t| ≤ Real.sqrt 2\n  have h1 : sin x * cos x = (t^2 - 1) / 2 := by\n    rw [ht]\n    have h1 : (sin x + cos x) ^ 2 = sin x ^ 2 + cos x ^ 2 + 2 * (sin x * cos x) := by\n      ring\n    have h2 : sin x ^ 2 + cos x ^ 2 = 1 := by\n      rw [Real.sin_sq_add_cos_sq]\n    have h3 : (sin x + cos x) ^ 2 = 1 + 2 * (sin x * cos x) := by\n      linarith\n    have h4 : (sin x + cos x) ^ 2 = t ^ 2 := by\n      rw [ht]\n      <;> ring\n    have h5 : t ^ 2 = 1 + 2 * (sin x * cos x) := by\n      linarith\n    have h6 : sin x * cos x = (t ^ 2 - 1) / 2 := by\n      linarith\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  \n  have h2 : |t| ≤ Real.sqrt 2 := by\n    rw [ht]\n    have h3 : (sin x + cos x) ^ 2 ≤ 2 := by\n      nlinarith [sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x),\n        sq_nonneg (sin x - cos x + sin x + cos x), sq_nonneg (sin x - cos x - sin x - cos x)]\n    have h4 : |sin x + cos x| ≤ Real.sqrt 2 := by\n      rw [abs_le]\n      constructor <;> nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n        Real.sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x)]\n    exact h4\n  exact ⟨h1, h2⟩\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 7,
+    "column": 9
+   },
+   "endPos": {
+    "line": 7,
+    "column": 11
+   },
+   "data": "unused variable `h1`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 11,
+    "column": 9
+   },
+   "endPos": {
+    "line": 11,
+    "column": 11
+   },
+   "data": "unused variable `h3`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 16,
+    "column": 9
+   },
+   "endPos": {
+    "line": 16,
+    "column": 11
+   },
+   "data": "unused variable `h5`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 18,
+    "column": 9
+   },
+   "endPos": {
+    "line": 18,
+    "column": 11
+   },
+   "data": "unused variable `h6`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 15,
+    "column": 10
+   },
+   "endPos": {
+    "line": 15,
+    "column": 14
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 20,
+    "column": 82
+   },
+   "endPos": {
+    "line": 20,
+    "column": 91
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 20,
+    "column": 94
+   },
+   "endPos": {
+    "line": 20,
+    "column": 123
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 20,
+    "column": 126
+   },
+   "endPos": {
+    "line": 20,
+    "column": 149
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 20,
+    "column": 152
+   },
+   "endPos": {
+    "line": 20,
+    "column": 173
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 33,
+    "column": 12
+   },
+   "endPos": {
+    "line": 33,
+    "column": 182
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'lean_workbook_plus_46977' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "seconds": 3.1969094118103385
+}

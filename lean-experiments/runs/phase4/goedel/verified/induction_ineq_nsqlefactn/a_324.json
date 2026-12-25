@@ -1,0 +1,101 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use induction on n to prove the inequality n² ≤ n! for n ≥ 4.\n  have h₁ : ∀ k : ℕ, 4 ≤ k → k ^ 2 ≤ k ! := by\n    intro k hk\n    induction' hk with k hk IH\n    · -- Base case: k = 4\n      norm_num [Nat.factorial]\n    · -- Inductive step: assume the statement holds for k, prove for k + 1\n      cases k with\n      | zero => contradiction -- k cannot be zero since hk : 4 ≤ k\n      | succ k' =>\n        cases k' with\n        | zero => contradiction -- k cannot be one since hk : 4 ≤ k\n        | succ k'' =>\n          cases k'' with\n          | zero => contradiction -- k cannot be two since hk : 4 ≤ k\n          | succ k''' =>\n            cases k''' with\n            | zero => contradiction -- k cannot be three since hk : 4 ≤ k\n            | succ k'''' =>\n              simp_all [Nat.factorial, Nat.pow_succ, Nat.mul_assoc]\n              <;>\n                (try ring_nf at * <;> nlinarith) <;>\n                (try nlinarith) <;>\n                (try\n                  {\n                    ring_nf at *\n                    nlinarith\n                  })\n  -- Apply the general result to n\n  have h₂ : n ^ 2 ≤ n ! := by\n    apply h₁\n    exact h₀\n  exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 28,
+      "text": "  -- Plan: Use induction on n to prove the inequality n² ≤ n! for n ≥ 4.\n  have h₁ : ∀ k : ℕ, 4 ≤ k → k ^ 2 ≤ k ! := by\n    intro k hk\n    induction' hk with k hk IH\n    · -- Base case: k = 4\n      norm_num [Nat.factorial]\n    · -- Inductive step: assume the statement holds for k, prove for k + 1\n      cases k with\n      | zero => contradiction -- k cannot be zero since hk : 4 ≤ k\n      | succ k' =>\n        cases k' with\n        | zero => contradiction -- k cannot be one since hk : 4 ≤ k\n        | succ k'' =>\n          cases k'' with\n          | zero => contradiction -- k cannot be two since hk : 4 ≤ k\n          | succ k''' =>\n            cases k''' with\n            | zero => contradiction -- k cannot be three since hk : 4 ≤ k\n            | succ k'''' =>\n              simp_all [Nat.factorial, Nat.pow_succ, Nat.mul_assoc]\n              <;>\n                (try ring_nf at * <;> nlinarith) <;>\n                (try nlinarith) <;>\n                (try\n                  {\n                    ring_nf at *\n                    nlinarith\n                  })\n"
+    },
+    {
+      "start": 29,
+      "end": 32,
+      "text": "  -- Apply the general result to n\n  have h₂ : n ^ 2 ≤ n ! := by\n    apply h₁\n    exact h₀\n"
+    },
+    {
+      "start": 33,
+      "end": 34,
+      "text": "  exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 16
+        },
+        "endPos": {
+          "line": 26,
+          "column": 31
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 16
+        },
+        "endPos": {
+          "line": 31,
+          "column": 20
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 24,
+          "column": 14
+        },
+        "endPos": {
+          "line": 24,
+          "column": 17
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 34
+        },
+        "endPos": {
+          "line": 25,
+          "column": 37
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'induction_ineq_nsqlefactn' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 0.9159724973142147,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "39531daf19a6ae8423b32979e8c88867dd676248448f61d26a2a923978d00831",
+  "offset": 3,
+  "pid": "induction_ineq_nsqlefactn",
+  "arm": "a",
+  "end": 324,
+  "source": "43703a29a3b17e99b2ee9f514d6379d352dc7f0e8c60df0518db9c30723ec7a4"
+}

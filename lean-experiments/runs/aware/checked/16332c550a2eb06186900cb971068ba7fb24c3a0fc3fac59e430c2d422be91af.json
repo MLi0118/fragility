@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_77699 (a b c : ℝ) (h₁ : a = 4) (h₂ : 4/21 = 1/b + 1/(b*c)) : b = 3 ∧ c = 7 := by",
+ "body": "  -- Plan: Solve for b and c using the given equation and constraints.\n  have h₃ : b ≠ 0 := by\n    by_contra h\n    rw [h] at h₂\n    norm_num at h₂ ⊢\n    <;>\n    (try contradiction) <;>\n    (try linarith) <;>\n    (try ring_nf at h₂ ⊢) <;>\n    (try field_simp at h₂ ⊢) <;>\n    (try nlinarith)\n    <;>\n    (try\n      {\n        by_cases h₄ : c = 0\n        · rw [h₄] at h₂\n          norm_num at h₂ ⊢\n          <;>\n          (try contradiction) <;>\n          (try linarith) <;>\n          (try ring_nf at h₂ ⊢) <;>\n          (try field_simp at h₂ ⊢) <;>\n          (try nlinarith)\n        · field_simp [h₄] at h₂ ⊢\n          <;>\n          (try ring_nf at h₂ ⊢) <;>\n          (try nlinarith)\n      })\n  \n  have h₄ : c ≠ 0 := by\n    by_contra h\n    rw [h] at h₂\n    have h₅ : b ≠ 0 := h₃\n    field_simp [h₅, h] at h₂\n    <;> ring_nf at h₂ ⊢ <;> nlinarith\n  \n  have h₅ : 4 / 21 = 1 / b + 1 / (b * c) := h₂\n  have h₆ : b = 3 := by\n    have h₇ : 4 / 21 = 1 / b + 1 / (b * c) := h₅\n    have h₈ : b ≠ 0 := h₃\n    have h₉ : c ≠ 0 := h₄\n    field_simp [h₈, h₉] at h₇\n    ring_nf at h₇\n    have h₁₀ : b = 3 := by\n      apply mul_left_cancel₀ (sub_ne_zero.mpr h₉)\n      nlinarith [sq_pos_of_ne_zero h₈, sq_pos_of_ne_zero h₉,\n        sq_nonneg (b - 3), sq_nonneg (c - 7), sq_nonneg (b + 3),\n        sq_nonneg (c + 7), sq_nonneg (b - 3 + c - 7),\n        sq_nonneg (b - 3 - c + 7)]\n    exact h₁₀\n  have h₇ : c = 7 := by\n    have h₈ : 4 / 21 = 1 / b + 1 / (b * c) := h₅\n    have h₉ : b ≠ 0 := h₃\n    have h₁₀ : c ≠ 0 := h₄\n    have h₁₁ : b = 3 := h₆\n    rw [h₁₁] at h₈\n    field_simp [h₉, h₁₀] at h₈\n    ring_nf at h₈\n    have h₁₂ : c = 7 := by\n      apply mul_left_cancel₀ (sub_ne_zero.mpr h₁₀)\n      nlinarith [sq_pos_of_ne_zero h₉, sq_pos_of_ne_zero h₁₀,\n        sq_nonneg (c - 7), sq_nonneg (c + 7), sq_nonneg (c - 7 + c + 7)]\n    exact h₁₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 38,
+    "column": 28
+   },
+   "endPos": {
+    "line": 38,
+    "column": 37
+   },
+   "data": "linarith failed to find a contradiction\na b c : ℝ\nh₁ : a = 4\nh₃ : b ≠ 0\nh : c = 0\nh₅ : b ≠ 0\nh₂ : b * 4 = 21\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 33,
+    "column": 21
+   },
+   "endPos": {
+    "line": 38,
+    "column": 37
+   },
+   "data": "unsolved goals\na b c : ℝ\nh₁ : a = 4\nh₃ : b ≠ 0\nh : c = 0\nh₅ : b ≠ 0\nh₂ : b * 4 = 21\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 49,
+    "column": 6
+   },
+   "endPos": {
+    "line": 52,
+    "column": 34
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\na b c : ℝ\nh₁ : a = 4\nh₂ : 4 / 21 = 1 / b + 1 / (b * c)\nh₃ : b ≠ 0\nh₄ : c ≠ 0\nh₅ : 4 / 21 = 1 / b + 1 / (b * c)\nh₈ : b ≠ 0\nh₉ : c ≠ 0\nh₇ : b * c * 4 = 21 + c * 21\na✝ : (c - 0) * b < (c - 0) * 3\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 64,
+    "column": 6
+   },
+   "endPos": {
+    "line": 65,
+    "column": 72
+   },
+   "data": "linarith failed to find a contradiction\ncase h2.h\na b c : ℝ\nh₁ : a = 4\nh₂ : 4 / 21 = 1 / b + 1 / (b * c)\nh₃ : b ≠ 0\nh₄ : c ≠ 0\nh₅ : 4 / 21 = 1 / b + 1 / (b * c)\nh₆ : b = 3\nh₉ : b ≠ 0\nh₁₀ : c ≠ 0\nh₁₁ : b = 3\nh₈ : c * 12 = 21 + c * 21\na✝ : (c - 0) * 7 < (c - 0) * c\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 33,
+ "error_line": 35,
+ "audit": null,
+ "seconds": 3.7632311172783375,
+ "limit": 45
+}

@@ -1,0 +1,149 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will use modular arithmetic to show that 2^n + 1 is never divisible by 7.\n  have h_main : ∀ n : ℕ, 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 := by\n    intro n\n    have h : 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 := by\n      -- We will use the fact that the powers of 2 modulo 7 cycle every 3 steps.\n      have h₁ : ∀ n : ℕ, 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 := by\n        intro n\n        induction n with\n        | zero => simp\n        | succ n ih =>\n          rcases ih with (h₂ | h₂ | h₂) <;> simp [h₂, pow_succ, Nat.mul_mod, Nat.add_mod]\n          <;> norm_num <;> omega\n      exact h₁ n\n    rcases h with (h | h | h) <;> simp [h, Nat.dvd_iff_mod_eq_zero]\n    <;> norm_num <;> omega\n  \n  have h_final : ¬7 ∣ 2 ^ n + 1 := by\n    intro h\n    have h₁ : (2 ^ n + 1) % 7 = 0 := by\n      omega\n    have h₂ : 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 := by\n      apply h_main\n    rcases h₂ with (h₂ | h₂ | h₂ | h₂ | h₂ | h₂) <;>\n      (try omega) <;>\n      (try\n        {\n          omega\n        }) <;>\n      (try\n        {\n          have h₃ := h₁\n          simp [h₂, Nat.add_mod, Nat.pow_mod, Nat.mod_mod] at h₃\n          <;> omega\n        })\n    <;> omega\n  \n  exact h_final\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 15,
+      "text": "  -- Plan: We will use modular arithmetic to show that 2^n + 1 is never divisible by 7.\n  have h_main : ∀ n : ℕ, 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 := by\n    intro n\n    have h : 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 := by\n      -- We will use the fact that the powers of 2 modulo 7 cycle every 3 steps.\n      have h₁ : ∀ n : ℕ, 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 := by\n        intro n\n        induction n with\n        | zero => simp\n        | succ n ih =>\n          rcases ih with (h₂ | h₂ | h₂) <;> simp [h₂, pow_succ, Nat.mul_mod, Nat.add_mod]\n          <;> norm_num <;> omega\n      exact h₁ n\n    rcases h with (h | h | h) <;> simp [h, Nat.dvd_iff_mod_eq_zero]\n    <;> norm_num <;> omega\n"
+    },
+    {
+      "start": 16,
+      "end": 35,
+      "text": "  \n  have h_final : ¬7 ∣ 2 ^ n + 1 := by\n    intro h\n    have h₁ : (2 ^ n + 1) % 7 = 0 := by\n      omega\n    have h₂ : 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 := by\n      apply h_main\n    rcases h₂ with (h₂ | h₂ | h₂ | h₂ | h₂ | h₂) <;>\n      (try omega) <;>\n      (try\n        {\n          omega\n        }) <;>\n      (try\n        {\n          have h₃ := h₁\n          simp [h₂, Nat.add_mod, Nat.pow_mod, Nat.mod_mod] at h₃\n          <;> omega\n        })\n    <;> omega\n"
+    },
+    {
+      "start": 36,
+      "end": 38,
+      "text": "  \n  exact h_final\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 9
+        },
+        "endPos": {
+          "line": 22,
+          "column": 11
+        },
+        "data": "unused variable `h₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 14
+        },
+        "endPos": {
+          "line": 15,
+          "column": 22
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 27
+        },
+        "endPos": {
+          "line": 15,
+          "column": 32
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 8
+        },
+        "endPos": {
+          "line": 18,
+          "column": 16
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 21
+        },
+        "endPos": {
+          "line": 18,
+          "column": 26
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 6
+        },
+        "endPos": {
+          "line": 31,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 32,
+          "column": 6
+        },
+        "endPos": {
+          "line": 37,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 38,
+          "column": 8
+        },
+        "endPos": {
+          "line": 38,
+          "column": 13
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'imo_1964_p1_2' depends on axioms: [propext, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 0.41789261996746063,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "cfe40c5518b1b1ecd06ffecc337a4aa994c7d2cdb1d89473ea81c82d78580ffa",
+  "offset": 3,
+  "pid": "imo_1964_p1_2",
+  "arm": "a",
+  "end": 568,
+  "source": "7264c5a855cfb49813210d29afafc84a3a1a2693e901a993c7a49cca083144e1"
+}

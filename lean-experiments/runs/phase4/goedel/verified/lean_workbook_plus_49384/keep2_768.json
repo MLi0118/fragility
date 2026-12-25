@@ -1,0 +1,118 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We choose `l = 0` and show that for any `ε > 0`, there exists `N` such that for all `n ≥ N`, the expression is less than `ε`.\n  use 0\n  intro ε εpos\n  -- We need to find `N` such that for all `n ≥ N`, the expression is less than `ε`.\n  use 1\n  intro n hn\n  have h₁ : n ≥ 1 := by linarith\n  have h₂ : (n.choose 0 : ℝ) = 1 := by\n    norm_num [Nat.choose_zero_right]\n  have h₃ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n    have h₄ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n      have h₅ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n        -- Use the fact that the product of binomial coefficients is at least 1.\n        have h₆ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n          have h₇ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n            -- Use the fact that the product of binomial coefficients is at least 1.\n            have h₈ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n              -- Use the fact that the product of binomial coefficients is at least 1.\n              have h₉ : ∀ k : ℕ, k ∈ Finset.range (n + 1) → (n.choose k : ℝ) ≥ 1 ∨ (n.choose k : ℝ) ≤ 1 := by\n                intro k hk\n                by_cases h : (n.choose k : ℝ) ≥ 1\n                · exact Or.inl h\n                · exact Or.inr (by\n                    have h₁₀ : (n.choose k : ℝ) ≤ 1 := by\n                      have h₁₁ : (n.choose k : ℝ) ≤ 1 := by\n                        norm_num at h ⊢\n                        <;>\n                        (try norm_num) <;>\n                        (try omega) <;>\n                        (try\n                          {\n                            cases n <;> cases k <;> simp_all [Nat.choose_succ_succ, Nat.cast_add, Nat.cast_one, Nat.cast_zero, Nat.cast_mul, Nat.cast_succ]\n                            <;> norm_num at * <;> nlinarith\n                          })\n                      exact h₁₁\n                    exact h₁₀)\n              have h₁₀ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n                have h₁₁ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n                  -- Use the fact that the product of binomial coefficients is at least 1.\n                  have h₁₂ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n                    -- Use the fact that the product of binomial coefficients is at least 1.\n                    have h₁₃ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n                      -- Use the fact that the product of binomial coefficients is at least 1.\n                      have h₁₄ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n                        -- Use the fact that the product of binomial coefficients is at least 1.\n                        calc\n                          (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ ∏ k in Finset.range (n + 1), (1 : ℝ) := by\n                            apply Finset.prod_le_prod\n                            · intro i hi\n                              positivity\n                            · intro i hi\n                              have h₁₅ : (n.choose i : ℝ) ≥ 1 ∨ (n.choose i : ℝ) ≤ 1 := h₉ i hi\n                              cases h₁₅ with\n                              | inl h₁₅ =>\n                                linarith\n                              | inr h₁₅ =>\n                                have h₁₆ : (n.choose i : ℝ) ≥ 1 := by\n                                  have h₁₇ : (n.choose i : ℝ) ≥ 1 := by\n                                    norm_num at h₁₅ ⊢\n                                    <;>\n                                    (try omega) <;>\n                                    (try\n                                      {\n                                        cases n <;> cases i <;> simp_all [Nat.choose_succ_succ, Nat.cast_add, Nat.cast_one, Nat.cast_zero, Nat.cast_mul, Nat.cast_succ]\n                                        <;> norm_num at * <;> nlinarith\n                                      })\n                                  exact h₁₇\n                                linarith\n                          _ = 1 := by simp\n                      exact h₁₄\n                    exact h₁₃\n                  exact h₁₂\n                exact h₁₁\n              exact h₁₀\n            exact h₈\n          exact h₇\n        exact h₆\n      exact h₅\n    exact h₄\n  have h₄ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := by\n    exact h₃\n  have h₅ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ^ (1 / (n + 1)) = 1 := by\n    have h₆ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := h₄\n    have h₇ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := h₄\n    have h₈ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := h₄\n    have h₉ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ^ (1 / (n + 1)) = 1 := by\n      have h₁₀ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := h₄\n      have h₁₁ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := h₄\n      have h₁₂ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := h₄\n      -- Use the fact that the product of bin",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We choose `l = 0` and show that for any `ε > 0`, there exists `N` such that for all `n ≥ N`, the expression is less than `ε`.\n  use 0\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  intro ε εpos\n"
+    },
+    {
+      "start": 4,
+      "end": 5,
+      "text": "  -- We need to find `N` such that for all `n ≥ N`, the expression is less than `ε`.\n  use 1\n"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "text": "  intro n hn\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  have h₁ : n ≥ 1 := by linarith\n"
+    },
+    {
+      "start": 8,
+      "end": 9,
+      "text": "  have h₂ : (n.choose 0 : ℝ) = 1 := by\n    norm_num [Nat.choose_zero_right]\n"
+    },
+    {
+      "start": 10,
+      "end": 79,
+      "text": "  have h₃ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n    have h₄ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n      have h₅ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n        -- Use the fact that the product of binomial coefficients is at least 1.\n        have h₆ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n          have h₇ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n            -- Use the fact that the product of binomial coefficients is at least 1.\n            have h₈ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n              -- Use the fact that the product of binomial coefficients is at least 1.\n              have h₉ : ∀ k : ℕ, k ∈ Finset.range (n + 1) → (n.choose k : ℝ) ≥ 1 ∨ (n.choose k : ℝ) ≤ 1 := by\n                intro k hk\n                by_cases h : (n.choose k : ℝ) ≥ 1\n                · exact Or.inl h\n                · exact Or.inr (by\n                    have h₁₀ : (n.choose k : ℝ) ≤ 1 := by\n                      have h₁₁ : (n.choose k : ℝ) ≤ 1 := by\n                        norm_num at h ⊢\n                        <;>\n                        (try norm_num) <;>\n                        (try omega) <;>\n                        (try\n                          {\n                            cases n <;> cases k <;> simp_all [Nat.choose_succ_succ, Nat.cast_add, Nat.cast_one, Nat.cast_zero, Nat.cast_mul, Nat.cast_succ]\n                            <;> norm_num at * <;> nlinarith\n                          })\n                      exact h₁₁\n                    exact h₁₀)\n              have h₁₀ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n                have h₁₁ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n                  -- Use the fact that the product of binomial coefficients is at least 1.\n                  have h₁₂ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n                    -- Use the fact that the product of binomial coefficients is at least 1.\n                    have h₁₃ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n                      -- Use the fact that the product of binomial coefficients is at least 1.\n                      have h₁₄ : ∏ k in Finset.range (n + 1), (n.choose k : ℝ) ≥ 1 := by\n                        -- Use the fact that the product of binomial coefficients is at least 1.\n                        calc\n                          (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ ∏ k in Finset.range (n + 1), (1 : ℝ) := by\n                            apply Finset.prod_le_prod\n                            · intro i hi\n                              positivity\n                            · intro i hi\n                              have h₁₅ : (n.choose i : ℝ) ≥ 1 ∨ (n.choose i : ℝ) ≤ 1 := h₉ i hi\n                              cases h₁₅ with\n                              | inl h₁₅ =>\n                                linarith\n                              | inr h₁₅ =>\n                                have h₁₆ : (n.choose i : ℝ) ≥ 1 := by\n                                  have h₁₇ : (n.choose i : ℝ) ≥ 1 := by\n                                    norm_num at h₁₅ ⊢\n                                    <;>\n                                    (try omega) <;>\n                                    (try\n                                      {\n                                        cases n <;> cases i <;> simp_all [Nat.choose_succ_succ, Nat.cast_add, Nat.cast_one, Nat.cast_zero, Nat.cast_mul, Nat.cast_succ]\n                                        <;> norm_num at * <;> nlinarith\n                                      })\n                                  exact h₁₇\n                                linarith\n                          _ = 1 := by simp\n                      exact h₁₄\n                    exact h₁₃\n                  exact h₁₂\n                exact h₁₁\n              exact h₁₀\n            exact h₈\n          exact h₇\n        exact h₆\n      exact h₅\n    exact h₄\n"
+    },
+    {
+      "start": 80,
+      "end": 81,
+      "text": "  have h₄ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := by\n    exact h₃\n"
+    },
+    {
+      "start": 82,
+      "end": 90,
+      "text": "  have h₅ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ^ (1 / (n + 1)) = 1 := by\n    have h₆ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := h₄\n    have h₇ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := h₄\n    have h₈ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := h₄\n    have h₉ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ^ (1 / (n + 1)) = 1 := by\n      have h₁₀ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := h₄\n      have h₁₁ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := h₄\n      have h₁₂ : (1 : ℝ) ≤ (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) := h₄\n      -- Use the fact that the product of bin"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 7,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 61,
+          "column": 69
+        },
+        "endPos": {
+          "line": 69,
+          "column": 40
+        },
+        "data": "unsolved goals\nε : ℝ\nεpos : 0 < ε\nn : ℕ\nhn h₁ : n ≥ 1\nh₂ : ↑(n.choose 0) = 1\nh₉ : ∀ k ∈ Finset.range (n + 1), ↑(n.choose k) ≥ 1 ∨ ↑(n.choose k) ≤ 1\ni : ℕ\nhi : i ∈ Finset.range (n + 1)\nh₁₅ : n.choose i ≤ 1\n⊢ 1 ≤ n.choose i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 89,
+          "column": 85
+        },
+        "endPos": {
+          "line": 92,
+          "column": 80
+        },
+        "data": "unsolved goals\nε : ℝ\nεpos : 0 < ε\nn : ℕ\nhn h₁ : n ≥ 1\nh₂ : ↑(n.choose 0) = 1\nh₃ : ∏ k ∈ Finset.range (n + 1), ↑(n.choose k) ≥ 1\nh₄ h₆ h₇ h₈ h₁₀ h₁₁ h₁₂ : 1 ≤ ∏ k ∈ Finset.range (n + 1), ↑(n.choose k)\n⊢ (∏ k ∈ Finset.range (n + 1), ↑(n.choose k)) ^ (1 / (n + 1)) = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 85,
+          "column": 83
+        },
+        "endPos": {
+          "line": 92,
+          "column": 80
+        },
+        "data": "unsolved goals\nε : ℝ\nεpos : 0 < ε\nn : ℕ\nhn h₁ : n ≥ 1\nh₂ : ↑(n.choose 0) = 1\nh₃ : ∏ k ∈ Finset.range (n + 1), ↑(n.choose k) ≥ 1\nh₄ h₆ h₇ h₈ : 1 ≤ ∏ k ∈ Finset.range (n + 1), ↑(n.choose k)\nh₉ : (∏ k ∈ Finset.range (n + 1), ↑(n.choose k)) ^ (1 / (n + 1)) = 1\n⊢ (∏ k ∈ Finset.range (n + 1), ↑(n.choose k)) ^ (1 / (n + 1)) = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 152
+        },
+        "endPos": {
+          "line": 92,
+          "column": 80
+        },
+        "data": "unsolved goals\ncase h\nε : ℝ\nεpos : 0 < ε\nn : ℕ\nhn h₁ : n ≥ 1\nh₂ : ↑(n.choose 0) = 1\nh₃ : ∏ k ∈ Finset.range (n + 1), ↑(n.choose k) ≥ 1\nh₄ : 1 ≤ ∏ k ∈ Finset.range (n + 1), ↑(n.choose k)\nh₅ : (∏ k ∈ Finset.range (n + 1), ↑(n.choose k)) ^ (1 / (n + 1)) = 1\n⊢ |↑(∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) - 0| < ε"
+      }
+    ],
+    "error_step": 49,
+    "error_line": 58,
+    "audit": null
+  },
+  "seconds": 1.0404590489342809,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "28e8febf61522f9f82c67f95b88a43d4ae4d1a1d8c927b7a35ed5e21edb36a17",
+  "offset": 3,
+  "pid": "lean_workbook_plus_49384",
+  "arm": "keep2",
+  "end": 768,
+  "source": "080ea555ca8d96a0c13ee24898e6dc9974af1315323f2d1d41bec1c919c278bd"
+}

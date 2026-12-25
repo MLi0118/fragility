@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_76718 : (2^a + 1) * (2^a - 1) = (2^(2 * a) - 1) := by",
+ "body": "  -- Plan: Use the difference of squares formula to simplify the left-hand side.\n  have h1 : (2^a + 1) * (2^a - 1) = (2^a)^2 - 1^2 := by\n    -- Apply the difference of squares formula.\n    try rw [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.pow_two, Nat.pow_two]\n    -- Simplify the expression.\n    ring\n  -- Simplify the right-hand side.\n  have h2 : (2^(2 * a) - 1) = (2^a)^2 - 1 := by\n    rw [Nat.pow_two]\n    try rw [← pow_mul, mul_comm]\n  -- Combine the results.\n  rw [h1, h2]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 9,
+    "column": 4
+   },
+   "endPos": {
+    "line": 9,
+    "column": 8
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 53
+   },
+   "endPos": {
+    "line": 9,
+    "column": 8
+   },
+   "data": "unsolved goals\na : ℕ\n⊢ 2 ^ a - 1 + (2 ^ a - 1) * 2 ^ a = 2 ^ (a * 2) - 1"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 45
+   },
+   "endPos": {
+    "line": 13,
+    "column": 32
+   },
+   "data": "unsolved goals\na : ℕ\nh1 : (2 ^ a + 1) * (2 ^ a - 1) = (2 ^ a) ^ 2 - 1 ^ 2\n⊢ 2 ^ (2 * a) - 1 = 2 ^ a * 2 ^ a - 1"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 2,
+ "audit": null,
+ "seconds": 0.20127282012254
+}

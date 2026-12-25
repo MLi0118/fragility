@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_590 (x y z k : ℤ) (h₁ : 0 < x ∧ 0 < y ∧ 0 < z) (h₂ : x < y) (h₃ : x + y = k) (h₄ : x^3 + y^3 = k * z^3) : z^3 = k^2 - 3 * k * x + 3 * x^2 := by",
+ "body": "  -- Plan: Use the given equations to derive the desired expression for z^3\n  have h₅ : y = k - x := by\n    linarith\n  have h₆ : x^3 + y^3 = k * z^3 := h₄\n  have h₇ : x^3 + (k - x)^3 = k * z^3 := by\n    rw [h₅] at h₆\n    exact h₆\n  have h₈ : x^3 + (k - x)^3 = k^2 * z^3 := by\n    have h₈₁ : x^3 + (k - x)^3 = k * z^3 := h₇\n    have h₈₂ : x^3 + (k - x)^3 = k^2 * z^3 := by\n      -- Expand and simplify the expression\n      ring_nf at h₈₁ ⊢\n      <;>\n      (try omega) <;>\n      (try nlinarith [h₁.1, h₁.2.1, h₁.2.2, h₂, h₃, h₄, h₅, h₇]) <;>\n      (try linarith) <;>\n      (try nlinarith)\n      <;>\n      (try ring_nf at h₈₁ ⊢ <;> nlinarith)\n    exact h₈₂\n  have h₉ : k^2 * z^3 = k^2 * z^3 := by rfl\n  have h₁₀ : z^3 = k^2 - 3 * k * x + 3 * x^2 := by\n    have h₁₀₁ : x^3 + (k - x)^3 = k^2 * z^3 := h₈\n    have h₁₀₂ : x^3 + (k - x)^3 = k^2 * z^3 := by rw [h₁₀₁]\n    have h₁₀₃ : x^3 + (k - x)^3 = k^2 * z^3 := by rw [h₁₀₁]\n    have h₁₀₄ : k^2 * z^3 = k^2 * z^3 := by rfl\n    have h₁₀₅ : z^3 = k^2 - 3 * k * x + 3 * x^2 := by\n      -- Expand and simplify the expression\n      have h₁₀₅₁ : x^3 + (k - x)^3 = k^2 * z^3 := h₁₀₃\n      have h₁₀₅₂ : x^3 + (k - x)^3 = k^2 * z^3 := by rw [h₁₀₅₁]\n      have h₁₀₅₃ : x^3 + (k - x)^3 = k^2 * z^3 := by rw [h₁₀₅₁]\n      have h₁₀₅₄ : k^2 * z^3 = k^2 * z^3 := by rfl\n      -- Use the given equations to derive the desired expression\n      have h₁₀₅₅ : z^3 = k^2 - 3 * k * x + 3 * x^2 := by\n        -- Use the given equations to derive the desired expression\n        have h₁₀₅₅₁ : x^3 + (k - x)^3 = k^2 * z^3 := h₁₀₅₃\n        have h₁₀₅₅₂ : x^3 + (k - x)^3 = k^2 * z^3 := by rw [h₁₀₅₅₁]\n        -- Simplify the expression to get the desired result\n        have h₁₀₅₅₃ : z^3 = k^2 - 3 * k * x + 3 * x^2 := by\n          -- Use the given equations to derive the desired expression\n          have h₁₀₅₅₄ : x^3 + (k - x)^3 = k^2 * z^3 := h₁₀₅₅₂\n          have h₁₀₅₅₅ : x^3 + (k - x)^3 = k^2 * z^3 := by rw [h₁₀₅₅₄]\n          -- Simplify the expression to get the desired result\n          have h₁₀₅₅₆ : z^3 = k^2 - 3 * k * x + 3 * x^2 := by\n            -- Use the given equations to derive the desired expression\n            ring_nf at h₁₀₅₅₄ h₁₀₅₅₅ ⊢\n            <;>\n            (try omega) <;>\n            (try nlinarith [h₁.1, h₁.2.1, h₁.2.2, h₂, h₃, h₄, h₅, h₇]) <;>\n            (try linarith) <;>\n            (try nlinarith)\n            <;>\n            (try ring_nf at h₁₀₅₅₄ h₁₀₅₅₅ ⊢ <;> nlinarith)\n          exact h₁₀₅₅₆\n        exact h₁₀₅₅₃\n      exact h₁₀₅₅\n    exact h₁₀₅\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 46
+   },
+   "endPos": {
+    "line": 22,
+    "column": 42
+   },
+   "data": "unsolved goals\nx y z k : ℤ\nh₁ : 0 < x ∧ 0 < y ∧ 0 < z\nh₂ : x < y\nh₃ : x + y = k\nh₄ : x ^ 3 + y ^ 3 = k * z ^ 3\nh₅ : y = k - x\nh₆ : x ^ 3 + y ^ 3 = k * z ^ 3\nh₇ : x ^ 3 + (k - x) ^ 3 = k * z ^ 3\nh₈₁ : -(x * k ^ 2 * 3) + x ^ 2 * k * 3 + k ^ 3 = k * z ^ 3\n⊢ -(x * k ^ 2 * 3) + x ^ 2 * k * 3 + k ^ 3 = k ^ 2 * z ^ 3"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 10.47643340844661,
+ "limit": 45
+}

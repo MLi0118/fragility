@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_6417 : ∀ n : ℕ, (∑ i in Finset.range n, i^2)/n ≥ (∏ i in Finset.range n, i^2)^(1/n) := by",
+ "body": "  try\n    intro n\n  try\n    have h_main : (∑ i in Finset.range n, i^2) / n ≥ (∏ i in Finset.range n, i^2) ^ (1 / n) := by\n      cases n with\n      | zero =>\n        simp\n      | succ n =>\n        have h₁ : (∑ i in Finset.range (n + 1), i ^ 2) / (n + 1) ≥ (∏ i in Finset.range (n + 1), i ^ 2) ^ (1 / (n + 1)) := by\n          cases n with\n          | zero =>\n            norm_num\n          | succ n =>\n            have h₂ : (∑ i in Finset.range (n.succ.succ), i ^ 2) / (n.succ.succ) ≥ (∏ i in Finset.range (n.succ.succ), i ^ 2) ^ (1 / (n.succ.succ)) := by\n              have h₃ : ∏ i in Finset.range (n.succ.succ), i ^ 2 = 0 := by\n                cases n with\n                | zero =>\n                  norm_num\n                | succ n =>\n                  simp [Finset.prod_range_succ', Nat.div_eq_of_lt, Nat.succ_pos]\n                  <;>\n                  simp_all [Finset.prod_range_succ', Nat.div_eq_of_lt, Nat.succ_pos]\n                  <;>\n                  ring_nf at *\n                  <;>\n                  simp_all [Finset.prod_range_succ', Nat.div_eq_of_lt, Nat.succ_pos]\n                  <;>\n                  omega\n              rw [h₃]\n              have h₄ : (∏ i in Finset.range (n.succ.succ), i ^ 2) ^ (1 / (n.succ.succ)) = 0 := by\n                simp [h₃]\n              rw [h₄]\n              have h₅ : (∑ i in Finset.range (n.succ.succ), i ^ 2) / (n.succ.succ) ≥ 0 := by\n                apply Nat.zero_le\n              omega\n            simpa using h₂\n        simpa using h₁\n  try\n    exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 114
+   },
+   "endPos": {
+    "line": 43,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\n⊢ (∑ i ∈ Finset.range n, i ^ 2) / n ≥ (∏ i ∈ Finset.range n, i ^ 2) ^ (1 / n)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.5427075689658523
+}

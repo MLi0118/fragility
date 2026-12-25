@@ -1,0 +1,56 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove the inequality by induction on n.\n  intro n\n  have h₁ : (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * n + 1)) < (1 / (2 * n + 1)) := by\n    -- Base case and inductive step are handled by the fact that the product is zero for n ≥ 1.\n    have h₂ : (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) = 0 := by\n      -- Prove that the product is zero for n ≥ 1.\n      have h₃ : n ≥ 1 ∨ n = 0 := by omega\n      cases h₃ with\n      | inl h₃ =>\n        -- Case: n ≥ 1\n        have h₄ : ∃ i ∈ Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2 = 0 := by\n          use 0\n          constructor\n          · -- Prove that 0 is in the range (n+1)\n            simp [Finset.mem_range]\n            <;> omega\n          · -- Prove that the term for i = 0 is zero\n            simp [Nat.div_eq_of_lt]\n            <;> norm_num\n            <;>\n            (try omega) <;>\n            (try ring_nf at * <;> omega)\n        -- Use the fact that the product is zero if any term is zero\n        rcases h₄ with ⟨i, hi, h₅⟩\n        have h₆ : (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) = 0 := by\n          apply Finset.prod_eq_zero hi\n          exact h₅\n        exact h₆\n      | inr h₃ =>\n        -- Case: n = 0\n        simp [h₃, Finset.prod_range_succ]\n        <;> norm_num\n        <;>\n        (try omega) <;>\n        (try ring_nf at * <;> omega)\n    -- Substitute the product back into the inequality\n    rw [h₂]\n    <;>",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove the inequality by induction on n.\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 38,
+      "text": "  have h₁ : (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * n + 1)) < (1 / (2 * n + 1)) := by\n    -- Base case and inductive step are handled by the fact that the product is zero for n ≥ 1.\n    have h₂ : (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) = 0 := by\n      -- Prove that the product is zero for n ≥ 1.\n      have h₃ : n ≥ 1 ∨ n = 0 := by omega\n      cases h₃ with\n      | inl h₃ =>\n        -- Case: n ≥ 1\n        have h₄ : ∃ i ∈ Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2 = 0 := by\n          use 0\n          constructor\n          · -- Prove that 0 is in the range (n+1)\n            simp [Finset.mem_range]\n            <;> omega\n          · -- Prove that the term for i = 0 is zero\n            simp [Nat.div_eq_of_lt]\n            <;> norm_num\n            <;>\n            (try omega) <;>\n            (try ring_nf at * <;> omega)\n        -- Use the fact that the product is zero if any term is zero\n        rcases h₄ with ⟨i, hi, h₅⟩\n        have h₆ : (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) = 0 := by\n          apply Finset.prod_eq_zero hi\n          exact h₅\n        exact h₆\n      | inr h₃ =>\n        -- Case: n = 0\n        simp [h₃, Finset.prod_range_succ]\n        <;> norm_num\n        <;>\n        (try omega) <;>\n        (try ring_nf at * <;> omega)\n    -- Substitute the product back into the inequality\n    rw [h₂]\n    <;>"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 7
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '['"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 138
+        },
+        "endPos": {
+          "line": 41,
+          "column": 7
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : (∏ i ∈ Finset.range (n + 1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * n + 1)) < 1 / (2 * n + 1)\n⊢ (∏ i ∈ Finset.range (n + 1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * n + 1)) < 1 / (2 * n + 1)"
+      }
+    ],
+    "error_step": 31,
+    "error_line": 38,
+    "audit": null
+  },
+  "seconds": 0.21750644221901894,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "c4f76800c187324ed2728f9f578eef8114eef18f7c7cab42c484d2243686fe47",
+  "offset": 3,
+  "pid": "lean_workbook_plus_13064",
+  "arm": "b",
+  "end": 512,
+  "source": "45facb1253c753ec9aa30cbc306c956330d383d9ef7b31578895627752b7fe44"
+}

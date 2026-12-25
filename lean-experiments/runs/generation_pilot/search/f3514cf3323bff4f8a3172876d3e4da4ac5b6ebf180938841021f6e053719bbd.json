@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_10124 (f : ℝ → ℝ) (hf: f 0 = 1/2) (h: ∃ a:ℝ, ∀ x y:ℝ, f (a - y) * f x + f (a - x) * f y = f (x + y)) : ∃ k:ℝ, ∀ x:ℝ, f x = k * x := by",
+ "body": "  -- Plan: Assume the existence of `a` and use the given functional equation to derive a contradiction or find a suitable form for `f(x)`.\n  obtain ⟨a, ha⟩ := h\n  have h₁ := ha 0 0\n  have h₂ := ha a 0\n  have h₃ := ha 0 a\n  have h₄ := ha a a\n  have h₅ := ha (-a) a\n  have h₆ := ha a (-a)\n  have h₇ := ha (-a) (-a)\n  have h₈ := ha (a / 2) (a / 2)\n  have h₉ := ha (a / 2 + a / 2) 0\n  have h₁₀ := ha (a / 2 - a / 2) 0\n  have h₁₁ := ha 0 (a / 2)\n  have h₁₂ := ha (a / 2) 0\n  have h₁₃ := ha (a / 2) (a / 2)\n  have h₁₄ := ha (-a / 2) (a / 2)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 161
+   },
+   "endPos": {
+    "line": 20,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 159
+   },
+   "endPos": {
+    "line": 20,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase intro\nf : ℝ → ℝ\nhf : f 0 = 1 / 2\na : ℝ\nha : ∀ (x y : ℝ), f (a - y) * f x + f (a - x) * f y = f (x + y)\nh₁ : f (a - 0) * f 0 + f (a - 0) * f 0 = f (0 + 0)\nh₂ : f (a - 0) * f a + f (a - a) * f 0 = f (a + 0)\nh₃ : f (a - a) * f 0 + f (a - 0) * f a = f (0 + a)\nh₄ : f (a - a) * f a + f (a - a) * f a = f (a + a)\nh₅ : f (a - a) * f (-a) + f (a - -a) * f a = f (-a + a)\nh₆ : f (a - -a) * f a + f (a - a) * f (-a) = f (a + -a)\nh₇ : f (a - -a) * f (-a) + f (a - -a) * f (-a) = f (-a + -a)\nh₈ : f (a - a / 2) * f (a / 2) + f (a - a / 2) * f (a / 2) = f (a / 2 + a / 2)\nh₉ : f (a - 0) * f (a / 2 + a / 2) + f (a - (a / 2 + a / 2)) * f 0 = f (a / 2 + a / 2 + 0)\nh₁₀ : f (a - 0) * f (a / 2 - a / 2) + f (a - (a / 2 - a / 2)) * f 0 = f (a / 2 - a / 2 + 0)\nh₁₁ : f (a - a / 2) * f 0 + f (a - 0) * f (a / 2) = f (0 + a / 2)\nh₁₂ : f (a - 0) * f (a / 2) + f (a - a / 2) * f 0 = f (a / 2 + 0)\nh₁₃ : f (a - a / 2) * f (a / 2) + f (a - a / 2) * f (a / 2) = f (a / 2 + a / 2)\nh₁₄ : f (a - a / 2) * f (-a / 2) + f (a - -a / 2) * f (a / 2) = f (-a / 2 + a / 2)\n⊢ ∃ k, ∀ (x : ℝ), f x = k * x"
+  }
+ ],
+ "error_step": 16,
+ "error_line": 17,
+ "audit": null,
+ "seconds": 4.72176353354007
+}

@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_71848 (x : ℝ) (h : 2 * Real.sin x + 6 * Real.cos x = 2 * Real.sqrt 10) : 1 / Real.sqrt 10 * Real.sin x + 3 / Real.sqrt 10 * Real.cos x = 1 := by",
+ "body": "  -- Plan: Divide the given equation by 2 to simplify it and then rearrange to match the target expression.\n  have h₁ : Real.sin x / Real.sqrt 10 + 3 * Real.cos x / Real.sqrt 10 = 1 := by\n    -- Divide the given equation by 2\n    have h₂ : 2 * Real.sin x + 6 * Real.cos x = 2 * Real.sqrt 10 := h\n    -- Divide both sides by 2\n    have h₃ : Real.sin x + 3 * Real.cos x = Real.sqrt 10 := by\n      linarith\n    -- Divide both sides by sqrt(10)\n    have h₄ : Real.sin x / Real.sqrt 10 + 3 * Real.cos x / Real.sqrt 10 = 1 := by\n      have h₅ : Real.sin x / Real.sqrt 10 + 3 * Real.cos x / Real.sqrt 10 = (Real.sin x + 3 * Real.cos x) / Real.sqrt 10 := by\n        ring\n      rw [h₅]\n      rw [h₃]\n      field_simp [Real.sqrt_eq_iff_sq_eq]\n      <;> ring_nf\n      <;> field_simp [Real.sqrt_eq_iff_sq_eq]\n      <;> nlinarith [Real.sqrt_nonneg 10, Real.sq_sqrt (show 0 ≤ 10 by norm_num)]\n    exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 169
+   },
+   "endPos": {
+    "line": 22,
+    "column": 182
+   },
+   "data": "unsolved goals\nx : ℝ\nh : 2 * x.sin + 6 * x.cos = 2 * √10\nh₁ : x.sin / √10 + 3 * x.cos / √10 = 1\n⊢ 1 / √10 * x.sin + 3 / √10 * x.cos = 1"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.8635846190154552
+}

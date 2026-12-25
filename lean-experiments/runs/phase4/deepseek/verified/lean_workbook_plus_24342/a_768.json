@@ -1,0 +1,86 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use Fermat's Last Theorem for n = 4 and properties of primes modulo 4.\n  rintro ⟨x, y, z, hx⟩\n  have h₁ := hp.eq_two_or_odd\n  have h₂ := hp.two_le\n  have h₃ : (p : ℤ) ≡ 3 [ZMOD 4] := hp_mod_4_eq_3\n  have h₄ : ¬∃ (x y z : ℕ), (x ^ 4 + p * y ^ 4 = z ^ 4) := by\n    intro h\n    rcases h with ⟨x, y, z, hx⟩\n    -- Use the fact that p is prime and congruent to 3 modulo 4 to derive a contradiction.\n    have h₅ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1 := by\n      have : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₆ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1 := by\n      have : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₇ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1 := by\n      have : z % 4 = 0 ∨ z % 4 = 1 ∨ z % 4 = 2 ∨ z % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    -- Combine the results to show a contradiction.\n    have h₈ : (p * y ^ 4) % 4 = 0 := by\n      have : (p : ℕ) % 4 = 3 := by\n        rw [Int.ModEq] at h₃\n        omega\n      have : (y ^ 4 : ℕ) % 4 = 0 ∨ (y ^ 4 : ℕ) % 4 = 1 := h₆\n      rcases this with (h₉ | h₉) <;> simp [h₉, Nat.mul_mod, this]\n    have h₉ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 % 4 + 0) % 4 := by\n      omega\n    have h₁₀ : (z ^ 4 : ℕ) % 4 = 0 ∨ (z ^ 4 : ℕ) % 4 = 1 := h₇",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use Fermat's Last Theorem for n = 4 and properties of primes modulo 4.\n  rintro ⟨x, y, z, hx⟩\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₁ := hp.eq_two_or_odd\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₂ := hp.two_le\n"
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "text": "  have h₃ : (p : ℤ) ≡ 3 [ZMOD 4] := hp_mod_4_eq_3\n"
+    },
+    {
+      "start": 6,
+      "end": 28,
+      "text": "  have h₄ : ¬∃ (x y z : ℕ), (x ^ 4 + p * y ^ 4 = z ^ 4) := by\n    intro h\n    rcases h with ⟨x, y, z, hx⟩\n    -- Use the fact that p is prime and congruent to 3 modulo 4 to derive a contradiction.\n    have h₅ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1 := by\n      have : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₆ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1 := by\n      have : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₇ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1 := by\n      have : z % 4 = 0 ∨ z % 4 = 1 ∨ z % 4 = 2 ∨ z % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    -- Combine the results to show a contradiction.\n    have h₈ : (p * y ^ 4) % 4 = 0 := by\n      have : (p : ℕ) % 4 = 3 := by\n        rw [Int.ModEq] at h₃\n        omega\n      have : (y ^ 4 : ℕ) % 4 = 0 ∨ (y ^ 4 : ℕ) % 4 = 1 := h₆\n      rcases this with (h₉ | h₉) <;> simp [h₉, Nat.mul_mod, this]\n    have h₉ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 % 4 + 0) % 4 := by\n      omega\n    have h₁₀ : (z ^ 4 : ℕ) % 4 = 0 ∨ (z ^ 4 : ℕ) % 4 = 1 := h₇"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 5,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 23,
+          "column": 37
+        },
+        "endPos": {
+          "line": 28,
+          "column": 65
+        },
+        "data": "unsolved goals\ncase inr\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx✝ y✝ z✝ : ℕ\nhx✝ : x✝ ^ 4 + p * y✝ ^ 4 = z✝ ^ 4\nh₁ : p = 2 ∨ p % 2 = 1\nh₂ : 2 ≤ p\nh₃ : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nhx : x ^ 4 + p * y ^ 4 = z ^ 4\nh₅ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1\nh₆ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1\nh₇ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1\nthis : p % 4 = 3\nh₉ : y ^ 4 % 4 = 1\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 9,
+          "column": 59
+        },
+        "endPos": {
+          "line": 31,
+          "column": 62
+        },
+        "data": "unsolved goals\ncase intro.intro.intro\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx✝ y✝ z✝ : ℕ\nhx✝ : x✝ ^ 4 + p * y✝ ^ 4 = z✝ ^ 4\nh₁ : p = 2 ∨ p % 2 = 1\nh₂ : 2 ≤ p\nh₃ : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nhx : x ^ 4 + p * y ^ 4 = z ^ 4\nh₅ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1\nh₆ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1\nh₇ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1\nh₈ : p * y ^ 4 % 4 = 0\nh₉ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 % 4 + 0) % 4\nh₁₀ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 138
+        },
+        "endPos": {
+          "line": 31,
+          "column": 62
+        },
+        "data": "unsolved goals\ncase intro.intro.intro\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nhx : x ^ 4 + p * y ^ 4 = z ^ 4\nh₁ : p = 2 ∨ p % 2 = 1\nh₂ : 2 ≤ p\nh₃ : ↑p ≡ 3 [ZMOD 4]\nh₄ : ¬∃ x y z, x ^ 4 + p * y ^ 4 = z ^ 4\n⊢ False"
+      }
+    ],
+    "error_step": 17,
+    "error_line": 20,
+    "audit": null
+  },
+  "seconds": 0.7583633214235306,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "75c41eed596fca372d082c27997878ac9249b260fdd4b1aeb49645d77b9ef4b8",
+  "offset": 3,
+  "pid": "lean_workbook_plus_24342",
+  "arm": "a",
+  "end": 768,
+  "source": "7265abdbb9291a27f2f5f20c28dae421452886ba989803410b88ced3a815984e"
+}

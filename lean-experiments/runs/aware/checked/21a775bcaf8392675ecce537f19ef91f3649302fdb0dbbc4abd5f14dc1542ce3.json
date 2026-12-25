@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aimeII_2020_p6 (t : ℕ → ℚ) (h₀ : t 1 = 20) (h₁ : t 2 = 21)\n  (h₂ : ∀ n ≥ 3, t n = (5 * t (n - 1) + 1) / (25 * t (n - 2))) :\n  ↑(t 2020).den + (t 2020).num = 626 := by",
+ "body": "  -- Plan: We will show that t_n = 20 for all n ≥ 1.\n  have h₃ : ∀ n ≥ 1, t n = 20 := by\n    intro n hn\n    induction n using Nat.strong_induction_on with\n    | h n ih =>\n      match n with\n      | 0 =>\n        -- This case is impossible because hn : 0 ≥ 1 is false.\n        contradiction\n      | 1 =>\n        -- Base case: n = 1\n        norm_num [h₀]\n      | 2 =>\n        -- Base case: n = 2\n        norm_num [h₁]\n      | k + 3 =>\n        -- Inductive step: assume the statement holds for all m < k + 3, prove for k + 3\n        have h₄ := h₂ (k + 3) (by omega)\n        have h₅ := ih (k + 2) (by omega)\n        have h₆ := ih (k + 1) (by omega)\n        have h₇ := ih k (by omega)\n        simp [h₅, h₆, h₇, h₀, h₁] at h₄ ⊢\n        <;> ring_nf at h₄ ⊢ <;> norm_num at h₄ ⊢ <;>\n        (try omega) <;> (try linarith) <;> (try field_simp at h₄ ⊢ <;> ring_nf at h₄ ⊢ <;> norm_num at h₄ ⊢ <;> linarith)\n        <;> simp_all [h₀, h₁]\n        <;> ring_nf at h₄ ⊢ <;> norm_num at h₄ ⊢ <;> linarith\n  -- Now we know t_n = 20 for all n ≥ 1.\n  have h₄ : t 2020 = 20 := by\n    apply h₃\n    <;> norm_num\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 10
+   },
+   "endPos": {
+    "line": 31,
+    "column": 61
+   },
+   "data": "unsolved goals\nt : ℕ → ℚ\nh₀ : t 1 = 20\nh₁ : t 2 = 21\nh₂ : ∀ n ≥ 3, t n = (5 * t (n - 1) + 1) / (25 * t (n - 2))\nn : ℕ\nih : ∀ m < 2, m ≥ 1 → t m = 20\nhn : 2 ≥ 1\n⊢ False"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 1.0163464862853289,
+ "limit": 45
+}

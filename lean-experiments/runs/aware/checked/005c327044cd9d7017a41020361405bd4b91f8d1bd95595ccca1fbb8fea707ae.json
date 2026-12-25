@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_27022 : ∀ n ≥ 1, (n + 2 / 5) ^ 2 < n ^ 2 + n ∧ n ^ 2 + n < (n + 1 / 2) ^ 2 := by",
+ "body": "  -- Plan: We will prove the two inequalities for all n ≥ 1.\n  have h_main : ∀ n ≥ 1, (n + 2 / 5) ^ 2 < n ^ 2 + n ∧ n ^ 2 + n < (n + 1 / 2) ^ 2 := by\n    intro n hn\n    have h₁ : (n + 2 / 5) ^ 2 < n ^ 2 + n := by\n      -- Prove the first inequality: (n + 2 / 5) ^ 2 < n ^ 2 + n\n      rcases n with (_ | _ | _ | _ | _ | _ | _ | _ | _ | n) <;> simp_all [Nat.div_eq_of_lt, Nat.pow_succ, Nat.mul_add, Nat.add_mul]\n      <;> ring_nf at * <;> norm_num <;>\n        (try omega) <;>\n        (try nlinarith) <;>\n        (try ring_nf at *) <;>\n        (try omega)\n    have h₂ : n ^ 2 + n < (n + 1 / 2) ^ 2 := by\n      -- Prove the second inequality: n ^ 2 + n < (n + 1 / 2) ^ 2\n      rcases n with (_ | _ | _ | _ | _ | _ | _ | _ | _ | n) <;> simp_all [Nat.div_eq_of_lt, Nat.pow_succ, Nat.mul_add, Nat.add_mul]\n      <;> ring_nf at * <;> norm_num <;>\n        (try omega) <;>\n        (try nlinarith) <;>\n        (try ring_nf at *) <;>\n        (try omega)\n    exact ⟨h₁, h₂⟩\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 45
+   },
+   "endPos": {
+    "line": 22,
+    "column": 19
+   },
+   "data": "unsolved goals\ncase succ.zero\n⊢ False\n\ncase succ.succ.zero\n⊢ False\n\ncase succ.succ.succ.zero\n⊢ False\n\ncase succ.succ.succ.succ.zero\n⊢ False\n\ncase succ.succ.succ.succ.succ.zero\n⊢ False\n\ncase succ.succ.succ.succ.succ.succ.zero\n⊢ False\n\ncase succ.succ.succ.succ.succ.succ.succ.zero\n⊢ False\n\ncase succ.succ.succ.succ.succ.succ.succ.succ.zero\n⊢ False\n\ncase succ.succ.succ.succ.succ.succ.succ.succ.succ\nn : ℕ\n⊢ False"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 12,
+ "audit": null,
+ "seconds": 1.06599600892514,
+ "limit": 45
+}

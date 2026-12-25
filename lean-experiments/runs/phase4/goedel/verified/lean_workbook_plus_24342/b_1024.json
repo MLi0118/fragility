@@ -1,0 +1,63 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will show that no natural numbers x, y, z satisfy the equation x⁴ + p y⁴ = z⁴ for a prime p ≡ 3 mod 4.\n  have h_main : ∀ (x y z : ℕ), x ^ 4 + p * y ^ 4 = z ^ 4 → False := by\n    intro x y z h\n    have h₁ : p ≡ 3 [ZMOD 4] := hp_mod_4_eq_3\n    have h₂ : (p : ℤ) % 4 = 3 := by\n      rw [Int.ModEq] at h₁\n      norm_cast at h₁ ⊢\n      <;> omega\n    -- Use the fact that p ≡ 3 mod 4 to derive a contradiction.\n    have h₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4 := by omega\n    have h₄ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4 := by\n      have h₅ : (p : ℤ) % 4 = 3 := h₂\n      have h₆ : (p : ℕ) % 4 = 3 := by\n        norm_cast at h₅ ⊢\n        <;> omega\n      have h₇ : (p * y ^ 4 : ℕ) % 4 = (3 * y ^ 4) % 4 := by\n        rw [← Nat.mod_add_div p 4]\n        simp [h₆, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n        <;> ring_nf at *\n        <;> simp [h₆, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n        <;> omega\n      have h₈ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4 := by\n        omega\n      exact h₈\n    have h₅ : (x ^ 4 + 3 * y ^ 4) % 4 = z ^ 4 % 4 := by omega\n    -- Analyze the possible values of x⁴, y⁴, and z⁴ modulo 4.\n    have h₆ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1 := by\n      have : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₇ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1 := by\n      have : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₈ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1 := by\n      have : z % 4 = 0 ∨ z % 4 = 1 ∨ z % 4 = 2 ∨ z % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    -- Consider all combinations of x⁴, y⁴, and z⁴ modulo 4.\n    rcases h₆ with (h₆ | h₆) <;> rcases h₇ with (h₇ | h₇) <;> rcases h₈ with (h₈ | h₈) <;>\n      simp [h₆, h₇, h₈, Nat.add_mod, Nat.mul_mod, Nat.pow_mod] at h₄ h₅ ⊢ <;>\n      (try omega) <;> (try {\n        have h₉ : p > 0 := Nat.Prime.pos hp\n        have h₁₀ : x ^ 4 + p * y ^ 4 = z ^ 4 := h\n        have h₁₁ : z ^ 4 ≥ x ^ 4 := by\n          nlinarith\n        have h",
+  "steps": [
+    {
+      "start": 1,
+      "end": 44,
+      "text": "  -- Plan: We will show that no natural numbers x, y, z satisfy the equation x⁴ + p y⁴ = z⁴ for a prime p ≡ 3 mod 4.\n  have h_main : ∀ (x y z : ℕ), x ^ 4 + p * y ^ 4 = z ^ 4 → False := by\n    intro x y z h\n    have h₁ : p ≡ 3 [ZMOD 4] := hp_mod_4_eq_3\n    have h₂ : (p : ℤ) % 4 = 3 := by\n      rw [Int.ModEq] at h₁\n      norm_cast at h₁ ⊢\n      <;> omega\n    -- Use the fact that p ≡ 3 mod 4 to derive a contradiction.\n    have h₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4 := by omega\n    have h₄ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4 := by\n      have h₅ : (p : ℤ) % 4 = 3 := h₂\n      have h₆ : (p : ℕ) % 4 = 3 := by\n        norm_cast at h₅ ⊢\n        <;> omega\n      have h₇ : (p * y ^ 4 : ℕ) % 4 = (3 * y ^ 4) % 4 := by\n        rw [← Nat.mod_add_div p 4]\n        simp [h₆, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n        <;> ring_nf at *\n        <;> simp [h₆, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n        <;> omega\n      have h₈ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4 := by\n        omega\n      exact h₈\n    have h₅ : (x ^ 4 + 3 * y ^ 4) % 4 = z ^ 4 % 4 := by omega\n    -- Analyze the possible values of x⁴, y⁴, and z⁴ modulo 4.\n    have h₆ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1 := by\n      have : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₇ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1 := by\n      have : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₈ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1 := by\n      have : z % 4 = 0 ∨ z % 4 = 1 ∨ z % 4 = 2 ∨ z % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    -- Consider all combinations of x⁴, y⁴, and z⁴ modulo 4.\n    rcases h₆ with (h₆ | h₆) <;> rcases h₇ with (h₇ | h₇) <;> rcases h₈ with (h₈ | h₈) <;>\n      simp [h₆, h₇, h₈, Nat.add_mod, Nat.mul_mod, Nat.pow_mod] at h₄ h₅ ⊢ <;>\n      (try omega) <;> (try {\n        have h₉ : p > 0 := Nat.Prime.pos hp\n        have h₁₀ : x ^ 4 + p * y ^ 4 = z ^ 4 := h\n        have h₁₁ : z ^ 4 ≥ x ^ 4 := by\n          nlinarith\n        have h"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 47,
+          "column": 14
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '}'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 68
+        },
+        "endPos": {
+          "line": 47,
+          "column": 14
+        },
+        "data": "unsolved goals\ncase inl.inl.inl\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nh : x ^ 4 + p * y ^ 4 = z ^ 4\nh₁ : ↑p ≡ 3 [ZMOD 4]\nh₂ : ↑p % 4 = 3\nh₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₆ : x ^ 4 % 4 = 0\nh₇ : y ^ 4 % 4 = 0\nh₈ : z ^ 4 % 4 = 0\nh₄ h₅ : True\n⊢ False\n\ncase inr.inl.inr\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nh : x ^ 4 + p * y ^ 4 = z ^ 4\nh₁ : ↑p ≡ 3 [ZMOD 4]\nh₂ : ↑p % 4 = 3\nh₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₆ : x ^ 4 % 4 = 1\nh₇ : y ^ 4 % 4 = 0\nh₈ : z ^ 4 % 4 = 1\nh₄ h₅ : True\n⊢ False\n\ncase inr.inr.inl\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nh : x ^ 4 + p * y ^ 4 = z ^ 4\nh₁ : ↑p ≡ 3 [ZMOD 4]\nh₂ : ↑p % 4 = 3\nh₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₆ : x ^ 4 % 4 = 1\nh₇ : y ^ 4 % 4 = 1\nh₈ : z ^ 4 % 4 = 0\nh₄ : (1 % 4 + p % 4 % 4) % 4 = 0\nh₅ : True\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 138
+        },
+        "endPos": {
+          "line": 47,
+          "column": 14
+        },
+        "data": "unsolved goals\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nh_main : ∀ (x y z : ℕ), x ^ 4 + p * y ^ 4 = z ^ 4 → False\n⊢ ¬∃ x y z, x ^ 4 + p * y ^ 4 = z ^ 4"
+      }
+    ],
+    "error_step": 40,
+    "error_line": 44,
+    "audit": null
+  },
+  "seconds": 2.1438803737983108,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "6f69bfda3703aae1fb7b405ab697cf6bff183f5414259430aed051c48c020313",
+  "offset": 3,
+  "pid": "lean_workbook_plus_24342",
+  "arm": "b",
+  "end": 1024,
+  "source": "e42d025bfa03c0a2cb2f7b47d91758218c54eb888559c49e127b53169d430172"
+}

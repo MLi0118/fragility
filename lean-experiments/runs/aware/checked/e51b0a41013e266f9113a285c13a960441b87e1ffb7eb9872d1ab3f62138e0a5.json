@@ -1,0 +1,145 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_6676 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a * b / (a + b) + b * c / (b + c) + c * a / (c + a)) ≤ (a + b + c) / 2 := by",
+ "body": "  -- Plan: Use the inequality for each term of the form (x * y) / (x + y) ≤ (x + y) / 4, and then sum them up.\n  have h₁ : a * b / (a + b) ≤ (a + b) / 4 := by\n    -- Prove that (a * b) / (a + b) ≤ (a + b) / 4 using the AM-GM inequality.\n    have h₁₀ : 0 < a + b := by linarith\n    have h₁₁ : 0 < a * b := by positivity\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a - b + a + b),\n      sq_nonneg (a - b - (a + b))]\n  have h₂ : b * c / (b + c) ≤ (b + c) / 4 := by\n    -- Prove that (b * c) / (b + c) ≤ (b + c) / 4 using the AM-GM inequality.\n    have h₂₀ : 0 < b + c := by linarith\n    have h₂₁ : 0 < b * c := by positivity\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (b - c), sq_nonneg (b + c), sq_nonneg (b - c + b + c),\n      sq_nonneg (b - c - (b + c))]\n  have h₃ : c * a / (c + a) ≤ (c + a) / 4 := by\n    -- Prove that (c * a) / (c + a) ≤ (c + a) / 4 using the AM-GM inequality.\n    have h₃₀ : 0 < c + a := by linarith\n    have h₃₁ : 0 < c * a := by positivity\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (c - a), sq_nonneg (c + a), sq_nonneg (c - a + c + a),\n      sq_nonneg (c - a - (c + a))]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 7,
+    "column": 9
+   },
+   "endPos": {
+    "line": 7,
+    "column": 12
+   },
+   "data": "unused variable `h₁₀`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 8,
+    "column": 9
+   },
+   "endPos": {
+    "line": 8,
+    "column": 12
+   },
+   "data": "unused variable `h₁₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 14,
+    "column": 9
+   },
+   "endPos": {
+    "line": 14,
+    "column": 12
+   },
+   "data": "unused variable `h₂₀`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 15,
+    "column": 9
+   },
+   "endPos": {
+    "line": 15,
+    "column": 12
+   },
+   "data": "unused variable `h₂₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 21,
+    "column": 9
+   },
+   "endPos": {
+    "line": 21,
+    "column": 12
+   },
+   "data": "unused variable `h₃₀`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 22,
+    "column": 9
+   },
+   "endPos": {
+    "line": 22,
+    "column": 12
+   },
+   "data": "unused variable `h₃₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 26,
+    "column": 90
+   },
+   "endPos": {
+    "line": 26,
+    "column": 99
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 26,
+    "column": 102
+   },
+   "endPos": {
+    "line": 26,
+    "column": 131
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 26,
+    "column": 134
+   },
+   "endPos": {
+    "line": 26,
+    "column": 157
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 26,
+    "column": 160
+   },
+   "endPos": {
+    "line": 26,
+    "column": 181
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'lean_workbook_plus_6676' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "seconds": 2.1902227252721786,
+ "limit": 45
+}

@@ -1,0 +1,149 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Solve the equation x + y + xy = 80 for integers x, y with 0 < y < x.\n  -- Step 1: Factor the equation to (x + 1)(y + 1) = 81.\n  have h₃ : (x + 1) * (y + 1) = 81 := by\n    ring_nf at h₂ ⊢\n    <;> linarith\n  \n  -- Step 2: Find all integer factor pairs of 81.\n  -- Possible factor pairs (a, b) of 81 where a = x + 1 and b = y + 1, with a > b > 1.\n  -- Since y > 0, b > 1.\n  -- The factor pairs are (81, 1), (27, 3), (9, 9), but only (27, 3) and (9, 9) satisfy a > b > 1.\n  -- However, since y < x and y > 0, we have b < a and a, b > 1.\n  -- But (9, 9) would give y = 8, x = 8, which violates y < x.\n  -- So the only valid pair is (27, 3), giving x = 26, y = 2.\n  have h₄ : x = 26 := by\n    have h₅ : x + 1 > 0 := by\n      nlinarith\n    have h₆ : y + 1 > 0 := by\n      nlinarith\n    have h₇ : x + 1 > y + 1 := by\n      nlinarith\n    have h₈ : (x + 1 : ℤ) ∣ 81 := by\n      use y + 1\n      linarith\n    have h₉ : x + 1 = 1 ∨ x + 1 = 3 ∨ x + 1 = 9 ∨ x + 1 = 27 ∨ x + 1 = 81 := by\n      have h₁₀ : x + 1 ∣ 81 := by\n        exact h₈\n      have h₁₁ : x + 1 > 0 := by\n        nlinarith\n      have h₁₂ : x + 1 ≤ 81 := by\n        have h₁₃ : x + 1 ∣ 81 := by\n          exact h₈\n        have h₁₄ : x + 1 ≤ 81 := by\n          apply Int.le_of_dvd\n          · norm_num\n          · exact h₁₃\n        exact h₁₄\n      have h₁₅ : x + 1 = 1 ∨ x + 1 = 3 ∨ x + 1 = 9 ∨ x + 1 = 27 ∨ x + 1 = 81 := by\n        -- Since x + 1 is a positive divisor of 81 and x + 1 > y + 1 > 1, we check the possible values.\n        have h₁₆ : x + 1 > 1 := by\n          nlinarith\n        have h₁₇ : x + 1 ∣ 81 := by\n          exact h₈\n        have h₁₈ : x + 1 ≤ 81 := by\n          exact h₁₂\n        -- Check all possible divisors of 81 that are greater than 1.\n        have h₁₉ : x + 1 = 1 ∨ x + 1 = 3 ∨ x + 1 = 9 ∨ x + 1 = 27 ∨ x + 1 = 81 := by\n          -- Since x + 1 is a positive divisor of 81 and x + 1 > y + 1 > 1, we check the possible values.\n          have h₂₀ : x + 1 = 1 ∨ x + 1 = 3 ∨ x + 1 = 9 ∨ x + 1 = 27 ∨ x + 1 = 81 := by\n            -- Use the fact that x + 1 is a positive divisor of 81 and x + 1 > y + 1 > 1.\n            have h₂₁ : x + 1 ∣ 81 := by\n              exact h₈\n            have h₂₂ : x + 1 > 1 := by\n              nlinarith\n            have h₂₃ : x + 1 ≤ 81 := by\n              exact h₁₂\n            -- Check all possible divisors of 81 that are greater than 1.\n            interval_cases x + 1 <;> norm_num at h₂₁ ⊢ <;> omega\n          exact h₂₀\n        exact h₁₉\n      exact h₁₅\n    -- Now we check each possible value of x + 1.\n    rcases h₉ with (h₉ | h₉ | h₉ | h₉ | h₉)\n    · -- Case x + 1 = 1\n      exfalso\n      nlinarith\n    · -- Case x + 1 = 3\n      have h₁₀ : y + 1 = 27 := by\n        nlinarith\n      have h₁₁ : y = 26 := by\n        nlinarith\n      nlinarith\n    · -- Case x + 1 = 9\n      have h₁₀ : y + 1 = 9 := by\n        nlinarith\n      have h₁₁ : y = 8 := by\n        nlinarith\n      have h₁₂ : x = 8 := by\n        nlinarith\n      nlinarith\n    · -- Case x + 1 = 27\n      have h₁₀ : y + 1 = 3 := by\n        nlinarith\n      have h₁₁ : y = 2 := by\n        nlinarith\n      have h₁₂ : x = 26 := by\n        nlinarith\n      exact h₁₂\n    · -- Case x + 1 = 81\n      have h₁₀ : y + 1 = 1 := by\n        nlinarith\n      have h₁₁ : y = 0 := by\n        nlinarith\n      nlinarith\n  exact h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Solve the equation x + y + xy = 80 for integers x, y with 0 < y < x.\n  -- Step 1: Factor the equation to (x + 1)(y + 1) = 81.\n  have h₃ : (x + 1) * (y + 1) = 81 := by\n    ring_nf at h₂ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 6,
+      "end": 93,
+      "text": "  \n  -- Step 2: Find all integer factor pairs of 81.\n  -- Possible factor pairs (a, b) of 81 where a = x + 1 and b = y + 1, with a > b > 1.\n  -- Since y > 0, b > 1.\n  -- The factor pairs are (81, 1), (27, 3), (9, 9), but only (27, 3) and (9, 9) satisfy a > b > 1.\n  -- However, since y < x and y > 0, we have b < a and a, b > 1.\n  -- But (9, 9) would give y = 8, x = 8, which violates y < x.\n  -- So the only valid pair is (27, 3), giving x = 26, y = 2.\n  have h₄ : x = 26 := by\n    have h₅ : x + 1 > 0 := by\n      nlinarith\n    have h₆ : y + 1 > 0 := by\n      nlinarith\n    have h₇ : x + 1 > y + 1 := by\n      nlinarith\n    have h₈ : (x + 1 : ℤ) ∣ 81 := by\n      use y + 1\n      linarith\n    have h₉ : x + 1 = 1 ∨ x + 1 = 3 ∨ x + 1 = 9 ∨ x + 1 = 27 ∨ x + 1 = 81 := by\n      have h₁₀ : x + 1 ∣ 81 := by\n        exact h₈\n      have h₁₁ : x + 1 > 0 := by\n        nlinarith\n      have h₁₂ : x + 1 ≤ 81 := by\n        have h₁₃ : x + 1 ∣ 81 := by\n          exact h₈\n        have h₁₄ : x + 1 ≤ 81 := by\n          apply Int.le_of_dvd\n          · norm_num\n          · exact h₁₃\n        exact h₁₄\n      have h₁₅ : x + 1 = 1 ∨ x + 1 = 3 ∨ x + 1 = 9 ∨ x + 1 = 27 ∨ x + 1 = 81 := by\n        -- Since x + 1 is a positive divisor of 81 and x + 1 > y + 1 > 1, we check the possible values.\n        have h₁₆ : x + 1 > 1 := by\n          nlinarith\n        have h₁₇ : x + 1 ∣ 81 := by\n          exact h₈\n        have h₁₈ : x + 1 ≤ 81 := by\n          exact h₁₂\n        -- Check all possible divisors of 81 that are greater than 1.\n        have h₁₉ : x + 1 = 1 ∨ x + 1 = 3 ∨ x + 1 = 9 ∨ x + 1 = 27 ∨ x + 1 = 81 := by\n          -- Since x + 1 is a positive divisor of 81 and x + 1 > y + 1 > 1, we check the possible values.\n          have h₂₀ : x + 1 = 1 ∨ x + 1 = 3 ∨ x + 1 = 9 ∨ x + 1 = 27 ∨ x + 1 = 81 := by\n            -- Use the fact that x + 1 is a positive divisor of 81 and x + 1 > y + 1 > 1.\n            have h₂₁ : x + 1 ∣ 81 := by\n              exact h₈\n            have h₂₂ : x + 1 > 1 := by\n              nlinarith\n            have h₂₃ : x + 1 ≤ 81 := by\n              exact h₁₂\n            -- Check all possible divisors of 81 that are greater than 1.\n            interval_cases x + 1 <;> norm_num at h₂₁ ⊢ <;> omega\n          exact h₂₀\n        exact h₁₉\n      exact h₁₅\n    -- Now we check each possible value of x + 1.\n    rcases h₉ with (h₉ | h₉ | h₉ | h₉ | h₉)\n    · -- Case x + 1 = 1\n      exfalso\n      nlinarith\n    · -- Case x + 1 = 3\n      have h₁₀ : y + 1 = 27 := by\n        nlinarith\n      have h₁₁ : y = 26 := by\n        nlinarith\n      nlinarith\n    · -- Case x + 1 = 9\n      have h₁₀ : y + 1 = 9 := by\n        nlinarith\n      have h₁₁ : y = 8 := by\n        nlinarith\n      have h₁₂ : x = 8 := by\n        nlinarith\n      nlinarith\n    · -- Case x + 1 = 27\n      have h₁₀ : y + 1 = 3 := by\n        nlinarith\n      have h₁₁ : y = 2 := by\n        nlinarith\n      have h₁₂ : x = 26 := by\n        nlinarith\n      exact h₁₂\n    · -- Case x + 1 = 81\n      have h₁₀ : y + 1 = 1 := by\n        nlinarith\n      have h₁₁ : y = 0 := by\n        nlinarith\n      nlinarith\n"
+    },
+    {
+      "start": 94,
+      "end": 95,
+      "text": "  exact h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 9
+        },
+        "endPos": {
+          "line": 20,
+          "column": 11
+        },
+        "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 72,
+          "column": 11
+        },
+        "endPos": {
+          "line": 72,
+          "column": 14
+        },
+        "data": "unused variable `h₁₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 78,
+          "column": 11
+        },
+        "endPos": {
+          "line": 78,
+          "column": 14
+        },
+        "data": "unused variable `h₁₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 80,
+          "column": 11
+        },
+        "endPos": {
+          "line": 80,
+          "column": 14
+        },
+        "data": "unused variable `h₁₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 86,
+          "column": 11
+        },
+        "endPos": {
+          "line": 86,
+          "column": 14
+        },
+        "data": "unused variable `h₁₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 94,
+          "column": 11
+        },
+        "endPos": {
+          "line": 94,
+          "column": 14
+        },
+        "data": "unused variable `h₁₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 60,
+          "column": 59
+        },
+        "endPos": {
+          "line": 60,
+          "column": 64
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 4
+        },
+        "endPos": {
+          "line": 8,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'amc12a_2015_p10' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 4.449619617313147,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "32dcb509faf280685cc593ed4cc86eaa3fac7a935413236b41f83d7e66fcec2e",
+  "offset": 3,
+  "pid": "amc12a_2015_p10",
+  "arm": "b",
+  "end": 1413,
+  "source": "8d7e8718889474a8bd694c03db0522391094d4b391f6d5eea8f02efbaa81fe9a"
+}

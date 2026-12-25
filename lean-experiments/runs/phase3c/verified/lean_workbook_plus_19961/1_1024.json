@@ -1,0 +1,85 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove this inequality by simplifying the left-hand side (LHS) and comparing it to the right-hand side (RHS).\n  have h₁ : 0 < a * b := by positivity\n  have h₂ : 0 < a - b ∨ a - b < 0 := by\n    by_cases h : a - b > 0\n    · exact Or.inl h\n    · have h₃ : a - b < 0 := by\n        by_contra h₄\n        have h₅ : a - b ≥ 0 := by linarith\n        have h₆ : a - b = 0 := by\n          nlinarith\n        have h₇ : a = b := by linarith\n        contradiction\n      exact Or.inr h₃\n  cases h₂ with\n  | inl h₂ =>\n    -- Case: a - b > 0\n    have h₃ : 0 < (a - b)^2 := by nlinarith\n    have h₄ : 0 < a^2 * b^2 * (a - b)^2 := by positivity\n    have h₅ : 0 < 3 + 2 * a + 2 * b + a * b := by nlinarith\n    have h₆ : 0 < a^2 * b^2 := by positivity\n    have h₇ : (a^2 * b^2 + a^2 * (a - b)^2 + b^2 * (a - b)^2) / (a^2 * b^2 * (a - b)^2) ≥ 4 / (3 + 2 * a + 2 * b + a * b) := by\n      have h₈ : (a^2 * b^2 + a^2 * (a - b)^2 + b^2 * (a - b)^2) / (a^2 * b^2 * (a - b)^2) = 1 / (a^2 * b^2) + 1 / (b^2 * (a - b)^2) + 1 / (a^2 * (a - b)^2) := by\n        field_simp [h₄.ne', h₆.ne', h₃.ne']\n        <;> ring_nf\n        <;> field_simp [h₄.ne', h₆.ne', h₃.ne']\n        <;> ring_nf\n        <;> nlinarith\n      rw [h₈]\n      have h₉ : 1 / (a^2 * b^2) + 1 / (b^2 * (a - b)^2) + 1 / (a^2 * (a - b)^2) ≥ 4 / (3 + 2 * a + 2 * b + a * b) := by\n        have h₁₀ : 0 < a * b := by positivity\n        have h₁₁ : 0 < a - b := by assumption\n        have h₁₂ : 0 < (a - b)^2 := by positivity\n        have h₁₃ : 0 < a^2 * b^2 := by positivity\n        have h₁₄ : 0 < b^2 * (a - b)^2 := by positivity\n        have h₁₅ : 0 < a^2 * (a - b)^2 := by positivity\n        have h₁₆ : 0 < a^2 * b^2 * (b^2 * (a - b)^2) := by positivity\n        have h₁₇ : 0 < a^2 * b^2 * (a^2 * (a - b)^2) := by positivity\n        have h₁₈ : 0 < b^2 * (a - b)^2 * (a^2 * (a - b)^2) := by positivity\n        have h₁₉ : 0 < a^2 * b^2 * (b^2 * (a - b)^2) * (a^2 * (a - b)^2) := by positivity\n        field_simp\n        rw [div_le_div_iff (by positivity) (by positivity)]\n        nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a * b - (a - b)^2),\n          sq_nonneg (a * b - a * (a - b)), sq_nonneg (a * b - b * (a - b)),\n          mul_pos h₁₀ h₁₁, mul_pos h₁₀ h₁₂, mul_pos h₁₁ h₁₂,\n          mul_pos (sq_pos_of_pos h₁₀) h₁₁,",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will prove this inequality by simplifying the left-hand side (LHS) and comparing it to the right-hand side (RHS).\n  have h₁ : 0 < a * b := by positivity\n"
+    },
+    {
+      "start": 3,
+      "end": 13,
+      "text": "  have h₂ : 0 < a - b ∨ a - b < 0 := by\n    by_cases h : a - b > 0\n    · exact Or.inl h\n    · have h₃ : a - b < 0 := by\n        by_contra h₄\n        have h₅ : a - b ≥ 0 := by linarith\n        have h₆ : a - b = 0 := by\n          nlinarith\n        have h₇ : a = b := by linarith\n        contradiction\n      exact Or.inr h₃\n"
+    },
+    {
+      "start": 14,
+      "end": 45,
+      "text": "  cases h₂ with\n  | inl h₂ =>\n    -- Case: a - b > 0\n    have h₃ : 0 < (a - b)^2 := by nlinarith\n    have h₄ : 0 < a^2 * b^2 * (a - b)^2 := by positivity\n    have h₅ : 0 < 3 + 2 * a + 2 * b + a * b := by nlinarith\n    have h₆ : 0 < a^2 * b^2 := by positivity\n    have h₇ : (a^2 * b^2 + a^2 * (a - b)^2 + b^2 * (a - b)^2) / (a^2 * b^2 * (a - b)^2) ≥ 4 / (3 + 2 * a + 2 * b + a * b) := by\n      have h₈ : (a^2 * b^2 + a^2 * (a - b)^2 + b^2 * (a - b)^2) / (a^2 * b^2 * (a - b)^2) = 1 / (a^2 * b^2) + 1 / (b^2 * (a - b)^2) + 1 / (a^2 * (a - b)^2) := by\n        field_simp [h₄.ne', h₆.ne', h₃.ne']\n        <;> ring_nf\n        <;> field_simp [h₄.ne', h₆.ne', h₃.ne']\n        <;> ring_nf\n        <;> nlinarith\n      rw [h₈]\n      have h₉ : 1 / (a^2 * b^2) + 1 / (b^2 * (a - b)^2) + 1 / (a^2 * (a - b)^2) ≥ 4 / (3 + 2 * a + 2 * b + a * b) := by\n        have h₁₀ : 0 < a * b := by positivity\n        have h₁₁ : 0 < a - b := by assumption\n        have h₁₂ : 0 < (a - b)^2 := by positivity\n        have h₁₃ : 0 < a^2 * b^2 := by positivity\n        have h₁₄ : 0 < b^2 * (a - b)^2 := by positivity\n        have h₁₅ : 0 < a^2 * (a - b)^2 := by positivity\n        have h₁₆ : 0 < a^2 * b^2 * (b^2 * (a - b)^2) := by positivity\n        have h₁₇ : 0 < a^2 * b^2 * (a^2 * (a - b)^2) := by positivity\n        have h₁₈ : 0 < b^2 * (a - b)^2 * (a^2 * (a - b)^2) := by positivity\n        have h₁₉ : 0 < a^2 * b^2 * (b^2 * (a - b)^2) * (a^2 * (a - b)^2) := by positivity\n        field_simp\n        rw [div_le_div_iff (by positivity) (by positivity)]\n        nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a * b - (a - b)^2),\n          sq_nonneg (a * b - a * (a - b)), sq_nonneg (a * b - b * (a - b)),\n          mul_pos h₁₀ h₁₁, mul_pos h₁₀ h₁₂, mul_pos h₁₁ h₁₂,\n          mul_pos (sq_pos_of_pos h₁₀) h₁₁,"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 48,
+          "column": 42
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 159
+        },
+        "endPos": {
+          "line": 30,
+          "column": 21
+        },
+        "data": "unsolved goals\na b : ℝ\nha : 0 < a\nhb : 0 < b\nhab : a ≠ b\nh₁ : 0 < a * b\nh₂ : 0 < a - b\nh₃ : 0 < (a - b) ^ 2\nh₄ : 0 < a ^ 2 * b ^ 2 * (a - b) ^ 2\nh₅ : 0 < 3 + 2 * a + 2 * b + a * b\nh₆ : 0 < a ^ 2 * b ^ 2\n⊢ a ^ 4 * b ^ 12 - a ^ 5 * b ^ 11 * 6 + (a ^ 6 * b ^ 10 * 17 - a ^ 7 * b ^ 9 * 30) +\n          (a ^ 8 * b ^ 8 * 36 - a ^ 9 * b ^ 7 * 30) +\n        (a ^ 10 * b ^ 6 * 17 - a ^ 11 * b ^ 5 * 6) +\n      a ^ 12 * b ^ 4 =\n    a ^ 4 * b ^ 10 * 2 - a ^ 5 * b ^ 9 * 10 + (a ^ 6 * b ^ 8 * 22 - a ^ 7 * b ^ 7 * 28) +\n        (a ^ 8 * b ^ 6 * 22 - a ^ 9 * b ^ 5 * 10) +\n      a ^ 10 * b ^ 4 * 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 125
+        },
+        "endPos": {
+          "line": 48,
+          "column": 42
+        },
+        "data": "unsolved goals\na b : ℝ\nha : 0 < a\nhb : 0 < b\nhab : a ≠ b\nh₁ : 0 < a * b\nh₂ : 0 < a - b\nh₃ : 0 < (a - b) ^ 2\nh₄ : 0 < a ^ 2 * b ^ 2 * (a - b) ^ 2\nh₅ : 0 < 3 + 2 * a + 2 * b + a * b\nh₆ : 0 < a ^ 2 * b ^ 2\nh₈ :\n  (a ^ 2 * b ^ 2 + a ^ 2 * (a - b) ^ 2 + b ^ 2 * (a - b) ^ 2) / (a ^ 2 * b ^ 2 * (a - b) ^ 2) =\n    1 / (a ^ 2 * b ^ 2) + 1 / (b ^ 2 * (a - b) ^ 2) + 1 / (a ^ 2 * (a - b) ^ 2)\nh₉ : 1 / (a ^ 2 * b ^ 2) + 1 / (b ^ 2 * (a - b) ^ 2) + 1 / (a ^ 2 * (a - b) ^ 2) ≥ 4 / (3 + 2 * a + 2 * b + a * b)\n⊢ 1 / (a ^ 2 * b ^ 2) + 1 / (b ^ 2 * (a - b) ^ 2) + 1 / (a ^ 2 * (a - b) ^ 2) ≥ 4 / (3 + 2 * a + 2 * b + a * b)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 18,
+          "column": 11
+        },
+        "endPos": {
+          "line": 48,
+          "column": 42
+        },
+        "data": "unsolved goals\ncase inl\na b : ℝ\nha : 0 < a\nhb : 0 < b\nhab : a ≠ b\nh₁ : 0 < a * b\nh₂ : 0 < a - b\nh₃ : 0 < (a - b) ^ 2\nh₄ : 0 < a ^ 2 * b ^ 2 * (a - b) ^ 2\nh₅ : 0 < 3 + 2 * a + 2 * b + a * b\nh₆ : 0 < a ^ 2 * b ^ 2\nh₇ :\n  (a ^ 2 * b ^ 2 + a ^ 2 * (a - b) ^ 2 + b ^ 2 * (a - b) ^ 2) / (a ^ 2 * b ^ 2 * (a - b) ^ 2) ≥\n    4 / (3 + 2 * a + 2 * b + a * b)\n⊢ (a ^ 2 * b ^ 2 + a ^ 2 * (a - b) ^ 2 + b ^ 2 * (a - b) ^ 2) / (a ^ 2 * b ^ 2 * (a - b) ^ 2) ≥\n    4 / (3 + 2 * a + 2 * b + a * b)"
+      }
+    ],
+    "error_step": 43,
+    "error_line": 45,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 2.00286063272506,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "3a6055aab91bcf82569f95b0fd876d417f646a98c0ca152dc053ce4d84d03087",
+  "pid": "lean_workbook_plus_19961",
+  "arm": 1,
+  "end": 1024,
+  "source": "ea2b19c38b295c784dbb64afc7ff4266f3106c66726a7b214c779c3b3d9370b3"
+}

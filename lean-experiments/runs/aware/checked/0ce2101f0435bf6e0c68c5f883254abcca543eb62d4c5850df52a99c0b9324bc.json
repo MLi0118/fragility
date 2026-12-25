@@ -1,0 +1,33 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_65171 (x : ℝ) (f : ℝ → ℝ) (hf: f 0 = 2) (h : ∀ x, f x + (f x) * (f 0) = f 0 + f x + f 0) : f x = 2 := by",
+ "body": "  -- Plan: Use the given condition to simplify and solve for f(x)\n  have h₁ : f 0 = 2 := hf\n  have h₂ : ∀ x, f x + (f x) * (f 0) = f 0 + f x + f 0 := h\n  have h₃ : f x = 2 := by\n    have h₄ := h₂ x\n    have h₅ := h₂ 0\n    have h₆ := h₂ 1\n    have h₇ := h₂ (-1)\n    have h₈ := h₂ 2\n    have h₉ := h₂ (-2)\n    norm_num [h₁] at h₄ h₅ h₆ h₇ h₈ h₉ ⊢\n    <;>\n    (try ring_nf at h₄ h₅ h₆ h₇ h₈ h₉ ⊢) <;>\n    (try nlinarith) <;>\n    (try linarith) <;>\n    (try nlinarith [sq_nonneg (f x - 2), sq_nonneg (f x + 2), sq_nonneg (f x -",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 78
+   },
+   "endPos": null,
+   "data": "unexpected end of input"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 129
+   },
+   "endPos": {
+    "line": 19,
+    "column": 78
+   },
+   "data": "unsolved goals\nx : ℝ\nf : ℝ → ℝ\nhf : f 0 = 2\nh : ∀ (x : ℝ), f x + f x * f 0 = f 0 + f x + f 0\nh₁ : f 0 = 2\nh₂ : ∀ (x : ℝ), f x + f x * f 0 = f 0 + f x + f 0\nh₃ : f x = 2\n⊢ f x = 2"
+  }
+ ],
+ "error_step": 15,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 0.5110827041789889,
+ "limit": 45
+}

@@ -1,0 +1,71 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_31376 x y : cos (arcsin x) - Real.sqrt (1 - x ^ 2) = cos (arcsin y) - Real.sqrt (1 - y ^ 2) := by",
+ "body": "  -- Plan: We will show that both sides are equal to 1 - x and 1 - y respectively, and then show that 1 - x = 1 - y.\n  have h₁ : cos (arcsin x) - Real.sqrt (1 - x ^ 2) = 1 - x := by\n    have h₂ : cos (arcsin x) = Real.sqrt (1 - x ^ 2) := by\n      rw [Real.cos_arcsin]\n      <;>\n      ring_nf\n      <;>\n      field_simp [Real.sqrt_eq_iff_sq_eq]\n      <;>\n      ring_nf\n      <;>\n      nlinarith [Real.sqrt_nonneg (1 - x ^ 2), Real.sq_sqrt (show 0 ≤ 1 - x ^ 2 by nlinarith)]\n    rw [h₂]\n    <;>\n    ring_nf\n    <;>\n    field_simp [Real.sqrt_eq_iff_sq_eq]\n    <;>\n    ring_nf\n    <;>\n    nlinarith [Real.sqrt_nonneg (1 - x ^ 2), Real.sq_sqrt (show 0 ≤ 1 - x ^ 2 by nlinarith)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 4
+   },
+   "endPos": {
+    "line": 20,
+    "column": 39
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 81
+   },
+   "endPos": {
+    "line": 24,
+    "column": 90
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nx y : ℝ\nh₂ : x.arcsin.cos = √(1 - x ^ 2)\na✝ : 0 > 1 - x ^ 2\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 62
+   },
+   "endPos": {
+    "line": 24,
+    "column": 92
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₂ : x.arcsin.cos = √(1 - x ^ 2)\n⊢ 0 = 1 - x"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 161
+   },
+   "endPos": {
+    "line": 25,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 122
+   },
+   "endPos": {
+    "line": 25,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₁ : x.arcsin.cos - √(1 - x ^ 2) = 1 - x\n⊢ x.arcsin.cos - √(1 - x ^ 2) = y.arcsin.cos - √(1 - y ^ 2)"
+  }
+ ],
+ "error_step": 16,
+ "error_line": 17,
+ "audit": null,
+ "seconds": 1.4091742187738419
+}

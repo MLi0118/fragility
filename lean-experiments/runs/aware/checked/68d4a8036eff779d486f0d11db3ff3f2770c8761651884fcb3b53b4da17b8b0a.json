@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2003_p25 (a b : ℝ) (f : ℝ → ℝ) (h₀ : 0 < b)\n  (h₁ : ∀ x, f x = Real.sqrt (a * x ^ 2 + b * x)) (h₂ : { x | 0 ≤ f x } = f '' { x | 0 ≤ f x }) :\n  a = 0 ∨ a = -4 := by",
+ "body": "  -- Plan: We need to prove that a = 0 or a = -4. We will use the given conditions to derive this.\n  have h₃ : a = 0 ∨ a = -4 := by\n    -- Step 1: Understand the condition h₂. It states that the set {x | 0 ≤ f x} is equal to the image of itself under f.\n    -- This means that f is surjective onto {x | 0 ≤ f x}, but it's not immediately clear how this helps.\n    -- We will use specific values of x to derive constraints on a and b.\n    have h₄ := h₂\n    have h₅ := h₁ 0\n    have h₆ := h₁ 1\n    have h₇ := h₁ (-1)\n    have h₈ := h₁ 2\n    have h₉ := h₁ (-2)\n    have h₁₀ := h₁ (1 / 2)\n    have h₁₁ := h₁ (-1 / 2)\n    have h₁₂ := h₁ (b)\n    have h₁₃ := h₁ (-b)\n    have h₁₄ := h₁ (b / 2)\n    have h₁₅ := h₁ (-b / 2)\n    -- Simplify the expressions using the definition of f.\n    simp [h₁, Real.sqrt_eq_zero_of_nonpos, le_of_lt, h₀] at h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅\n    -- Use the simplified expressions to derive constraints on a and b.\n    by_cases h₁₆ : a = 0\n    · -- If a = 0, we are done.\n      exact Or.inl h₁₆\n    · -- If a ≠ 0, we need to derive a = -4.\n      have h₁₇ : a = -4 := by\n        -- Use the simplified expressions to derive a = -4.\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₁₆)\n        nlinarith [Real.sqrt_nonneg (a * (1 : ℝ) ^ 2 + b * (1 : ℝ)), Real.sqrt_nonneg (a * (-1 : ℝ) ^ 2 + b * (-1 : ℝ)),\n          Real.sqrt_nonneg (a * (2 : ℝ) ^ 2 + b * (2 : ℝ)), Real.sqrt_nonneg (a * (-2 : ℝ) ^ 2 + b * (-2 : ℝ)),\n          Real.sqrt_nonneg (a * (1 / 2 : ℝ) ^ 2 + b * (1 / 2 : ℝ)), Real.sqrt_nonneg (a * (-1 / 2 : ℝ) ^ 2 + b * (-1 / 2 : ℝ)),\n          Real.sqrt_nonneg (a * (b : ℝ) ^ 2 + b * (b : ℝ)), Real.sqrt_nonneg (a * (-b : ℝ) ^ 2 + b * (-b : ℝ)),\n          Real.sqrt_nonneg (a * (b / 2 : ℝ) ^ 2 + b * (b / 2 : ℝ)), Real.sqrt_nonneg (a * (-b / 2 : ℝ) ^ 2 + b * (-b / 2 : ℝ))]\n      exact Or.inr h₁₇\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 33,
+    "column": 8
+   },
+   "endPos": {
+    "line": 37,
+    "column": 127
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\na b : ℝ\nf : ℝ → ℝ\nh₀ : 0 < b\nh₁ : ∀ (x : ℝ), f x = √(a * x ^ 2 + b * x)\nh₂ h₄ : {x | 0 ≤ f x} = f '' {x | 0 ≤ f x}\nh₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ : True\nh₁₆ : ¬a = 0\na✝ : (a - 0) * a < (a - 0) * -4\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 21,
+ "error_line": 28,
+ "audit": null,
+ "seconds": 2.311200768686831,
+ "limit": 45
+}

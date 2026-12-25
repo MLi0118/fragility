@@ -1,0 +1,33 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_437 (x y : ℝ) (n : ℤ) (h₀ : x ^ 3 = -45) (h₁ : y ^ 3 = -101) (h₂ : x < n)\n  (h₃ : ↑n < y) : n = -4 := by",
+ "body": "  -- Plan: Use the inequalities to bound n and check possible values.\n  have h₄ : n ≤ -4 := by\n    by_contra h\n    have h₅ : n ≥ -3 := by linarith\n    have h₆ : (n : ℝ) ≥ -3 := by exact_mod_cast h₅\n    have h₇ : x < (n : ℝ) := by exact_mod_cast h₂\n    have h₈ : (n : ℝ) < y := by exact_mod_cast h₃\n    have h₉ : x < y := by linarith\n    have h₁₀ : x ^ 3 < y ^ 3 := by\n      -- Prove that x^3 < y^3 using the fact that x < y and the monotonicity of the cube function.\n      have h₁₁ : x < y := h₉\n      have h₁₂ : x ^ 3 < y ^ 3 := by\n        nlinarith [sq_pos_of_neg (sub_neg_of_lt h₁₁), sq_nonneg (x + y), sq_nonneg (x - y)]\n      exact h₁₂\n    nlinarith [sq_nonneg (x - y",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 31
+   },
+   "endPos": null,
+   "data": "unexpected end of input; expected ')', ',' or ':'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 28
+   },
+   "endPos": {
+    "line": 19,
+    "column": 31
+   },
+   "data": "unsolved goals\nx y : ℝ\nn : ℤ\nh₀ : x ^ 3 = -45\nh₁ : y ^ 3 = -101\nh₂ : x < ↑n\nh₃ : ↑n < y\nh₄ : n ≤ -4\n⊢ n = -4"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 0.6826698752120137,
+ "limit": 45
+}

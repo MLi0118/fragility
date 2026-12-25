@@ -1,0 +1,173 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Factorize 1296 and use the uniqueness of prime factorization to find x and y.\n  have h₁ : x ≤ 10 := by\n    by_contra h\n    -- If x > 10, then 2^x * 3^y ≥ 2^11 * 3^0 = 2048 > 1296, which contradicts h₀.\n    have h₂ : x ≥ 11 := by omega\n    have h₃ : 2 ^ x * 3 ^ y ≥ 2 ^ 11 * 3 ^ y := by\n      have h₄ : 2 ^ x ≥ 2 ^ 11 := by\n        exact pow_le_pow_right (by norm_num) h₂\n      have h₅ : 3 ^ y ≥ 1 := by\n        exact Nat.one_le_pow y 3 (by norm_num)\n      calc\n        2 ^ x * 3 ^ y ≥ 2 ^ 11 * 3 ^ y := by gcongr\n        _ ≥ 2 ^ 11 * 3 ^ y := by simp\n    have h₆ : 2 ^ 11 * 3 ^ y > 1296 := by\n      have h₇ : 2 ^ 11 = 2048 := by norm_num\n      rw [h₇]\n      have h₈ : 2048 * 3 ^ y > 1296 := by\n        have h₉ : y ≥ 0 := by omega\n        have h₁₀ : 3 ^ y ≥ 1 := by\n          exact Nat.one_le_pow y 3 (by norm_num)\n        have h₁₁ : 2048 * 3 ^ y ≥ 2048 * 1 := by\n          exact Nat.mul_le_mul_left 2048 h₁₀\n        have h₁₂ : 2048 * 1 = 2048 := by norm_num\n        have h₁₃ : 2048 > 1296 := by norm_num\n        nlinarith\n      nlinarith\n    nlinarith\n  \n  have h₂ : y ≤ 10 := by\n    by_contra h\n    have h₃ : y ≥ 11 := by omega\n    have h₄ : 2 ^ x * 3 ^ y ≥ 2 ^ x * 3 ^ 11 := by\n      have h₅ : 3 ^ y ≥ 3 ^ 11 := by\n        exact pow_le_pow_right (by norm_num) h₃\n      have h₆ : 2 ^ x ≥ 1 := by\n        exact Nat.one_le_pow x 2 (by norm_num)\n      calc\n        2 ^ x * 3 ^ y ≥ 2 ^ x * 3 ^ 11 := by gcongr\n        _ ≥ 2 ^ x * 3 ^ 11 := by simp\n    have h₇ : 2 ^ x * 3 ^ 11 > 1296 := by\n      have h₈ : x ≤ 10 := h₁\n      interval_cases x <;> norm_num at h₄ ⊢ <;>\n        (try omega) <;> (try nlinarith)\n    nlinarith\n  \n  interval_cases x <;> interval_cases y <;> norm_num at h₀ ⊢ <;>\n    (try omega) <;> (try nlinarith)\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 27,
+      "text": "  -- Plan: Factorize 1296 and use the uniqueness of prime factorization to find x and y.\n  have h₁ : x ≤ 10 := by\n    by_contra h\n    -- If x > 10, then 2^x * 3^y ≥ 2^11 * 3^0 = 2048 > 1296, which contradicts h₀.\n    have h₂ : x ≥ 11 := by omega\n    have h₃ : 2 ^ x * 3 ^ y ≥ 2 ^ 11 * 3 ^ y := by\n      have h₄ : 2 ^ x ≥ 2 ^ 11 := by\n        exact pow_le_pow_right (by norm_num) h₂\n      have h₅ : 3 ^ y ≥ 1 := by\n        exact Nat.one_le_pow y 3 (by norm_num)\n      calc\n        2 ^ x * 3 ^ y ≥ 2 ^ 11 * 3 ^ y := by gcongr\n        _ ≥ 2 ^ 11 * 3 ^ y := by simp\n    have h₆ : 2 ^ 11 * 3 ^ y > 1296 := by\n      have h₇ : 2 ^ 11 = 2048 := by norm_num\n      rw [h₇]\n      have h₈ : 2048 * 3 ^ y > 1296 := by\n        have h₉ : y ≥ 0 := by omega\n        have h₁₀ : 3 ^ y ≥ 1 := by\n          exact Nat.one_le_pow y 3 (by norm_num)\n        have h₁₁ : 2048 * 3 ^ y ≥ 2048 * 1 := by\n          exact Nat.mul_le_mul_left 2048 h₁₀\n        have h₁₂ : 2048 * 1 = 2048 := by norm_num\n        have h₁₃ : 2048 > 1296 := by norm_num\n        nlinarith\n      nlinarith\n    nlinarith\n"
+    },
+    {
+      "start": 28,
+      "end": 44,
+      "text": "  \n  have h₂ : y ≤ 10 := by\n    by_contra h\n    have h₃ : y ≥ 11 := by omega\n    have h₄ : 2 ^ x * 3 ^ y ≥ 2 ^ x * 3 ^ 11 := by\n      have h₅ : 3 ^ y ≥ 3 ^ 11 := by\n        exact pow_le_pow_right (by norm_num) h₃\n      have h₆ : 2 ^ x ≥ 1 := by\n        exact Nat.one_le_pow x 2 (by norm_num)\n      calc\n        2 ^ x * 3 ^ y ≥ 2 ^ x * 3 ^ 11 := by gcongr\n        _ ≥ 2 ^ x * 3 ^ 11 := by simp\n    have h₇ : 2 ^ x * 3 ^ 11 > 1296 := by\n      have h₈ : x ≤ 10 := h₁\n      interval_cases x <;> norm_num at h₄ ⊢ <;>\n        (try omega) <;> (try nlinarith)\n    nlinarith\n"
+    },
+    {
+      "start": 45,
+      "end": 48,
+      "text": "  \n  interval_cases x <;> interval_cases y <;> norm_num at h₀ ⊢ <;>\n    (try omega) <;> (try nlinarith)\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 11
+        },
+        "endPos": {
+          "line": 12,
+          "column": 13
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 13
+        },
+        "endPos": {
+          "line": 21,
+          "column": 15
+        },
+        "data": "unused variable `h₉`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 24,
+          "column": 13
+        },
+        "endPos": {
+          "line": 24,
+          "column": 16
+        },
+        "data": "unused variable `h₁₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 13
+        },
+        "endPos": {
+          "line": 26,
+          "column": 16
+        },
+        "data": "unused variable `h₁₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 13
+        },
+        "endPos": {
+          "line": 27,
+          "column": 16
+        },
+        "data": "unused variable `h₁₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 38,
+          "column": 11
+        },
+        "endPos": {
+          "line": 38,
+          "column": 13
+        },
+        "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 46,
+          "column": 8
+        },
+        "endPos": {
+          "line": 46,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 46,
+          "column": 24
+        },
+        "endPos": {
+          "line": 46,
+          "column": 39
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 50,
+          "column": 4
+        },
+        "endPos": {
+          "line": 50,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 50,
+          "column": 20
+        },
+        "endPos": {
+          "line": 50,
+          "column": 35
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'amc12b_2004_p3' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 1.5826179003342986,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "1debf4de0e38913bf21d7df11f85a297b2d3a26157169b1d7c8cc1fe8afd8b71",
+  "offset": 3,
+  "pid": "amc12b_2004_p3",
+  "arm": "b",
+  "end": 773,
+  "source": "f167421dae45a02e29352f709b2bcb72109c20d733aa277175a1593e69ab2343"
+}

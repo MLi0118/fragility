@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_53231 (z : ℂ) (h : z = (3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I) / ((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I)) : ‖z‖ = Real.sqrt 5 := by",
+ "body": "  -- Plan: We need to prove that the norm of z is sqrt(5).\n  -- First, we simplify the expression for z by simplifying the numerator and denominator.\n  -- Then, we compute the norm of z and show that it is sqrt(5).\n  \n  have h₁ : z = (3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I) / ((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I) := h\n  \n  have h₂ : ‖z‖ = Real.sqrt 5 := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 11,
+    "column": 167
+   },
+   "endPos": {
+    "line": 11,
+    "column": 171
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 4
+   },
+   "endPos": {
+    "line": 11,
+    "column": 172
+   },
+   "data": "unsolved goals\nz : ℂ\nh h₁ : z = (3 + 4 * Complex.I) * (↑√2 - ↑√2 * Complex.I) / ((↑√3 - Complex.I) * ↑√5 * Complex.I)\n⊢ Complex.abs z = √5"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 8,
+ "audit": null,
+ "seconds": 0.8739750292152166
+}

@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_24342 (p : ℕ) (hp : p.Prime) (hp_mod_4_eq_3 : p ≡ 3 [ZMOD 4]) : ¬∃ (x y z : ℕ), (x ^ 4 + p * y ^ 4 = z ^ 4) := by",
+ "body": "  try\n    intro h\n  try\n    rcases h with ⟨x, y, z, h⟩\n  try\n    have h₁ := h\n  try\n    have h₂ := hp.eq_one_or_self_of_dvd 2\n  try\n    have h₃ := hp.eq_one_or_self_of_dvd 4\n  try\n    have h₄ : p % 4 = 3 := by\n      rw [Int.ModEq] at hp_mod_4_eq_3\n      norm_num at hp_mod_4_eq_3 ⊢\n      <;> omega\n  try\n    have h₅ : x ^ 4 + p * y ^ 4 = z ^ 4 := by simpa using h₁\n  try\n    have h₆ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1 := by\n      have : z % 4 = 0 ∨ z % 4 = 1 ∨ z % 4 = 2 ∨ z % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;>\n      (try omega) <;>\n      (try {\n        simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n        <;> norm_num <;> omega\n      })\n  try\n    have h₇ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4 := by\n      omega\n  try\n    have h₈ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + p * y ^ 4) % 4 := rfl\n  try\n    have h₉ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4 := by omega\n  try\n    have h₁₀ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + p * y ^ 4) % 4 := rfl\n  try\n    have h₁₁ : p % 4 = 3 := by omega\n  try\n    have h₁₂ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4 := by\n      have h₁₃ : p % 4 = 3 := by omega\n      have h₁₄ : (p * y ^ 4) % 4 = (3 * y ^ 4) % 4 := by\n        simp [h₁₃, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n        <;> ring_nf at * <;> omega\n      omega\n  try\n    have h₁₃ : (x ^ 4 + 3 * y ^ 4) % 4 = z ^ 4 % 4 := by omega\n  try\n    have h₁₄ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1 := by\n      have : z % 4 = 0 ∨ z % 4 = 1 ∨ z % 4 = 2 ∨ z % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;>\n      (try omega) <;>\n      (try {\n        simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n        <;> norm_num <;> omega\n      })\n  try\n    have h₁₅ : (x ^ 4 + 3 * y ^ 4) % 4 = 0 ∨ (x ^ 4 + 3 * y ^ 4) % 4 = 1 := by\n      omega\n  try\n    have h₁₆ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1 := by\n      have : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;>\n      (try omega) <;>\n      (try {\n        simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n        <;> norm_num <;> omega\n      })\n  try\n    have h₁₇ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1 := by\n      have : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;>\n      (try omega) <;>\n      (try {\n        simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n        <;> norm_num <;> omega\n      })\n  try\n    have h₁₈ : False := by\n      rcases h₁₆ with (h₁₆ | h₁₆) <;>\n      rcases h₁₇ with (h₁₇ | h₁₇) <;>\n      simp [h₁₆, h₁₇, Nat.add_mod, Nat.mul_mod, Nat.pow_mod, Nat.mod_mod] at h₁₅ h₁₃ h₁₂ h₉ h₇ h₅ ⊢ <;>\n      (try omega) <;>\n      (try {\n        omega\n      })\n  try\n    exact h₁₈\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 91,
+    "column": 161
+   },
+   "endPos": {
+    "line": 91,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 138
+   },
+   "endPos": {
+    "line": 91,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase intro.intro.intro\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nh h₁ : x ^ 4 + p * y ^ 4 = z ^ 4\nh₂ : 2 ∣ p → 2 = 1 ∨ 2 = p\nh₃ : 4 ∣ p → 4 = 1 ∨ 4 = p\nh₄ : p % 4 = 3\nh₅ : x ^ 4 + p * y ^ 4 = z ^ 4\nh₆ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1\nh₇ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₈ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + p * y ^ 4) % 4\nh₉ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₁₀ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + p * y ^ 4) % 4\nh₁₁ : p % 4 = 3\nh₁₂ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4\nh₁₃ : (x ^ 4 + 3 * y ^ 4) % 4 = z ^ 4 % 4\nh₁₄ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1\nh₁₅ : (x ^ 4 + 3 * y ^ 4) % 4 = 0 ∨ (x ^ 4 + 3 * y ^ 4) % 4 = 1\nh₁₆ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1\nh₁₇ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1\n⊢ False"
+  }
+ ],
+ "error_step": 88,
+ "error_line": 88,
+ "audit": null,
+ "seconds": 4.269232980906963
+}

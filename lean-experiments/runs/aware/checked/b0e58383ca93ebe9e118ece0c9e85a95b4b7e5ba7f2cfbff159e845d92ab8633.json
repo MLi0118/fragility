@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_19961 (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b) : (a^2 * b^2 + a^2 * (a - b)^2 + b^2 * (a - b)^2) / (a^2 * b^2 * (a - b)^2) ≥ 4 / (3 + 2 * a + 2 * b + a * b) := by",
+ "body": "  -- Plan: We will prove this inequality by simplifying the left-hand side (LHS) and comparing it to the right-hand side (RHS).\n  have h₁ : 0 < a * b := by positivity\n  have h₂ : 0 < a - b ∨ a - b < 0 := by\n    by_cases h : a - b > 0\n    · exact Or.inl h\n    · have h₃ : a - b < 0 := by\n        by_contra h₄\n        have h₅ : a - b ≥ 0 := by linarith\n        have h₆ : a - b = 0 := by\n          nlinarith\n        have h₇ : a = b := by linarith\n        contradiction\n      exact Or.inr h₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 196
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nha : 0 < a\nhb : 0 < b\nhab : a ≠ b\nh₁ : 0 < a * b\nh₂ : 0 < a - b ∨ a - b < 0\n⊢ (a ^ 2 * b ^ 2 + a ^ 2 * (a - b) ^ 2 + b ^ 2 * (a - b) ^ 2) / (a ^ 2 * b ^ 2 * (a - b) ^ 2) ≥\n    4 / (3 + 2 * a + 2 * b + a * b)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.1689799074083567,
+ "limit": 45
+}

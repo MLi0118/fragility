@@ -1,0 +1,47 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Use the Binomial Theorem and properties of real numbers to prove the inequality.\n  -- We will use induction on `n` to prove the statement for all natural numbers `n`.\n  have h_main : (1 + x) ^ n ≥ 1 + n * x := by\n    -- Base case: When `n = 0`, the inequality becomes `1 ≥ 1`, which is trivially true.\n    have h : ∀ n : ℕ, (1 + x) ^ n ≥ 1 + n * x := by\n      intro n\n      induction n with\n      | zero =>\n        -- Base case: When `n = 0`, the inequality becomes `1 ≥ 1`, which is trivially true.\n        norm_num\n      | succ n ih =>\n        -- Inductive step: Assume the inequality holds for `n`, prove it for `n + 1`.\n        have h₁ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x) := by\n          ring_nf\n        rw [h₁]\n        have h₂ : (1 + x) ^ n ≥ 1 + n * x := ih\n        have h₃ : (1 + x) ^ n * (1 + x) ≥ (1 + n * x) * (1 + x) := by\n          -- Use the fact that `1 + x > 0` to multiply both sides of the inequality by `1 + x`.\n          have h₄ : 1 + x > 0 := by linarith\n          have h₅ : (1 + x) ^ n * (1 + x) ≥ (1 + n * x) * (1 + x) := by\n            nlinarith\n          exact h₅\n        have h₄ : (1 + n * x) * (1 + x) = 1 + (n + 1) * x + n * x ^ 2 := by\n          ring_nf\n          <;> nlinarith\n        have h₅ : 1 + (n + 1) * x + n * x ^ 2 ≥ 1 + (n + 1) * x := by\n          -- Use the fact that `x ^ 2 ≥ 0` to prove the inequality.\n          nlinarith [sq_nonneg x]\n        nlinarith\n    exact h n\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 30,
+      "text": "  -- Plan: Use the Binomial Theorem and properties of real numbers to prove the inequality.\n  -- We will use induction on `n` to prove the statement for all natural numbers `n`.\n  have h_main : (1 + x) ^ n ≥ 1 + n * x := by\n    -- Base case: When `n = 0`, the inequality becomes `1 ≥ 1`, which is trivially true.\n    have h : ∀ n : ℕ, (1 + x) ^ n ≥ 1 + n * x := by\n      intro n\n      induction n with\n      | zero =>\n        -- Base case: When `n = 0`, the inequality becomes `1 ≥ 1`, which is trivially true.\n        norm_num\n      | succ n ih =>\n        -- Inductive step: Assume the inequality holds for `n`, prove it for `n + 1`.\n        have h₁ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x) := by\n          ring_nf\n        rw [h₁]\n        have h₂ : (1 + x) ^ n ≥ 1 + n * x := ih\n        have h₃ : (1 + x) ^ n * (1 + x) ≥ (1 + n * x) * (1 + x) := by\n          -- Use the fact that `1 + x > 0` to multiply both sides of the inequality by `1 + x`.\n          have h₄ : 1 + x > 0 := by linarith\n          have h₅ : (1 + x) ^ n * (1 + x) ≥ (1 + n * x) * (1 + x) := by\n            nlinarith\n          exact h₅\n        have h₄ : (1 + n * x) * (1 + x) = 1 + (n + 1) * x + n * x ^ 2 := by\n          ring_nf\n          <;> nlinarith\n        have h₅ : 1 + (n + 1) * x + n * x ^ 2 ≥ 1 + (n + 1) * x := by\n          -- Use the fact that `x ^ 2 ≥ 0` to prove the inequality.\n          nlinarith [sq_nonneg x]\n        nlinarith\n    exact h n\n"
+    },
+    {
+      "start": 31,
+      "end": 32,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 8
+        },
+        "endPos": {
+          "line": 32,
+          "column": 17
+        },
+        "data": "linarith failed to find a contradiction\ncase succ.a\nn✝ : ℕ\nx : ℝ\nhx : x > -1\nn : ℕ\nih : (1 + x) ^ n ≥ 1 + ↑n * x\nh₁ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x)\nh₂ : (1 + x) ^ n ≥ 1 + ↑n * x\nh₃ : (1 + x) ^ n * (1 + x) ≥ (1 + ↑n * x) * (1 + x)\nh₄ : (1 + ↑n * x) * (1 + x) = 1 + (↑n + 1) * x + ↑n * x ^ 2\nh₅ : 1 + (↑n + 1) * x + ↑n * x ^ 2 ≥ 1 + (↑n + 1) * x\na✝ : 1 + ↑(n + 1) * x > (1 + x) ^ n * (1 + x)\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 22,
+    "error_line": 29,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.7276473129168153,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "f57aea58af861c8b9e35a2b1f7575944940c859a379bf81955ecf335c9d4afcb",
+  "pid": "lean_workbook_plus_60873",
+  "arm": 0,
+  "end": 518,
+  "source": "9a3b1a1eebfef2bc3db7a2b2ea611092ae01720d7b5aa1e8a6281c66fd4f90ba"
+}

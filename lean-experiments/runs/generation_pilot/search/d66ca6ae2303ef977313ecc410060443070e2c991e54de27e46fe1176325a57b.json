@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_40555 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : a + b + c + 2 = a * b * c) : 1 / a + 1 / b + 1 / c ≥ 4 * (a + b + c) := by",
+ "body": "  -- Plan: Use the given condition to find a relationship between a, b, c and then apply inequalities to derive the result.\n  have h₁ : 0 < a * b * c := by positivity\n  have h₂ : 0 < a * b := by positivity\n  have h₃ : 0 < a * c := by positivity\n  have h₄ : 0 < b * c := by positivity\n  -- Use the given condition to find a relationship between a, b, c and then apply inequalities to derive the result.\n  field_simp [ha.ne', hb.ne', hc.ne']\n  rw [le_div_iff (by positivity)]\n  -- Use nlinarith to handle the algebraic manipulations and inequalities.\n  (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n    mul_pos ha hb, mul_pos ha hc, mul_pos hb hc, sq_nonneg (a * b - a * c),\n    sq_nonneg (a * b - b * c), sq_nonneg (a * c - b * c),\n    sq_nonneg (a * b + a * c + b * c - 3)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 151
+   },
+   "endPos": {
+    "line": 13,
+    "column": 161
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 4
+   },
+   "endPos": {
+    "line": 14,
+    "column": 11
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 1.5411988645792007
+}

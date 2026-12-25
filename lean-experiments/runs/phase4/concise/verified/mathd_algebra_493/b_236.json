@@ -1,0 +1,64 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: 1. Compute f(4) using the definition of f.\n  --       2. Compute f(f(4)) using the value of f(4).\n  --       3. Simplify the expression to get the final result.\n  have h₁ : f 4 = 17 := by\n    rw [h₀]\n    have h₂ : Real.sqrt 4 = 2 := by norm_num [Real.sqrt_eq_iff_sq_eq]\n    rw [h₂]\n    <;> norm_num\n    <;> ring_nf\n    <;> norm_num\n  \n  have h₂ : f (f 4) = 70 := by\n    rw [h₁]\n    rw [h₀]\n    have h₃ : Real.sqrt 17 ≥ 0 := Real.sqrt_nonneg _\n    have h₄ : Real.sqrt 17 ^ 2 = 17 := Real.sq_sqrt (by positivity)\n    nlinarith [Real.sqrt_nonneg 17, Real.sq_sqrt (show 0 ≤ 17 by norm_num)]\n  \n  exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 10,
+      "text": "  -- Plan: 1. Compute f(4) using the definition of f.\n  --       2. Compute f(f(4)) using the value of f(4).\n  --       3. Simplify the expression to get the final result.\n  have h₁ : f 4 = 17 := by\n    rw [h₀]\n    have h₂ : Real.sqrt 4 = 2 := by norm_num [Real.sqrt_eq_iff_sq_eq]\n    rw [h₂]\n    <;> norm_num\n    <;> ring_nf\n    <;> norm_num\n"
+    },
+    {
+      "start": 11,
+      "end": 17,
+      "text": "  \n  have h₂ : f (f 4) = 70 := by\n    rw [h₁]\n    rw [h₀]\n    have h₃ : Real.sqrt 17 ≥ 0 := Real.sqrt_nonneg _\n    have h₄ : Real.sqrt 17 ^ 2 = 17 := Real.sq_sqrt (by positivity)\n    nlinarith [Real.sqrt_nonneg 17, Real.sq_sqrt (show 0 ≤ 17 by norm_num)]\n"
+    },
+    {
+      "start": 18,
+      "end": 20,
+      "text": "  \n  exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 8,
+          "column": 24
+        },
+        "endPos": {
+          "line": 14,
+          "column": 16
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 4 * √x + 1\nh₂ : √4 = 2\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 21,
+          "column": 4
+        },
+        "endPos": {
+          "line": 21,
+          "column": 75
+        },
+        "data": "linarith failed to find a contradiction\ncase h2.h\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 4 * √x + 1\nh₁ : f 4 = 17\nh₃ : √17 ≥ 0\nh₄ : √17 ^ 2 = 17\na✝ : 70 < 17 ^ 2 - 4 * √17 + 1\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 1,
+    "error_line": 4,
+    "audit": null
+  },
+  "seconds": 0.3660936811938882,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "59e947d1f5adebbccb53307431e8cc91e5713e65ab20f19424afc100c0af43e5",
+  "offset": 4,
+  "pid": "mathd_algebra_493",
+  "arm": "b",
+  "end": 236,
+  "source": "5417c1d73754dad79e6d061837ec4c7b29f333733482f90df7159f99dabb4c3c"
+}

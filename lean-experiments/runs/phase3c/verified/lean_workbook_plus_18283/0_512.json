@@ -1,0 +1,137 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the given conditions to prove that `a` is even and `b` is odd.\n  have h₃ : a ≤ a := by linarith\n  have h₄ : b ≤ b := by linarith\n  have h₅ : a^2 - p * b^2 = 1 := h₁\n  have h₆ : ∀ x y : ℕ, x^2 - p * y^2 = 1 → a ≤ x ∧ b ≤ y := h₂\n  have h₇ : a ≤ a ∧ b ≤ b := by\n    apply h₆ a b h₅\n  have h₈ : a ≤ a := h₇.1\n  have h₉ : b ≤ b := h₇.2\n  -- Use the properties of squares and primes to deduce the parity of `a` and `b`.\n  have h₁₀ : Even a := by\n    by_contra h\n    -- Assume `a` is odd.\n    have h₁₁ : a % 2 = 1 := by\n      have h₁₂ : ¬Even a := h\n      rw [even_iff_two_dvd] at h₁₂\n      have h₁₃ : a % 2 = 1 := by\n        have h₁₄ := Nat.Prime.eq_two_or_odd h₀\n        cases h₁₄ with\n        | inl h₁₄ =>\n          exfalso\n          have h₁₅ := h₂ 0 0\n          have h₁₆ := h₂ 1 0\n          have h₁₇ := h₂ 0 1\n          have h₁₈ := h₂ 1 1\n          have h₁₉ := h₂ 2 0\n          have h₂₀ := h₂ 0 2\n          have h₂₁ := h₂ 1 2\n          have h₂₂ := h₂ 2 1\n          norm_num [h₁₄, Nat.pow_succ, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] at h₁₅ h₁₆ h₁₇ h₁₈ h₁₉ h₂₀ h₂₁ h₂₂ h₅\n          <;> omega\n        | inr h₁₄ =>\n          have h₁₅ : a % 2 = 1 := by omega\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use the given conditions to prove that `a` is even and `b` is odd.\n  have h₃ : a ≤ a := by linarith\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₄ : b ≤ b := by linarith\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₅ : a^2 - p * b^2 = 1 := h₁\n"
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "text": "  have h₆ : ∀ x y : ℕ, x^2 - p * y^2 = 1 → a ≤ x ∧ b ≤ y := h₂\n"
+    },
+    {
+      "start": 6,
+      "end": 7,
+      "text": "  have h₇ : a ≤ a ∧ b ≤ b := by\n    apply h₆ a b h₅\n"
+    },
+    {
+      "start": 8,
+      "end": 8,
+      "text": "  have h₈ : a ≤ a := h₇.1\n"
+    },
+    {
+      "start": 9,
+      "end": 9,
+      "text": "  have h₉ : b ≤ b := h₇.2\n"
+    },
+    {
+      "start": 10,
+      "end": 34,
+      "text": "  -- Use the properties of squares and primes to deduce the parity of `a` and `b`.\n  have h₁₀ : Even a := by\n    by_contra h\n    -- Assume `a` is odd.\n    have h₁₁ : a % 2 = 1 := by\n      have h₁₂ : ¬Even a := h\n      rw [even_iff_two_dvd] at h₁₂\n      have h₁₃ : a % 2 = 1 := by\n        have h₁₄ := Nat.Prime.eq_two_or_odd h₀\n        cases h₁₄ with\n        | inl h₁₄ =>\n          exfalso\n          have h₁₅ := h₂ 0 0\n          have h₁₆ := h₂ 1 0\n          have h₁₇ := h₂ 0 1\n          have h₁₈ := h₂ 1 1\n          have h₁₉ := h₂ 2 0\n          have h₂₀ := h₂ 0 2\n          have h₂₁ := h₂ 1 2\n          have h₂₂ := h₂ 2 1\n          norm_num [h₁₄, Nat.pow_succ, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] at h₁₅ h₁₆ h₁₇ h₁₈ h₁₉ h₂₀ h₂₁ h₂₂ h₅\n          <;> omega\n        | inr h₁₄ =>\n          have h₁₅ : a % 2 = 1 := by omega\n"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 8,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 39,
+          "column": 14
+        },
+        "endPos": {
+          "line": 39,
+          "column": 19
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ -1\nwhere\n c := ↑p * ↑(b ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 28,
+          "column": 18
+        },
+        "endPos": {
+          "line": 39,
+          "column": 19
+        },
+        "data": "unsolved goals\ncase inl\np a b : ℕ\nh₀ : p.Prime\nh₁ : a ^ 2 - p * b ^ 2 = 1\nh₂ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₃ : a ≤ a\nh₄ : b ≤ b\nh₆ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₇ : a ≤ a ∧ b ≤ b\nh₈ : a ≤ a\nh₉ : b ≤ b\nh : ¬Even a\nh₁₂ : ¬2 ∣ a\nh₁₄ : p = 2\nh₁₅ : True\nh₁₆ : a ≤ 1 ∧ b = 0\nh₁₇ h₁₈ h₁₉ h₂₀ h₂₁ h₂₂ : True\nh₅ : a * a - b * (b * 2) = 1\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 40,
+          "column": 18
+        },
+        "endPos": {
+          "line": 41,
+          "column": 42
+        },
+        "data": "unsolved goals\ncase inr\np a b : ℕ\nh₀ : p.Prime\nh₁ : a ^ 2 - p * b ^ 2 = 1\nh₂ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₃ : a ≤ a\nh₄ : b ≤ b\nh₅ : a ^ 2 - p * b ^ 2 = 1\nh₆ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₇ : a ≤ a ∧ b ≤ b\nh₈ : a ≤ a\nh₉ : b ≤ b\nh : ¬Even a\nh₁₂ : ¬2 ∣ a\nh₁₄ : p % 2 = 1\nh₁₅ : a % 2 = 1\n⊢ a % 2 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 28
+        },
+        "endPos": {
+          "line": 41,
+          "column": 42
+        },
+        "data": "unsolved goals\np a b : ℕ\nh₀ : p.Prime\nh₁ : a ^ 2 - p * b ^ 2 = 1\nh₂ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₃ : a ≤ a\nh₄ : b ≤ b\nh₅ : a ^ 2 - p * b ^ 2 = 1\nh₆ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₇ : a ≤ a ∧ b ≤ b\nh₈ : a ≤ a\nh₉ : b ≤ b\nh : ¬Even a\nh₁₂ : ¬2 ∣ a\nh₁₃ : a % 2 = 1\n⊢ a % 2 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 23
+        },
+        "endPos": {
+          "line": 41,
+          "column": 42
+        },
+        "data": "unsolved goals\np a b : ℕ\nh₀ : p.Prime\nh₁ : a ^ 2 - p * b ^ 2 = 1\nh₂ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₃ : a ≤ a\nh₄ : b ≤ b\nh₅ : a ^ 2 - p * b ^ 2 = 1\nh₆ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₇ : a ≤ a ∧ b ≤ b\nh₈ : a ≤ a\nh₉ : b ≤ b\nh : ¬Even a\nh₁₁ : a % 2 = 1\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 8,
+          "column": 20
+        },
+        "endPos": {
+          "line": 41,
+          "column": 42
+        },
+        "data": "unsolved goals\np a b : ℕ\nh₀ : p.Prime\nh₁ : a ^ 2 - p * b ^ 2 = 1\nh₂ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₃ : a ≤ a\nh₄ : b ≤ b\nh₅ : a ^ 2 - p * b ^ 2 = 1\nh₆ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₇ : a ≤ a ∧ b ≤ b\nh₈ : a ≤ a\nh₉ : b ≤ b\nh₁₀ : Even a\n⊢ Even a ∧ Odd b"
+      }
+    ],
+    "error_step": 28,
+    "error_line": 31,
+    "audit": null
+  },
+  "offset": 8,
+  "seconds": 0.4453366585075855,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "94079fb79539cb84054316b609d6d630139c916dbf4c1cec43cd1567ba9e7a6c",
+  "pid": "lean_workbook_plus_18283",
+  "arm": 0,
+  "end": 512,
+  "source": "1e9b645487628f1d07a29fa7c6264cc820a751ec709c00413e63f2dd6ec8876d"
+}

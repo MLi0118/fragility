@@ -1,0 +1,99 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to find the value of 1/a + 1/b given the conditions a + b = 7 and a^3 + b^3 = 42.\n  -- First, we will use the identity for a^3 + b^3 to find a relationship involving ab.\n  -- Then, we will use the given sum a + b = 7 to find ab.\n  -- Finally, we will compute 1/a + 1/b using the values of a + b and ab.\n  \n  have h₁ : a ≠ 0 := by\n    by_contra h\n    have h₂ : a = 0 := by simpa using h\n    rw [h₂] at hab ha3b3\n    norm_num at hab ha3b3\n    <;> nlinarith [sq_nonneg (b - 7), sq_nonneg (b + 7)]\n  \n  have h₂ : b ≠ 0 := by\n    by_contra h\n    have h₃ : b = 0 := by simpa using h\n    rw [h₃] at hab ha3b3\n    norm_num at hab ha3b3\n    <;> nlinarith [sq_nonneg (a - 7), sq_nonneg (a + 7)]\n  \n  have h₃ : a ^ 3 + b ^ 3 = (a + b) ^ 3 - 3 * (a + b) * (a * b) := by\n    ring\n    <;>\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a + b - 2 * a), sq_nonneg (a + b - 2 * b)]\n  \n  have h₄ : a * b = 13 / 4 := by\n    have h₅ : a ^ 3 + b ^ 3 = (a + b) ^ 3 - 3 * (a + b) * (a * b) := by\n      ring\n    rw [h₅] at ha3b3\n    have h₆ : a + b = 7 := hab\n    rw [h₆] at ha3b3\n    ring_nf at ha3b3 ⊢\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a + b - 2 * a), sq_nonneg (a + b - 2 * b)]\n  \n  have h₅ : 1 / a + 1 / b = 21 / 43 := by\n    have h₅₁ : a ≠ 0 := h₁\n    have h₅₂ : b ≠ 0 := h₂\n    field_simp [h₅₁, h₅₂]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a + b - 2 * a), sq_nonneg (a + b - 2 * b)]\n  \n  exact h₅\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 11,
+      "text": "  -- Plan: We need to find the value of 1/a + 1/b given the conditions a + b = 7 and a^3 + b^3 = 42.\n  -- First, we will use the identity for a^3 + b^3 to find a relationship involving ab.\n  -- Then, we will use the given sum a + b = 7 to find ab.\n  -- Finally, we will compute 1/a + 1/b using the values of a + b and ab.\n  \n  have h₁ : a ≠ 0 := by\n    by_contra h\n    have h₂ : a = 0 := by simpa using h\n    rw [h₂] at hab ha3b3\n    norm_num at hab ha3b3\n    <;> nlinarith [sq_nonneg (b - 7), sq_nonneg (b + 7)]\n"
+    },
+    {
+      "start": 12,
+      "end": 18,
+      "text": "  \n  have h₂ : b ≠ 0 := by\n    by_contra h\n    have h₃ : b = 0 := by simpa using h\n    rw [h₃] at hab ha3b3\n    norm_num at hab ha3b3\n    <;> nlinarith [sq_nonneg (a - 7), sq_nonneg (a + 7)]\n"
+    },
+    {
+      "start": 19,
+      "end": 23,
+      "text": "  \n  have h₃ : a ^ 3 + b ^ 3 = (a + b) ^ 3 - 3 * (a + b) * (a * b) := by\n    ring\n    <;>\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a + b - 2 * a), sq_nonneg (a + b - 2 * b)]\n"
+    },
+    {
+      "start": 24,
+      "end": 32,
+      "text": "  \n  have h₄ : a * b = 13 / 4 := by\n    have h₅ : a ^ 3 + b ^ 3 = (a + b) ^ 3 - 3 * (a + b) * (a * b) := by\n      ring\n    rw [h₅] at ha3b3\n    have h₆ : a + b = 7 := hab\n    rw [h₆] at ha3b3\n    ring_nf at ha3b3 ⊢\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a + b - 2 * a), sq_nonneg (a + b - 2 * b)]\n"
+    },
+    {
+      "start": 33,
+      "end": 38,
+      "text": "  \n  have h₅ : 1 / a + 1 / b = 21 / 43 := by\n    have h₅₁ : a ≠ 0 := h₁\n    have h₅₂ : b ≠ 0 := h₂\n    field_simp [h₅₁, h₅₂]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a + b - 2 * a), sq_nonneg (a + b - 2 * b)]\n"
+    },
+    {
+      "start": 39,
+      "end": 41,
+      "text": "  \n  exact h₅\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 4
+        },
+        "endPos": {
+          "line": 26,
+          "column": 106
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 4
+        },
+        "endPos": {
+          "line": 14,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 4
+        },
+        "endPos": {
+          "line": 21,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_16817' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "source": "9a8f97592f0b4310562193d3393199ee67df7af31337ff3dac1df8df5635c788",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 2.142998863942921
+}

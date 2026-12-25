@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_433 (f : ℝ → ℝ) (h₀ : ∀ x, f x = 3 * Real.sqrt (2 * x - 7) - 8) : f 8 = 19 := by",
+ "body": "  -- Plan:\n  -- 1. Substitute x = 8 into the function.\n  -- 2. Simplify the expression inside the square root.\n  -- 3. Compute the square root.\n  -- 4. Multiply by 3 and subtract 8.\n  have h₁ : Real.sqrt (2 * 8 - 7) = 3 := by\n    rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n  -- h₁: sqrt(9) = 3\n  simp_all only [h₀, h₁]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 161
+   },
+   "endPos": {
+    "line": 13,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 100
+   },
+   "endPos": {
+    "line": 13,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = 3 * √(2 * x - 7) - 8\nh₁ : √(2 * 8 - 7) = 3\n⊢ 3 * 3 - 8 = 19"
+  }
+ ],
+ "error_step": 4,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 0.36567409709095955
+}

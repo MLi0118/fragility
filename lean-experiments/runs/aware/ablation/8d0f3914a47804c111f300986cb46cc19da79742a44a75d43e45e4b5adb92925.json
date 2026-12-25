@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_23344 : 2 * cos x * cos y = cos (x - y) + cos (x + y) := by",
+ "body": "  -- Plan: Use the cosine addition and subtraction formulas to simplify the right-hand side.\n  have h1 : cos (x - y) = cos x * cos y + sin x * sin y := by\n    rw [cos_sub]\n    <;> ring\n  have h2 : cos (x + y) = cos x * cos y - sin x * sin y := by\n    rw [cos_add]\n    <;> ring\n  have h3 : cos (x - y) + cos (x + y) = (cos x * cos y + sin x * sin y) + (cos x * cos y - sin x * sin y) := by\n    rw [h1, h2]\n    <;> ring\n  have h4 : cos (x - y) + cos (x + y) = 2 * cos x * cos y := by\n    rw [h3]\n    <;> ring\n    <;>\n    simp [mul_comm, mul_assoc, mul_left_comm]\n    <;>\n    ring\n  have h5 : 2 * cos x * cos y = cos (x - y) + cos (x + y) := by\n    linarith",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 84
+   },
+   "endPos": {
+    "line": 22,
+    "column": 12
+   },
+   "data": "unsolved goals\nx y : ℝ\nh1 : (x - y).cos = x.cos * y.cos + x.sin * y.sin\nh2 : (x + y).cos = x.cos * y.cos - x.sin * y.sin\nh3 : (x - y).cos + (x + y).cos = x.cos * y.cos + x.sin * y.sin + (x.cos * y.cos - x.sin * y.sin)\nh4 : (x - y).cos + (x + y).cos = 2 * x.cos * y.cos\nh5 : 2 * x.cos * y.cos = (x - y).cos + (x + y).cos\n⊢ 2 * x.cos * y.cos = (x - y).cos + (x + y).cos"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.20885447785258293,
+ "limit": 45
+}

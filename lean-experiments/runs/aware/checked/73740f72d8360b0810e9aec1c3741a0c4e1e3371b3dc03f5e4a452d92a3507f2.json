@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_61597 : ∀ x y z : ℝ, x ^ 3 + y ^ 3 + z ^ 3 ≥ x * y * (x + y) + x * z * (x + z) + y * z * (y + z) := by",
+ "body": "  -- Plan: Use non-linear arithmetic to prove the inequality\n  intro x y z\n  have h1 : x ^ 3 + y ^ 3 + z ^ 3 - (x * y * (x + y) + x * z * (x + z) + y * z * (y + z)) ≥ 0 := by\n    nlinarith [sq_nonneg (x + y + z), sq_nonneg (x - y), sq_nonneg (x - z), sq_nonneg (y - z),\n      sq_nonneg (x + y - z), sq_nonneg (x + z - y), sq_nonneg (y + z - x), sq_nonneg (x - y + z),\n      sq_nonneg (x + y + z - x), sq_nonneg (x + y + z - y), sq_nonneg (x + y + z - z)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 4
+   },
+   "endPos": {
+    "line": 9,
+    "column": 86
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nx y z : ℝ\na✝ : 0 > x ^ 3 + y ^ 3 + z ^ 3 - (x * y * (x + y) + x * z * (x + z) + y * z * (y + z))\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 1.4464853014796972,
+ "limit": 45
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_12126 (a b c : ℝ) (habc : a * b * c = 1) : (a * b + c) * (b * c + a) * (c * a + b) ≥ (a + b) * (b + c) * (c + a) := by",
+ "body": "  -- Plan: Expand both sides and use the given condition a * b * c = 1 to simplify and compare.\n  have h₀ : (a * b + c) * (b * c + a) * (c * a + b) - (a + b) * (b + c) * (c + a) ≥ 0 := by\n    nlinarith [sq_nonneg (a - 1), sq_nonneg (b - 1), sq_nonneg (c - 1), sq_nonneg (a * b - 1), sq_nonneg (b * c - 1), sq_nonneg (c * a - 1),\n      mul_nonneg (sq_nonneg (a - b)) (sq_nonneg (b - c)), mul_nonneg (sq_nonneg (b - c)) (sq_nonneg (c - a)),\n      mul_nonneg (sq_nonneg (c - a)) (sq_nonneg (a - b)), mul_nonneg (sq_nonneg (a * b - b * c)) (sq_nonneg (b * c - c * a)),\n      mul_nonneg (sq_nonneg (b * c - c * a)) (sq_nonneg (c * a - a * b)), mul_nonneg (sq_nonneg (c * a - a * b)) (sq_nonneg (a * b - b * c))]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 4
+   },
+   "endPos": {
+    "line": 9,
+    "column": 141
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nhabc : a * b * c = 1\na✝ : 0 > (a * b + c) * (b * c + a) * (c * a + b) - (a + b) * (b + c) * (c + a)\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 14.7202378353104,
+ "limit": 45
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_60488 :  ∀ n : ℕ, (∑ i in Finset.range (n + 1), i)^2 = (∑ i in Finset.range (n + 1), choose i 1)^2 ∧ (∑ i in Finset.range (n + 1), choose i 1)^2 = choose (n + 1) 2 ^ 2 ∧ choose (n + 1) 2 ^ 2 = ((n + 1) * n / 2)^2 ∧ ((n + 1) * n / 2)^2 = n^4 / 4 + n^3 / 2 + n^2 / 4 := by",
+ "body": "  -- Plan: Prove each part of the conjunction step by step.\n  intro n\n  have h₁ : (∑ i in Finset.range (n + 1), i) = n * (n + 1) / 2 := by\n    have h₂ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n      -- Use the formula for the sum of the first n natural numbers.\n      have h₃ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n        rw [Finset.sum_range_id]\n        <;>\n        (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n        <;>\n        (try ring_nf)\n        <;>\n        (try omega)\n      exact h₃\n    exact h₂\n  \n  have h₂ : (∑ i in Finset.range (n + 1), choose i 1) = n * (n + 1) / 2 := by\n    have h₃ : ∑ i in Finset.range (n + 1), choose i 1 = ∑ i in Finset.range (n + 1), i := by\n      apply Finset.sum_congr rfl\n      intro i hi\n      have h₄ : i ∈ Finset.range (n + 1) := hi\n      have h₅ : i < n + 1 := Finset.mem_range.mp h₄\n      have h₆ : choose i 1 = i := by\n        simp [choose_one_right]\n        <;>\n        (try omega)\n        <;>\n        (try ring_nf)\n      rw [h₆]\n    rw [h₃]\n    rw [h₁]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 295
+   },
+   "endPos": {
+    "line": 41,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nh₁ : ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2\nh₂ : ∑ i ∈ Finset.range (n + 1), i.choose 1 = n * (n + 1) / 2\n⊢ (∑ i ∈ Finset.range (n + 1), i) ^ 2 = (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 ∧\n    (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 = (n + 1).choose 2 ^ 2 ∧\n      (n + 1).choose 2 ^ 2 = ((n + 1) * n / 2) ^ 2 ∧ ((n + 1) * n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.5506072053685784,
+ "limit": 45
+}

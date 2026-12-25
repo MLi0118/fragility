@@ -1,0 +1,156 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Expand (a + b)^2 and simplify the congruence.\n  have h_main : a^2 + b^2 ≡ (a + b)^2 [ZMOD a * b] := by\n    -- Expand (a + b)^2 to get a^2 + 2ab + b^2.\n    have h₁ : (a + b)^2 = a^2 + 2 * a * b + b^2 := by ring\n    rw [h₁]\n    -- Use the property of congruences to show that a^2 + b^2 ≡ a^2 + 2ab + b^2 [ZMOD a * b].\n    have h₂ : a^2 + b^2 ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n      -- Simplify the congruence using the fact that 2ab is a multiple of a * b.\n      have h₃ : a^2 + b^2 ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n        -- Use the property that if a ≡ b [ZMOD m], then a + c ≡ b + c [ZMOD m].\n        have h₄ : 0 ≡ 2 * a * b [ZMOD a * b] := by\n          -- 2ab is a multiple of a * b, so 0 ≡ 2ab [ZMOD a * b].\n          simp [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero]\n          <;>\n          ring_nf\n          <;>\n          simp [Int.mul_emod, Int.add_emod, Int.sub_emod]\n          <;>\n          ring_nf\n          <;>\n          simp [Int.mul_emod, Int.add_emod, Int.sub_emod]\n          <;>\n          omega\n        -- Use the property of congruences to add the same term to both sides.\n        have h₅ : a^2 + b^2 ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n          calc\n            a^2 + b^2 = a^2 + b^2 := by rfl\n            _ ≡ a^2 + b^2 + 0 [ZMOD a * b] := by\n              -- 0 is congruent to 0 [ZMOD a * b].\n              simp [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero]\n              <;>\n              ring_nf\n              <;>\n              simp [Int.mul_emod, Int.add_emod, Int.sub_emod]\n              <;>\n              omega\n            _ ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n              -- Since 0 ≡ 2ab [ZMOD a * b], we can add it to both sides.\n              have h₆ : 0 ≡ 2 * a * b [ZMOD a * b] := h₄\n              have h₇ : a^2 + b^2 + 0 ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n                calc\n                  a^2 + b^2 + 0 = a^2 + b^2 := by ring\n                  _ ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n                    -- Use the property of congruences to add the same term to both sides.\n                    have h₈ : a^2 + b^2 ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n                      -- Since 0 ≡ 2ab [ZMOD a * b], we can add it to both sides.\n                      calc\n                        a^2 + b^2 = a^2 + b^2 := by rfl\n                        _ ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n                          -- Use the property of congruences to add the same term to both sides.\n                          have h₉ : a^2 + b^2 ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n                            -- Since 0 ≡ 2ab [ZMOD a * b], we can add it to both sides.\n                            simpa [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] using h₄.add_right (a^2 + b^2)\n                          exact h₉\n                    exact h₈\n                  _ = a^2 + 2 * a * b + b^2 := by ring\n              exact h₇\n        exact h₅\n      exact h₃\n    exact h₂\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 60,
+      "text": "  -- Plan: Expand (a + b)^2 and simplify the congruence.\n  have h_main : a^2 + b^2 ≡ (a + b)^2 [ZMOD a * b] := by\n    -- Expand (a + b)^2 to get a^2 + 2ab + b^2.\n    have h₁ : (a + b)^2 = a^2 + 2 * a * b + b^2 := by ring\n    rw [h₁]\n    -- Use the property of congruences to show that a^2 + b^2 ≡ a^2 + 2ab + b^2 [ZMOD a * b].\n    have h₂ : a^2 + b^2 ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n      -- Simplify the congruence using the fact that 2ab is a multiple of a * b.\n      have h₃ : a^2 + b^2 ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n        -- Use the property that if a ≡ b [ZMOD m], then a + c ≡ b + c [ZMOD m].\n        have h₄ : 0 ≡ 2 * a * b [ZMOD a * b] := by\n          -- 2ab is a multiple of a * b, so 0 ≡ 2ab [ZMOD a * b].\n          simp [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero]\n          <;>\n          ring_nf\n          <;>\n          simp [Int.mul_emod, Int.add_emod, Int.sub_emod]\n          <;>\n          ring_nf\n          <;>\n          simp [Int.mul_emod, Int.add_emod, Int.sub_emod]\n          <;>\n          omega\n        -- Use the property of congruences to add the same term to both sides.\n        have h₅ : a^2 + b^2 ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n          calc\n            a^2 + b^2 = a^2 + b^2 := by rfl\n            _ ≡ a^2 + b^2 + 0 [ZMOD a * b] := by\n              -- 0 is congruent to 0 [ZMOD a * b].\n              simp [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero]\n              <;>\n              ring_nf\n              <;>\n              simp [Int.mul_emod, Int.add_emod, Int.sub_emod]\n              <;>\n              omega\n            _ ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n              -- Since 0 ≡ 2ab [ZMOD a * b], we can add it to both sides.\n              have h₆ : 0 ≡ 2 * a * b [ZMOD a * b] := h₄\n              have h₇ : a^2 + b^2 + 0 ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n                calc\n                  a^2 + b^2 + 0 = a^2 + b^2 := by ring\n                  _ ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n                    -- Use the property of congruences to add the same term to both sides.\n                    have h₈ : a^2 + b^2 ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n                      -- Since 0 ≡ 2ab [ZMOD a * b], we can add it to both sides.\n                      calc\n                        a^2 + b^2 = a^2 + b^2 := by rfl\n                        _ ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n                          -- Use the property of congruences to add the same term to both sides.\n                          have h₉ : a^2 + b^2 ≡ a^2 + 2 * a * b + b^2 [ZMOD a * b] := by\n                            -- Since 0 ≡ 2ab [ZMOD a * b], we can add it to both sides.\n                            simpa [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] using h₄.add_right (a^2 + b^2)\n                          exact h₉\n                    exact h₈\n                  _ = a^2 + 2 * a * b + b^2 := by ring\n              exact h₇\n        exact h₅\n      exact h₃\n    exact h₂\n"
+    },
+    {
+      "start": 61,
+      "end": 62,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 42,
+          "column": 19
+        },
+        "endPos": {
+          "line": 42,
+          "column": 21
+        },
+        "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 10
+        },
+        "endPos": {
+          "line": 22,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 24,
+          "column": 10
+        },
+        "endPos": {
+          "line": 24,
+          "column": 57
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 10
+        },
+        "endPos": {
+          "line": 26,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 35,
+          "column": 14
+        },
+        "endPos": {
+          "line": 35,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 37,
+          "column": 14
+        },
+        "endPos": {
+          "line": 37,
+          "column": 61
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 39,
+          "column": 14
+        },
+        "endPos": {
+          "line": 39,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 10
+        },
+        "endPos": {
+          "line": 17,
+          "column": 13
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 10
+        },
+        "endPos": {
+          "line": 19,
+          "column": 13
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_16659' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 0.6501213535666466,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "c338dc0ff3dee98b55ec59525e93f5a4cc5252bfaf728724a79c9e7714c38304",
+  "pid": "lean_workbook_plus_16659",
+  "arm": 1,
+  "end": 1082,
+  "source": "910d45d3f03714cd7faf3e502bb5a8e8a5ca8d26ae26a55c977c73591e872b05"
+}

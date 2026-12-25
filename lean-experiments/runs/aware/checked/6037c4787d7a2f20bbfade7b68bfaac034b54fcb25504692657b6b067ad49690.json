@@ -1,0 +1,192 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_75045 : ∀ a b c d : ℝ, (Real.sqrt (a + 1) + Real.sqrt (b + 1) + Real.sqrt (c + 1) + Real.sqrt (d + 1)) ≥ (Real.sqrt (a * b + 1) + Real.sqrt (b * c + 1) + Real.sqrt (c * d + 1) + Real.sqrt (a * d + 1)) := by",
+ "body": "  -- Plan: Use the fact that sqrt(x + 1) ≥ sqrt(x * y + 1) for x, y ≥ -1, and apply it to each term.\n  have h_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → Real.sqrt (x + 1) ≥ Real.sqrt (x * y + 1) := by\n    intro x y hx hy\n    have h₁ : x + 1 ≥ 0 := by linarith\n    have h₂ : x * y + 1 ≥ 0 := by\n      nlinarith [mul_nonneg (sub_nonneg.mpr hx) (sub_nonneg.mpr hy)]\n    have h₃ : Real.sqrt (x + 1) ≥ Real.sqrt (x * y + 1) := by\n      apply Real.sqrt_le_sqrt\n      nlinarith [sq_nonneg (x - y), sq_nonneg (x + 1), sq_nonneg (x * y + 1)]\n    exact h₃\n  -- Apply the main inequality to each term in the sum.\n  intro a b c d\n  have h₁ : Real.sqrt (a + 1) ≥ Real.sqrt (a * b + 1) := by\n    have h₂ : a ≥ -1 := by\n      by_contra h\n      have h₃ : a < -1 := by linarith\n      have h₄ : a * b + 1 < 0 := by\n        nlinarith [sq_nonneg (a + 1), sq_nonneg (b + 1)]\n      have h₅ : Real.sqrt (a * b + 1) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      have h₆ : Real.sqrt (a + 1) ≥ 0 := Real.sqrt_nonneg _\n      nlinarith [Real.sqrt_nonneg (a + 1), Real.sqrt_nonneg (a * b + 1)]\n    have h₃ : b ≥ -1 := by\n      by_contra h\n      have h₄ : b < -1 := by linarith\n      have h₅ : a * b + 1 < 0 := by\n        nlinarith [sq_nonneg (a + 1), sq_nonneg (b + 1)]\n      have h₆ : Real.sqrt (a * b + 1) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      have h₇ : Real.sqrt (a + 1) ≥ 0 := Real.sqrt_nonneg _\n      nlinarith [Real.sqrt_nonneg (a + 1), Real.sqrt_nonneg (a * b + 1)]\n    exact h_main a b h₂ h₃\n  have h₂ : Real.sqrt (b + 1) ≥ Real.sqrt (b * c + 1) := by\n    have h₃ : b ≥ -1 := by\n      by_contra h\n      have h₄ : b < -1 := by linarith\n      have h₅ : b * c + 1 < 0 := by\n        nlinarith [sq_nonneg (b + 1), sq_nonneg (c + 1)]\n      have h₆ : Real.sqrt (b * c + 1) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      have h₇ : Real.sqrt (b + 1) ≥ 0 := Real.sqrt_nonneg _\n      nlinarith [Real.sqrt_nonneg (b + 1), Real.sqrt_nonneg (b * c + 1)]\n    have h₄ : c ≥ -1 := by\n      by_contra h\n      have h₅ : c < -1 := by linarith\n      have h₆ : b * c + 1 < 0 := by\n        nlinarith [sq_nonneg (b + 1), sq_nonneg (c + 1)]\n      have h₇ : Real.sqrt (b * c + 1) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      have h₈ : Real.sqrt (b + 1) ≥ 0 := Real.sqrt_nonneg _\n      nlinarith [Real.sqrt_nonneg (b + 1), Real.sqrt_nonneg (b * c + 1)]\n    exact h_main b c h₃ h₄\n  have h₃ : Real.sqrt (c + 1) ≥ Real.sqrt (c * d + 1) := by\n    have h₄ : c ≥ -1 := by\n      by_contra h\n      have h₅ : c < -1 := by linarith\n      have h₆ : c * d + 1 < 0 := by\n        nlinarith [sq_nonneg (c + 1), sq_nonneg (d + 1)]\n      have h₇ : Real.sqrt (c * d + 1) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      have h₈ : Real.sqrt (c + 1) ≥ 0 := Real.sqrt_nonneg _\n      nlinarith [Real.sqrt_nonneg (c + 1), Real.sqrt_nonneg (c * d + 1)]\n    have h₅ : d ≥ -1 := by\n      by_contra h\n      have h₆ : d < -1 := by linarith\n      have h₇ : c * d + 1 < 0 := by\n        nlinarith [sq_nonneg (c + 1), sq_nonneg (d + 1)]\n      have h₈ : Real.sqrt (c * d + 1) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      have h₉ : Real.sqrt (c + 1) ≥ 0 := Real.sqrt_nonneg _\n      nlinarith [Real.sqrt_nonneg (c + 1), Real.sqrt_nonneg (c * d + 1)]\n    exact h_main c d h₄ h₅\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 6
+   },
+   "endPos": {
+    "line": 9,
+    "column": 68
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nx y : ℝ\nhx : x ≥ -1\nhy : y ≥ -1\nh₁ : x + 1 ≥ 0\na✝ : 0 > x * y + 1\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 6
+   },
+   "endPos": {
+    "line": 12,
+    "column": 77
+   },
+   "data": "linarith failed to find a contradiction\ncase h.a\nx y : ℝ\nhx : x ≥ -1\nhy : y ≥ -1\nh₁ : x + 1 ≥ 0\nh₂ : x * y + 1 ≥ 0\na✝ : x * y + 1 > x + 1\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 8
+   },
+   "endPos": {
+    "line": 21,
+    "column": 56
+   },
+   "data": "linarith failed to find a contradiction\ncase h\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh : ¬a ≥ -1\nh₃ : a < -1\na✝ : a * b + 1 ≥ 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 6
+   },
+   "endPos": {
+    "line": 25,
+    "column": 72
+   },
+   "data": "linarith failed to find a contradiction\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh : ¬a ≥ -1\nh₃ : a < -1\nh₄ : a * b + 1 < 0\nh₅ : √(a * b + 1) = 0\nh₆ : √(a + 1) ≥ 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 30,
+    "column": 8
+   },
+   "endPos": {
+    "line": 30,
+    "column": 56
+   },
+   "data": "linarith failed to find a contradiction\ncase h\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₂ : a ≥ -1\nh : ¬b ≥ -1\nh₄ : b < -1\na✝ : a * b + 1 ≥ 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 34,
+    "column": 6
+   },
+   "endPos": {
+    "line": 34,
+    "column": 72
+   },
+   "data": "linarith failed to find a contradiction\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₂ : a ≥ -1\nh : ¬b ≥ -1\nh₄ : b < -1\nh₅ : a * b + 1 < 0\nh₆ : √(a * b + 1) = 0\nh₇ : √(a + 1) ≥ 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 41,
+    "column": 8
+   },
+   "endPos": {
+    "line": 41,
+    "column": 56
+   },
+   "data": "linarith failed to find a contradiction\ncase h\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₁ : √(a + 1) ≥ √(a * b + 1)\nh : ¬b ≥ -1\nh₄ : b < -1\na✝ : b * c + 1 ≥ 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 45,
+    "column": 6
+   },
+   "endPos": {
+    "line": 45,
+    "column": 72
+   },
+   "data": "linarith failed to find a contradiction\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₁ : √(a + 1) ≥ √(a * b + 1)\nh : ¬b ≥ -1\nh₄ : b < -1\nh₅ : b * c + 1 < 0\nh₆ : √(b * c + 1) = 0\nh₇ : √(b + 1) ≥ 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 50,
+    "column": 8
+   },
+   "endPos": {
+    "line": 50,
+    "column": 56
+   },
+   "data": "linarith failed to find a contradiction\ncase h\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₁ : √(a + 1) ≥ √(a * b + 1)\nh₃ : b ≥ -1\nh : ¬c ≥ -1\nh₅ : c < -1\na✝ : b * c + 1 ≥ 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 54,
+    "column": 6
+   },
+   "endPos": {
+    "line": 54,
+    "column": 72
+   },
+   "data": "linarith failed to find a contradiction\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₁ : √(a + 1) ≥ √(a * b + 1)\nh₃ : b ≥ -1\nh : ¬c ≥ -1\nh₅ : c < -1\nh₆ : b * c + 1 < 0\nh₇ : √(b * c + 1) = 0\nh₈ : √(b + 1) ≥ 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 61,
+    "column": 8
+   },
+   "endPos": {
+    "line": 61,
+    "column": 56
+   },
+   "data": "linarith failed to find a contradiction\ncase h\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₁ : √(a + 1) ≥ √(a * b + 1)\nh₂ : √(b + 1) ≥ √(b * c + 1)\nh : ¬c ≥ -1\nh₅ : c < -1\na✝ : c * d + 1 ≥ 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 65,
+    "column": 6
+   },
+   "endPos": {
+    "line": 65,
+    "column": 72
+   },
+   "data": "linarith failed to find a contradiction\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₁ : √(a + 1) ≥ √(a * b + 1)\nh₂ : √(b + 1) ≥ √(b * c + 1)\nh : ¬c ≥ -1\nh₅ : c < -1\nh₆ : c * d + 1 < 0\nh₇ : √(c * d + 1) = 0\nh₈ : √(c + 1) ≥ 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 70,
+    "column": 8
+   },
+   "endPos": {
+    "line": 70,
+    "column": 56
+   },
+   "data": "linarith failed to find a contradiction\ncase h\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₁ : √(a + 1) ≥ √(a * b + 1)\nh₂ : √(b + 1) ≥ √(b * c + 1)\nh₄ : c ≥ -1\nh : ¬d ≥ -1\nh₆ : d < -1\na✝ : c * d + 1 ≥ 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 74,
+    "column": 6
+   },
+   "endPos": {
+    "line": 74,
+    "column": 72
+   },
+   "data": "linarith failed to find a contradiction\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₁ : √(a + 1) ≥ √(a * b + 1)\nh₂ : √(b + 1) ≥ √(b * c + 1)\nh₄ : c ≥ -1\nh : ¬d ≥ -1\nh₆ : d < -1\nh₇ : c * d + 1 < 0\nh₈ : √(c * d + 1) = 0\nh₉ : √(c + 1) ≥ 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 231
+   },
+   "endPos": {
+    "line": 76,
+    "column": 182
+   },
+   "data": "unsolved goals\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₁ : √(a + 1) ≥ √(a * b + 1)\nh₂ : √(b + 1) ≥ √(b * c + 1)\nh₃ : √(c + 1) ≥ √(c * d + 1)\n⊢ √(a + 1) + √(b + 1) + √(c + 1) + √(d + 1) ≥ √(a * b + 1) + √(b * c + 1) + √(c * d + 1) + √(a * d + 1)"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 6,
+ "audit": null,
+ "seconds": 4.054137653671205,
+ "limit": 45
+}

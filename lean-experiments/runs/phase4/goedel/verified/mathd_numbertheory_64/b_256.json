@@ -1,0 +1,80 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove that 39 is the least element in the set { x : ℕ | 30 * x ≡ 42 [MOD 47] }\n  have h₁ : 39 ∈ { x : ℕ | 30 * x ≡ 42 [MOD 47] } := by\n    -- Prove that 39 is in the set\n    norm_num [Nat.ModEq, Nat.ModEq]\n    <;> decide\n  \n  have h₂ : ∀ (x : ℕ), x ∈ { x : ℕ | 30 * x ≡ 42 [MOD 47] } → 39 ≤ x := by\n    intro x hx\n    -- Prove that 39 is the least element in the set\n    have h₃ : 30 * x % 47 = 42 % 47 := by\n      simpa [Nat.ModEq] using hx\n    have h₄ : x ≥ 39 := by\n      by_contra h\n      -- If x < 39, then x ≤ 38\n      have h₅ : x ≤ 38 := by linarith\n      interval",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Prove that 39 is the least element in the set { x : ℕ | 30 * x ≡ 42 [MOD 47] }\n  have h₁ : 39 ∈ { x : ℕ | 30 * x ≡ 42 [MOD 47] } := by\n    -- Prove that 39 is in the set\n    norm_num [Nat.ModEq, Nat.ModEq]\n    <;> decide\n"
+    },
+    {
+      "start": 6,
+      "end": 16,
+      "text": "  \n  have h₂ : ∀ (x : ℕ), x ∈ { x : ℕ | 30 * x ≡ 42 [MOD 47] } → 39 ≤ x := by\n    intro x hx\n    -- Prove that 39 is the least element in the set\n    have h₃ : 30 * x % 47 = 42 % 47 := by\n      simpa [Nat.ModEq] using hx\n    have h₄ : x ≥ 39 := by\n      by_contra h\n      -- If x < 39, then x ≤ 38\n      have h₅ : x ≤ 38 := by linarith\n      interval"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 7
+        },
+        "endPos": null,
+        "data": "unknown tactic"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 24
+        },
+        "endPos": {
+          "line": 19,
+          "column": 14
+        },
+        "data": "unsolved goals\nh₁ : 39 ∈ {x | 30 * x ≡ 42 [MOD 47]}\nx : ℕ\nhx : x ∈ {x | 30 * x ≡ 42 [MOD 47]}\nh₃ : 30 * x % 47 = 42 % 47\nh : ¬x ≥ 39\nh₅ : x ≤ 38\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 10,
+          "column": 72
+        },
+        "endPos": {
+          "line": 19,
+          "column": 14
+        },
+        "data": "unsolved goals\nh₁ : 39 ∈ {x | 30 * x ≡ 42 [MOD 47]}\nx : ℕ\nhx : x ∈ {x | 30 * x ≡ 42 [MOD 47]}\nh₃ : 30 * x % 47 = 42 % 47\nh₄ : x ≥ 39\n⊢ 39 ≤ x"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 79
+        },
+        "endPos": {
+          "line": 19,
+          "column": 14
+        },
+        "data": "unsolved goals\nh₁ : 39 ∈ {x | 30 * x ≡ 42 [MOD 47]}\nh₂ : ∀ x ∈ {x | 30 * x ≡ 42 [MOD 47]}, 39 ≤ x\n⊢ IsLeast {x | 30 * x ≡ 42 [MOD 47]} 39"
+      }
+    ],
+    "error_step": 11,
+    "error_line": 16,
+    "audit": null
+  },
+  "seconds": 0.17145408038049936,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "5ef141e3e8f9961b58eb1c290954aff9eb5cf981fd53b9465db6a7e5cf1d94c7",
+  "offset": 3,
+  "pid": "mathd_numbertheory_64",
+  "arm": "b",
+  "end": 256,
+  "source": "a142020c1f09ad9b1b7207592bdc8f971b8df85819f6da6e2d9f797f661fda30"
+}

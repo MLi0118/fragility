@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_13064 : ∀ n, (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * n + 1)) < (1 / (2 * n + 1)) := by",
+ "body": "  -- Plan: We need to prove that the product of terms (2 * i + 1) / (2 * i)^2 for i from 0 to n multiplied by 1 / (2 * n + 1) is less than 1 / (2 * n + 1).\n  -- This can be simplified to showing that the product is less than 1, since 1 / (2 * n + 1) is a common factor.\n  have h_main : ∀ n, (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * n + 1)) < (1 / (2 * n + 1)) := by\n    intro n\n    have h₁ : (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) = 0 := by\n      -- Prove that the product is 0 by showing that for some i, the term is 0.\n      have h₂ : ∃ i ∈ Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2 = 0 := by\n        use 0\n        constructor\n        · -- Prove that 0 is in the range (n+1)\n          simp\n        · -- Prove that the term for i=0 is 0\n          simp\n      -- If any term in the product is 0, the product is 0.\n      obtain ⟨i, hi, h₃⟩ := h₂\n      have h₄ : (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) = 0 := by\n        apply Finset.prod_eq_zero hi\n        exact h₃\n      exact h₄\n    -- Substitute the product with 0 into the inequality.\n    rw [h₁]\n    -- Simplify the inequality using the fact that the product is 0.\n    cases n with\n    | zero =>\n      norm_num\n    | succ n =>\n      simp [Nat.div_eq_of_lt]\n      <;>\n      (try norm_num) <;>\n      (try ring_nf) <;>\n      (try simp_all [Nat.div_eq_of_lt]) <;>\n      (try norm_num) <;>\n      (try omega)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 29,
+    "column": 13
+   },
+   "endPos": {
+    "line": 36,
+    "column": 17
+   },
+   "data": "unsolved goals\ncase succ\nn : ℕ\nh₁ : ∏ i ∈ Finset.range (n + 1 + 1), (2 * i + 1) / (2 * i) ^ 2 = 0\n⊢ False"
+  }
+ ],
+ "error_step": 20,
+ "error_line": 26,
+ "audit": null,
+ "seconds": 0.34923321288079023,
+ "limit": 45
+}

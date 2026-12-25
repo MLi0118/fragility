@@ -1,0 +1,594 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Simplify the left-hand side (LHS) and right-hand side (RHS) using trigonometric identities\n  have h1 : Real.sin (a + b - 2 * c) = Real.sin (a + b) * Real.cos (2 * c) - Real.cos (a + b) * Real.sin (2 * c) := by\n    rw [Real.sin_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n  \n  have h2 : Real.sin (a + c - 2 * b) = Real.sin (a + c) * Real.cos (2 * b) - Real.cos (a + c) * Real.sin (2 * b) := by\n    rw [Real.sin_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n  \n  have h3 : Real.sin (b - c) = Real.sin b * Real.cos c - Real.cos b * Real.sin c := by\n    rw [Real.sin_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n  \n  have h4 : Real.cos (b + c - a) = Real.cos (b + c) * Real.cos a + Real.sin (b + c) * Real.sin a := by\n    rw [Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n  \n  have h5 : Real.cos (a + c - b) = Real.cos (a + c) * Real.cos b + Real.sin (a + c) * Real.sin b := by\n    rw [Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n  \n  have h6 : Real.cos (a + b - c) = Real.cos (a + b) * Real.cos c + Real.sin (a + b) * Real.sin c := by\n    rw [Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n  \n  have h7 : Real.sin (a + b - 2 * c) * Real.cos b - Real.sin (a + c - 2 * b) * Real.cos c = Real.sin (b - c) * (Real.cos (b + c - a) + Real.cos (a + c - b) + Real.cos (a + b - c)) := by\n    rw [h1, h2, h3, h4, h5, h6]\n    have h8 : Real.cos (2 * c) = 2 * Real.cos c ^ 2 - 1 := by\n      rw [Real.cos_two_mul]\n      <;> ring_nf\n      <;> simp [Real.sin_sq]\n      <;> ring_nf\n    have h9 : Real.cos (2 * b) = 2 * Real.cos b ^ 2 - 1 := by\n      rw [Real.cos_two_mul]\n      <;> ring_nf\n      <;> simp [Real.sin_sq]\n      <;> ring_nf\n    have h10 : Real.sin (2 * c) = 2 * Real.sin c * Real.cos c := by\n      rw [Real.sin_two_mul]\n      <;> ring_nf\n    have h11 : Real.sin (2 * b) = 2 * Real.sin b * Real.cos b := by\n      rw [Real.sin_two_mul]\n      <;> ring_nf\n    simp only [h8, h9, h10, h11]\n    ring_nf\n    <;>\n    (try ring_nf) <;>\n    (try simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]) <;>\n    (try ring_nf) <;>\n    (try field_simp [Real.sin_sq, Real.cos_sq]) <;>\n    (try ring_nf) <;>\n    (try linarith [Real.sin_le_one (a + b), Real.sin_le_one (a + c), Real.sin_le_one b, Real.sin_le_one c, Real.cos_le_one (a + b), Real.cos_le_one (a + c), Real.cos_le_one b, Real.cos_le_one c, Real.sin_le_one (a + b - 2 * c), Real.sin_le_one (a + c - 2 * b), Real.sin_le_one (b - c), Real.cos_le_one (b + c - a), Real.cos_le_one (a + c - b), Real.cos_le_one (a + b - c)])\n    <;>\n    (try nlinarith [Real.sin_le_one (a + b), Real.sin_le_one (a + c), Real.sin_le_one b, Real.sin_le_one c, Real.cos_le_one (a + b), Real.cos_le_one (a + c), Real.cos_le_one b, Real.cos_le_one c, Real.sin_le_one (a + b - 2 * c), Real.sin_le_one (a + c - 2 * b), Real.sin_le_one (b - c), Real.cos_le_one (b + c - a), Real.cos_le_one (a + c - b), Real.cos_le_one (a + b - c), Real.sin_sq_add_cos_sq (a + b), Real.sin_sq_add_cos_sq (a + c), Real.sin_sq_add_cos_sq b, Real.sin_sq_add_cos_sq c, Real.sin_sq_add_cos_sq (a + b - 2 * c), Real.sin_sq_add_cos_sq (a + c - 2 * b), Real.sin_sq_add_cos_sq (b - c), Real.sin_sq_add_cos_sq (b + c - a), Real.sin_sq_add_cos_sq (a + c - b), Real.sin_sq_add_cos_sq (a + b - c)])\n  exact h7\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 8,
+      "text": "  -- Plan: Simplify the left-hand side (LHS) and right-hand side (RHS) using trigonometric identities\n  have h1 : Real.sin (a + b - 2 * c) = Real.sin (a + b) * Real.cos (2 * c) - Real.cos (a + b) * Real.sin (2 * c) := by\n    rw [Real.sin_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n"
+    },
+    {
+      "start": 9,
+      "end": 16,
+      "text": "  \n  have h2 : Real.sin (a + c - 2 * b) = Real.sin (a + c) * Real.cos (2 * b) - Real.cos (a + c) * Real.sin (2 * b) := by\n    rw [Real.sin_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n"
+    },
+    {
+      "start": 17,
+      "end": 22,
+      "text": "  \n  have h3 : Real.sin (b - c) = Real.sin b * Real.cos c - Real.cos b * Real.sin c := by\n    rw [Real.sin_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n"
+    },
+    {
+      "start": 23,
+      "end": 30,
+      "text": "  \n  have h4 : Real.cos (b + c - a) = Real.cos (b + c) * Real.cos a + Real.sin (b + c) * Real.sin a := by\n    rw [Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n"
+    },
+    {
+      "start": 31,
+      "end": 38,
+      "text": "  \n  have h5 : Real.cos (a + c - b) = Real.cos (a + c) * Real.cos b + Real.sin (a + c) * Real.sin b := by\n    rw [Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n"
+    },
+    {
+      "start": 39,
+      "end": 46,
+      "text": "  \n  have h6 : Real.cos (a + b - c) = Real.cos (a + b) * Real.cos c + Real.sin (a + b) * Real.sin c := by\n    rw [Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n"
+    },
+    {
+      "start": 47,
+      "end": 76,
+      "text": "  \n  have h7 : Real.sin (a + b - 2 * c) * Real.cos b - Real.sin (a + c - 2 * b) * Real.cos c = Real.sin (b - c) * (Real.cos (b + c - a) + Real.cos (a + c - b) + Real.cos (a + b - c)) := by\n    rw [h1, h2, h3, h4, h5, h6]\n    have h8 : Real.cos (2 * c) = 2 * Real.cos c ^ 2 - 1 := by\n      rw [Real.cos_two_mul]\n      <;> ring_nf\n      <;> simp [Real.sin_sq]\n      <;> ring_nf\n    have h9 : Real.cos (2 * b) = 2 * Real.cos b ^ 2 - 1 := by\n      rw [Real.cos_two_mul]\n      <;> ring_nf\n      <;> simp [Real.sin_sq]\n      <;> ring_nf\n    have h10 : Real.sin (2 * c) = 2 * Real.sin c * Real.cos c := by\n      rw [Real.sin_two_mul]\n      <;> ring_nf\n    have h11 : Real.sin (2 * b) = 2 * Real.sin b * Real.cos b := by\n      rw [Real.sin_two_mul]\n      <;> ring_nf\n    simp only [h8, h9, h10, h11]\n    ring_nf\n    <;>\n    (try ring_nf) <;>\n    (try simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]) <;>\n    (try ring_nf) <;>\n    (try field_simp [Real.sin_sq, Real.cos_sq]) <;>\n    (try ring_nf) <;>\n    (try linarith [Real.sin_le_one (a + b), Real.sin_le_one (a + c), Real.sin_le_one b, Real.sin_le_one c, Real.cos_le_one (a + b), Real.cos_le_one (a + c), Real.cos_le_one b, Real.cos_le_one c, Real.sin_le_one (a + b - 2 * c), Real.sin_le_one (a + c - 2 * b), Real.sin_le_one (b - c), Real.cos_le_one (b + c - a), Real.cos_le_one (a + c - b), Real.cos_le_one (a + b - c)])\n    <;>\n    (try nlinarith [Real.sin_le_one (a + b), Real.sin_le_one (a + c), Real.sin_le_one b, Real.sin_le_one c, Real.cos_le_one (a + b), Real.cos_le_one (a + c), Real.cos_le_one b, Real.cos_le_one c, Real.sin_le_one (a + b - 2 * c), Real.sin_le_one (a + c - 2 * b), Real.sin_le_one (b - c), Real.cos_le_one (b + c - a), Real.cos_le_one (a + c - b), Real.cos_le_one (a + b - c), Real.sin_sq_add_cos_sq (a + b), Real.sin_sq_add_cos_sq (a + c), Real.sin_sq_add_cos_sq b, Real.sin_sq_add_cos_sq c, Real.sin_sq_add_cos_sq (a + b - 2 * c), Real.sin_sq_add_cos_sq (a + c - 2 * b), Real.sin_sq_add_cos_sq (b - c), Real.sin_sq_add_cos_sq (b + c - a), Real.sin_sq_add_cos_sq (a + c - b), Real.sin_sq_add_cos_sq (a + b - c)])\n"
+    },
+    {
+      "start": 77,
+      "end": 78,
+      "text": "  exact h7\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 9,
+          "column": 8
+        },
+        "endPos": {
+          "line": 9,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 8
+        },
+        "endPos": {
+          "line": 10,
+          "column": 69
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 11,
+          "column": 8
+        },
+        "endPos": {
+          "line": 11,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 8
+        },
+        "endPos": {
+          "line": 12,
+          "column": 49
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 8
+        },
+        "endPos": {
+          "line": 13,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 8
+        },
+        "endPos": {
+          "line": 17,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 8
+        },
+        "endPos": {
+          "line": 18,
+          "column": 69
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 8
+        },
+        "endPos": {
+          "line": 19,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 8
+        },
+        "endPos": {
+          "line": 20,
+          "column": 49
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 8
+        },
+        "endPos": {
+          "line": 21,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 8
+        },
+        "endPos": {
+          "line": 25,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 8
+        },
+        "endPos": {
+          "line": 26,
+          "column": 69
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 8
+        },
+        "endPos": {
+          "line": 27,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 31,
+          "column": 8
+        },
+        "endPos": {
+          "line": 31,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 32,
+          "column": 8
+        },
+        "endPos": {
+          "line": 32,
+          "column": 69
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 33,
+          "column": 8
+        },
+        "endPos": {
+          "line": 33,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 34,
+          "column": 8
+        },
+        "endPos": {
+          "line": 34,
+          "column": 49
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 35,
+          "column": 8
+        },
+        "endPos": {
+          "line": 35,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 39,
+          "column": 8
+        },
+        "endPos": {
+          "line": 39,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 40,
+          "column": 8
+        },
+        "endPos": {
+          "line": 40,
+          "column": 69
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 41,
+          "column": 8
+        },
+        "endPos": {
+          "line": 41,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 42,
+          "column": 8
+        },
+        "endPos": {
+          "line": 42,
+          "column": 49
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 43,
+          "column": 8
+        },
+        "endPos": {
+          "line": 43,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 47,
+          "column": 8
+        },
+        "endPos": {
+          "line": 47,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 48,
+          "column": 8
+        },
+        "endPos": {
+          "line": 48,
+          "column": 69
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 49,
+          "column": 8
+        },
+        "endPos": {
+          "line": 49,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 50,
+          "column": 8
+        },
+        "endPos": {
+          "line": 50,
+          "column": 49
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 51,
+          "column": 8
+        },
+        "endPos": {
+          "line": 51,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 57,
+          "column": 10
+        },
+        "endPos": {
+          "line": 57,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 58,
+          "column": 10
+        },
+        "endPos": {
+          "line": 58,
+          "column": 28
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 59,
+          "column": 10
+        },
+        "endPos": {
+          "line": 59,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 62,
+          "column": 10
+        },
+        "endPos": {
+          "line": 62,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 63,
+          "column": 10
+        },
+        "endPos": {
+          "line": 63,
+          "column": 28
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 64,
+          "column": 10
+        },
+        "endPos": {
+          "line": 64,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 67,
+          "column": 10
+        },
+        "endPos": {
+          "line": 67,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 70,
+          "column": 10
+        },
+        "endPos": {
+          "line": 70,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 79,
+          "column": 4
+        },
+        "endPos": {
+          "line": 79,
+          "column": 373
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 81,
+          "column": 4
+        },
+        "endPos": {
+          "line": 81,
+          "column": 710
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 73,
+          "column": 4
+        },
+        "endPos": {
+          "line": 73,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 74,
+          "column": 18
+        },
+        "endPos": {
+          "line": 74,
+          "column": 21
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 75,
+          "column": 72
+        },
+        "endPos": {
+          "line": 75,
+          "column": 75
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 76,
+          "column": 18
+        },
+        "endPos": {
+          "line": 76,
+          "column": 21
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 77,
+          "column": 48
+        },
+        "endPos": {
+          "line": 77,
+          "column": 51
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_80943' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 5,
+  "seconds": 3.483393241651356,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "5f424643fd42bf3cae5a9cd887d3b4307abe81275685d73a0fe0ac0fd7c96f14",
+  "pid": "lean_workbook_plus_80943",
+  "arm": 1,
+  "end": 1459,
+  "source": "9edc62e82ab1d19185b5e3e6339529f403901a32ad54bd4a6d9a1b70842b2bf9"
+}

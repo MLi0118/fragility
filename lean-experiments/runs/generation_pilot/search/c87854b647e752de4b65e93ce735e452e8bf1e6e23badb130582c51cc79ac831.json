@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_72837 : ∀ x : ℝ, (sin 2*x*(1 + 2*cos x))^2 + (cos 2*x*(1 + 2*cos x))^2 = 1 := by",
+ "body": "  try\n    have h₁ : ∀ x : ℝ, (sin (2 * x) * (1 + 2 * cos x))^2 + (cos (2 * x) * (1 + 2 * cos x))^2 = 1 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₂ : sin (2 * x) = 2 * sin x * cos x := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₃ : cos (2 * x) = 2 * cos x ^ 2 - 1 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₄ : sin x ^ 2 + cos x ^ 2 = 1 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₅ : (2 * sin x * cos x * (1 + 2 * cos x)) ^ 2 + (2 * cos x ^ 2 - 1) ^ 2 * (1 + 2 * cos x) ^ 2 = 1 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 161
+   },
+   "endPos": {
+    "line": 19,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 105
+   },
+   "endPos": {
+    "line": 19,
+    "column": 182
+   },
+   "data": "unsolved goals\n⊢ ∀ (x : ℝ), (sin 2 * x * (1 + 2 * x.cos)) ^ 2 + (cos 2 * x * (1 + 2 * x.cos)) ^ 2 = 1"
+  }
+ ],
+ "error_step": 16,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 0.4345554066821933
+}

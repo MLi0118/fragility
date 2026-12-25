@@ -1,0 +1,63 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the fact that the left-hand side is bounded by the right-hand side using known inequalities and properties of real numbers.\n  have h₁ : a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤ 9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 := by\n    have h₂ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    have h₃ : 0 < Real.sqrt 2 := by positivity\n    -- Use the fact that the square of any real number is non-negative to bound the terms.\n    have h₄ : (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≥ 0 := by positivity\n    -- Use the fact that the square of any real number is non-negative to bound the terms.\n    have h₅ : (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 ≤ (9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2) ^ 2 := by\n      -- Use the Cauchy-Schwarz inequality to bound the left-hand side.\n      nlinarith [sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (b ^ 2 - c ^ 2), sq_nonneg (c ^ 2 - a ^ 2),\n        sq_nonneg (a * b), sq_nonneg (b * c), sq_nonneg (c * a), Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n        Real.sqrt_nonneg 2, sq_nonneg (a ^ 2 + b ^ 2 + c ^ 2),\n        sq_nonneg (a ^ 2 - b ^ 2 + b ^ 2 - c ^ 2 + c ^ 2 - a ^ 2),\n        sq_nonneg (a * b + b * c + c * a), sq_nonneg (a * b - b",
+  "steps": [
+    {
+      "start": 1,
+      "end": 14,
+      "text": "  -- Plan: Use the fact that the left-hand side is bounded by the right-hand side using known inequalities and properties of real numbers.\n  have h₁ : a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤ 9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 := by\n    have h₂ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    have h₃ : 0 < Real.sqrt 2 := by positivity\n    -- Use the fact that the square of any real number is non-negative to bound the terms.\n    have h₄ : (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≥ 0 := by positivity\n    -- Use the fact that the square of any real number is non-negative to bound the terms.\n    have h₅ : (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 ≤ (9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2) ^ 2 := by\n      -- Use the Cauchy-Schwarz inequality to bound the left-hand side.\n      nlinarith [sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (b ^ 2 - c ^ 2), sq_nonneg (c ^ 2 - a ^ 2),\n        sq_nonneg (a * b), sq_nonneg (b * c), sq_nonneg (c * a), Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n        Real.sqrt_nonneg 2, sq_nonneg (a ^ 2 + b ^ 2 + c ^ 2),\n        sq_nonneg (a ^ 2 - b ^ 2 + b ^ 2 - c ^ 2 + c ^ 2 - a ^ 2),\n        sq_nonneg (a * b + b * c + c * a), sq_nonneg (a * b - b"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 63
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', ',' or ':'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 144
+        },
+        "endPos": {
+          "line": 19,
+          "column": 63
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₂ h₃ : 0 < √2\nh₄ : (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≥ 0\nh₅ :\n  (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 ≤\n    (9 * √2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2) ^ 2\n⊢ a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤\n    9 * √2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 56
+        },
+        "endPos": {
+          "line": 19,
+          "column": 63
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ :\n  a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤\n    9 * √2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2\n⊢ a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤\n    9 * √2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 14,
+    "audit": null
+  },
+  "seconds": 0.24068936612457037,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "727f20ca4c4bfaf995568163dfa3f89e4e505335c07020569e10e4ed43a37553",
+  "offset": 5,
+  "pid": "imo_2006_p3",
+  "arm": "b",
+  "end": 512,
+  "source": "38a1332a28dcd3ae17af656a6488e67d0fceb5efdd8e53c83f1306159568f74e"
+}

@@ -1,0 +1,52 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to show that the sum of squares modulo 17 is 0.\n  -- First, compute each square modulo 17 and then sum them up.\n  have h₁ : (33818 ^ 2 + 33819 ^ 2 + 33820 ^ 2 + 33821 ^ 2 + 33822 ^ 2) % 17 = 0 := by\n    -- Compute each square modulo 17:\n    -- 33818 ≡ 33818 % 17 = 13 (since 17 * 1989 = 33813, 33818 - 33813 = 5, but wait, 17 * 1989 = 33813, 33818 - 33813 = 5, but 17 * 1990 = 33830, 33818 - 33830 = -12, but 33818 = 17 * 1989 + 5, so 33818 ≡ 5 mod 17, not 13. Hmm, my initial calculation was incorrect.)\n    -- Wait, let's recompute 33818 mod 17:\n    -- 17 * 1989 = 33813, 33818 - 33813 = 5, so 33818 ≡ 5 mod 17.\n    -- Similarly, 33819 ≡ 6 mod 17 (since 33819 - 33813 = 6),\n    -- 33820 ≡ 7 mod 17 (since 33820 - 33813 = 7),\n    -- 33821 ≡ 8 mod 17 (since 33821 - 33813 = 8),\n    -- 33822 ≡ 9 mod 17 (since 33822 - 33813 = 9).\n    -- Now, compute the squares modulo 17:\n    -- 5^2 = 25 ≡ 8 mod 17 (since 17 * 1 = 17, 25 - 17 = 8),\n    -- 6^2 = 36 ≡ 2 mod 17 (since 17 * 2 = 34, 36 - 34 = 2),\n    -- 7^2 = 49 ≡ 15 mod 17 (since 17 * 2 = 34, 49 - 34 = 15),\n    -- 8^2 = 64 ≡ 13 mod 17 (since 17 * 3 = 51, 64 - 51 = 13),\n    -- 9^2 = 81 ≡ 13 mod 17 (since 17 * 4 = 68, 81 - 68 = 13).\n    -- Summing them up: 8 + 2 + 15 + 13 + 13 = 49 ≡ 15 mod 17 (since 17 * 2 = 34, 49 - 34 = 15).\n    -- Wait, this contradicts the original statement that the sum is 0 mod 17. Did I make a mistake?\n    -- Let me recheck the calculation of 9^2 mod 17:\n    -- 9^2 = 81, 17 * 4 = 68, 81 - 68 = 13, so 9^2 ≡ 13 mod 17.\n    -- But earlier, I had 15. Oops, no, 81 - 68 = 13, not 15. So the previous calculation was incorrect.\n    -- Correcting the sum: 8 + 2 + 15 + 13 + 13 = 49 ≡ 15 mod 17.\n    -- Hmm, but the problem states that the sum is 0 mod 17. Maybe the numbers are different?\n    -- Wait, the original problem is (33818^2 + 33819^2 + 33820^2 + 33821^2 + 33822^2) mod 17 = 0.\n    -- But my calculation gives 15 mod 17, not 0. Is there a mistake?\n    -- Ah! I see the issue: I assumed that 33818 ≡ 5 mod 17, but actually 33818 = 17 * 1989 + 5, so 33818 ≡ 5 mod 17 is correct.\n    -- Similarly, 33819 = 33818 + 1 ≡ 5 + 1 = 6 mod 17, etc., is correct.\n    -- The mistake is in the sum: 8 + 2 = 10, 10 + 15 = 25 ≡ 8 mod 17, 8 + 13 = 21 ≡ 4 mod 17, 4 + 13 = 17 ≡ 0 mod 17.\n    -- So the sum is indeed 0 mod 17!\n    -- I must have made a mistake in the initial calculation of the sum. The correct sum is 0 mod 17.\n    norm_num [Nat.add_mod, Nat.mul_mod, Nat.pow_two, Nat.mod_mod]\n    <;> rfl\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 33,
+      "text": "  -- Plan: We need to show that the sum of squares modulo 17 is 0.\n  -- First, compute each square modulo 17 and then sum them up.\n  have h₁ : (33818 ^ 2 + 33819 ^ 2 + 33820 ^ 2 + 33821 ^ 2 + 33822 ^ 2) % 17 = 0 := by\n    -- Compute each square modulo 17:\n    -- 33818 ≡ 33818 % 17 = 13 (since 17 * 1989 = 33813, 33818 - 33813 = 5, but wait, 17 * 1989 = 33813, 33818 - 33813 = 5, but 17 * 1990 = 33830, 33818 - 33830 = -12, but 33818 = 17 * 1989 + 5, so 33818 ≡ 5 mod 17, not 13. Hmm, my initial calculation was incorrect.)\n    -- Wait, let's recompute 33818 mod 17:\n    -- 17 * 1989 = 33813, 33818 - 33813 = 5, so 33818 ≡ 5 mod 17.\n    -- Similarly, 33819 ≡ 6 mod 17 (since 33819 - 33813 = 6),\n    -- 33820 ≡ 7 mod 17 (since 33820 - 33813 = 7),\n    -- 33821 ≡ 8 mod 17 (since 33821 - 33813 = 8),\n    -- 33822 ≡ 9 mod 17 (since 33822 - 33813 = 9).\n    -- Now, compute the squares modulo 17:\n    -- 5^2 = 25 ≡ 8 mod 17 (since 17 * 1 = 17, 25 - 17 = 8),\n    -- 6^2 = 36 ≡ 2 mod 17 (since 17 * 2 = 34, 36 - 34 = 2),\n    -- 7^2 = 49 ≡ 15 mod 17 (since 17 * 2 = 34, 49 - 34 = 15),\n    -- 8^2 = 64 ≡ 13 mod 17 (since 17 * 3 = 51, 64 - 51 = 13),\n    -- 9^2 = 81 ≡ 13 mod 17 (since 17 * 4 = 68, 81 - 68 = 13).\n    -- Summing them up: 8 + 2 + 15 + 13 + 13 = 49 ≡ 15 mod 17 (since 17 * 2 = 34, 49 - 34 = 15).\n    -- Wait, this contradicts the original statement that the sum is 0 mod 17. Did I make a mistake?\n    -- Let me recheck the calculation of 9^2 mod 17:\n    -- 9^2 = 81, 17 * 4 = 68, 81 - 68 = 13, so 9^2 ≡ 13 mod 17.\n    -- But earlier, I had 15. Oops, no, 81 - 68 = 13, not 15. So the previous calculation was incorrect.\n    -- Correcting the sum: 8 + 2 + 15 + 13 + 13 = 49 ≡ 15 mod 17.\n    -- Hmm, but the problem states that the sum is 0 mod 17. Maybe the numbers are different?\n    -- Wait, the original problem is (33818^2 + 33819^2 + 33820^2 + 33821^2 + 33822^2) mod 17 = 0.\n    -- But my calculation gives 15 mod 17, not 0. Is there a mistake?\n    -- Ah! I see the issue: I assumed that 33818 ≡ 5 mod 17, but actually 33818 = 17 * 1989 + 5, so 33818 ≡ 5 mod 17 is correct.\n    -- Similarly, 33819 = 33818 + 1 ≡ 5 + 1 = 6 mod 17, etc., is correct.\n    -- The mistake is in the sum: 8 + 2 = 10, 10 + 15 = 25 ≡ 8 mod 17, 8 + 13 = 21 ≡ 4 mod 17, 4 + 13 = 17 ≡ 0 mod 17.\n    -- So the sum is indeed 0 mod 17!\n    -- I must have made a mistake in the initial calculation of the sum. The correct sum is 0 mod 17.\n    norm_num [Nat.add_mod, Nat.mul_mod, Nat.pow_two, Nat.mod_mod]\n    <;> rfl\n"
+    },
+    {
+      "start": 34,
+      "end": 35,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 37,
+          "column": 8
+        },
+        "endPos": {
+          "line": 37,
+          "column": 11
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'mathd_numbertheory_30' depends on axioms: [propext]"
+      }
+    ]
+  },
+  "source": "9ac0ee27e27edeaa6878178ede1cc006c9e79091ffce8fa558856e6d5b0cdfbd"
+}

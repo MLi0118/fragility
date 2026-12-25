@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2010_p10 (p q : ℝ) (a : ℕ → ℝ) (h₀ : ∀ n, a (n + 2) - a (n + 1) = a (n + 1) - a n)\n  (h₁ : a 1 = p) (h₂ : a 2 = 9) (h₃ : a 3 = 3 * p - q) (h₄ : a 4 = 3 * p + q) : a 2010 = 8041 := by",
+ "body": "  -- Plan: The sequence is arithmetic, so we can derive a general formula for a_n and compute a_2010.\n  have h₅ : ∀ n, a (n + 2) - a (n + 1) = a (n + 1) - a n := by\n    intro n\n    exact h₀ n\n  have h₆ : ∀ n, a (n + 1) - a n = a 2 - a 1 := by\n    intro n\n    induction n with\n    | zero =>\n      simp [h₁, h₂, h₅]\n      <;> ring_nf at *\n      <;> linarith\n    | succ n ih =>\n      have h₇ := h₅ n\n      have h₈ := h₅ (n + 1)\n      have h₉ := h₅ 0\n      have h₁₀ := h₅ 1\n      simp [ih, h₁, h₂, h₃, h₄, Nat.add_assoc] at h₇ h₈ h₉ h₁₀ ⊢\n      <;> ring_nf at *\n      <;> linarith\n  have h",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 10
+   },
+   "endPos": {
+    "line": 15,
+    "column": 18
+   },
+   "data": "linarith failed to find a contradiction\ncase zero.h1.h\np q : ℝ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), a (n + 2) - a (n + 1) = a (n + 1) - a n\nh₁ : a 1 = p\nh₂ : a 2 = 9\nh₅ : ∀ (n : ℕ), a (2 + n) - a (1 + n) = a (1 + n) - a n\nh₄ : a 4 = p * 3 + q\nh₃ : a 3 = p * 3 - q\na✝ : p - a 0 < 9 - p\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 11
+   },
+   "endPos": {
+    "line": 15,
+    "column": 18
+   },
+   "data": "unsolved goals\ncase zero\np q : ℝ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), a (n + 2) - a (n + 1) = a (n + 1) - a n\nh₁ : a 1 = p\nh₂ : a 2 = 9\nh₅ : ∀ (n : ℕ), a (2 + n) - a (1 + n) = a (1 + n) - a n\nh₄ : a 4 = p * 3 + q\nh₃ : a 3 = p * 3 - q\n⊢ p - a 0 = 9 - p"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 97
+   },
+   "endPos": {
+    "line": 24,
+    "column": 8
+   },
+   "data": "unsolved goals\ncase h\np q : ℝ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), a (n + 2) - a (n + 1) = a (n + 1) - a n\nh₁ : a 1 = p\nh₂ : a 2 = 9\nh₃ : a 3 = 3 * p - q\nh₄ : a 4 = 3 * p + q\nh₅ : ∀ (n : ℕ), a (n + 2) - a (n + 1) = a (n + 1) - a n\nh₆ : ∀ (n : ℕ), a (n + 1) - a n = a 2 - a 1\n⊢ ?m.48812\n\np q : ℝ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), a (n + 2) - a (n + 1) = a (n + 1) - a n\nh₁ : a 1 = p\nh₂ : a 2 = 9\nh₃ : a 3 = 3 * p - q\nh₄ : a 4 = 3 * p + q\nh₅ : ∀ (n : ℕ), a (n + 2) - a (n + 1) = a (n + 1) - a n\nh₆ : ∀ (n : ℕ), a (n + 1) - a n = a 2 - a 1\nh : ?m.48812\n⊢ a 2010 = 8041"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 0.8421158753335476,
+ "limit": 45
+}

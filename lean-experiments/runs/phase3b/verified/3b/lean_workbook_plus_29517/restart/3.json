@@ -1,0 +1,63 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove this inequality by considering cases based on the sign of the expression under the square root.\n  intro u v\n  have h_main : 4 * Real.sqrt ((u ^ 2 - v ^ 2) ^ 3) ≤ 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) := by\n    by_cases h : (u ^ 2 - v ^ 2) ^ 3 ≤ 0\n    · -- Case 1: (u ^ 2 - v ^ 2) ^ 3 ≤ 0\n      have h₁ : Real.sqrt ((u ^ 2 - v ^ 2) ^ 3) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith [sq_nonneg (u ^ 2 - v ^ 2)]\n      rw [h₁]\n      have h₂ : 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) ≥ 0 := by\n        by_cases h₃ : 9 * u ^ 2 - 8 * v ^ 2 ≤ 0\n        · -- Subcase 1.1: 9 * u ^ 2 - 8 * v ^ 2 ≤ 0\n          have h₄ : Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) = 0 := by\n            rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n          rw [h₄]\n          nlinarith [sq_nonneg (u - v), sq_nonneg (u + v), sq_nonneg (2 * u - v), sq_nonneg (2 * u + v),\n            sq_nonneg (u - 2 * v), sq_nonneg (u + 2 * v), sq_nonneg (u ^ 2 - v ^ 2)]\n        · -- Subcase 1.2: 9 * u ^ 2 - 8 * v ^ 2 > 0\n          have h₄ : 0 < 9 * u ^ 2 - 8 * v ^ 2 := by\n            by_contra h₄\n            have h₅ : 9 * u ^ 2 - 8 * v ^ 2 ≤ 0 := by linarith\n            contradiction\n          have h₅ : Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) ≥ 0 := Real.sqrt_nonneg _\n          nlinarith [sq_nonneg (u - v), sq_nonneg (u + v), sq_nonneg (2 * u - v), sq_nonneg (2 * u + v),\n            sq_nonneg (u - 2 * v), sq_nonneg (u + 2 * v), sq_nonneg (u ^ 2 - v ^ 2),\n            Real.sq_sqrt (show 0 ≤ 9 * u ^ 2 - 8 * v ^ 2 by linarith),\n            sq_nonneg (u * Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) - 2 * v),\n            sq_nonneg (u * Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) + 2 * v)]\n      nlinarith\n    · -- Case 2: (u ^ 2 - v ^ 2)",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will prove this inequality by considering cases based on the sign of the expression under the square root.\n  intro u v\n"
+    },
+    {
+      "start": 3,
+      "end": 29,
+      "text": "  have h_main : 4 * Real.sqrt ((u ^ 2 - v ^ 2) ^ 3) ≤ 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) := by\n    by_cases h : (u ^ 2 - v ^ 2) ^ 3 ≤ 0\n    · -- Case 1: (u ^ 2 - v ^ 2) ^ 3 ≤ 0\n      have h₁ : Real.sqrt ((u ^ 2 - v ^ 2) ^ 3) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith [sq_nonneg (u ^ 2 - v ^ 2)]\n      rw [h₁]\n      have h₂ : 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) ≥ 0 := by\n        by_cases h₃ : 9 * u ^ 2 - 8 * v ^ 2 ≤ 0\n        · -- Subcase 1.1: 9 * u ^ 2 - 8 * v ^ 2 ≤ 0\n          have h₄ : Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) = 0 := by\n            rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n          rw [h₄]\n          nlinarith [sq_nonneg (u - v), sq_nonneg (u + v), sq_nonneg (2 * u - v), sq_nonneg (2 * u + v),\n            sq_nonneg (u - 2 * v), sq_nonneg (u + 2 * v), sq_nonneg (u ^ 2 - v ^ 2)]\n        · -- Subcase 1.2: 9 * u ^ 2 - 8 * v ^ 2 > 0\n          have h₄ : 0 < 9 * u ^ 2 - 8 * v ^ 2 := by\n            by_contra h₄\n            have h₅ : 9 * u ^ 2 - 8 * v ^ 2 ≤ 0 := by linarith\n            contradiction\n          have h₅ : Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) ≥ 0 := Real.sqrt_nonneg _\n          nlinarith [sq_nonneg (u - v), sq_nonneg (u + v), sq_nonneg (2 * u - v), sq_nonneg (2 * u + v),\n            sq_nonneg (u - 2 * v), sq_nonneg (u + 2 * v), sq_nonneg (u ^ 2 - v ^ 2),\n            Real.sq_sqrt (show 0 ≤ 9 * u ^ 2 - 8 * v ^ 2 by linarith),\n            sq_nonneg (u * Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) - 2 * v),\n            sq_nonneg (u * Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) + 2 * v)]\n      nlinarith\n    · -- Case 2: (u ^ 2 - v ^ 2)"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 32
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '{'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 4
+        },
+        "endPos": {
+          "line": 32,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase neg\nu v : ℝ\nh : ¬(u ^ 2 - v ^ 2) ^ 3 ≤ 0\n⊢ 4 * √((u ^ 2 - v ^ 2) ^ 3) ≤ 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * √(9 * u ^ 2 - 8 * v ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 158
+        },
+        "endPos": {
+          "line": 32,
+          "column": 5
+        },
+        "data": "unsolved goals\nu v : ℝ\nh_main : 4 * √((u ^ 2 - v ^ 2) ^ 3) ≤ 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * √(9 * u ^ 2 - 8 * v ^ 2)\n⊢ 4 * √((u ^ 2 - v ^ 2) ^ 3) ≤ 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * √(9 * u ^ 2 - 8 * v ^ 2)"
+      }
+    ],
+    "error_step": 28,
+    "error_line": 29,
+    "audit": null
+  },
+  "source": "e46e8133820c7d92dc56413f96fcf22a413b054ac94fcd2a78d574262636fdb9",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 3.9287343649193645
+}

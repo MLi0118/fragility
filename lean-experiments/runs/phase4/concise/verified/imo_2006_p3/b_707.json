@@ -1,0 +1,59 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Use the fact that the left-hand side is bounded by the right-hand side using known inequalities and properties of real numbers.\n  have h₁ : a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤ 9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 := by\n    have h₂ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    have h₃ : 0 < Real.sqrt 2 := by positivity\n    -- Use the fact that the square of any real number is non-negative to bound the terms.\n    have h₄ : (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≥ 0 := by positivity\n    -- Use the fact that the square of any real number is non-negative to bound the terms.\n    have h₅ : (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 ≤ (9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2) ^ 2 := by\n      -- Use the Cauchy-Schwarz inequality to bound the left-hand side.\n      nlinarith [sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (b ^ 2 - c ^ 2), sq_nonneg (c ^ 2 - a ^ 2),\n        sq_nonneg (a * b), sq_nonneg (b * c), sq_nonneg (c * a), Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n        Real.sqrt_nonneg 2, sq_nonneg (a ^ 2 + b ^ 2 + c ^ 2),\n        sq_nonneg (a ^ 2 - b ^ 2 + b ^ 2 - c ^ 2 + c ^ 2 - a ^ 2),\n        sq_nonneg (a * b + b * c + c * a), sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a),\n        sq_nonneg (c * a - a * b)]\n    -- Use the fact that the square of any real number is non-negative to bound the terms.\n    have h₆ : a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤ 9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 := by\n      nlinarith [sq_nonneg (a ^ 2 + b ^ 2 + c ^ 2), Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n    exact h₆\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 19,
+      "text": "  -- Plan: Use the fact that the left-hand side is bounded by the right-hand side using known inequalities and properties of real numbers.\n  have h₁ : a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤ 9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 := by\n    have h₂ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    have h₃ : 0 < Real.sqrt 2 := by positivity\n    -- Use the fact that the square of any real number is non-negative to bound the terms.\n    have h₄ : (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≥ 0 := by positivity\n    -- Use the fact that the square of any real number is non-negative to bound the terms.\n    have h₅ : (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 ≤ (9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2) ^ 2 := by\n      -- Use the Cauchy-Schwarz inequality to bound the left-hand side.\n      nlinarith [sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (b ^ 2 - c ^ 2), sq_nonneg (c ^ 2 - a ^ 2),\n        sq_nonneg (a * b), sq_nonneg (b * c), sq_nonneg (c * a), Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n        Real.sqrt_nonneg 2, sq_nonneg (a ^ 2 + b ^ 2 + c ^ 2),\n        sq_nonneg (a ^ 2 - b ^ 2 + b ^ 2 - c ^ 2 + c ^ 2 - a ^ 2),\n        sq_nonneg (a * b + b * c + c * a), sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a),\n        sq_nonneg (c * a - a * b)]\n    -- Use the fact that the square of any real number is non-negative to bound the terms.\n    have h₆ : a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤ 9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 := by\n      nlinarith [sq_nonneg (a ^ 2 + b ^ 2 + c ^ 2), Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n    exact h₆\n"
+    },
+    {
+      "start": 20,
+      "end": 21,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 6
+        },
+        "endPos": {
+          "line": 20,
+          "column": 34
+        },
+        "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh₂ h₃ : 0 < √2\nh₄ : (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≥ 0\na✝ :\n  (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 >\n    (9 * √2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2) ^ 2\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 23,
+          "column": 6
+        },
+        "endPos": {
+          "line": 23,
+          "column": 110
+        },
+        "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh₂ h₃ : 0 < √2\nh₄ : (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≥ 0\nh₅ :\n  (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 ≤\n    (9 * √2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2) ^ 2\na✝ :\n  a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) >\n    9 * √2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 6,
+    "error_line": 10,
+    "audit": null
+  },
+  "seconds": 38.69618193153292,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "fc8a148fb015082ea893492ff6b3b5be927a06e8f202f2b2a5b1c713c06b1f45",
+  "offset": 5,
+  "pid": "imo_2006_p3",
+  "arm": "b",
+  "end": 707,
+  "source": "968156dd7be653a0a2fe1111691e0807bfd17f447bfa057731f417ad266c3f9f"
+}

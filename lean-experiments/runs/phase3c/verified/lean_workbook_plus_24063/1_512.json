@@ -1,0 +1,111 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove by induction that each `a n` is integral over `ℤ`.\n  -- Base cases: `a 0 = 0` and `a 1 = 1` are integers, hence integral.\n  -- Inductive step: Assume `a k` and `a (k + 1)` are integral, then use the recurrence to show `a (k + 2)` is integral.\n  have h_main : ∀ n, IsIntegral ℤ (a n) := by\n    intro n\n    have h : ∀ n, IsIntegral ℤ (a n) := by\n      intro n\n      induction n using Nat.strong_induction_on with\n      | h n ih =>\n        match n with\n        | 0 =>\n          -- Base case: `a 0 = 0` is integral.\n          exact isIntegral_algebraMap\n        | 1 =>\n          -- Base case: `a 1 = 1` is integral.\n          exact isIntegral_algebraMap\n        | k + 2 =>\n          -- Inductive step: Assume `a k` and `a (k + 1)` are integral, show `a (k + 2)` is integral.\n          have h₁ : IsIntegral ℤ (a (k + 2)) := by\n            -- Use the recurrence relation and the fact that `ℤ` is integrally closed in itself.\n            have h₂ : a (k + 2) = 4 * a (k + 1) - a k := ha k\n            rw [h₂]\n            -- Use the fact that the integral closure of `ℤ` in itself is `ℤ`.\n            have h₃ : IsIntegral ℤ (4 * a (k + 1) - a k) := by\n              -- Use the fact that `ℤ` is integrally closed in itself.\n              have h₄ : IsIntegral ℤ (a (k + 1)) := ih (k + 1) (by linarith)\n              have h₅ : IsIntegral ℤ (a k) := ih k (by linarith)\n              -- Use the fact that the integral closure of `ℤ` in itself is `ℤ`.\n              have h₆ : IsIntegral ℤ (4 * a (k + 1) - a k) := by\n                -- Use the fact that the integral closure of `ℤ` in itself",
+  "steps": [
+    {
+      "start": 1,
+      "end": 30,
+      "text": "  -- Plan: Prove by induction that each `a n` is integral over `ℤ`.\n  -- Base cases: `a 0 = 0` and `a 1 = 1` are integers, hence integral.\n  -- Inductive step: Assume `a k` and `a (k + 1)` are integral, then use the recurrence to show `a (k + 2)` is integral.\n  have h_main : ∀ n, IsIntegral ℤ (a n) := by\n    intro n\n    have h : ∀ n, IsIntegral ℤ (a n) := by\n      intro n\n      induction n using Nat.strong_induction_on with\n      | h n ih =>\n        match n with\n        | 0 =>\n          -- Base case: `a 0 = 0` is integral.\n          exact isIntegral_algebraMap\n        | 1 =>\n          -- Base case: `a 1 = 1` is integral.\n          exact isIntegral_algebraMap\n        | k + 2 =>\n          -- Inductive step: Assume `a k` and `a (k + 1)` are integral, show `a (k + 2)` is integral.\n          have h₁ : IsIntegral ℤ (a (k + 2)) := by\n            -- Use the recurrence relation and the fact that `ℤ` is integrally closed in itself.\n            have h₂ : a (k + 2) = 4 * a (k + 1) - a k := ha k\n            rw [h₂]\n            -- Use the fact that the integral closure of `ℤ` in itself is `ℤ`.\n            have h₃ : IsIntegral ℤ (4 * a (k + 1) - a k) := by\n              -- Use the fact that `ℤ` is integrally closed in itself.\n              have h₄ : IsIntegral ℤ (a (k + 1)) := ih (k + 1) (by linarith)\n              have h₅ : IsIntegral ℤ (a k) := ih k (by linarith)\n              -- Use the fact that the integral closure of `ℤ` in itself is `ℤ`.\n              have h₆ : IsIntegral ℤ (4 * a (k + 1) - a k) := by\n                -- Use the fact that the integral closure of `ℤ` in itself"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 33,
+          "column": 74
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '{'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 62
+        },
+        "endPos": {
+          "line": 32,
+          "column": 64
+        },
+        "data": "unsolved goals\na : ℕ → ℤ\nn✝¹ : ℕ\na0 : a 0 = 0\na1 : a 1 = 1\nha : ∀ (n : ℕ), a (n + 2) = 4 * a (n + 1) - a n\nn✝ n k : ℕ\nih : ∀ m < k + 2, IsIntegral ℤ (a m)\nh₂ : a (k + 2) = 4 * a (k + 1) - a k\nh₄ : IsIntegral ℤ (a (k + 1))\nh₅ : IsIntegral ℤ (a k)\n⊢ IsIntegral ℤ (4 * a (k + 1) - a k)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 27,
+          "column": 60
+        },
+        "endPos": {
+          "line": 32,
+          "column": 64
+        },
+        "data": "unsolved goals\na : ℕ → ℤ\nn✝¹ : ℕ\na0 : a 0 = 0\na1 : a 1 = 1\nha : ∀ (n : ℕ), a (n + 2) = 4 * a (n + 1) - a n\nn✝ n k : ℕ\nih : ∀ m < k + 2, IsIntegral ℤ (a m)\nh₂ : a (k + 2) = 4 * a (k + 1) - a k\nh₄ : IsIntegral ℤ (a (k + 1))\nh₅ : IsIntegral ℤ (a k)\nh₆ : IsIntegral ℤ (4 * a (k + 1) - a k)\n⊢ IsIntegral ℤ (4 * a (k + 1) - a k)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 48
+        },
+        "endPos": {
+          "line": 32,
+          "column": 64
+        },
+        "data": "unsolved goals\na : ℕ → ℤ\nn✝¹ : ℕ\na0 : a 0 = 0\na1 : a 1 = 1\nha : ∀ (n : ℕ), a (n + 2) = 4 * a (n + 1) - a n\nn✝ n k : ℕ\nih : ∀ m < k + 2, IsIntegral ℤ (a m)\nh₂ : a (k + 2) = 4 * a (k + 1) - a k\nh₃ : IsIntegral ℤ (4 * a (k + 1) - a k)\n⊢ IsIntegral ℤ (4 * a (k + 1) - a k)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 16
+        },
+        "endPos": {
+          "line": 32,
+          "column": 64
+        },
+        "data": "unsolved goals\na : ℕ → ℤ\nn✝¹ : ℕ\na0 : a 0 = 0\na1 : a 1 = 1\nha : ∀ (n : ℕ), a (n + 2) = 4 * a (n + 1) - a n\nn✝ n k : ℕ\nih : ∀ m < k + 2, IsIntegral ℤ (a m)\nh₁ : IsIntegral ℤ (a (k + 2))\n⊢ IsIntegral ℤ (a (k + 2))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 43
+        },
+        "endPos": {
+          "line": 32,
+          "column": 64
+        },
+        "data": "unsolved goals\na : ℕ → ℤ\nn✝ : ℕ\na0 : a 0 = 0\na1 : a 1 = 1\nha : ∀ (n : ℕ), a (n + 2) = 4 * a (n + 1) - a n\nn : ℕ\nh : ∀ (n : ℕ), IsIntegral ℤ (a n)\n⊢ IsIntegral ℤ (a n)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 156
+        },
+        "endPos": {
+          "line": 32,
+          "column": 64
+        },
+        "data": "unsolved goals\na : ℕ → ℤ\nn : ℕ\na0 : a 0 = 0\na1 : a 1 = 1\nha : ∀ (n : ℕ), a (n + 2) = 4 * a (n + 1) - a n\nh_main : ∀ (n : ℕ), IsIntegral ℤ (a n)\n⊢ ∀ (n : ℕ), IsIntegral ℤ (a n)"
+      }
+    ],
+    "error_step": null,
+    "error_line": 30,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.20043641701340675,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "4bdabf1751fd62865e04a964b8b149f5a9a4ecb9b0a56aacf456f7f72bc01d35",
+  "pid": "lean_workbook_plus_24063",
+  "arm": 1,
+  "end": 512,
+  "source": "7a84f47255d85623eaedc5d9c71594f1d8258fb3d538f9b4bb6e0e6956142bff"
+}

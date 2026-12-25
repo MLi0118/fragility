@@ -1,0 +1,54 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove each part of the conjunction step by step.\n  intro n\n  have h₁ : (∑ i in Finset.range (n + 1), i) = n * (n + 1) / 2 := by\n    have h₂ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n      -- Use the formula for the sum of the first n natural numbers.\n      have h₃ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n        rw [Finset.sum_range_id]\n        <;>\n        (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n        <;>\n        (try ring_nf)\n        <;>\n        (try omega)\n      exact h₃\n    exact h₂\n  \n  have h₂ : (∑ i in Finset.range (n + 1), choose i 1) = n * (n + 1) / 2 := by\n    have h₃ : ∑ i in Finset.range (n + 1), choose i 1 = ∑ i in Finset.range (n + 1), i := by\n      apply Finset.sum_congr rfl\n      intro i hi\n      have h₄ : i ∈ Finset.range (n + 1) := hi\n      have h₅ : i < n + 1 := Finset.mem_range.mp h₄\n      have h₆ : choose i 1 = i := by\n        simp [choose_one_right]\n        <;>\n        (try omega)\n        <;>\n        (try ring_nf)\n      rw [h₆]\n    rw [h₃]\n    rw [h₁]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n  \n  have h₃ : (∑ i in Finset.range (n + 1), i)^2 = (∑ i in Finset.range (n + 1), choose i 1)^2 := by\n    rw [h₁, h₂]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove each part of the conjunction step by step.\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 15,
+      "text": "  have h₁ : (∑ i in Finset.range (n + 1), i) = n * (n + 1) / 2 := by\n    have h₂ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n      -- Use the formula for the sum of the first n natural numbers.\n      have h₃ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n        rw [Finset.sum_range_id]\n        <;>\n        (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n        <;>\n        (try ring_nf)\n        <;>\n        (try omega)\n      exact h₃\n    exact h₂\n"
+    },
+    {
+      "start": 16,
+      "end": 37,
+      "text": "  \n  have h₂ : (∑ i in Finset.range (n + 1), choose i 1) = n * (n + 1) / 2 := by\n    have h₃ : ∑ i in Finset.range (n + 1), choose i 1 = ∑ i in Finset.range (n + 1), i := by\n      apply Finset.sum_congr rfl\n      intro i hi\n      have h₄ : i ∈ Finset.range (n + 1) := hi\n      have h₅ : i < n + 1 := Finset.mem_range.mp h₄\n      have h₆ : choose i 1 = i := by\n        simp [choose_one_right]\n        <;>\n        (try omega)\n        <;>\n        (try ring_nf)\n      rw [h₆]\n    rw [h₃]\n    rw [h₁]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n"
+    },
+    {
+      "start": 38,
+      "end": 45,
+      "text": "  \n  have h₃ : (∑ i in Finset.range (n + 1), i)^2 = (∑ i in Finset.range (n + 1), choose i 1)^2 := by\n    rw [h₁, h₂]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 48,
+          "column": 5
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      }
+    ],
+    "error_step": 41,
+    "error_line": 45,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.3141227290034294,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "b1f34a5c39e5c36b848c862e1213adf510407cc469710f25867d54cf00489d6e",
+  "pid": "lean_workbook_plus_60488",
+  "arm": 0,
+  "end": 512,
+  "source": "c374afec04ab0ebd8c3785f3e3480d121f5f38cc10c95048de1db9c309628e7e"
+}

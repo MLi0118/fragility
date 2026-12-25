@@ -1,0 +1,76 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove the identity using trigonometric identities and algebraic manipulation.\n  -- Step 1: Expand sin(a + b + c) using the angle addition formula.\n  -- Step 2: Expand cos(a + b + c) using the angle addition formula.\n  -- Step 3: Simplify the expression to match the right-hand side.\n  intro a b c\n  have h₁ : sin (a + b + c) = sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c := by\n    rw [sin_add]\n    rw [sin_add]\n    ring_nf\n    <;> simp [cos_add, sin_add, mul_assoc]\n    <;> ring_nf\n    <;> linarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c,\n      neg_one_le_sin a, neg_one_le_sin b, neg_one_le_sin c, neg_one_le_cos a, neg_one_le_cos b,\n      neg_one_le_cos c]\n  have h₂ : cos (a + b + c) = cos a * cos b * cos c - sin a * sin b * cos c - sin a * cos b * sin c - cos a * sin b * sin c := by\n    rw [cos_add]\n    rw [cos_add]\n    ring_nf\n    <;> simp [cos_add, sin_add, mul_assoc]\n    <;> ring_nf\n    <;> linarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c,\n      neg_one_le_sin a, neg_one_le_sin b, neg_one_le_sin c, neg_one_le_cos a, neg_one_le_cos b,\n      neg_one_le_cos c]\n  have h₃ : (sin (a + b + c)) / (cos a * cos b * cos c) = (sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c) / (cos a * cos b * cos c) := by\n    rw [h₁]\n  rw [h₃]\n  have h₄ : (sin a * cos b * cos",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Prove the identity using trigonometric identities and algebraic manipulation.\n  -- Step 1: Expand sin(a + b + c) using the angle addition formula.\n  -- Step 2: Expand cos(a + b + c) using the angle addition formula.\n  -- Step 3: Simplify the expression to match the right-hand side.\n  intro a b c\n"
+    },
+    {
+      "start": 6,
+      "end": 14,
+      "text": "  have h₁ : sin (a + b + c) = sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c := by\n    rw [sin_add]\n    rw [sin_add]\n    ring_nf\n    <;> simp [cos_add, sin_add, mul_assoc]\n    <;> ring_nf\n    <;> linarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c,\n      neg_one_le_sin a, neg_one_le_sin b, neg_one_le_sin c, neg_one_le_cos a, neg_one_le_cos b,\n      neg_one_le_cos c]\n"
+    },
+    {
+      "start": 15,
+      "end": 23,
+      "text": "  have h₂ : cos (a + b + c) = cos a * cos b * cos c - sin a * sin b * cos c - sin a * cos b * sin c - cos a * sin b * sin c := by\n    rw [cos_add]\n    rw [cos_add]\n    ring_nf\n    <;> simp [cos_add, sin_add, mul_assoc]\n    <;> ring_nf\n    <;> linarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c,\n      neg_one_le_sin a, neg_one_le_sin b, neg_one_le_sin c, neg_one_le_cos a, neg_one_le_cos b,\n      neg_one_le_cos c]\n"
+    },
+    {
+      "start": 24,
+      "end": 25,
+      "text": "  have h₃ : (sin (a + b + c)) / (cos a * cos b * cos c) = (sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c) / (cos a * cos b * cos c) := by\n    rw [h₁]\n"
+    },
+    {
+      "start": 26,
+      "end": 26,
+      "text": "  rw [h₃]\n"
+    },
+    {
+      "start": 27,
+      "end": 27,
+      "text": "  have h₄ : (sin a * cos b * cos"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 6,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 30,
+          "column": 32
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', ',' or ':'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 142
+        },
+        "endPos": {
+          "line": 30,
+          "column": 32
+        },
+        "data": "unsolved goals\ncase h₄\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ : (a + b + c).cos = a.cos * b.cos * c.cos - a.sin * b.sin * c.cos - a.sin * b.cos * c.sin - a.cos * b.sin * c.sin\nh₃ :\n  (a + b + c).sin / (a.cos * b.cos * c.cos) =\n    (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n      (a.cos * b.cos * c.cos)\n⊢ sorryAx (Sort ?u.21626) true\n\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ : (a + b + c).cos = a.cos * b.cos * c.cos - a.sin * b.sin * c.cos - a.sin * b.cos * c.sin - a.cos * b.sin * c.sin\nh₃ :\n  (a + b + c).sin / (a.cos * b.cos * c.cos) =\n    (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n      (a.cos * b.cos * c.cos)\nh₄ : sorryAx (Sort ?u.21626) true\n⊢ (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n      (a.cos * b.cos * c.cos) =\n    a.tan + b.tan + c.tan - a.tan * b.tan * c.tan"
+      }
+    ],
+    "error_step": 23,
+    "error_line": 27,
+    "audit": null
+  },
+  "seconds": 0.6311502251774073,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "d043184b06168a0069268285337f01ede361e4551d60f36bbdc8c12a99a84d31",
+  "offset": 3,
+  "pid": "lean_workbook_plus_5816",
+  "arm": "a",
+  "end": 512,
+  "source": "31a6e2c31219c05313f151e19de4697b862da01d9ae30026c129c45ba79b9644"
+}

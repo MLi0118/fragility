@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2003_p25 (a b : ℝ) (f : ℝ → ℝ) (h₀ : 0 < b)\n  (h₁ : ∀ x, f x = Real.sqrt (a * x ^ 2 + b * x)) (h₂ : { x | 0 ≤ f x } = f '' { x | 0 ≤ f x }) :\n  a = 0 ∨ a = -4 := by",
+ "body": "  -- Plan:\n  -- 1. Understand the condition {x | 0 ≤ f x} = f '' {x | 0 ≤ f x}\n  -- 2. Analyze the implications of this condition for the function f\n  -- 3. Consider the properties of the square root and the quadratic term\n  -- 4. Deduce possible values for a\n  have h₃ := h₂\n  simp only [Set.ext_iff, Set.mem_setOf_eq, Set.mem_image] at h₃\n  specialize h₃ (-1)\n  simp only [h₁, mul_neg, mul_one, sub_neg_eq_add, add_zero] at h₃\n  have h₄ := h₃.mp (by positivity : 0 ≤ Real.sqrt (a * (-1) ^ 2 + b * (-1)))\n  obtain ⟨x, h₅, h₆⟩ := h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 19
+   },
+   "endPos": {
+    "line": 15,
+    "column": 76
+   },
+   "data": "application type mismatch\n  h₃.mp ?m.1873\nargument\n  ?m.1873\nhas type\n  0 ≤ √(a * (-1) ^ 2 + b * -1) : Prop\nbut is expected to have type\n  0 ≤ √(a * (-1) ^ 2 + -b) : Prop"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 0.2091056564822793
+}

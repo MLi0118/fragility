@@ -1,0 +1,75 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove that for all n, the sum of (2k - 1)^3 from k=1 to n equals the sum of (8k^3 - 12k^2 + 6k - 1) from k=1 to n.\n  have h_main : ∀ n, ∑ k in Finset.Icc 1 n, (2 * k - 1) ^ 3 = ∑ k in Finset.Icc 1 n, (8 * k ^ 3 - 12 * k ^ 2 + 6 * k - 1) := by\n    intro n\n    have h₁ : ∀ k, k ∈ Finset.Icc 1 n → (2 * k - 1) ^ 3 = 8 * k ^ 3 - 12 * k ^ 2 + 6 * k - 1 := by\n      intro k hk\n      have h₂ : k ≥ 1 := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₃ : k ≤ n := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₄ : (2 * k - 1) ^ 3 = 8 * k ^ 3 - 12 * k ^ 2 + 6 * k - 1 := by\n        cases k with\n        | zero =>\n          simp_all [Finset.mem_Icc]\n          <;> omega\n        | succ k' =>\n          cases k' with\n          | zero =>\n            simp_all [Finset.mem_Icc, Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.pow_succ, Nat.mul_add, Nat.add_mul]\n            <;> ring_nf at *\n            <;> omega\n          | succ k'' =>\n            simp_all [Finset.mem_Icc, Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.pow_succ, Nat.mul_add, Nat.add_mul]\n            <;> ring_nf at *\n            <;> omega\n      exact h₄\n    -- Use the fact that the terms are equal to prove the sums are equal\n    have h₂ : ∑ k in Finset.Icc 1 n, (2 * k - 1) ^ 3 = ∑ k in Finset.Icc 1 n, (8 * k ^ 3",
+  "steps": [
+    {
+      "start": 1,
+      "end": 29,
+      "text": "  -- Plan: Prove that for all n, the sum of (2k - 1)^3 from k=1 to n equals the sum of (8k^3 - 12k^2 + 6k - 1) from k=1 to n.\n  have h_main : ∀ n, ∑ k in Finset.Icc 1 n, (2 * k - 1) ^ 3 = ∑ k in Finset.Icc 1 n, (8 * k ^ 3 - 12 * k ^ 2 + 6 * k - 1) := by\n    intro n\n    have h₁ : ∀ k, k ∈ Finset.Icc 1 n → (2 * k - 1) ^ 3 = 8 * k ^ 3 - 12 * k ^ 2 + 6 * k - 1 := by\n      intro k hk\n      have h₂ : k ≥ 1 := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₃ : k ≤ n := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₄ : (2 * k - 1) ^ 3 = 8 * k ^ 3 - 12 * k ^ 2 + 6 * k - 1 := by\n        cases k with\n        | zero =>\n          simp_all [Finset.mem_Icc]\n          <;> omega\n        | succ k' =>\n          cases k' with\n          | zero =>\n            simp_all [Finset.mem_Icc, Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.pow_succ, Nat.mul_add, Nat.add_mul]\n            <;> ring_nf at *\n            <;> omega\n          | succ k'' =>\n            simp_all [Finset.mem_Icc, Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.pow_succ, Nat.mul_add, Nat.add_mul]\n            <;> ring_nf at *\n            <;> omega\n      exact h₄\n    -- Use the fact that the terms are equal to prove the sums are equal\n    have h₂ : ∑ k in Finset.Icc 1 n, (2 * k - 1) ^ 3 = ∑ k in Finset.Icc 1 n, (8 * k ^ 3"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 88
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', ',' or ':'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 17
+        },
+        "endPos": {
+          "line": 25,
+          "column": 21
+        },
+        "data": "unsolved goals\ncase succ.zero\nn : ℕ\nh₃ : 1 ≤ n\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 125
+        },
+        "endPos": {
+          "line": 32,
+          "column": 88
+        },
+        "data": "unsolved goals\ncase h₂\nn : ℕ\nh₁ : ∀ k ∈ Finset.Icc 1 n, (2 * k - 1) ^ 3 = 8 * k ^ 3 - 12 * k ^ 2 + 6 * k - 1\n⊢ ∑ k ∈ Finset.Icc 1 n, (2 * k - 1) ^ 3 = ∑ k ∈ Finset.Icc 1 n, 8 * k ^ 3\n\nn : ℕ\nh₁ : ∀ k ∈ Finset.Icc 1 n, (2 * k - 1) ^ 3 = 8 * k ^ 3 - 12 * k ^ 2 + 6 * k - 1\nh₂ : ∑ k ∈ Finset.Icc 1 n, (2 * k - 1) ^ 3 = ∑ k ∈ Finset.Icc 1 n, 8 * k ^ 3\n⊢ ∑ k ∈ Finset.Icc 1 n, (2 * k - 1) ^ 3 = ∑ k ∈ Finset.Icc 1 n, (8 * k ^ 3 - 12 * k ^ 2 + 6 * k - 1)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 142
+        },
+        "endPos": {
+          "line": 32,
+          "column": 88
+        },
+        "data": "unsolved goals\nh_main : ∀ (n : ℕ), ∑ k ∈ Finset.Icc 1 n, (2 * k - 1) ^ 3 = ∑ k ∈ Finset.Icc 1 n, (8 * k ^ 3 - 12 * k ^ 2 + 6 * k - 1)\n⊢ ∀ (n : ℕ), ∑ k ∈ Finset.Icc 1 n, (2 * k - 1) ^ 3 = ∑ k ∈ Finset.Icc 1 n, (8 * k ^ 3 - 12 * k ^ 2 + 6 * k - 1)"
+      }
+    ],
+    "error_step": 27,
+    "error_line": 29,
+    "audit": null
+  },
+  "seconds": 1.0244890311732888,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "1bbddc44698bb9eba259ef3fefd5ef96a40203bb4746b1f73eecf17ef7af55b2",
+  "offset": 3,
+  "pid": "lean_workbook_plus_35689",
+  "arm": "a",
+  "end": 512,
+  "source": "b4c9e61ba2f0ad1df4f6a65d21d8772d0d60662db646cc5a4bca10d54aadaefd"
+}

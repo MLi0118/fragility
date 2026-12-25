@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_54547 : ∃ a : ℕ → ℤ, a 0 = 2 ∧ ∀ n, a (n + 1) = 2 * a n - 1 := by",
+ "body": "  -- Plan: Define the sequence `a` recursively as follows:\n  -- - `a 0 = 2`\n  -- - For `n ≥ 0`, `a (n + 1) = 2 * a n - 1`\n  -- This is a simple linear recurrence relation with an initial condition.\n  use fun n => 2 * (2 ^ n) - 1\n  constructor\n  · -- Prove `a 0 = 2`\n    norm_num\n  · -- Prove `a (n + 1) = 2 * a n - 1` for all `n`\n    intro n\n    induction n with\n    | zero =>\n      -- Base case: `n = 0`\n      norm_num\n    | succ n ih =>\n      -- Inductive step: assume the statement holds for `n`, prove for `n + 1`\n      simp [pow_succ, mul_add, mul_one, mul_comm, mul_left_comm, mul_assoc, ih]\n      <;> ring_nf at *\n      <;> omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 2
+   },
+   "endPos": {
+    "line": 10,
+    "column": 3
+   },
+   "data": "unsolved goals\ncase h.left\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 11
+   },
+   "endPos": {
+    "line": 17,
+    "column": 14
+   },
+   "data": "unsolved goals\ncase h.right.zero\n⊢ False"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 0.27976907324045897
+}

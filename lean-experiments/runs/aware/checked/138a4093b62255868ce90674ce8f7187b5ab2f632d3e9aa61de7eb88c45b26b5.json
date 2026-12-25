@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_37 : Nat.lcm 9999 100001 = 90900909 := by",
+ "body": "  -- Plan: Compute the LCM of 9999 and 100001 using their GCD\n  have h₀ : Nat.gcd 9999 100001 = 1 := by\n    norm_num [Nat.gcd_eq_right, Nat.gcd_eq_left]\n    <;> rfl\n  \n  have h₁ : Nat.lcm 9999 100001 = 9999 * 100001 / Nat.gcd 9999 100001 := by\n    rw [Nat.lcm]\n    <;> simp [h₀]\n    <;> norm_num\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 8
+   },
+   "endPos": {
+    "line": 7,
+    "column": 11
+   },
+   "data": "The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivitiy lemma for your relation explicitly, e.g. `exact Eq.rfl`.\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 39
+   },
+   "endPos": {
+    "line": 7,
+    "column": 11
+   },
+   "data": "unsolved goals\n⊢ False"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 0.06313036475330591,
+ "limit": 45
+}

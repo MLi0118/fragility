@@ -1,0 +1,161 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Assume the given condition and derive the desired result.\n  intro h\n  have h₁ : a ^ 2 / (b + c) + b ^ 2 / (c + a) + c ^ 2 / (a + b) = a + b + c := by\n    have h₂ : a / (b + c) + b / (c + a) + c / (a + b) = 2 := h\n    have h₃ : a ^ 2 / (b + c) + b ^ 2 / (c + a) + c ^ 2 / (a + b) = (a + b + c) := by\n      -- Use the given condition to simplify the expression.\n      have h₄ : a ^ 2 / (b + c) + b ^ 2 / (c + a) + c ^ 2 / (a + b) = (a ^ 2 / (b + c) + b ^ 2 / (c + a) + c ^ 2 / (a + b)) := rfl\n      rw [h₄]\n      have h₅ : a ^ 2 / (b + c) = a * (a / (b + c)) := by\n        field_simp [add_pos, ha, hb, hc]\n        <;> ring\n        <;> field_simp [add_pos, ha, hb, hc]\n        <;> ring\n      have h₆ : b ^ 2 / (c + a) = b * (b / (c + a)) := by\n        field_simp [add_pos, ha, hb, hc]\n        <;> ring\n        <;> field_simp [add_pos, ha, hb, hc]\n        <;> ring\n      have h₇ : c ^ 2 / (a + b) = c * (c / (a + b)) := by\n        field_simp [add_pos, ha, hb, hc]\n        <;> ring\n        <;> field_simp [add_pos, ha, hb, hc]\n        <;> ring\n      rw [h₅, h₆, h₇]\n      have h₈ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a + b + c := by\n        have h₉ : a / (b + c) + b / (c + a) + c / (a + b) = 2 := h₂\n        have h₁₀ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a + b + c := by\n          have h₁₁ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) := rfl\n          rw [h₁₁]\n          -- Use the given condition to simplify the expression.\n          have h₁₂ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a + b + c := by\n            have h₁₃ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) := rfl\n            rw [h₁₃]\n            -- Use the given condition to simplify the expression.\n            have h₁₄ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a + b + c := by\n              -- Use the given condition to simplify the expression.\n              have h₁₅ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a + b + c := by\n                -- Use the given condition to simplify the expression.\n                have h₁₆ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a + b + c := by\n                  -- Use the given condition to simplify the expression.\n                  field_simp [add_pos, ha, hb, hc] at h₉ ⊢\n                  nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n                    mul_pos ha hb, mul_pos hb hc, mul_pos hc ha]\n                exact h₁₆\n              exact h₁₅\n            exact h₁₄\n          exact h₁₂\n        exact h₁₀\n      linarith\n    exact h₃\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Assume the given condition and derive the desired result.\n  intro h\n"
+    },
+    {
+      "start": 3,
+      "end": 50,
+      "text": "  have h₁ : a ^ 2 / (b + c) + b ^ 2 / (c + a) + c ^ 2 / (a + b) = a + b + c := by\n    have h₂ : a / (b + c) + b / (c + a) + c / (a + b) = 2 := h\n    have h₃ : a ^ 2 / (b + c) + b ^ 2 / (c + a) + c ^ 2 / (a + b) = (a + b + c) := by\n      -- Use the given condition to simplify the expression.\n      have h₄ : a ^ 2 / (b + c) + b ^ 2 / (c + a) + c ^ 2 / (a + b) = (a ^ 2 / (b + c) + b ^ 2 / (c + a) + c ^ 2 / (a + b)) := rfl\n      rw [h₄]\n      have h₅ : a ^ 2 / (b + c) = a * (a / (b + c)) := by\n        field_simp [add_pos, ha, hb, hc]\n        <;> ring\n        <;> field_simp [add_pos, ha, hb, hc]\n        <;> ring\n      have h₆ : b ^ 2 / (c + a) = b * (b / (c + a)) := by\n        field_simp [add_pos, ha, hb, hc]\n        <;> ring\n        <;> field_simp [add_pos, ha, hb, hc]\n        <;> ring\n      have h₇ : c ^ 2 / (a + b) = c * (c / (a + b)) := by\n        field_simp [add_pos, ha, hb, hc]\n        <;> ring\n        <;> field_simp [add_pos, ha, hb, hc]\n        <;> ring\n      rw [h₅, h₆, h₇]\n      have h₈ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a + b + c := by\n        have h₉ : a / (b + c) + b / (c + a) + c / (a + b) = 2 := h₂\n        have h₁₀ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a + b + c := by\n          have h₁₁ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) := rfl\n          rw [h₁₁]\n          -- Use the given condition to simplify the expression.\n          have h₁₂ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a + b + c := by\n            have h₁₃ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) := rfl\n            rw [h₁₃]\n            -- Use the given condition to simplify the expression.\n            have h₁₄ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a + b + c := by\n              -- Use the given condition to simplify the expression.\n              have h₁₅ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a + b + c := by\n                -- Use the given condition to simplify the expression.\n                have h₁₆ : a * (a / (b + c)) + b * (b / (c + a)) + c * (c / (a + b)) = a + b + c := by\n                  -- Use the given condition to simplify the expression.\n                  field_simp [add_pos, ha, hb, hc] at h₉ ⊢\n                  nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n                    mul_pos ha hb, mul_pos hb hc, mul_pos hc ha]\n                exact h₁₆\n              exact h₁₅\n            exact h₁₄\n          exact h₁₂\n        exact h₁₀\n      linarith\n    exact h₃\n"
+    },
+    {
+      "start": 51,
+      "end": 52,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 12
+        },
+        "endPos": {
+          "line": 15,
+          "column": 44
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 16,
+          "column": 12
+        },
+        "endPos": {
+          "line": 16,
+          "column": 16
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 12
+        },
+        "endPos": {
+          "line": 20,
+          "column": 44
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 12
+        },
+        "endPos": {
+          "line": 21,
+          "column": 16
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 12
+        },
+        "endPos": {
+          "line": 25,
+          "column": 44
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 12
+        },
+        "endPos": {
+          "line": 26,
+          "column": 16
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 8
+        },
+        "endPos": {
+          "line": 14,
+          "column": 11
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 8
+        },
+        "endPos": {
+          "line": 19,
+          "column": 11
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 24,
+          "column": 8
+        },
+        "endPos": {
+          "line": 24,
+          "column": 11
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_16498' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 14.597143818624318,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "e18c3da5359ca88288412a5b1981042246cdc96e7a7feca192168f697d9073a4",
+  "pid": "lean_workbook_plus_16498",
+  "arm": 0,
+  "end": 1126,
+  "source": "511cd2725f9264d0aa19d550cece5dde4f8c5de928b775d8d4190138a65cb30e"
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_9491 (a b c : ℝ) : (a^2 + b^2 + c^2)^2 - 2 * a * b * c * (a + b + c) ≥ 2 * (a + b + c) * (a - b) * (b - c) * (a - c) := by",
+ "body": "  -- Plan: Expand and simplify both sides to compare them directly.\n  have h₁ : (a^2 + b^2 + c^2)^2 - 2 * a * b * c * (a + b + c) - 2 * (a + b + c) * (a - b) * (b - c) * (a - c) ≥ 0 := by\n    nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (a - c), sq_nonneg (a + b + c), sq_nonneg (a + b - 2 * c), sq_nonneg (a + c - 2 * b), sq_nonneg (b + c - 2 * a), sq_nonneg (a * b + b * c + c * a), sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b), mul_nonneg (sq_nonneg (a - b)) (sq_nonneg (b - c)), mul_nonneg (sq_nonneg (b - c)) (sq_nonneg (a - c)), mul_nonneg (sq_nonneg (a - c)) (sq_nonneg (a - b)), mul_nonneg (sq_nonneg (a + b + c)) (sq_nonneg (a - b)), mul_nonneg (sq_nonneg (a + b + c)) (sq_nonneg (b - c)), mul_nonneg (sq_nonneg (a + b + c)) (sq_nonneg (a - c))]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 4
+   },
+   "endPos": {
+    "line": 6,
+    "column": 615
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\na✝ : 0 > (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 - 2 * a * b * c * (a + b + c) - 2 * (a + b + c) * (a - b) * (b - c) * (a - c)\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 101.4881097599864,
+ "limit": 180
+}

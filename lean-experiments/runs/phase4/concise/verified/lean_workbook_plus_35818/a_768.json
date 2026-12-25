@@ -1,0 +1,75 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove the theorem by induction on n.\n  have h_main : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n    intro n\n    have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      intro k hk\n      have h₂ : 1 ≤ k := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₃ : k ≤ n := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₄ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n        have h₅ : k ≥ 1 := h₂\n        have h₆ : k ≤ n := h₃\n        have h₇ : (3 + k) < (k * (k + 1) * (k + 3)) := by\n          cases k with\n          | zero => contradiction\n          | succ k' =>\n            cases k' with\n            | zero => norm_num\n            | succ k'' =>\n              simp [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.mul_zero, Nat.add_assoc] at h₅ h₆ ⊢\n              <;> ring_nf at h₅ h₆ ⊢ <;>\n                (try omega) <;>\n                (try nlinarith)\n        have h₈ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n          apply Nat.div_eq_of_lt\n          exact h₇\n        exact h₈\n      exact h₄\n    have h₂ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      apply Finset.sum_eq_zero\n      intro k hk\n      exact h₁ k hk\n    have h₃ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n      have h₄ : n ≥ 0 := by linarith\n      have h₅ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n        rcases n with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | n) <;> simp [Nat.div_eq_of_lt, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left]\n        <;> norm_num <;>\n          (try omega",
+  "steps": [
+    {
+      "start": 1,
+      "end": 40,
+      "text": "  -- Plan: Prove the theorem by induction on n.\n  have h_main : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n    intro n\n    have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      intro k hk\n      have h₂ : 1 ≤ k := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₃ : k ≤ n := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₄ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n        have h₅ : k ≥ 1 := h₂\n        have h₆ : k ≤ n := h₃\n        have h₇ : (3 + k) < (k * (k + 1) * (k + 3)) := by\n          cases k with\n          | zero => contradiction\n          | succ k' =>\n            cases k' with\n            | zero => norm_num\n            | succ k'' =>\n              simp [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.mul_zero, Nat.add_assoc] at h₅ h₆ ⊢\n              <;> ring_nf at h₅ h₆ ⊢ <;>\n                (try omega) <;>\n                (try nlinarith)\n        have h₈ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n          apply Nat.div_eq_of_lt\n          exact h₇\n        exact h₈\n      exact h₄\n    have h₂ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      apply Finset.sum_eq_zero\n      intro k hk\n      exact h₁ k hk\n    have h₃ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n      have h₄ : n ≥ 0 := by linarith\n      have h₅ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n        rcases n with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | n) <;> simp [Nat.div_eq_of_lt, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left]\n        <;> norm_num <;>\n          (try omega"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 43,
+          "column": 20
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 80
+        },
+        "endPos": {
+          "line": 43,
+          "column": 20
+        },
+        "data": "unsolved goals\nn✝ n : ℕ\nh₁ : ∀ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₂ : ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₄ : n ≥ 0\nh₅ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0\n⊢ 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 146
+        },
+        "endPos": {
+          "line": 43,
+          "column": 20
+        },
+        "data": "unsolved goals\nn✝ n : ℕ\nh₁ : ∀ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₂ : ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₃ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0\n⊢ ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 164
+        },
+        "endPos": {
+          "line": 43,
+          "column": 20
+        },
+        "data": "unsolved goals\nn : ℕ\nh_main :\n  ∀ (n : ℕ),\n    ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3))\n⊢ ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3))"
+      }
+    ],
+    "error_step": 39,
+    "error_line": 40,
+    "audit": null
+  },
+  "seconds": 1.1465323632583022,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "e607bb9bce3a971f0d20237083e9661da7c4138de0bc3ac2e223298c93d88d1f",
+  "offset": 3,
+  "pid": "lean_workbook_plus_35818",
+  "arm": "a",
+  "end": 768,
+  "source": "647c0c94444bef7c45c91e283de5d1a2280e34f8c4f249abba3edcef47406467"
+}

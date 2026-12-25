@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_25430 (x : ℝ) (y : ℝ) (h₁ : x + 6*y = 5) (h₂ : x^2 + 2*y^2 = 19) : (x^2 + 6*y^2 - 19 = 0 ∧ y = 5/6*x - 5/6) ∨ (x^2 + 6*y^2 - 19 = 0 ∧ y = 5/6*x + 5/6) := by",
+ "body": "  -- Plan: We will derive the possible values of y in terms of x and verify that they satisfy the given equations.\n  have h₃ : x^2 + 6*y^2 - 19 = 0 := by\n    -- Prove that x^2 + 6*y^2 - 19 = 0\n    have h₃₁ : x^2 + 2*y^2 = 19 := h₂\n    have h₃₂ : x + 6*y = 5 := h₁\n    -- Use the given equations to derive the required expression\n    nlinarith [sq_nonneg (x - 3), sq_nonneg (y - 1), sq_nonneg (x + 3), sq_nonneg (y + 1)]\n  \n  have h₄ : y = 5/6*x - 5/6 ∨ y = 5/6*x + 5/6 := by\n    -- Prove that y is either 5/6*x - 5/6 or 5/6*x + 5/6\n    have h₄₁ : x + 6*y = 5 := h₁\n    have h₄₂ : x^2 + 2*y^2 = 19 := h₂\n    -- Solve for y in terms of x\n    have h₄₃ : y = 5/6*x - 5/6 ∨ y = 5/6*x + 5/6 := by\n      -- Use the quadratic equation to find the possible values of y\n      have h₄₄ : y = 5/6*x - 5/6 ∨ y = 5/6*x + 5/6 := by\n        -- Use the quadratic equation to find the possible values of y\n        apply or_iff_not_imp_left.mpr\n        intro h₄₅\n        -- If y ≠ 5/6*x - 5/6, then y = 5/6*x + 5/6\n        apply eq_of_sub_eq_zero\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₄₅)\n        nlinarith [sq_nonneg (x - 3), sq_nonneg (y - 1), sq_nonneg (x + 3), sq_nonneg (y + 1)]\n      exact h₄₄\n    exact h₄₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 4
+   },
+   "endPos": {
+    "line": 10,
+    "column": 90
+   },
+   "data": "linarith failed to find a contradiction\ncase h2.h\nx y : ℝ\nh₁ : x + 6 * y = 5\nh₂ h₃₁ : x ^ 2 + 2 * y ^ 2 = 19\nh₃₂ : x + 6 * y = 5\na✝ : 0 < x ^ 2 + 6 * y ^ 2 - 19\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 4,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 3.1942798383533955,
+ "limit": 45
+}

@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_6417 : ∀ n : ℕ, (∑ i in Finset.range n, i^2)/n ≥ (∏ i in Finset.range n, i^2)^(1/n) := by",
+ "body": "  -- Plan: We will prove this by considering different cases for `n`.\n  intro n\n  have h_main : (∑ i in Finset.range n, i^2) / n ≥ (∏ i in Finset.range n, i^2) ^ (1 / n) := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 7,
+    "column": 167
+   },
+   "endPos": {
+    "line": 7,
+    "column": 171
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 4
+   },
+   "endPos": {
+    "line": 7,
+    "column": 172
+   },
+   "data": "unsolved goals\nn : ℕ\n⊢ (∏ x ∈ Finset.range n, x ^ 2) ^ (1 / n) ≤ (∑ x ∈ Finset.range n, x ^ 2) / n"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 0.49613409861922264
+}

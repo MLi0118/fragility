@@ -1,0 +1,74 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will use the fact that the square root of a sum of squares is greater than or equal to the sum of the terms divided by the square root of 2.\n  have h₁ : Real.sqrt (a^2 + b^2) ≥ (a + b) / Real.sqrt 2 := by\n    -- Prove that √(a² + b²) ≥ (a + b) / √2\n    apply Real.le_sqrt_of_sq_le\n    field_simp [ha.ne', hb.ne', Real.sqrt_eq_iff_sq_eq]\n    ring_nf\n    nlinarith [sq_nonneg (a - b), Real.sq_sqrt (show 0 ≤ 2 by norm_num), Real.sqrt_nonneg 2]\n  have h₂ : Real.sqrt (b^2 + c^2) ≥ (b + c) / Real.sqrt 2 := by\n    -- Prove that √(b² + c²) ≥ (b + c) / √2\n    apply Real.le_sqrt_of_sq_le\n    field_simp [hb.ne', hc.ne', Real.sqrt_eq_iff_sq_eq]\n    ring_nf\n    nlinarith [sq_nonneg (b - c), Real.sq_sqrt (show 0 ≤ 2 by norm_num), Real.sqrt_nonneg 2]\n  have h₃ : Real.sqrt (c^2 + a^2) ≥ (c + a) / Real.sqrt 2 := by\n    -- Prove that √(c² + a²) ≥ (c + a) / √2\n    apply Real.le_sqrt_of_sq_le\n    field_simp [hc.ne', ha.ne', Real.sqrt_eq_iff_sq_eq]\n    ring_nf\n    nlinarith [sq_nonneg (c - a), Real.sq_sqrt (show 0 ≤ 2 by norm_num), Real.sqrt_nonneg 2]\n  -- Combine the inequalities to get the final result\n  have h₄ : Real.sqrt (a^2 + b^2) + Real.sqrt (b^2 + c^2) + Real.sqrt (c^2 + a^2) ≥ (a + b) / Real.sqrt 2 + (b + c) / Real.sqrt 2 + (c + a) / Real.sqrt 2 := by\n    linarith\n  have h₅ : (a + b) / Real.sqrt 2 + (b + c)",
+  "steps": [
+    {
+      "start": 1,
+      "end": 7,
+      "text": "  -- Plan: We will use the fact that the square root of a sum of squares is greater than or equal to the sum of the terms divided by the square root of 2.\n  have h₁ : Real.sqrt (a^2 + b^2) ≥ (a + b) / Real.sqrt 2 := by\n    -- Prove that √(a² + b²) ≥ (a + b) / √2\n    apply Real.le_sqrt_of_sq_le\n    field_simp [ha.ne', hb.ne', Real.sqrt_eq_iff_sq_eq]\n    ring_nf\n    nlinarith [sq_nonneg (a - b), Real.sq_sqrt (show 0 ≤ 2 by norm_num), Real.sqrt_nonneg 2]\n"
+    },
+    {
+      "start": 8,
+      "end": 13,
+      "text": "  have h₂ : Real.sqrt (b^2 + c^2) ≥ (b + c) / Real.sqrt 2 := by\n    -- Prove that √(b² + c²) ≥ (b + c) / √2\n    apply Real.le_sqrt_of_sq_le\n    field_simp [hb.ne', hc.ne', Real.sqrt_eq_iff_sq_eq]\n    ring_nf\n    nlinarith [sq_nonneg (b - c), Real.sq_sqrt (show 0 ≤ 2 by norm_num), Real.sqrt_nonneg 2]\n"
+    },
+    {
+      "start": 14,
+      "end": 19,
+      "text": "  have h₃ : Real.sqrt (c^2 + a^2) ≥ (c + a) / Real.sqrt 2 := by\n    -- Prove that √(c² + a²) ≥ (c + a) / √2\n    apply Real.le_sqrt_of_sq_le\n    field_simp [hc.ne', ha.ne', Real.sqrt_eq_iff_sq_eq]\n    ring_nf\n    nlinarith [sq_nonneg (c - a), Real.sq_sqrt (show 0 ≤ 2 by norm_num), Real.sqrt_nonneg 2]\n"
+    },
+    {
+      "start": 20,
+      "end": 22,
+      "text": "  -- Combine the inequalities to get the final result\n  have h₄ : Real.sqrt (a^2 + b^2) + Real.sqrt (b^2 + c^2) + Real.sqrt (c^2 + a^2) ≥ (a + b) / Real.sqrt 2 + (b + c) / Real.sqrt 2 + (c + a) / Real.sqrt 2 := by\n    linarith\n"
+    },
+    {
+      "start": 23,
+      "end": 23,
+      "text": "  have h₅ : (a + b) / Real.sqrt 2 + (b + c)"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 5,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 26,
+          "column": 12
+        },
+        "endPos": {
+          "line": 26,
+          "column": 43
+        },
+        "data": "type mismatch\n  (a + b) / √2 + (b + c)\nhas type\n  ℝ : outParam Type\nbut is expected to have type\n  Sort ?u.44203 : Type ?u.44203"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 144
+        },
+        "endPos": {
+          "line": 26,
+          "column": 43
+        },
+        "data": "unsolved goals\ncase h₅\na b c : ℝ\nha : a > 0\nhb : b > 0\nhc : c > 0\nh₁ : √(a ^ 2 + b ^ 2) ≥ (a + b) / √2\nh₂ : √(b ^ 2 + c ^ 2) ≥ (b + c) / √2\nh₃ : √(c ^ 2 + a ^ 2) ≥ (c + a) / √2\nh₄ : √(a ^ 2 + b ^ 2) + √(b ^ 2 + c ^ 2) + √(c ^ 2 + a ^ 2) ≥ (a + b) / √2 + (b + c) / √2 + (c + a) / √2\n⊢ sorryAx (Sort ?u.44203) true\n\na b c : ℝ\nha : a > 0\nhb : b > 0\nhc : c > 0\nh₁ : √(a ^ 2 + b ^ 2) ≥ (a + b) / √2\nh₂ : √(b ^ 2 + c ^ 2) ≥ (b + c) / √2\nh₃ : √(c ^ 2 + a ^ 2) ≥ (c + a) / √2\nh₄ : √(a ^ 2 + b ^ 2) + √(b ^ 2 + c ^ 2) + √(c ^ 2 + a ^ 2) ≥ (a + b) / √2 + (b + c) / √2 + (c + a) / √2\nh₅ : sorryAx (Sort ?u.44203) true\n⊢ √(a ^ 2 + b ^ 2) + √(b ^ 2 + c ^ 2) + √(c ^ 2 + a ^ 2) ≥ a + b + c"
+      }
+    ],
+    "error_step": 18,
+    "error_line": 23,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 1.407043726183474,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "5a0cc08b12ed6a1f2b67c225fb47159800c0dee8f235702dce1c757224a8069d",
+  "pid": "lean_workbook_plus_68662",
+  "arm": 0,
+  "end": 512,
+  "source": "a411c5a01c08033b2883cf8e9624cb03e1af1788e0be1187885d71ff5d81bfe4"
+}

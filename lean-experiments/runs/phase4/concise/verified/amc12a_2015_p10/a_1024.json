@@ -1,0 +1,95 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Find all integer solutions (x, y) to the equation x + y + xy = 80 with 0 < y < x\n  -- Step 1: Rearrange the equation to find a relationship between x and y\n  have h₃ : x * y + x + y = 80 := by linarith\n  have h₄ : x > 0 := by linarith\n  -- Step 2: Solve for x in terms of y or vice versa\n  have h₅ : x * (y + 1) + (y + 1) = 81 := by linarith\n  have h₆ : (x + 1) * (y + 1) = 81 := by linarith\n  -- Step 3: Find all factor pairs of 81\n  have h₇ : x + 1 = 81 ∨ x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81 := by\n    have h₇₁ : (x + 1 : ℤ) ∣ 81 := by\n      use y + 1\n      linarith\n    have h₇₂ : x + 1 = 81 ∨ x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81 := by\n      have h₇₃ : x + 1 = 81 ∨ x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81 := by\n        rw [← Int.natAbs_dvd_natAbs] at h₇₁\n        -- Convert the divisibility condition to natural numbers\n        have h₇₄ : (x + 1 : ℤ).natAbs ∣ 81 := by\n          simpa [Int.natAbs] using h₇₁\n        -- Find all divisors of 81\n        have h₇₅ : (x + 1 : ℤ).natAbs = 1 ∨ (x + 1 : ℤ).natAbs = 3 ∨ (x + 1 : ℤ).natAbs = 9 ∨ (x + 1 : ℤ).natAbs = 27 ∨ (x + 1 : ℤ).natAbs = 81 := by\n          have h₇₆ : (x + 1 : ℤ).natAbs ∣ 81 := h₇₄\n          have h₇₇ : (x + 1 : ℤ).natAbs ≤ 81 := Nat.le_of_dvd (by norm_num) h₇₆\n          interval_cases (x + 1 : ℤ).natAbs <;> norm_num at h₇₆ ⊢ <;> omega\n        -- Convert back to integers\n        rcases h₇₅ with (h₇₅ | h₇₅ | h₇₅ | h₇₅ | h₇₅) <;>\n          (try omega) <;>\n          (try {\n            have h₇₈ : x + 1 = 1 ∨ x + 1 = -1 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          }) <;>\n          (try {\n            have h₇₈ : x + 1 = 3 ∨ x + 1 = -3 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          }) <;>\n          (try {\n           ",
+  "steps": [
+    {
+      "start": 1,
+      "end": 3,
+      "text": "  -- Plan: Find all integer solutions (x, y) to the equation x + y + xy = 80 with 0 < y < x\n  -- Step 1: Rearrange the equation to find a relationship between x and y\n  have h₃ : x * y + x + y = 80 := by linarith\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₄ : x > 0 := by linarith\n"
+    },
+    {
+      "start": 5,
+      "end": 6,
+      "text": "  -- Step 2: Solve for x in terms of y or vice versa\n  have h₅ : x * (y + 1) + (y + 1) = 81 := by linarith\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  have h₆ : (x + 1) * (y + 1) = 81 := by linarith\n"
+    },
+    {
+      "start": 8,
+      "end": 38,
+      "text": "  -- Step 3: Find all factor pairs of 81\n  have h₇ : x + 1 = 81 ∨ x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81 := by\n    have h₇₁ : (x + 1 : ℤ) ∣ 81 := by\n      use y + 1\n      linarith\n    have h₇₂ : x + 1 = 81 ∨ x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81 := by\n      have h₇₃ : x + 1 = 81 ∨ x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81 := by\n        rw [← Int.natAbs_dvd_natAbs] at h₇₁\n        -- Convert the divisibility condition to natural numbers\n        have h₇₄ : (x + 1 : ℤ).natAbs ∣ 81 := by\n          simpa [Int.natAbs] using h₇₁\n        -- Find all divisors of 81\n        have h₇₅ : (x + 1 : ℤ).natAbs = 1 ∨ (x + 1 : ℤ).natAbs = 3 ∨ (x + 1 : ℤ).natAbs = 9 ∨ (x + 1 : ℤ).natAbs = 27 ∨ (x + 1 : ℤ).natAbs = 81 := by\n          have h₇₆ : (x + 1 : ℤ).natAbs ∣ 81 := h₇₄\n          have h₇₇ : (x + 1 : ℤ).natAbs ≤ 81 := Nat.le_of_dvd (by norm_num) h₇₆\n          interval_cases (x + 1 : ℤ).natAbs <;> norm_num at h₇₆ ⊢ <;> omega\n        -- Convert back to integers\n        rcases h₇₅ with (h₇₅ | h₇₅ | h₇₅ | h₇₅ | h₇₅) <;>\n          (try omega) <;>\n          (try {\n            have h₇₈ : x + 1 = 1 ∨ x + 1 = -1 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          }) <;>\n          (try {\n            have h₇₈ : x + 1 = 3 ∨ x + 1 = -3 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          }) <;>\n          (try {\n           "
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 5,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 11
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '}'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 145
+        },
+        "endPos": {
+          "line": 40,
+          "column": 16
+        },
+        "data": "unsolved goals\nx y : ℤ\nh₀ : 0 < y\nh₁ : y < x\nh₂ : x + y + x * y = 80\nh₃ : x * y + x + y = 80\nh₄ : x > 0\nh₅ : x * (y + 1) + (y + 1) = 81\nh₆ : (x + 1) * (y + 1) = 81\nh₇₁ : x + 1 ∣ 81\nh₇₃ :\n  x + 1 = 81 ∨\n    x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81\n⊢ x + 1 = 81 ∨\n    x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 12,
+          "column": 142
+        },
+        "endPos": {
+          "line": 40,
+          "column": 16
+        },
+        "data": "unsolved goals\nx y : ℤ\nh₀ : 0 < y\nh₁ : y < x\nh₂ : x + y + x * y = 80\nh₃ : x * y + x + y = 80\nh₄ : x > 0\nh₅ : x * (y + 1) + (y + 1) = 81\nh₆ : (x + 1) * (y + 1) = 81\nh₇₁ : x + 1 ∣ 81\nh₇₂ :\n  x + 1 = 81 ∨\n    x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81\n⊢ x + 1 = 81 ∨\n    x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 98
+        },
+        "endPos": {
+          "line": 40,
+          "column": 16
+        },
+        "data": "unsolved goals\nx y : ℤ\nh₀ : 0 < y\nh₁ : y < x\nh₂ : x + y + x * y = 80\nh₃ : x * y + x + y = 80\nh₄ : x > 0\nh₅ : x * (y + 1) + (y + 1) = 81\nh₆ : (x + 1) * (y + 1) = 81\nh₇ :\n  x + 1 = 81 ∨\n    x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81\n⊢ x = 26"
+      }
+    ],
+    "error_step": null,
+    "error_line": 38,
+    "audit": null
+  },
+  "seconds": 0.6528929555788636,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "cbd7e1b49d035a88298f40c98986defeb4ebaeb5ebffcab953fdaa90c048b402",
+  "offset": 3,
+  "pid": "amc12a_2015_p10",
+  "arm": "a",
+  "end": 1024,
+  "source": "6a303d181c9c9b38eab5844fbe84020c48284007f7173e5da6d36baa4ec357c9"
+}

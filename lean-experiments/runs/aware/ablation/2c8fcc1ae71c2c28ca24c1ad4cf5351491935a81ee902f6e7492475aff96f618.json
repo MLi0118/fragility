@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_29615 : ∀ x : ℝ, x^2 + x - 6 ≠ 0 → 1 / (x^2 + x - 6) = 1/5 * (1/(x - 2) - 1/(x + 3)) := by",
+ "body": "  -- Plan: We need to prove that 1 / (x² + x - 6) = 1/5 * (1 / (x - 2) - 1 / (x + 3)) for all real x such that x² + x - 6 ≠ 0.\n  -- First, factor the quadratic expression: x² + x - 6 = (x - 2)(x + 3).\n  -- We need to ensure that the denominators are not zero: x ≠ 2 and x ≠ -3.\n  -- The condition x² + x - 6 ≠ 0 is equivalent to (x - 2)(x + 3) ≠ 0, which is equivalent to x ≠ 2 and x ≠ -3.\n  -- Simplify the right-hand side:\n  -- 1/5 * (1 / (x - 2) - 1 / (x + 3)) = 1/5 * ((x + 3 - (x - 2)) / ((x - 2)(x + 3))) = 1/5 * (5 / (x² + x - 6)) = 1 / (x² + x - 6).\n  -- This shows that both sides are equal.\n  intro x hx\n  have h₁ : x^2 + x - 6 = (x - 2) * (x + 3) := by\n    ring\n  have h₂ : x ≠ 2 := by\n    intro h\n    rw [h] at hx\n    norm_num at hx ⊢\n    <;> simp_all\n    <;> nlinarith\n  have h₃ : x ≠ -3 := by\n    intro h\n    rw [h] at hx\n    norm_num at hx ⊢\n    <;> simp_all\n    <;> nlinarith\n  have h₄ : x - 2 ≠ 0 := by\n    intro h\n    apply h₂\n    linarith\n  have h₅ : x + 3 ≠ 0 := by\n    intro h\n    apply h₃\n    linarith\n  have h₆ : x^2 + x - 6 ≠ 0 := by\n    intro h\n    apply hx\n    linarith",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 115
+   },
+   "endPos": {
+    "line": 37,
+    "column": 12
+   },
+   "data": "unsolved goals\nx : ℝ\nhx : x ^ 2 + x - 6 ≠ 0\nh₁ : x ^ 2 + x - 6 = (x - 2) * (x + 3)\nh₂ : x ≠ 2\nh₃ : x ≠ -3\nh₄ : x - 2 ≠ 0\nh₅ : x + 3 ≠ 0\nh₆ : x ^ 2 + x - 6 ≠ 0\n⊢ 1 / (x ^ 2 + x - 6) = 1 / 5 * (1 / (x - 2) - 1 / (x + 3))"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.1920975148677826,
+ "limit": 45
+}

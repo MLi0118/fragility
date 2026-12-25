@@ -1,0 +1,99 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use symmetry and assume a = b = c to find the minimum.\n  -- First, consider the case when a = b = c.\n  have h_main : ∀ (a b c : ℝ), (a^2 + b^2 * c) / (b + c) + (b^2 + c^2 * a) / (a + c) + (c^2 + a^2 * b) / (a + b) ≥ 2 / 3 := by\n    intro a b c\n    by_cases h₁ : (b + c = 0)\n    · -- Case: b + c = 0\n      have h₂ : c = -b := by linarith\n      rw [h₂]\n      by_cases h₃ : (a + (-b) = 0)\n      · -- Subcase: a + (-b) = 0\n        have h₄ : a = b := by linarith\n        rw [h₄]\n        norm_num\n        <;>\n        (try norm_num) <;>\n        (try ring_nf) <;>\n        (try field_simp) <;>\n        (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n      · -- Subcase: a + (-b) ≠ 0\n        have h₄ : a + (-b) ≠ 0 := h₃\n        have h₅ : (a + b) ≠ 0 := by\n          intro h₅\n          apply h₄\n          linarith\n        field_simp [h₁, h₄, h₅]\n        <;>\n        (try ring_nf) <;>\n        (try norm_num) <;>\n        (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n    · -- Case: b + c ≠ 0\n      by_cases h₂ : (a + c = 0)\n      · -- Subcase: a + c = 0\n        have h₃ : c = -a := by linarith\n        rw [h₃]\n        by_cases h₄ : (a + b =",
+  "steps": [
+    {
+      "start": 1,
+      "end": 35,
+      "text": "  -- Plan: Use symmetry and assume a = b = c to find the minimum.\n  -- First, consider the case when a = b = c.\n  have h_main : ∀ (a b c : ℝ), (a^2 + b^2 * c) / (b + c) + (b^2 + c^2 * a) / (a + c) + (c^2 + a^2 * b) / (a + b) ≥ 2 / 3 := by\n    intro a b c\n    by_cases h₁ : (b + c = 0)\n    · -- Case: b + c = 0\n      have h₂ : c = -b := by linarith\n      rw [h₂]\n      by_cases h₃ : (a + (-b) = 0)\n      · -- Subcase: a + (-b) = 0\n        have h₄ : a = b := by linarith\n        rw [h₄]\n        norm_num\n        <;>\n        (try norm_num) <;>\n        (try ring_nf) <;>\n        (try field_simp) <;>\n        (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n      · -- Subcase: a + (-b) ≠ 0\n        have h₄ : a + (-b) ≠ 0 := h₃\n        have h₅ : (a + b) ≠ 0 := by\n          intro h₅\n          apply h₄\n          linarith\n        field_simp [h₁, h₄, h₅]\n        <;>\n        (try ring_nf) <;>\n        (try norm_num) <;>\n        (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n    · -- Case: b + c ≠ 0\n      by_cases h₂ : (a + c = 0)\n      · -- Subcase: a + c = 0\n        have h₃ : c = -a := by linarith\n        rw [h₃]\n        by_cases h₄ : (a + b ="
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 30
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 13,
+          "column": 6
+        },
+        "endPos": {
+          "line": 13,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase pos\na b c : ℝ\nh₁ : b + c = 0\nh₂ : c = -b\nh₃ : a + -b = 0\nh₄ : a = b\n⊢ 2 / 3 ≤ (b ^ 2 + b ^ 3) / (b * 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 6
+        },
+        "endPos": {
+          "line": 22,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh₁ : b + c = 0\nh₂ : c = -b\nh₃ : ¬a + -b = 0\nh₄ : a + -b ≠ 0\nh₅ : a + b ≠ 0\n⊢ 2 / 3 ≤ b * a ^ 3 * (-b ^ 2 + a ^ 2)⁻¹ + b ^ 2 * a * (-b ^ 2 + a ^ 2)⁻¹ * 2 + b ^ 3 * a * (-b ^ 2 + a ^ 2)⁻¹"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 35,
+          "column": 6
+        },
+        "endPos": {
+          "line": 35,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase pos\na b c : ℝ\nh₁ : ¬b + c = 0\nh₂ : a + c = 0\nh₃ : c = -a\nh₄ : a + b = sorryAx ℝ true\n⊢ (a ^ 2 + b ^ 2 * -a) / (b + -a) + (b ^ 2 + (-a) ^ 2 * a) / (a + -a) + ((-a) ^ 2 + a ^ 2 * b) / (a + b) ≥ 2 / 3\n\ncase neg\na b c : ℝ\nh₁ : ¬b + c = 0\nh₂ : a + c = 0\nh₃ : c = -a\nh₄ : ¬a + b = sorryAx ℝ true\n⊢ (a ^ 2 + b ^ 2 * -a) / (b + -a) + (b ^ 2 + (-a) ^ 2 * a) / (a + -a) + ((-a) ^ 2 + a ^ 2 * b) / (a + b) ≥ 2 / 3"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 33,
+          "column": 4
+        },
+        "endPos": {
+          "line": 33,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh₁ : ¬b + c = 0\nh₂ : ¬a + c = 0\n⊢ (a ^ 2 + b ^ 2 * c) / (b + c) + (b ^ 2 + c ^ 2 * a) / (a + c) + (c ^ 2 + a ^ 2 * b) / (a + b) ≥ 2 / 3"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 141
+        },
+        "endPos": {
+          "line": 38,
+          "column": 30
+        },
+        "data": "unsolved goals\nh_main :\n  ∀ (a b c : ℝ), (a ^ 2 + b ^ 2 * c) / (b + c) + (b ^ 2 + c ^ 2 * a) / (a + c) + (c ^ 2 + a ^ 2 * b) / (a + b) ≥ 2 / 3\n⊢ ∀ (a b c : ℝ), (a ^ 2 + b ^ 2 * c) / (b + c) + (b ^ 2 + c ^ 2 * a) / (a + c) + (c ^ 2 + a ^ 2 * b) / (a + b) ≥ 2 / 3"
+      }
+    ],
+    "error_step": 33,
+    "error_line": 35,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 1.3357826340943575,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "2f6e8a47b3cafd3758b4ed2e9cc1512650afc0d48bb5de5407473e92218219a5",
+  "pid": "lean_workbook_plus_23198",
+  "arm": 0,
+  "end": 512,
+  "source": "4fae18d838c589c391101a8c61284f878c236fd3260563874417094194c06a93"
+}

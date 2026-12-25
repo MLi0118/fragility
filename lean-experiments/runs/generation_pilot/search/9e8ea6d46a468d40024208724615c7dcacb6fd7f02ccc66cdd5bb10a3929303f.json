@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2010_p22 (x : ℝ) : 49 ≤ ∑ k ∈ (Finset.Icc (1:ℤ) (119:ℤ)), abs (k * x - 1) := by",
+ "body": "  -- Plan: We will prove that the sum of absolute values is at least 49 by considering the worst-case scenario.\n  -- The worst case is when the sum is minimized, which happens when the terms are minimized.\n  -- We will use the fact that for each integer k from 1 to 119, the term |k * x - 1| is at least 0, and we can bound the sum from below.\n  have h₁ : ∑ k in Finset.Icc (1:ℤ) (119:ℤ), |(k : ℝ) * x - 1| ≥ 49 := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 8,
+    "column": 167
+   },
+   "endPos": {
+    "line": 8,
+    "column": 171
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 4
+   },
+   "endPos": {
+    "line": 8,
+    "column": 172
+   },
+   "data": "unsolved goals\nx : ℝ\n⊢ 49 ≤ ∑ x_1 ∈ Finset.Icc 1 119, |-1 + ↑x_1 * x|"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 5,
+ "audit": null,
+ "seconds": 3.2133826995268464
+}

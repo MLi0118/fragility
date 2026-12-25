@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_4529 :\n  6 / 21 * 1 / 6 + 2 * 2 / 21 * 1 / 2 + 1 / 21 = 4 / 21 := by",
+ "body": "  -- Plan: Simplify each term step by step using the properties of integer division and multiplication.\n  have h₁ : 6 / 21 * 1 / 6 = 0 := by\n    norm_num [Nat.div_eq_of_lt]\n    <;> rfl\n  \n  have h₂ : 2 * 2 / 21 * 1 / 2 = 0 := by\n    norm_num [Nat.div_eq_of_lt]\n    <;> rfl\n  \n  have h₃ : 1 / 21 = 0 := by\n    norm_num [Nat.div_eq_of_lt]\n    <;> rfl\n  \n  have h₄ : 6 / 21 * 1 / 6 + 2 * 2 / 21 * 1 / 2 + 1 / 21 = 0 := by\n    rw [h₁, h₂, h₃]\n    <;> norm_num\n  \n  have h₅ : 4 / 21 = 0 := by\n    norm_num [Nat.div_eq_of_lt]\n    <;> rfl\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 12
+   },
+   "endPos": {
+    "line": 19,
+    "column": 14
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  2 * 2 / 21 * 1 / 2\nh₁ : 6 / 21 * 1 / 6 = 0\nh₂ : 2 * 2 / 21 * 1 / 2 = 0\nh₃ : 1 / 21 = 0\n⊢ 0 + 0 + 0 = 0"
+  }
+ ],
+ "error_step": 11,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 0.1492143226787448,
+ "limit": 45
+}

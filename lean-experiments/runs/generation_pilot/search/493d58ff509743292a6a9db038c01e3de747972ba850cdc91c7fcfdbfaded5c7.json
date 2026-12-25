@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_2806 (n : ℕ) (p : Polynomial (Fin n → ℤ)) : ∑ v in p.support, p.coeff v = p.eval (1 : Fin n → ℤ) := by",
+ "body": "  try\n    have h₁ : p.eval (1 : Fin n → ℤ) = ∑ v in p.support, p.coeff v * (1 : ℤ) ^ (p.natDegree - v) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₂ : ∑ v in p.support, p.coeff v * (1 : ℤ) ^ (p.natDegree - v) = ∑ v in p.support, p.coeff v := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₃ : (1 : ℤ) ^ (p.natDegree - v) = 1 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₃ : ∑ v in p.support, p.coeff v = p.eval (1 : Fin n → ℤ) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 9,
+    "column": 46
+   },
+   "endPos": {
+    "line": 9,
+    "column": 50
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 161
+   },
+   "endPos": {
+    "line": 16,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 127
+   },
+   "endPos": {
+    "line": 16,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\np : Polynomial (Fin n → ℤ)\nh₂ : ∑ v ∈ p.support, p.coeff v * ↑1 ^ (p.natDegree - v) = ∑ v ∈ p.support, p.coeff v\n⊢ ∑ v ∈ p.support, p.coeff v = Polynomial.eval 1 p"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 0.5704571381211281
+}

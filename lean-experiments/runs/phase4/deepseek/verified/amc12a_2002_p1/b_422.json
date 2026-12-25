@@ -1,0 +1,65 @@
+{
+  "status": "solved",
+  "body": "  -- Plan:\n  -- 1. Factor out the common term (2x + 3) from both parts of the equation.\n  -- 2. Solve for x by setting each factor equal to zero.\n  -- 3. Find the sum of the solutions.\n  have h₂ : f ⁻¹' {0} = {(-3 / 2), 5} := by\n    ext x\n    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff, h₀]\n    constructor\n    · intro h\n      have : (2 * x + 3) * (x - 4) + (2 * x + 3) * (x - 6) = 0 := h\n      have : (2 * x + 3) * (x - 4 + x - 6) = 0 := by linear_combination this\n      have : (2 * x + 3) * (2 * x - 10) = 0 := by linear_combination this\n      have : 2 * x + 3 = 0 ∨ 2 * x - 10 = 0 := eq_zero_or_eq_zero_of_mul_eq_zero this\n      cases' this with h h\n      · have : x = -3 / 2 := by linear_combination h / 2\n        simp_all\n      · have : x = 5 := by linear_combination h / 2\n        simp_all\n    · intro h\n      rcases h with (rfl | rfl)\n      · norm_num\n      · norm_num\n  simp_all only [Set.toFinset_insert, Set.toFinset_singleton, Finset.sum_insert, Finset.sum_singleton]\n  norm_num\n  <;> aesop\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 22,
+      "text": "  -- Plan:\n  -- 1. Factor out the common term (2x + 3) from both parts of the equation.\n  -- 2. Solve for x by setting each factor equal to zero.\n  -- 3. Find the sum of the solutions.\n  have h₂ : f ⁻¹' {0} = {(-3 / 2), 5} := by\n    ext x\n    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff, h₀]\n    constructor\n    · intro h\n      have : (2 * x + 3) * (x - 4) + (2 * x + 3) * (x - 6) = 0 := h\n      have : (2 * x + 3) * (x - 4 + x - 6) = 0 := by linear_combination this\n      have : (2 * x + 3) * (2 * x - 10) = 0 := by linear_combination this\n      have : 2 * x + 3 = 0 ∨ 2 * x - 10 = 0 := eq_zero_or_eq_zero_of_mul_eq_zero this\n      cases' this with h h\n      · have : x = -3 / 2 := by linear_combination h / 2\n        simp_all\n      · have : x = 5 := by linear_combination h / 2\n        simp_all\n    · intro h\n      rcases h with (rfl | rfl)\n      · norm_num\n      · norm_num\n"
+    },
+    {
+      "start": 23,
+      "end": 23,
+      "text": "  simp_all only [Set.toFinset_insert, Set.toFinset_singleton, Finset.sum_insert, Finset.sum_singleton]\n"
+    },
+    {
+      "start": 24,
+      "end": 26,
+      "text": "  norm_num\n  <;> aesop\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 29,
+          "column": 6
+        },
+        "endPos": {
+          "line": 29,
+          "column": 11
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'amc12a_2002_p1' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 1.4033761518076062,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "767458fe26de78b051986730e4c5988b1c1bcb78fae1d290022e327422bbad4e",
+  "offset": 4,
+  "pid": "amc12a_2002_p1",
+  "arm": "b",
+  "end": 422,
+  "source": "5daab5ab300d4f104510b998ac4e428c0fd6a97411c79183b7b56cd24fbeb021"
+}

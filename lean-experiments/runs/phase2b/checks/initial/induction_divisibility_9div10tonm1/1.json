@@ -1,0 +1,64 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the property that 9 divides 10^n - 1 for all positive integers n.\n  have h₁ : 9 ∣ 10 ^ n - 1 := by\n    -- Prove that 10 ≡ 1 mod 9, hence 10^n ≡ 1^n ≡ 1 mod 9.\n    have h₂ : 10 % 9 = 1 := by norm_num\n    -- Use the fact that 10 ≡ 1 mod 9 to show that 10^n ≡ 1 mod 9.\n    have h₃ : 10 ^ n % 9 = 1 := by\n      rw [← Nat.mod_add_div (10 ^ n) 9]\n      simp [h₂, pow_add, pow_mul, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n      <;> induction n with\n      | zero => contradiction\n      | succ n ih =>\n        cases n with\n        | zero => norm_num\n        | succ n =>\n          simp [pow_succ, Nat.mul_mod, ih, Nat.add_mod] at *\n          <;> omega\n    -- Use the fact that 10^n ≡ 1 mod 9 to show that 9 divides 10^n - 1.\n    have h₄ : 9 ∣ 10 ^ n - 1 := by\n      omega\n    exact h₄\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 20,
+      "text": "  -- Plan: Use the property that 9 divides 10^n - 1 for all positive integers n.\n  have h₁ : 9 ∣ 10 ^ n - 1 := by\n    -- Prove that 10 ≡ 1 mod 9, hence 10^n ≡ 1^n ≡ 1 mod 9.\n    have h₂ : 10 % 9 = 1 := by norm_num\n    -- Use the fact that 10 ≡ 1 mod 9 to show that 10^n ≡ 1 mod 9.\n    have h₃ : 10 ^ n % 9 = 1 := by\n      rw [← Nat.mod_add_div (10 ^ n) 9]\n      simp [h₂, pow_add, pow_mul, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n      <;> induction n with\n      | zero => contradiction\n      | succ n ih =>\n        cases n with\n        | zero => norm_num\n        | succ n =>\n          simp [pow_succ, Nat.mul_mod, ih, Nat.add_mod] at *\n          <;> omega\n    -- Use the fact that 10^n ≡ 1 mod 9 to show that 9 divides 10^n - 1.\n    have h₄ : 9 ∣ 10 ^ n - 1 := by\n      omega\n    exact h₄\n"
+    },
+    {
+      "start": 21,
+      "end": 22,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 52
+        },
+        "endPos": {
+          "line": 3,
+          "column": 54
+        },
+        "data": "unused variable `h₀`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 10
+        },
+        "endPos": {
+          "line": 19,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'induction_divisibility_9div10tonm1' depends on axioms: [propext, Quot.sound]"
+      }
+    ]
+  },
+  "source": "766326011eb1ae8fa89d3e68f2fcc3ef64f4e553cc690c0049688ee27ebe4961"
+}

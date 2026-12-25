@@ -1,0 +1,57 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: We will use the fact that the sum of (x * (53 - x)) can be rewritten as the sum of (53 * x - x^2) and then split the sum into two separate sums.\n  have h₁ : ∑ x in Finset.Icc 1 26, (x * (53 - x)) = ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) := by\n    apply Finset.sum_congr rfl\n    intro x hx\n    have h₂ : x ∈ Finset.Icc 1 26 := hx\n    have h₃ : 1 ≤ x := by\n      simp [Finset.mem_Icc] at h₂\n      linarith\n    have h₄ : x ≤ 26 := by\n      simp [Finset.mem_Icc] at h₂\n      linarith\n    have h₅ : x * (53 - x) = 53 * x - x ^ 2 := by\n      have h₅₁ : x ≤ 53 := by linarith\n      have h₅₂ : 53 - x ≥ 0 := by omega\n      have h₅₃ : x * (53 - x) = 53 * x - x ^ 2 := by\n        cases' le_or_lt x 53 with h h <;>\n          simp_all [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.pow_succ, Nat.mul_add, Nat.add_mul]\n        <;> ring_nf at * <;> omega\n      exact h₅₃\n    rw [h₅]\n  rw [h₁]\n  have h₂ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x) - ∑ x in Finset.Icc 1 26, (x ^ 2) := by\n    have h₃ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x) - ∑ x in Finset.Icc 1 26, (x ^ 2) := by\n      -- Use the property of sums to split the sum into two parts\n      have h₄ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) := rfl\n      rw [h₄]\n      -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n      have h₅ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x) - ∑ x in Finset.Icc 1 26, (x ^ 2) := by\n        -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n        have h₅₁ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) := rfl\n        rw [h₅₁]\n        -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n        have h₅₂ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x) - ∑ x in Finset.Icc 1 26, (x ^ 2) := by\n          -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n          have h₅₃ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) := rfl\n          rw [h₅₃]\n          -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n          have h₅₄ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x) - ∑ x in Finset.Icc 1 26, (x ^ 2) := by\n            -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n            apply Eq.symm\n            apply Eq.symm\n            -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n            rw [← Finset.sum_sub_distrib]\n            <;> simp [Finset.sum_sub_distrib, Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib]\n            <;>\n              (try decide) <;>\n              (try ring_nf) <;>\n              (try norm_num) <;>\n              (try omega)\n          rw [h₅₄]\n        rw [h₅₂]\n      rw [h₅]\n    rw [h₃]\n  rw [h₂]\n  <;> simp_all\n  <;> decide\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 20,
+      "text": "  -- Plan: We will use the fact that the sum of (x * (53 - x)) can be rewritten as the sum of (53 * x - x^2) and then split the sum into two separate sums.\n  have h₁ : ∑ x in Finset.Icc 1 26, (x * (53 - x)) = ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) := by\n    apply Finset.sum_congr rfl\n    intro x hx\n    have h₂ : x ∈ Finset.Icc 1 26 := hx\n    have h₃ : 1 ≤ x := by\n      simp [Finset.mem_Icc] at h₂\n      linarith\n    have h₄ : x ≤ 26 := by\n      simp [Finset.mem_Icc] at h₂\n      linarith\n    have h₅ : x * (53 - x) = 53 * x - x ^ 2 := by\n      have h₅₁ : x ≤ 53 := by linarith\n      have h₅₂ : 53 - x ≥ 0 := by omega\n      have h₅₃ : x * (53 - x) = 53 * x - x ^ 2 := by\n        cases' le_or_lt x 53 with h h <;>\n          simp_all [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.pow_succ, Nat.mul_add, Nat.add_mul]\n        <;> ring_nf at * <;> omega\n      exact h₅₃\n    rw [h₅]\n"
+    },
+    {
+      "start": 21,
+      "end": 21,
+      "text": "  rw [h₁]\n"
+    },
+    {
+      "start": 22,
+      "end": 53,
+      "text": "  have h₂ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x) - ∑ x in Finset.Icc 1 26, (x ^ 2) := by\n    have h₃ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x) - ∑ x in Finset.Icc 1 26, (x ^ 2) := by\n      -- Use the property of sums to split the sum into two parts\n      have h₄ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) := rfl\n      rw [h₄]\n      -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n      have h₅ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x) - ∑ x in Finset.Icc 1 26, (x ^ 2) := by\n        -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n        have h₅₁ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) := rfl\n        rw [h₅₁]\n        -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n        have h₅₂ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x) - ∑ x in Finset.Icc 1 26, (x ^ 2) := by\n          -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n          have h₅₃ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) := rfl\n          rw [h₅₃]\n          -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n          have h₅₄ : ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x in Finset.Icc 1 26, (53 * x) - ∑ x in Finset.Icc 1 26, (x ^ 2) := by\n            -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n            apply Eq.symm\n            apply Eq.symm\n            -- Use the fact that the sum of (53 * x - x ^ 2) is equal to the sum of (53 * x) minus the sum of (x ^ 2)\n            rw [← Finset.sum_sub_distrib]\n            <;> simp [Finset.sum_sub_distrib, Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib]\n            <;>\n              (try decide) <;>\n              (try ring_nf) <;>\n              (try norm_num) <;>\n              (try omega)\n          rw [h₅₄]\n        rw [h₅₂]\n      rw [h₅]\n    rw [h₃]\n"
+    },
+    {
+      "start": 54,
+      "end": 57,
+      "text": "  rw [h₂]\n  <;> simp_all\n  <;> decide\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 47,
+          "column": 16
+        },
+        "endPos": {
+          "line": 47,
+          "column": 40
+        },
+        "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ∑ x ∈ ?m.394180, ?m.394181 x - ∑ x ∈ ?m.394180, ?m.394182 x\ncase h.h\nh₁ : ∑ x ∈ Finset.Icc 1 26, x * (53 - x) = ∑ x ∈ Finset.Icc 1 26, (53 * x - x ^ 2)\nh₄ h₅₁ h₅₃ : ∑ x ∈ Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x ∈ Finset.Icc 1 26, (53 * x - x ^ 2)\n⊢ ∑ x ∈ Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x ∈ Finset.Icc 1 26, 53 * x - ∑ x ∈ Finset.Icc 1 26, x ^ 2"
+      }
+    ],
+    "error_step": 34,
+    "error_line": 43,
+    "audit": null
+  },
+  "offset": 4,
+  "seconds": 1.3662787601351738,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "30c1e08b35dcd1e59eae9d87def91bb49f6744f4f272fedf9ec56ce0841804c8",
+  "pid": "lean_workbook_plus_6938",
+  "arm": 1,
+  "end": 1405,
+  "source": "4132ee198aadcfffaea7fca84885a30d2d61dfedfa949c7a7469aec36ae888bf"
+}

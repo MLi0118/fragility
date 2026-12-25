@@ -1,0 +1,73 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the fact that sqrt(x + 1) ≥ sqrt(x * y + 1) for x, y ≥ -1, and apply it to each term.\n  have h_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → Real.sqrt (x + 1) ≥ Real.sqrt (x * y + 1) := by\n    intro x y hx hy\n    have h₁ : x + 1 ≥ 0 := by linarith\n    have h₂ : x * y + 1 ≥ 0 := by\n      nlinarith [mul_nonneg (sub_nonneg.mpr hx) (sub_nonneg.mpr hy)]\n    have h₃ : Real.sqrt (x + 1) ≥ Real.sqrt (x * y + 1) := by\n      apply Real.sqrt_le_sqrt\n      nlinarith [sq_nonneg (x - y), sq_nonneg (x + 1), sq_nonneg (x * y + 1)]\n    exact h₃\n  -- Apply the main inequality to each term in the sum.\n  intro a b c d\n  have h₁ : Real.sqrt (a + 1) ≥ Real.sqrt (a * b + 1) := by\n    have h₂ : a ≥ -1 := by\n      by_contra h\n      have h₃ : a < -1 := by linarith\n      have h₄ : a * b + 1 < 0 := by\n        nlinarith [sq_nonneg (a + 1), sq_nonneg (b + 1)]\n      have h₅ : Real.sqrt (a * b + 1) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      have h₆ : Real.sqrt (a + 1) ≥ 0 := Real.sqrt_nonneg _\n      nlinarith [Real.sqrt_nonneg (a + 1), Real.sqrt_nonneg (a * b + 1)]\n    have h₃ : b ≥ -1 := by\n      by_contra h\n      have h₄ : b < -1 := by linarith\n      have h₅ : a * b + 1 < 0 := by\n        nlinarith [sq_nonneg (a + 1), sq_nonneg (b + 1)]\n      have h₆ : Real.sqrt (",
+  "steps": [
+    {
+      "start": 1,
+      "end": 10,
+      "text": "  -- Plan: Use the fact that sqrt(x + 1) ≥ sqrt(x * y + 1) for x, y ≥ -1, and apply it to each term.\n  have h_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → Real.sqrt (x + 1) ≥ Real.sqrt (x * y + 1) := by\n    intro x y hx hy\n    have h₁ : x + 1 ≥ 0 := by linarith\n    have h₂ : x * y + 1 ≥ 0 := by\n      nlinarith [mul_nonneg (sub_nonneg.mpr hx) (sub_nonneg.mpr hy)]\n    have h₃ : Real.sqrt (x + 1) ≥ Real.sqrt (x * y + 1) := by\n      apply Real.sqrt_le_sqrt\n      nlinarith [sq_nonneg (x - y), sq_nonneg (x + 1), sq_nonneg (x * y + 1)]\n    exact h₃\n"
+    },
+    {
+      "start": 11,
+      "end": 12,
+      "text": "  -- Apply the main inequality to each term in the sum.\n  intro a b c d\n"
+    },
+    {
+      "start": 13,
+      "end": 28,
+      "text": "  have h₁ : Real.sqrt (a + 1) ≥ Real.sqrt (a * b + 1) := by\n    have h₂ : a ≥ -1 := by\n      by_contra h\n      have h₃ : a < -1 := by linarith\n      have h₄ : a * b + 1 < 0 := by\n        nlinarith [sq_nonneg (a + 1), sq_nonneg (b + 1)]\n      have h₅ : Real.sqrt (a * b + 1) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      have h₆ : Real.sqrt (a + 1) ≥ 0 := Real.sqrt_nonneg _\n      nlinarith [Real.sqrt_nonneg (a + 1), Real.sqrt_nonneg (a * b + 1)]\n    have h₃ : b ≥ -1 := by\n      by_contra h\n      have h₄ : b < -1 := by linarith\n      have h₅ : a * b + 1 < 0 := by\n        nlinarith [sq_nonneg (a + 1), sq_nonneg (b + 1)]\n      have h₆ : Real.sqrt ("
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 27
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', '↑', '↥' or '⇑'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 57
+        },
+        "endPos": {
+          "line": 31,
+          "column": 27
+        },
+        "data": "unsolved goals\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₂ : a ≥ -1\nh₃ : b ≥ -1\n⊢ √(a + 1) ≥ √(a * b + 1)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 231
+        },
+        "endPos": {
+          "line": 31,
+          "column": 27
+        },
+        "data": "unsolved goals\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\nh₁ : √(a + 1) ≥ √(a * b + 1)\n⊢ √(a + 1) + √(b + 1) + √(c + 1) + √(d + 1) ≥ √(a * b + 1) + √(b * c + 1) + √(c * d + 1) + √(a * d + 1)"
+      }
+    ],
+    "error_step": 26,
+    "error_line": 28,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.6846419163048267,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "357ff6f4cda7676ab0a6a6cbf4a2606bb610760f7acbb2676f105b790715fbbd",
+  "pid": "lean_workbook_plus_75045",
+  "arm": 0,
+  "end": 512,
+  "source": "6f547c4e026eea0dd3efe1997d9a264f2de2ee93ba12e7f6275a5ceced8ebbf3"
+}

@@ -1,0 +1,83 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_53231 (z : ℂ) (h : z = (3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I) / ((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I)) : ‖z‖ = Real.sqrt 5 := by",
+ "body": "  -- Plan: We need to prove that the norm of z is sqrt(5).\n  -- First, we simplify the expression for z by simplifying the numerator and denominator.\n  -- Then, we compute the norm of z and show that it is sqrt(5).\n  \n  have h₁ : z = (3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I) / ((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I) := h\n  \n  have h₂ : ‖z‖ = Real.sqrt 5 := by\n    rw [h₁]\n    -- Simplify the expression for z\n    have h₃ : ‖(3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I) / ((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I)‖ = Real.sqrt 5 := by\n      -- Compute the norm of the numerator and denominator\n      have h₄ : ‖(3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I)‖ = 5 * Real.sqrt 2 := by\n        -- Compute the norm of the numerator\n        simp [Complex.norm_eq_abs, Complex.abs, Complex.normSq, Real.sqrt_eq_iff_sq_eq, mul_comm,\n          mul_assoc, mul_left_comm, sub_mul, add_mul, mul_sub, mul_add, mul_comm, mul_assoc, mul_left_comm]\n        <;> ring_nf\n        <;> norm_num\n        <;> field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n        <;> ring_nf\n        <;> norm_num\n        <;> (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n        <;> ring_nf\n        <;> norm_num\n\n        <;> ring_nf\n        <;> norm_num\n        <;> (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      have h₅ : ‖((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I)‖ = Real.sqrt 10 := by\n        -- Compute the norm of the denominator\n        simp [Complex.norm_eq_abs, Complex.abs, Complex.normSq, Real.sqrt_eq_iff_sq_eq, mul_comm,\n          mul_assoc, mul_left_comm, sub_mul, add_mul, mul_sub, mul_add, mul_comm, mul_assoc, mul_left_comm]\n        <;> ring_nf\n        <;> norm_num\n\n        <;> ring_nf\n        <;> norm_num\n        <;> (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n        <;> ring_nf\n        <;> norm_num\n\n        <;> ring_nf\n        <;> norm_num\n        <;> (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      -- Compute the norm of the fraction\n      have h₆ : ‖(3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I) / ((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I)‖ = ‖(3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I)‖ / ‖((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I)‖ := by\n        simp [Complex.norm_eq_abs, Complex.abs, Complex.normSq, div_eq_mul_inv]\n        <;> field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n        <;> ring_nf\n        <;> norm_num\n        <;> field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n        <;> ring_nf\n        <;> norm_num\n        <;> linarith [Real.sqrt_nonneg 2]\n      rw [h₆, h₄, h₅]\n      -- Simplify the expression to get the final result\n      have h₇ : (5 * Real.sqrt 2 : ℝ) / Real.sqrt 10 = Real.sqrt 5 := by\n        have h₇₁ : Real.sqrt 10 = Real.sqrt 5 * Real.sqrt 2 := by\n          rw [← Real.sqrt_mul] <;> ring_nf <;> norm_num\n          <;> linarith [Real.sqrt_nonneg 5, Real.sqrt_nonneg 2]\n        rw [h₇₁]\n        field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n        <;> ring_nf\n        <;> norm_num\n        <;> field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n        <;> ring_nf\n        <;> norm_num\n        <;> linarith [Real.sqrt_nonneg 5, Real.sqrt_nonneg 2]\n      rw [h₇]\n    rw [h₃]\n  exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 161
+   },
+   "endPos": {
+    "line": 24,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 30,
+    "column": 161
+   },
+   "endPos": {
+    "line": 30,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 101
+   },
+   "endPos": {
+    "line": 30,
+    "column": 182
+   },
+   "data": "unsolved goals\nz : ℂ\nh h₁ : z = (3 + 4 * Complex.I) * (↑√2 - ↑√2 * Complex.I) / ((↑√3 - Complex.I) * ↑√5 * Complex.I)\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 40,
+    "column": 161
+   },
+   "endPos": {
+    "line": 40,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 46,
+    "column": 161
+   },
+   "endPos": {
+    "line": 46,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 31,
+    "column": 90
+   },
+   "endPos": {
+    "line": 46,
+    "column": 182
+   },
+   "data": "unsolved goals\nz : ℂ\nh h₁ : z = (3 + 4 * Complex.I) * (↑√2 - ↑√2 * Complex.I) / ((↑√3 - Complex.I) * ↑√5 * Complex.I)\nh₄ : ‖(3 + 4 * Complex.I) * (↑√2 - ↑√2 * Complex.I)‖ = 5 * √2\n⊢ False"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 21,
+ "audit": null,
+ "seconds": 3.8993420470505953
+}

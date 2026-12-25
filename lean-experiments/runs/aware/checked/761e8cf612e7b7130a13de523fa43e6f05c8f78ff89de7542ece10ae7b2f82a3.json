@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2002_p1 (f : ℂ → ℂ) (h₀ : ∀ x, f x = (2 * x + 3) * (x - 4) + (2 * x + 3) * (x - 6))\n  (h₁ : Fintype (f ⁻¹' {0})) : (∑ y ∈ (f ⁻¹' {0}).toFinset, y) = 7 / 2 := by",
+ "body": "  -- Plan:\n  -- 1. Factor out the common term (2x + 3) from the expression.\n  -- 2. Find the roots of the resulting quadratic equation.\n  -- 3. Calculate the sum of the roots.\n  have h₂ : f ⁻¹' {0} = {(-3 / 2), 5} := by\n    ext x\n    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_insert_iff, h₀]\n    constructor\n    · intro h\n      have : (2 * x + 3) * (x - 4 + x - 6) = 0 := by linear_combination h\n      have : 2 * x + 3 = 0 ∨ x - 4 + x - 6 = 0 := by simpa [mul_add, add_mul, mul_comm, mul_left_comm] using this\n      cases' this with h h\n      · have : x = -3 / 2 := by linear_combination h / 2\n        simp_all\n      · have : x = 5 := by linear_combination h / 2\n        simp_all\n    · intro h\n      cases' h with h h <;> simp_all [Complex.ext_iff, mul_add, add_mul, mul_comm, mul_left_comm]\n      <;> ring_nf <;> norm_num\n      <;> (try { contradiction }) <;> (try { linarith }) <;> (try { nlinarith })\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 53
+   },
+   "endPos": {
+    "line": 15,
+    "column": 113
+   },
+   "data": "type mismatch\n  h✝\nhas type\n  x * 2 * (x - 4 + x - 6) + 3 * (x - 4 + x - 6) = 0 : Prop\nbut is expected to have type\n  x * 2 + 3 = 0 ∨ x - 4 + x - 6 = 0 : Prop"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 74
+   },
+   "endPos": {
+    "line": 25,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℂ → ℂ\nh₀ : ∀ (x : ℂ), f x = (2 * x + 3) * (x - 4) + (2 * x + 3) * (x - 6)\nh₁ : Fintype ↑(f ⁻¹' {0})\nh₂ : f ⁻¹' {0} = {-3 / 2, 5}\n⊢ ∑ y ∈ (f ⁻¹' {0}).toFinset, y = 7 / 2"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 3.46196976210922,
+ "limit": 45
+}

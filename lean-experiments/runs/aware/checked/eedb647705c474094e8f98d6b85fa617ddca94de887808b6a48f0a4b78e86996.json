@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1990_p2 :\n  (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by",
+ "body": "  -- Plan:\n  -- 1. Recognize that 43 is a perfect square, so √43 is irrational.\n  -- 2. Use the property of irrational numbers to show that the terms involving √43 cannot be simplified.\n  -- 3. Use the fact that the difference of the terms is 828 to verify the result.\n  have h₁ : 0 < Real.sqrt 43 := Real.sqrt_pos.mpr (by norm_num)\n  have h₂ : 0 < 52 + 6 * Real.sqrt 43 := by positivity\n  have h₃ : 0 < 52 - 6 * Real.sqrt 43 := by\n    nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 161
+   },
+   "endPos": {
+    "line": 13,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 93
+   },
+   "endPos": {
+    "line": 13,
+    "column": 182
+   },
+   "data": "unsolved goals\nh₁ : 0 < √43\nh₂ : 0 < 52 + 6 * √43\nh₃ : 0 < 52 - 6 * √43\n⊢ (52 + 6 * √43) ^ (3 / 2) - (52 - 6 * √43) ^ (3 / 2) = 828"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 0.9813232412561774,
+ "limit": 45
+}

@@ -1,0 +1,218 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to evaluate the product ∏_{k=1}^{501} ((4k + 4)/(4k)).\n  -- Simplify the general term: (4k + 4)/(4k) = (4(k + 1))/(4k) = (k + 1)/k.\n  -- The product becomes ∏_{k=1}^{501} (k + 1)/k.\n  -- This is a telescoping product: (2/1) * (3/2) * ... * (502/501) = 502.\n  -- We can formalize this in Lean by simplifying the product step by step.\n\n  have h₁ : (∏ k in Finset.Icc (1 : ℕ) 501, ((4 : ℝ) * k + 4) / (4 * k)) = ∏ k in Finset.Icc (1 : ℕ) 501, ((k : ℝ) + 1) / k := by\n    apply Finset.prod_congr rfl\n    intro k hk\n    have h₂ : k ∈ Finset.Icc (1 : ℕ) 501 := hk\n    have h₃ : 1 ≤ k ∧ k ≤ 501 := Finset.mem_Icc.mp h₂\n    have h₄ : (k : ℝ) ≥ 1 := by exact_mod_cast h₃.1\n    have h₅ : (k : ℝ) ≤ 501 := by exact_mod_cast h₃.2\n    -- Simplify the general term: (4k + 4)/(4k) = (k + 1)/k\n    have h₆ : ((4 : ℝ) * k + 4) / (4 * k) = ((k : ℝ) + 1) / k := by\n      have h₇ : (k : ℝ) ≠ 0 := by linarith\n      field_simp [h₇]\n      <;> ring_nf\n      <;> field_simp [h₇]\n      <;> ring_nf\n      <;> linarith\n    rw [h₆]\n    <;> simp_all\n  \n  rw [h₁]\n  -- Evaluate the telescoping product ∏_{k=1}^{501} (k + 1)/k = 502\n  have h₂ : (∏ k in Finset.Icc (1 : ℕ) 501, ((k : ℝ) + 1) / k) = 502 := by\n    -- Use the fact that the product telescopes to 502\n    have h₃ : ∀ (n : ℕ), (∏ k in Finset.Icc (1 : ℕ) n, ((k : ℝ) + 1) / k) = (n + 1 : ℝ) := by\n      intro n\n      induction n with\n      | zero =>\n        norm_num [Finset.prod_empty]\n      | succ n ih =>\n        rw [Finset.prod_Icc_succ_top (by norm_num : 1 ≤ n.succ), ih]\n        cases n with\n        | zero =>\n          norm_num\n        | succ n =>\n          field_simp [Nat.cast_add_one_ne_zero]\n          <;> ring_nf\n          <;> field_simp [Nat.cast_add_one_ne_zero]\n          <;> ring_nf\n          <;> norm_num\n          <;> linarith\n    have h₄ : (∏ k in Finset.Icc (1 : ℕ) 501, ((k : ℝ) + 1) / k) = (501 + 1 : ℝ) := by\n      rw [h₃]\n      <;> norm_num\n    rw [h₄]\n    <;> norm_num\n  \n  rw [h₂]\n  <;> norm_num\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 23,
+      "text": "  -- Plan: We need to evaluate the product ∏_{k=1}^{501} ((4k + 4)/(4k)).\n  -- Simplify the general term: (4k + 4)/(4k) = (4(k + 1))/(4k) = (k + 1)/k.\n  -- The product becomes ∏_{k=1}^{501} (k + 1)/k.\n  -- This is a telescoping product: (2/1) * (3/2) * ... * (502/501) = 502.\n  -- We can formalize this in Lean by simplifying the product step by step.\n\n  have h₁ : (∏ k in Finset.Icc (1 : ℕ) 501, ((4 : ℝ) * k + 4) / (4 * k)) = ∏ k in Finset.Icc (1 : ℕ) 501, ((k : ℝ) + 1) / k := by\n    apply Finset.prod_congr rfl\n    intro k hk\n    have h₂ : k ∈ Finset.Icc (1 : ℕ) 501 := hk\n    have h₃ : 1 ≤ k ∧ k ≤ 501 := Finset.mem_Icc.mp h₂\n    have h₄ : (k : ℝ) ≥ 1 := by exact_mod_cast h₃.1\n    have h₅ : (k : ℝ) ≤ 501 := by exact_mod_cast h₃.2\n    -- Simplify the general term: (4k + 4)/(4k) = (k + 1)/k\n    have h₆ : ((4 : ℝ) * k + 4) / (4 * k) = ((k : ℝ) + 1) / k := by\n      have h₇ : (k : ℝ) ≠ 0 := by linarith\n      field_simp [h₇]\n      <;> ring_nf\n      <;> field_simp [h₇]\n      <;> ring_nf\n      <;> linarith\n    rw [h₆]\n    <;> simp_all\n"
+    },
+    {
+      "start": 24,
+      "end": 25,
+      "text": "  \n  rw [h₁]\n"
+    },
+    {
+      "start": 26,
+      "end": 50,
+      "text": "  -- Evaluate the telescoping product ∏_{k=1}^{501} (k + 1)/k = 502\n  have h₂ : (∏ k in Finset.Icc (1 : ℕ) 501, ((k : ℝ) + 1) / k) = 502 := by\n    -- Use the fact that the product telescopes to 502\n    have h₃ : ∀ (n : ℕ), (∏ k in Finset.Icc (1 : ℕ) n, ((k : ℝ) + 1) / k) = (n + 1 : ℝ) := by\n      intro n\n      induction n with\n      | zero =>\n        norm_num [Finset.prod_empty]\n      | succ n ih =>\n        rw [Finset.prod_Icc_succ_top (by norm_num : 1 ≤ n.succ), ih]\n        cases n with\n        | zero =>\n          norm_num\n        | succ n =>\n          field_simp [Nat.cast_add_one_ne_zero]\n          <;> ring_nf\n          <;> field_simp [Nat.cast_add_one_ne_zero]\n          <;> ring_nf\n          <;> norm_num\n          <;> linarith\n    have h₄ : (∏ k in Finset.Icc (1 : ℕ) 501, ((k : ℝ) + 1) / k) = (501 + 1 : ℝ) := by\n      rw [h₃]\n      <;> norm_num\n    rw [h₄]\n    <;> norm_num\n"
+    },
+    {
+      "start": 51,
+      "end": 54,
+      "text": "  \n  rw [h₂]\n  <;> norm_num\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 16,
+          "column": 9
+        },
+        "endPos": {
+          "line": 16,
+          "column": 11
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 10
+        },
+        "endPos": {
+          "line": 22,
+          "column": 25
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 10
+        },
+        "endPos": {
+          "line": 23,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 24,
+          "column": 10
+        },
+        "endPos": {
+          "line": 24,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 8
+        },
+        "endPos": {
+          "line": 26,
+          "column": 16
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 44,
+          "column": 14
+        },
+        "endPos": {
+          "line": 44,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 45,
+          "column": 14
+        },
+        "endPos": {
+          "line": 45,
+          "column": 51
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 46,
+          "column": 14
+        },
+        "endPos": {
+          "line": 46,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 47,
+          "column": 14
+        },
+        "endPos": {
+          "line": 47,
+          "column": 22
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 48,
+          "column": 14
+        },
+        "endPos": {
+          "line": 48,
+          "column": 22
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 56,
+          "column": 6
+        },
+        "endPos": {
+          "line": 56,
+          "column": 14
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 6
+        },
+        "endPos": {
+          "line": 21,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 51,
+          "column": 6
+        },
+        "endPos": {
+          "line": 51,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 53,
+          "column": 4
+        },
+        "endPos": {
+          "line": 53,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'amc12a_2008_p4' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "source": "2dd2f210be4ba1e2ec8cf260d9321cda1e5b1ab729b005ee11f35b5e29bcfde7"
+}

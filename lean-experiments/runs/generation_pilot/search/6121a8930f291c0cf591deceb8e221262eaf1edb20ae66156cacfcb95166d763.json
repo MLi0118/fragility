@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2020_p13 (a b c : ℕ) (n : NNReal) (h₀ : n ≠ 1) (h₁ : 1 < a ∧ 1 < b ∧ 1 < c)\n  (h₂ : (n * (n * n ^ (1 / c)) ^ (1 / b)) ^ (1 / a) = (n ^ 25) ^ (1 / 36)) : b = 3 := by",
+ "body": "  try\n    rcases h₁ with ⟨ha, hb, hc⟩\n  try\n    rcases a with (_ | _ | a) <;> rcases b with (_ | _ | b) <;> rcases c with (_ | _ | c) <;>\n      simp_all [Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt, Nat.div_eq_of_lt,\n        Nat.div_eq_of_lt, Nat.div_eq_of_lt] <;>\n      norm_num at h₂ <;>\n      simp_all [pow_mul, mul_assoc, mul_comm, mul_left_comm] <;>\n      omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 86
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase intro.intro\na b c : ℕ\nn : NNReal\nh₀ : n ≠ 1\nh₂ : (n * (n * n ^ (1 / c)) ^ (1 / b)) ^ (1 / a) = (n ^ 25) ^ (1 / 36)\nha : 1 < a\nhb : 1 < b\nhc : 1 < c\n⊢ b = 3"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 1.2661926615983248
+}

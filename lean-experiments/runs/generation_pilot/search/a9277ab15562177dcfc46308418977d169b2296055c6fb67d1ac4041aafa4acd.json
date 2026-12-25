@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_412 (x y : ℤ) (h₀ : x % 19 = 4) (h₁ : y % 19 = 7) :\n  (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = 13 := by",
+ "body": "  try\n    have h₂ : (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = 13 := by\n      have h₃ : x % 19 = 4 := h₀\n      have h₄ : y % 19 = 7 := h₁\n      have h₅ : (x + 1) ^ 2 % 19 = 0 := by\n        have h₅₁ : x % 19 = 4 := h₃\n        have h₅₂ : (x + 1) % 19 = 5 := by omega\n        have h₅₃ : (x + 1) ^ 2 % 19 = 0 := by\n          norm_num [pow_two, Int.mul_emod, h₅₂]\n          <;> omega\n        exact h₅₃\n      have h₆ : (y + 5) ^ 3 % 19 = 16 := by\n        have h₆₁ : y % 19 = 7 := h₄\n        have h₆₂ : (y + 5) % 19 = 12 := by omega\n        have h₆₃ : (y + 5) ^ 3 % 19 = 16 := by\n          norm_num [pow_three, Int.mul_emod, h₆₂]\n          <;> omega\n        exact h₆₃\n      have h₇ : (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = 13 := by\n        have h₇₁ : (x + 1) ^ 2 % 19 = 0 := h₅\n        have h₇₂ : (y + 5) ^ 3 % 19 = 16 := h₆\n        have h₇₃ : (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = 13 := by\n          calc\n            (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = ((x + 1) ^ 2 % 19 * ((y + 5) ^ 3 % 19)) % 19 := by\n              simp [Int.mul_emod, pow_two, pow_three]\n            _ = (0 * 16) % 19 := by rw [h₇₁, h₇₂]\n            _ = 0 := by norm_num\n            _ = 13 := by omega\n        exact h₇₃\n      exact h₇\n  try\n    exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 37,
+    "column": 161
+   },
+   "endPos": {
+    "line": 37,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 41
+   },
+   "endPos": {
+    "line": 37,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℤ\nh₀ : x % 19 = 4\nh₁ : y % 19 = 7\n⊢ (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = 13"
+  }
+ ],
+ "error_step": 33,
+ "error_line": 33,
+ "audit": null,
+ "seconds": 0.532974224537611
+}

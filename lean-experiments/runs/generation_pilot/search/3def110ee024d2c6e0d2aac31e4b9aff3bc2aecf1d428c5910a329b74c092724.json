@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem algebra_amgm_sqrtxymulxmyeqxpy_xpygeq4 (x y : ℝ) (h₀ : 0 < x ∧ 0 < y) (h₁ : y ≤ x)\n  (h₂ : Real.sqrt (x * y) * (x - y) = x + y) : x + y ≥ 4 := by",
+ "body": "  -- Plan:\n  -- 1. Show that x + y ≥ 4 by considering the non-negativity of the square root and the properties of AM-GM inequality.\n  have h₃ : 0 ≤ Real.sqrt (x * y) := Real.sqrt_nonneg _\n  have h₄ : Real.sqrt (x * y) ^ 2 = x * y := Real.sq_sqrt (mul_nonneg (le_of_lt h₀.1) (le_of_lt h₀.2))\n  have h₅ : Real.sqrt (x * y) * (x - y) = x + y := h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 60
+   },
+   "endPos": {
+    "line": 10,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₀ : 0 < x ∧ 0 < y\nh₁ : y ≤ x\nh₂ : √(x * y) * (x - y) = x + y\nh₃ : 0 ≤ √(x * y)\nh₄ : √(x * y) ^ 2 = x * y\nh₅ : √(x * y) * (x - y) = x + y\n⊢ x + y ≥ 4"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.2316610915586352
+}

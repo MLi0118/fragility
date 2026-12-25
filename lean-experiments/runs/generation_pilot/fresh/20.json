@@ -1,0 +1,57 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_34871 : ∀ x : ℕ, ∑ n in Finset.range x, 2^(n-1) = 2^x - 1 := by",
+ "body": "   intro x\n   have h : ∑ n in Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1 := by\n     have h₁ : ∀ n : ℕ, ∑ k in Finset.range n, 2 ^ (k - 1) = 2 ^ n - 1 := by\n       intro n\n       induction n with\n       | zero => simp\n       | succ n ih =>\n         rw [Finset.sum_range_succ, ih]\n         cases n with\n         | zero => simp\n         | succ n =>\n           simp_all [Nat.pow_succ, Nat.mul_succ, Nat.mul_zero, Nat.add_zero]\n           <;> ring_nf at *\n           <;> omega\n     rw [",
+ "parsed": "parsed",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 9
+   },
+   "endPos": null,
+   "data": "unexpected end of input; expected ']'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 18
+   },
+   "endPos": {
+    "line": 17,
+    "column": 20
+   },
+   "data": "unsolved goals\ncase succ.succ\nx n : ℕ\nih : ∑ x ∈ Finset.range (1 + n), 2 ^ (x - 1) = 2 ^ n * 2 - 1\n⊢ 2 ^ n * 2 - 1 + 2 ^ n = 2 ^ n * 4 - 1"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 62
+   },
+   "endPos": {
+    "line": 18,
+    "column": 9
+   },
+   "data": "unsolved goals\nx : ℕ\nh₁ : ∀ (n : ℕ), ∑ k ∈ Finset.range n, 2 ^ (k - 1) = 2 ^ n - 1\n⊢ ∑ n ∈ Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 88
+   },
+   "endPos": {
+    "line": 18,
+    "column": 9
+   },
+   "data": "unsolved goals\nx : ℕ\nh : ∑ n ∈ Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1\n⊢ ∑ n ∈ Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1"
+  }
+ ],
+ "error_step": 15,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 0.6256614411249757
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem algebra_amgm_sqrtxymulxmyeqxpy_xpygeq4 (x y : ℝ) (h₀ : 0 < x ∧ 0 < y) (h₁ : y ≤ x)\n  (h₂ : Real.sqrt (x * y) * (x - y) = x + y) : x + y ≥ 4 := by",
+ "body": "  -- Plan: Use the AM-GM inequality to derive a contradiction if x + y < 4\n  have h₃ : 0 < x := by linarith\n  have h₄ : 0 < y := by linarith\n  have h₅ : 0 < x * y := by positivity\n  have h₆ : 0 < Real.sqrt (x * y) := Real.sqrt_pos.mpr h₅\n  have h₇ : Real.sqrt (x * y) ≥ 0 := Real.sqrt_nonneg (x * y)\n  have h₈ : (Real.sqrt (x * y)) ^ 2 = x * y := Real.sq_sqrt (le_of_lt h₅)\n  have h₉ : x + y ≥ 4 := by\n    by_contra h\n    have h₁₀ : x + y < 4 := by linarith\n    have h₁₁ : Real.sqrt (x * y) * (x - y) = x + y := h₂\n    have h₁₂ : x - y ≥ 0 := by\n      nlinarith [sq_nonneg (x - y), sq_nonneg (Real.sqrt (x * y) - 2)]\n    have h₁₃ : Real.sqrt (x * y) ≤ (x + y) / 2 := by\n      nlinarith [sq_nonneg (x - y), Real.sq_sqrt (le_of_lt h₅),\n        sq_nonneg (Real.sqrt (x * y) - (x + y) / 2)]\n    nlinarith [sq_nonneg (x - y), Real.sq_sqrt (le_of_lt h₅),\n      sq_nonneg (Real.sqrt (x * y) - (x + y) / 2)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 4
+   },
+   "endPos": {
+    "line": 22,
+    "column": 50
+   },
+   "data": "linarith failed to find a contradiction\nx y : ℝ\nh₀ : 0 < x ∧ 0 < y\nh₁ : y ≤ x\nh₂ : √(x * y) * (x - y) = x + y\nh₃ : 0 < x\nh₄ : 0 < y\nh₅ : 0 < x * y\nh₆ : 0 < √(x * y)\nh₇ : √(x * y) ≥ 0\nh₈ : √(x * y) ^ 2 = x * y\nh : ¬x + y ≥ 4\nh₁₀ : x + y < 4\nh₁₁ : √(x * y) * (x - y) = x + y\nh₁₂ : x - y ≥ 0\nh₁₃ : √(x * y) ≤ (x + y) / 2\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 16,
+ "error_line": 17,
+ "audit": null,
+ "seconds": 3.653761408291757,
+ "limit": 45
+}

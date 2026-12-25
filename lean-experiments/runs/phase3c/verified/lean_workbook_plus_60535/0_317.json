@@ -1,0 +1,57 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Prove the two parts of the conjunction separately.\n  intro a b h\n  have h₁ : a^3 + b^3 = (a + b) * (a^2 - a * b + b^2) := by\n    -- Prove the algebraic identity: a^3 + b^3 = (a + b)(a^2 - ab + b^2)\n    ring\n  have h₂ : a^3 + b^3 ≤ 64^3 := by\n    -- Prove that a^3 + b^3 ≤ 64^3\n    have h₃ : a * b ≥ 0 := h\n    have h₄ : a ^ 3 + b ^ 3 ≤ 64 ^ 3 := by\n      -- Use the fact that a * b ≥ 0 to bound a and b\n      nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a + b - 8), sq_nonneg (a + b + 8),\n        sq_nonneg (a - b - 8), sq_nonneg (a - b + 8), sq_nonneg (a + b - 16), sq_nonneg (a + b + 16),\n        sq_nonneg (a - b - 16), sq_nonneg (a - b + 16)]\n    exact h₄\n  exact ⟨h₁, h₂⟩\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove the two parts of the conjunction separately.\n  intro a b h\n"
+    },
+    {
+      "start": 3,
+      "end": 5,
+      "text": "  have h₁ : a^3 + b^3 = (a + b) * (a^2 - a * b + b^2) := by\n    -- Prove the algebraic identity: a^3 + b^3 = (a + b)(a^2 - ab + b^2)\n    ring\n"
+    },
+    {
+      "start": 6,
+      "end": 14,
+      "text": "  have h₂ : a^3 + b^3 ≤ 64^3 := by\n    -- Prove that a^3 + b^3 ≤ 64^3\n    have h₃ : a * b ≥ 0 := h\n    have h₄ : a ^ 3 + b ^ 3 ≤ 64 ^ 3 := by\n      -- Use the fact that a * b ≥ 0 to bound a and b\n      nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a + b - 8), sq_nonneg (a + b + 8),\n        sq_nonneg (a - b - 8), sq_nonneg (a - b + 8), sq_nonneg (a + b - 16), sq_nonneg (a + b + 16),\n        sq_nonneg (a - b - 16), sq_nonneg (a - b + 16)]\n    exact h₄\n"
+    },
+    {
+      "start": 15,
+      "end": 16,
+      "text": "  exact ⟨h₁, h₂⟩\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 14,
+          "column": 6
+        },
+        "endPos": {
+          "line": 16,
+          "column": 55
+        },
+        "data": "linarith failed to find a contradiction\ncase a\na b : ℝ\nh : a * b ≥ 0\nh₁ : a ^ 3 + b ^ 3 = (a + b) * (a ^ 2 - a * b + b ^ 2)\nh₃ : a * b ≥ 0\na✝ : a ^ 3 + b ^ 3 > 64 ^ 3\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 7,
+    "error_line": 11,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 1.4671983094885945,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "869511e24c671ac6fd1bba3636aa409a04a58c13751c72bef2b6c9ecdce24723",
+  "pid": "lean_workbook_plus_60535",
+  "arm": 0,
+  "end": 317,
+  "source": "986ced6967d9b0c7bb7302295978943a9f149b4620ea6f938bec05a2b1d10546"
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_35689 : ∀ n, ∑ k in Finset.Icc 1 n, ( 2 * k - 1 )^3 = ∑ k in Finset.Icc 1 n, ( 8 * k^3 - 12 * k^2 + 6 * k - 1 ) := by",
+ "body": "  -- Plan: Prove that for all n, the sum of (2k - 1)^3 from k = 1 to n is equal to the sum of (8k^3 - 12k^2 + 6k - 1) from k = 1 to n.\n  -- Step 1: Simplify the expression (2k - 1)^3 to match the form (8k^3 - 12k^2 + 6k - 1).\n  have h_main : ∀ (k : ℕ), (2 * k - 1) ^ 3 = 8 * k ^ 3 - 12 * k ^ 2 + 6 * k - 1 := by\n    intro k\n    cases k with\n    | zero =>\n      norm_num\n    | succ k' =>\n      cases k' with\n      | zero =>\n        norm_num\n      | succ k'' =>\n        simp [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.pow_succ, Nat.mul_add, Nat.add_mul]\n        <;> ring_nf at *\n        <;> omega\n  -- Step 2: Apply the simplified expression to both sums.\n  intro n\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 13
+   },
+   "endPos": {
+    "line": 14,
+    "column": 16
+   },
+   "data": "unsolved goals\ncase succ.zero\n⊢ False"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 3.703011862002313,
+ "limit": 45
+}

@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_77641 : ∀ n : ℕ, ((n + 1).choose (n + 1) - ∑ k in Finset.range (n + 1), ((-1 : ℤ)^(k + 1) / (k + 1) * (n + 1).choose k)) = 1 / (n + 1) := by",
+ "body": "  try\n    intro n\n  try\n    have h₁ : ((n + 1).choose (n + 1) : ℤ) - ∑ k in Finset.range (n + 1), ((-1 : ℤ)^(k + 1) / (k + 1) * (n + 1).choose k) = 1 / (n + 1) := by\n      have h₂ : ∀ n : ℕ, ((n + 1).choose (n + 1) : ℤ) - ∑ k in Finset.range (n + 1), ((-1 : ℤ)^(k + 1) / (k + 1) * (n + 1).choose k) = 1 / (n + 1) := by\n        intro n\n        induction n with\n        | zero =>\n          norm_num [Nat.choose_succ_succ, Finset.sum_range_succ, Finset.sum_range_zero]\n          <;> rfl\n        | succ n ih =>\n          simp_all [Nat.choose_succ_succ, Finset.sum_range_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n          <;> ring_nf at *\n          <;> norm_num at *\n          <;>\n          (try omega) <;>\n          (try\n            {\n              cases n with\n              | zero => norm_num\n              | succ n =>\n                simp_all [Finset.sum_range_succ, Nat.choose_succ_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n                <;> ring_nf at *\n                <;> norm_num at *\n                <;> omega\n            }) <;>\n          (try\n            {\n              simp_all [Finset.sum_range_succ, Nat.choose_succ_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n              <;> ring_nf at *\n              <;> norm_num at *\n              <;> omega\n            }) <;>\n          (try\n            {\n              simp_all [Finset.sum_range_succ, Nat.choose_succ_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n              <;> ring_nf at *\n              <;> norm_num at *\n              <;> omega\n            })\n      exact h₂ n\n  try\n    norm_cast at h₁ ⊢\n    <;> simp_all [Nat.div_eq_of_lt]\n    <;> omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 165
+   },
+   "endPos": {
+    "line": 49,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\n⊢ ↑((n + 1).choose (n + 1)) - ∑ k ∈ Finset.range (n + 1), (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) = 1 / (↑n + 1)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 2.0852025765925646
+}

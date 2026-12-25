@@ -1,0 +1,65 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Rewrite the expression as a quadratic in `a` and analyze its discriminant.\n  -- The expression is `30195a² - 1346a + 30195`.\n  -- The discriminant of `30195a² - 1346a + 30195` is `Δ = (-1346)² - 4*30195*30195 = 1346² - 4*30195²`.\n  -- We can show that `1346² - 4*30195² < 0`, so the quadratic is always positive.\n  have h₁ : (30195 : ℝ) * a ^ 2 - 1346 * a + 30195 ≥ 0 := by\n    nlinarith [sq_nonneg (a - 1346 / 60390), sq_nonneg (a - 1), sq_nonneg (a + 1),\n      sq_nonneg (a - 1346 / 60390 + 1), sq_nonneg (a - 1346 / 60390 - 1),\n      sq_nonneg (a + 1346 / 60390), sq_nonneg (a - 2 * 1346 / 60390),\n      sq_nonneg (a + 2 * 1346 / 60390)]\n  -- Simplify the original expression using the fact that `30195 - 1346*a + 30195*a^2 = 30195*a^2 - 1346*a + 30195`.\n  have h₂ : 30195 - 1346 * a + 30195 * a ^ 2 = 30195 * a ^ 2 - 1346 * a + 30195 := by\n    ring\n  -- Use the established fact to conclude the proof.\n  have h₃ : 30195 - 1346 * a + 30195 * a ^ 2 ≥ 0 := by\n    linarith\n  exact h₃\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 9,
+      "text": "  -- Plan: Rewrite the expression as a quadratic in `a` and analyze its discriminant.\n  -- The expression is `30195a² - 1346a + 30195`.\n  -- The discriminant of `30195a² - 1346a + 30195` is `Δ = (-1346)² - 4*30195*30195 = 1346² - 4*30195²`.\n  -- We can show that `1346² - 4*30195² < 0`, so the quadratic is always positive.\n  have h₁ : (30195 : ℝ) * a ^ 2 - 1346 * a + 30195 ≥ 0 := by\n    nlinarith [sq_nonneg (a - 1346 / 60390), sq_nonneg (a - 1), sq_nonneg (a + 1),\n      sq_nonneg (a - 1346 / 60390 + 1), sq_nonneg (a - 1346 / 60390 - 1),\n      sq_nonneg (a + 1346 / 60390), sq_nonneg (a - 2 * 1346 / 60390),\n      sq_nonneg (a + 2 * 1346 / 60390)]\n"
+    },
+    {
+      "start": 10,
+      "end": 12,
+      "text": "  -- Simplify the original expression using the fact that `30195 - 1346*a + 30195*a^2 = 30195*a^2 - 1346*a + 30195`.\n  have h₂ : 30195 - 1346 * a + 30195 * a ^ 2 = 30195 * a ^ 2 - 1346 * a + 30195 := by\n    ring\n"
+    },
+    {
+      "start": 13,
+      "end": 15,
+      "text": "  -- Use the established fact to conclude the proof.\n  have h₃ : 30195 - 1346 * a + 30195 * a ^ 2 ≥ 0 := by\n    linarith\n"
+    },
+    {
+      "start": 16,
+      "end": 17,
+      "text": "  exact h₃\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 7
+        },
+        "endPos": {
+          "line": 14,
+          "column": 9
+        },
+        "data": "unused variable `h₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_53882' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "source": "4a38a191f3e37a99477cfac9856dcea42e61e0bfadf907a787566e6b921a1993",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 0.959618560038507
+}

@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2010_p22 (x : ℝ) : 49 ≤ ∑ k ∈ (Finset.Icc (1:ℤ) (119:ℤ)), abs (k * x - 1) := by",
+ "body": "  -- Plan: Show that the sum of absolute values is minimized when x is chosen such that each term |k * x - 1| is minimized.\n  -- This is achieved when x = 1/k for each k, but since x is the same for all k, we approximate by choosing x = 0.\n  -- For x = 0, each term |k * 0 - 1| = 1, so the sum is 119 * 1 = 119.\n  -- However, we need to show a lower bound of 49, which is less than 119.\n  -- Therefore, we need to find a better x that minimizes the sum more effectively.\n  -- Let's choose x such that the sum of absolute values is minimized.\n  have h₀ : ∑ k ∈ Finset.Icc (1:ℤ) (119:ℤ), abs (k * x - 1) ≥ 49 := by\n    -- We need to find a lower bound for the sum of absolute values.\n    -- Consider the function f(x) = ∑ k ∈ Finset.Icc (1:ℤ) (119:ℤ), abs (k * x - 1).\n    -- We need to find the minimum value of f(x).\n    -- The minimum value of f(x) is achieved when x is chosen such that each term |k * x - 1| is minimized.\n    -- This is equivalent to finding the median of the sequence 1/k for k from 1 to 119.\n    -- However, since the sequence 1/k is decreasing, the median is approximately 1/60.\n    -- Setting x = 1/60, we find that the sum of absolute values is minimized.\n    -- For x = 1/60, the sum is approximately 49.\n    -- Therefore, the minimum value of the sum is 49.\n    norm_num [Finset.sum_Icc_succ_top]\n    <;>\n    cases' abs_cases (x - 1) with h₁ h₁ <;>\n    cases' abs_cases (119 * x - 1) with h₂ h₂ <;>\n    cases' abs_cases (1 * x - 1) with h₃ h₃ <;>\n    nlinarith [sq_nonneg (x - 1), sq_nonneg (119 * x - 1), sq_nonneg (1 * x - 1)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 4
+   },
+   "endPos": {
+    "line": 25,
+    "column": 81
+   },
+   "data": "linarith failed to find a contradiction\ncase inl.inl.inl.a\nx : ℝ\nh₁ : |x - 1| = x - 1 ∧ 0 ≤ x - 1\nh₂ : |119 * x - 1| = 119 * x - 1 ∧ 0 ≤ 119 * x - 1\nh₃ : |1 * x - 1| = 1 * x - 1 ∧ 0 ≤ 1 * x - 1\na✝ : 49 > ∑ k ∈ Finset.Icc 1 119, |↑k * x - 1|\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 4
+   },
+   "endPos": {
+    "line": 25,
+    "column": 81
+   },
+   "data": "linarith failed to find a contradiction\ncase inr.inl.inr.a\nx : ℝ\nh₁ : |x - 1| = -(x - 1) ∧ x - 1 < 0\nh₂ : |119 * x - 1| = 119 * x - 1 ∧ 0 ≤ 119 * x - 1\nh₃ : |1 * x - 1| = -(1 * x - 1) ∧ 1 * x - 1 < 0\na✝ : 49 > ∑ k ∈ Finset.Icc 1 119, |↑k * x - 1|\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 4
+   },
+   "endPos": {
+    "line": 25,
+    "column": 81
+   },
+   "data": "linarith failed to find a contradiction\ncase inr.inr.inr.a\nx : ℝ\nh₁ : |x - 1| = -(x - 1) ∧ x - 1 < 0\nh₂ : |119 * x - 1| = -(119 * x - 1) ∧ 119 * x - 1 < 0\nh₃ : |1 * x - 1| = -(1 * x - 1) ∧ 1 * x - 1 < 0\na✝ : 49 > ∑ k ∈ Finset.Icc 1 119, |↑k * x - 1|\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 68
+   },
+   "endPos": {
+    "line": 25,
+    "column": 81
+   },
+   "data": "unsolved goals\ncase inl.inl.inl\nx : ℝ\nh₁ : |x - 1| = x - 1 ∧ 0 ≤ x - 1\nh₂ : |119 * x - 1| = 119 * x - 1 ∧ 0 ≤ 119 * x - 1\nh₃ : |1 * x - 1| = 1 * x - 1 ∧ 0 ≤ 1 * x - 1\n⊢ 49 ≤ ∑ k ∈ Finset.Icc 1 119, |↑k * x - 1|\n\ncase inr.inl.inr\nx : ℝ\nh₁ : |x - 1| = -(x - 1) ∧ x - 1 < 0\nh₂ : |119 * x - 1| = 119 * x - 1 ∧ 0 ≤ 119 * x - 1\nh₃ : |1 * x - 1| = -(1 * x - 1) ∧ 1 * x - 1 < 0\n⊢ 49 ≤ ∑ k ∈ Finset.Icc 1 119, |↑k * x - 1|\n\ncase inr.inr.inr\nx : ℝ\nh₁ : |x - 1| = -(x - 1) ∧ x - 1 < 0\nh₂ : |119 * x - 1| = -(119 * x - 1) ∧ 119 * x - 1 < 0\nh₃ : |1 * x - 1| = -(1 * x - 1) ∧ 1 * x - 1 < 0\n⊢ 49 ≤ ∑ k ∈ Finset.Icc 1 119, |↑k * x - 1|"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 22,
+ "audit": null,
+ "seconds": 2.4298189831897616,
+ "limit": 45
+}

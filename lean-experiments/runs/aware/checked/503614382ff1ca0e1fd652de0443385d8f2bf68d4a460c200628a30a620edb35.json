@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_30666 (f : ℤ → ℤ)\n  (h₀ : ∀ x, ∀ y, f (x + 1) = f 1 + (f 1) * f y)\n  (h₁ : ∀ x, ∀ y, -f (-x - 1) = 1 + (f 1) * f y) :\n  ∀ x, f x = -f (-x) := by",
+ "body": "  -- Plan: We need to prove that f(x) = -f(-x) for all x. We will use the given conditions to derive this.\n  -- Step 1: Find f(1) = 0\n  have h₂ : f 1 = 0 := by\n    have h₃ := h₀ 0 0\n    have h₄ := h₀ 1 0\n    have h₅ := h₀ 0 1\n    have h₆ := h₀ 1 1\n    have h₇ := h₁ 0 0\n    have h₈ := h₁ 1 0\n    have h₉ := h₁ 0 1\n    have h₁₀ := h₁ 1 1\n    norm_num at h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀ ⊢\n    <;>\n    (try omega) <;>\n    (try nlinarith) <;>\n    (try ring_nf at * <;> nlinarith)\n    <;>\n    (try omega)\n    <;>\n    (try nlinarith)\n  \n  -- Step 2: Prove f(x) = -f(-x) for all x\n  have h₃ : ∀ x, f x = -f (-x) := by\n    intro x\n    have h₄ := h₀ x 0\n    have h₅ := h₀ (-x) 0\n    have h₆ := h₀ x 1\n    have h₇ := h₀ (-x) 1\n    have h₈ := h₁ x 0\n    have h₉ := h₁ (-x) 0\n    have h₁₀ := h₁ x 1\n    have h₁₁ := h₁ (-x) 1\n    simp [h₂] at h₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁\n    <;>\n    (try omega) <;>\n    (try ring_nf at * <;> omega)\n    <;>\n    (try nlinarith)\n    <;>\n    (try omega)\n    <;>\n    (try nlinarith)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 29,
+    "column": 34
+   },
+   "endPos": {
+    "line": 48,
+    "column": 19
+   },
+   "data": "unsolved goals\nf : ℤ → ℤ\nh₀ : ∀ (x y : ℤ), f (x + 1) = f 1 + f 1 * f y\nh₁ : ∀ (x y : ℤ), -f (-x - 1) = 1 + f 1 * f y\nh₂ : f 1 = 0\nx : ℤ\nh₄ : f (x + 1) = 0\nh₅ : f (-x + 1) = 0\nh₆ : f (x + 1) = 0\nh₇ : f (-x + 1) = 0\nh₈ : -f (-x - 1) = 1\nh₉ : -f (x - 1) = 1\nh₁₀ : -f (-x - 1) = 1\nh₁₁ : -f (x - 1) = 1\n⊢ f x = -f (-x)"
+  }
+ ],
+ "error_step": 19,
+ "error_line": 23,
+ "audit": null,
+ "seconds": 1.2713830452412367,
+ "limit": 45
+}

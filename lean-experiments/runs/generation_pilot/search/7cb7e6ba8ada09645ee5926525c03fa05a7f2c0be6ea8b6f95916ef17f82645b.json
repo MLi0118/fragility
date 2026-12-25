@@ -1,0 +1,84 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2003_p6 (a r : ℝ) (u : ℕ → ℝ) (h₀ : ∀ k, u k = a * r ^ k) (h₁ : u 1 = 2)\n  (h₂ : u 3 = 6) : u 0 = 2 / Real.sqrt 3 ∨ u 0 = -(2 / Real.sqrt 3) := by",
+ "body": "  -- Plan:\n  -- 1. Express u 1 and u 3 in terms of a and r.\n  -- 2. Relate u 1 and u 3 to find r.\n  -- 3. Substitute back to find a.\n  -- 4. Express u 0 in terms of a and r.\n  -- 5. Substitute the values of a and r to find u 0.\n  simp_all only [h₀, pow_one, pow_three, mul_one, mul_add, mul_sub, mul_assoc]\n  have h₃ : r ^ 2 = 3 := by\n    nlinarith\n  have h₄ : a = 2 / Real.sqrt 3 ∨ a = -(2 / Real.sqrt 3) := by\n    apply eq_or_eq_neg_of_sq_eq_sq <;> field_simp <;>\n    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 17,
+    "column": 148
+   },
+   "endPos": {
+    "line": 17,
+    "column": 156
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 17,
+    "column": 160
+   },
+   "endPos": {
+    "line": 17,
+    "column": 181
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 15,
+    "column": 35
+   },
+   "endPos": {
+    "line": 15,
+    "column": 38
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 15,
+    "column": 50
+   },
+   "endPos": {
+    "line": 15,
+    "column": 53
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 17,
+    "column": 117
+   },
+   "endPos": {
+    "line": 17,
+    "column": 120
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'amc12b_2003_p6' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "seconds": 1.1350235659629107
+}

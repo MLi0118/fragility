@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2003_p25 (a b : ℝ) (f : ℝ → ℝ) (h₀ : 0 < b)\n  (h₁ : ∀ x, f x = Real.sqrt (a * x ^ 2 + b * x)) (h₂ : { x | 0 ≤ f x } = f '' { x | 0 ≤ f x }) :\n  a = 0 ∨ a = -4 := by",
+ "body": "  try\n    have h₃ := h₂\n  try\n    simp only [Set.ext_iff, h₁, Set.mem_setOf_eq, Set.mem_image] at h₃\n  try\n    specialize h₃ (-1)\n  try\n    simp at h₃\n  try\n    have h₄ := h₃.mp (by positivity : 0 ≤ Real.sqrt (a * (-1) ^ 2 + b * (-1)))\n  try\n    obtain ⟨x, h₅, h₆⟩ := h₄\n  try\n    have h₇ := h₆\n  try\n    simp at h₇\n  try\n    have h₈ := h₇\n  try\n    field_simp [Real.sqrt_eq_zero_of_nonpos] at h₈\n  try\n    apply or_iff_not_imp_left.mpr\n  try\n    intro h₉\n  try\n    apply mul_left_cancel₀ (sub_ne_zero.mpr h₉)\n  try\n    nlinarith [Real.sq_sqrt (show 0 ≤ a * (-1) ^ 2 + b * (-1) by nlinarith),\n      Real.sq_sqrt (show 0 ≤ a * x ^ 2 + b * x by nlinarith)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 20
+   },
+   "endPos": {
+    "line": 35,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nf : ℝ → ℝ\nh₀ : 0 < b\nh₁ : ∀ (x : ℝ), f x = √(a * x ^ 2 + b * x)\nh₂ : {x | 0 ≤ f x} = f '' {x | 0 ≤ f x}\nh₃ : 0 ≤ √(a + -b) ↔ ∃ x, 0 ≤ √(a * x ^ 2 + b * x) ∧ √(a * x ^ 2 + b * x) = -1\nh₉ : ¬a = 0\n⊢ (a - 0) * a = (a - 0) * -4"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.0817078314721584
+}

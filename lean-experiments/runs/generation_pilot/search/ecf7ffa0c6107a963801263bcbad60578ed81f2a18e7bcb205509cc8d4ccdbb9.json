@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_126 (x a : ℕ) (h₀ : 0 < x ∧ 0 < a) (h₁ : Nat.gcd a 40 = x + 3)\n  (h₂ : Nat.lcm a 40 = x * (x + 3))\n  (h₃ : ∀ b : ℕ, 0 < b → Nat.gcd b 40 = x + 3 ∧ Nat.lcm b 40 = x * (x + 3) → a ≤ b) : a = 8 := by",
+ "body": "  try\n    have h₄ := Nat.gcd_mul_lcm a 40\n  try\n    simp_all only [mul_comm]\n  try\n    ring_nf at h₁ h₂ h₄ ⊢\n  try\n    have h₅ : x ≤ 19 := by\n      by_contra h\n      push_neg at h\n      have : x + 3 ≥ 20 := by linarith\n      have : x * (x + 3) ≥ 20 * x := by nlinarith\n      nlinarith\n  try\n    interval_cases x <;> omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 161
+   },
+   "endPos": {
+    "line": 21,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 95
+   },
+   "endPos": {
+    "line": 21,
+    "column": 182
+   },
+   "data": "unsolved goals\nx a : ℕ\nh₀ : 0 < x ∧ 0 < a\nh₃ : ∀ (b : ℕ), 0 < b → b.gcd 40 = x + 3 ∧ b.lcm 40 = x * (x + 3) → a ≤ b\nh₁ : a.gcd 40 = 3 + x\nh₂ : a.lcm 40 = x * 3 + x ^ 2\nh₄ : x * 9 + x ^ 2 * 6 + x ^ 3 = a * 40\n⊢ a = 8"
+  }
+ ],
+ "error_step": 16,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 2.8036975990980864
+}

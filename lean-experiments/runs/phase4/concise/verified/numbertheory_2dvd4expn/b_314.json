@@ -1,0 +1,77 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Prove that 2 divides 4^n for any positive integer n.\n  -- Since 4 is a power of 2, 4^n is also a power of 2.\n  -- Therefore, 4^n is divisible by 2.\n  -- This can be directly proven by noting that 4^n = (2^2)^n = 2^(2n), which is clearly divisible by 2.\n  -- Alternatively, we can use the fact that 4 ≡ 0 mod 2, and thus 4^n ≡ 0 mod 2.\n  -- The first approach is more straightforward here.\n  apply Nat.dvd_of_mod_eq_zero\n  have h₁ : 4 ^ n % 2 = 0 := by\n    -- Since 4 ≡ 0 mod 2, we have 4^n ≡ 0^n ≡ 0 mod 2.\n    have h₂ : 4 % 2 = 0 := by norm_num\n    have h₃ : ∀ k : ℕ, k ≠ 0 → (4 ^ k) % 2 = 0 := by\n      intro k hk\n      induction' k with k ih\n      · contradiction\n      · cases k with\n        | zero => simp [h₂]\n        | succ k =>\n          simp [pow_succ, Nat.mul_mod, ih]\n          <;> norm_num\n          <;> omega\n    exact h₃ n h₀\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 7,
+      "text": "  -- Plan: Prove that 2 divides 4^n for any positive integer n.\n  -- Since 4 is a power of 2, 4^n is also a power of 2.\n  -- Therefore, 4^n is divisible by 2.\n  -- This can be directly proven by noting that 4^n = (2^2)^n = 2^(2n), which is clearly divisible by 2.\n  -- Alternatively, we can use the fact that 4 ≡ 0 mod 2, and thus 4^n ≡ 0 mod 2.\n  -- The first approach is more straightforward here.\n  apply Nat.dvd_of_mod_eq_zero\n"
+    },
+    {
+      "start": 8,
+      "end": 21,
+      "text": "  have h₁ : 4 ^ n % 2 = 0 := by\n    -- Since 4 ≡ 0 mod 2, we have 4^n ≡ 0^n ≡ 0 mod 2.\n    have h₂ : 4 % 2 = 0 := by norm_num\n    have h₃ : ∀ k : ℕ, k ≠ 0 → (4 ^ k) % 2 = 0 := by\n      intro k hk\n      induction' k with k ih\n      · contradiction\n      · cases k with\n        | zero => simp [h₂]\n        | succ k =>\n          simp [pow_succ, Nat.mul_mod, ih]\n          <;> norm_num\n          <;> omega\n    exact h₃ n h₀\n"
+    },
+    {
+      "start": 22,
+      "end": 23,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 14
+        },
+        "endPos": {
+          "line": 22,
+          "column": 22
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 14
+        },
+        "endPos": {
+          "line": 23,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'numbertheory_2dvd4expn' depends on axioms: [propext]"
+      }
+    ]
+  },
+  "seconds": 0.2545422147959471,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "2c3cb98ed231c506052e11788d52ee56332ff3101732a70c425839f09928c645",
+  "offset": 3,
+  "pid": "numbertheory_2dvd4expn",
+  "arm": "b",
+  "end": 314,
+  "source": "e6e293203672280536eefda5ea1f737aa9e798bce13d98d1b5eb5f8b797bf059"
+}

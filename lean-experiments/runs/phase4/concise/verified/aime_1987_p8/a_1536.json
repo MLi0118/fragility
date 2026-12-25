@@ -1,0 +1,116 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove that 112 is the greatest element in the set by:\n  -- 1. Showing that 112 is in the set.\n  -- 2. Showing that any n in the set is ≤ 112.\n  have h₁ : 112 ∈ { n : ℕ | 0 < n ∧ ∃! k : ℕ, (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13 } := by\n    -- Prove that 112 is in the set.\n    have h₂ : 0 < (112 : ℕ) := by norm_num\n    have h₃ : ∃! k : ℕ, (8 : ℝ) / 15 < (112 : ℝ) / (112 + k) ∧ (112 : ℝ) / (112 + k) < 7 / 13 := by\n      -- Prove that there exists a unique k for n = 112.\n      use 30\n      constructor\n      · -- Prove that k = 30 satisfies the inequalities.\n        constructor\n        · -- Prove the first inequality.\n          norm_num\n        · -- Prove the second inequality.\n          norm_num\n      · -- Prove the uniqueness of k = 30.\n        intro k hk\n        have h₄ : (8 : ℝ) / 15 < (112 : ℝ) / (112 + k) := hk.1\n        have h₅ : (112 : ℝ) / (112 + k) < 7 / 13 := hk.2\n        have h₆ : k = 30 := by\n          by_contra h\n          -- If k ≠ 30, derive a contradiction.\n          have h₇ : k ≠ 30 := h\n          have h₈ : k < 30 ∨ k > 30 := by\n            by_cases h₉ : k < 30\n            · exact Or.inl h₉\n            · have h₁₀ : k ≥ 30 := by linarith\n              have h₁₁ : k > 30 := by\n                by_contra h₁₁\n                have h₁₂ : k ≤ 30 := by linarith\n                have h₁₃ : k = 30 := by\n                  omega\n                contradiction\n              exact Or.inr h₁₁\n          cases h₈ with\n          | inl h₈ =>\n            -- Case k < 30.\n            have h₉ : k ≤ 29 := by linarith\n            interval_cases k <;> norm_num at h₄ h₅ ⊢ <;>\n              (try omega) <;>\n              (try linarith) <;>\n              (try\n                {\n                  field_simp at h₄ h₅ ⊢\n                  ring_nf at h₄ h₅ ⊢\n                  norm_num at h₄ h₅ ⊢\n                  <;>\n                  (try omega) <;>\n                  (try linarith)\n                })\n          | inr h₈ =>\n            -- Case k > 30.\n            have h₉ : k ≥ 31 := by linarith\n            have h₁₀ : (112 : ℝ) / (112 + k) ≤ (112 : ℝ) / (112 + 31) := by\n              apply div_le_div_of_le_left (by positivity) (by positivity)\n              <;> norm_num <;> linarith\n            have h₁₁ : (112 : ℝ) / (112 + 31) < 7 / 13 := by norm_num\n            linarith\n        simp_all\n    exact ⟨h₂, h₃⟩\n  \n  have h₂ : ∀ n ∈ { n : ℕ | 0 < n ∧ ∃! k : ℕ, (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13 }, n ≤ 112 := by\n    intro n hn\n    have h₃ : 0 < n := hn.1\n    have h₄ : ∃! k : ℕ, (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13 := hn.2\n    rcases h₄ with ⟨k, ⟨h₅, h₆⟩, h₇⟩\n    have h₈ : n ≤ 112 := by\n      by_contra h₈\n      have h₉ : n ≥ 113 := by linarith\n      -- We will show that if n ≥ 113, then the inequalities cannot hold for any k.\n      have h₁₀ : (8 : ℝ) / 15 < (n : ℝ) / (n + k) := h₅\n      have h₁₁ : (n : ℝ) / (n + k) < 7 / 13 := h₆\n      have h₁₂ : (n : ℝ) ≥ 113 := by exact_mod_cast h₉\n      have h₁₃ : (n : ℝ) / (n + k) < 7 / 13 := h₁₁\n      have h₁₄ : (8 : ℝ) / 15 < (n : ℝ) / (n + k) := h₁₀\n      -- We will show that the inequalities cannot hold for n ≥ 113.\n      have h₁₅ : (n : ℝ) / (n + k) < 7 / 13 := h₁₁\n      have h₁₆ : (8 : ℝ) / 15 < (n : ℝ) / (n + k) := h₁₀\n      -- Use the inequalities to derive a contradiction.\n      have h₁₇ : k ≥ 0 := by positivity\n      have h₁₈ : (n : ℝ) / (n + k) < 7 / 13 := h₁₁\n      have h₁₉ : (8 : ℝ) / 15 < (n : ℝ) / (n + k) := h₁₀\n      -- Use the inequalities to derive a contradiction.\n      have h₂₀ : (n : ℝ) / (n + k) < 7 / 13 := h₁₁\n      have h₂₁ : (8 : ℝ) / 15 < (n : ℝ) / (n + k) := h₁₀\n      -- Use the inequalities to derive a contradiction.\n      have h₂₂ : (n : ℝ) ≥ 113 := by exact_mod_cast h₉\n      have h₂₃ : (n : ℝ) / (n + k) < 7 / 13 :=",
+  "steps": [
+    {
+      "start": 1,
+      "end": 61,
+      "text": "  -- Plan: Prove that 112 is the greatest element in the set by:\n  -- 1. Showing that 112 is in the set.\n  -- 2. Showing that any n in the set is ≤ 112.\n  have h₁ : 112 ∈ { n : ℕ | 0 < n ∧ ∃! k : ℕ, (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13 } := by\n    -- Prove that 112 is in the set.\n    have h₂ : 0 < (112 : ℕ) := by norm_num\n    have h₃ : ∃! k : ℕ, (8 : ℝ) / 15 < (112 : ℝ) / (112 + k) ∧ (112 : ℝ) / (112 + k) < 7 / 13 := by\n      -- Prove that there exists a unique k for n = 112.\n      use 30\n      constructor\n      · -- Prove that k = 30 satisfies the inequalities.\n        constructor\n        · -- Prove the first inequality.\n          norm_num\n        · -- Prove the second inequality.\n          norm_num\n      · -- Prove the uniqueness of k = 30.\n        intro k hk\n        have h₄ : (8 : ℝ) / 15 < (112 : ℝ) / (112 + k) := hk.1\n        have h₅ : (112 : ℝ) / (112 + k) < 7 / 13 := hk.2\n        have h₆ : k = 30 := by\n          by_contra h\n          -- If k ≠ 30, derive a contradiction.\n          have h₇ : k ≠ 30 := h\n          have h₈ : k < 30 ∨ k > 30 := by\n            by_cases h₉ : k < 30\n            · exact Or.inl h₉\n            · have h₁₀ : k ≥ 30 := by linarith\n              have h₁₁ : k > 30 := by\n                by_contra h₁₁\n                have h₁₂ : k ≤ 30 := by linarith\n                have h₁₃ : k = 30 := by\n                  omega\n                contradiction\n              exact Or.inr h₁₁\n          cases h₈ with\n          | inl h₈ =>\n            -- Case k < 30.\n            have h₉ : k ≤ 29 := by linarith\n            interval_cases k <;> norm_num at h₄ h₅ ⊢ <;>\n              (try omega) <;>\n              (try linarith) <;>\n              (try\n                {\n                  field_simp at h₄ h₅ ⊢\n                  ring_nf at h₄ h₅ ⊢\n                  norm_num at h₄ h₅ ⊢\n                  <;>\n                  (try omega) <;>\n                  (try linarith)\n                })\n          | inr h₈ =>\n            -- Case k > 30.\n            have h₉ : k ≥ 31 := by linarith\n            have h₁₀ : (112 : ℝ) / (112 + k) ≤ (112 : ℝ) / (112 + 31) := by\n              apply div_le_div_of_le_left (by positivity) (by positivity)\n              <;> norm_num <;> linarith\n            have h₁₁ : (112 : ℝ) / (112 + 31) < 7 / 13 := by norm_num\n            linarith\n        simp_all\n    exact ⟨h₂, h₃⟩\n"
+    },
+    {
+      "start": 62,
+      "end": 89,
+      "text": "  \n  have h₂ : ∀ n ∈ { n : ℕ | 0 < n ∧ ∃! k : ℕ, (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13 }, n ≤ 112 := by\n    intro n hn\n    have h₃ : 0 < n := hn.1\n    have h₄ : ∃! k : ℕ, (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13 := hn.2\n    rcases h₄ with ⟨k, ⟨h₅, h₆⟩, h₇⟩\n    have h₈ : n ≤ 112 := by\n      by_contra h₈\n      have h₉ : n ≥ 113 := by linarith\n      -- We will show that if n ≥ 113, then the inequalities cannot hold for any k.\n      have h₁₀ : (8 : ℝ) / 15 < (n : ℝ) / (n + k) := h₅\n      have h₁₁ : (n : ℝ) / (n + k) < 7 / 13 := h₆\n      have h₁₂ : (n : ℝ) ≥ 113 := by exact_mod_cast h₉\n      have h₁₃ : (n : ℝ) / (n + k) < 7 / 13 := h₁₁\n      have h₁₄ : (8 : ℝ) / 15 < (n : ℝ) / (n + k) := h₁₀\n      -- We will show that the inequalities cannot hold for n ≥ 113.\n      have h₁₅ : (n : ℝ) / (n + k) < 7 / 13 := h₁₁\n      have h₁₆ : (8 : ℝ) / 15 < (n : ℝ) / (n + k) := h₁₀\n      -- Use the inequalities to derive a contradiction.\n      have h₁₇ : k ≥ 0 := by positivity\n      have h₁₈ : (n : ℝ) / (n + k) < 7 / 13 := h₁₁\n      have h₁₉ : (8 : ℝ) / 15 < (n : ℝ) / (n + k) := h₁₀\n      -- Use the inequalities to derive a contradiction.\n      have h₂₀ : (n : ℝ) / (n + k) < 7 / 13 := h₁₁\n      have h₂₁ : (8 : ℝ) / 15 < (n : ℝ) / (n + k) := h₁₀\n      -- Use the inequalities to derive a contradiction.\n      have h₂₂ : (n : ℝ) ≥ 113 := by exact_mod_cast h₉\n      have h₂₃ : (n : ℝ) / (n + k) < 7 / 13 :="
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 93,
+          "column": 46
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 8
+        },
+        "endPos": {
+          "line": 19,
+          "column": 9
+        },
+        "data": "unsolved goals\ncase h.left.right\nh₂ : 0 < 112\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 59,
+          "column": 73
+        },
+        "endPos": {
+          "line": 61,
+          "column": 39
+        },
+        "data": "unsolved goals\nh₂ : 0 < 112\nk : ℕ\nhk : 8 / 15 < 112 / (112 + ↑k) ∧ 112 / (112 + ↑k) < 7 / 13\nh₄ : 8 / 15 < 112 / (112 + ↑k)\nh₅ : 112 / (112 + ↑k) < 7 / 13\nh : ¬k = 30\nh₇ : k ≠ 30\nh₈ : k > 30\nh₉ : k ≥ 31\n⊢ 143 ≤ 112 + ↑k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 62,
+          "column": 58
+        },
+        "endPos": {
+          "line": 62,
+          "column": 69
+        },
+        "data": "unsolved goals\nh₂ : 0 < 112\nk : ℕ\nhk : 8 / 15 < 112 / (112 + ↑k) ∧ 112 / (112 + ↑k) < 7 / 13\nh₄ : 8 / 15 < 112 / (112 + ↑k)\nh₅ : 112 / (112 + ↑k) < 7 / 13\nh : ¬k = 30\nh₇ : k ≠ 30\nh₈ : k > 30\nh₉ : k ≥ 31\nh₁₀ : 112 / (112 + ↑k) ≤ 112 / (112 + 31)\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 72,
+          "column": 25
+        },
+        "endPos": {
+          "line": 93,
+          "column": 46
+        },
+        "data": "unsolved goals\nh₁ : 112 ∈ {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13}\nn : ℕ\nhn : n ∈ {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13}\nh₃ : 0 < n\nk : ℕ\nh₇ : ∀ (y : ℕ), (fun k => 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13) y → y = k\nh₅ : 8 / 15 < ↑n / (↑n + ↑k)\nh₆ : ↑n / (↑n + ↑k) < 7 / 13\nh₈ : ¬n ≤ 112\nh₉ : n ≥ 113\nh₁₀ : 8 / 15 < ↑n / (↑n + ↑k)\nh₁₁ : ↑n / (↑n + ↑k) < 7 / 13\nh₁₂ : ↑n ≥ 113\nh₁₃ : ↑n / (↑n + ↑k) < 7 / 13\nh₁₄ : 8 / 15 < ↑n / (↑n + ↑k)\nh₁₅ : ↑n / (↑n + ↑k) < 7 / 13\nh₁₆ : 8 / 15 < ↑n / (↑n + ↑k)\nh₁₇ : k ≥ 0\nh₁₈ : ↑n / (↑n + ↑k) < 7 / 13\nh₁₉ : 8 / 15 < ↑n / (↑n + ↑k)\nh₂₀ : ↑n / (↑n + ↑k) < 7 / 13\nh₂₁ : 8 / 15 < ↑n / (↑n + ↑k)\nh₂₂ : ↑n ≥ 113\nh₂₃ : ↑n / (↑n + ↑k) < 7 / 13\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 67,
+          "column": 116
+        },
+        "endPos": {
+          "line": 93,
+          "column": 46
+        },
+        "data": "unsolved goals\ncase intro.intro.intro\nh₁ : 112 ∈ {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13}\nn : ℕ\nhn : n ∈ {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13}\nh₃ : 0 < n\nk : ℕ\nh₇ : ∀ (y : ℕ), (fun k => 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13) y → y = k\nh₅ : 8 / 15 < ↑n / (↑n + ↑k)\nh₆ : ↑n / (↑n + ↑k) < 7 / 13\nh₈ : n ≤ 112\n⊢ n ≤ 112"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 106
+        },
+        "endPos": {
+          "line": 93,
+          "column": 46
+        },
+        "data": "unsolved goals\nh₁ : 112 ∈ {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13}\nh₂ : ∀ n ∈ {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13}, n ≤ 112\n⊢ IsGreatest {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13} 112"
+      }
+    ],
+    "error_step": 75,
+    "error_line": 89,
+    "audit": null
+  },
+  "seconds": 1.3489555642008781,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "907d001a51cedb45e1c3d6e4901ad6cb47e673982e3ae3ccd6183cb3f2677bc9",
+  "offset": 4,
+  "pid": "aime_1987_p8",
+  "arm": "a",
+  "end": 1536,
+  "source": "49269f9ca8ae9a681e76ad93b318fdb3c4036bd4ba8a146ed38e896407e073b2"
+}

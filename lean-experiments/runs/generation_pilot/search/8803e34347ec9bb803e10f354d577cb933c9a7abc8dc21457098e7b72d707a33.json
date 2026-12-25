@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2003_p6 (a r : ℝ) (u : ℕ → ℝ) (h₀ : ∀ k, u k = a * r ^ k) (h₁ : u 1 = 2)\n  (h₂ : u 3 = 6) : u 0 = 2 / Real.sqrt 3 ∨ u 0 = -(2 / Real.sqrt 3) := by",
+ "body": "  -- Plan:\n  -- 1. Express u 1 and u 3 in terms of a and r.\n  -- 2. Find the value of r using the given equations.\n  -- 3. Substitute r back into the equation for u 0.\n  -- 4. Solve for a and find u 0.\n  have h₃ : a * r ^ 1 = 2 := by simpa [h₀] using h₁\n  have h₄ : a * r ^ 3 = 6 := by simpa [h₀] using h₂\n  have h₅ : r ^ 2 = 3 := by\n    have h₅ : r ^ 2 = 3 := by\n      apply Eq.symm\n      nlinarith [sq_nonneg (a * r ^ 1), sq_nonneg (a * r ^ 3)]\n    nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 71
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\na r : ℝ\nu : ℕ → ℝ\nh₀ : ∀ (k : ℕ), u k = a * r ^ k\nh₁ : u 1 = 2\nh₂ : u 3 = 6\nh₃ : a * r ^ 1 = 2\nh₄ : a * r ^ 3 = 6\nh₅ : r ^ 2 = 3\n⊢ u 0 = 2 / √3 ∨ u 0 = -(2 / √3)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.1824920261278749
+}

@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2002_p12 (f : ℝ → ℝ) (k : ℝ) (a b : ℕ) (h₀ : ∀ x, f x = x ^ 2 - 63 * x + k)\n  (h₁ : f a = 0 ∧ f b = 0) (h₂ : a ≠ b) (h₃ : Nat.Prime a ∧ Nat.Prime b) : k = 122 := by",
+ "body": "  -- Plan: Use the fact that f(a) = 0 and f(b) = 0 to derive equations for k.\n  have h₄ : (a : ℝ) ^ 2 - 63 * (a : ℝ) + k = 0 := by\n    have h₄₁ := h₁.1\n    have h₄₂ : f a = 0 := h₄₁\n    have h₄₃ : f a = (a : ℝ) ^ 2 - 63 * (a : ℝ) + k := by\n      rw [h₀]\n      <;> norm_cast\n    rw [h₄₃] at h₄₂\n    exact h₄₂\n  have h₅ : (b : ℝ) ^ 2 - 63 * (b : ℝ) + k = 0 := by\n    have h₅₁ := h₁.2\n    have h₅₂ : f b = 0 := h₅₁\n    have h₅₃ : f b = (b : ℝ) ^ 2 - 63 * (b : ℝ) + k := by\n      rw [h₀]\n      <;> norm_cast\n    rw [h₅₃] at h₅₂\n    exact h₅₂\n  -- Subtract the two equations to eliminate k.\n  have h₆ : (a : ℝ) ^ 2 - 63 * (a : ℝ) = (b : ℝ) ^ 2 - 63 * (b : ℝ) := by\n    linarith\n  -- Simplify the equation to find a relationship between a and b.\n  have h₇ : (a : ℝ) ^ 2 - (b : ℝ) ^ 2 - 63 * (a : ℝ) + 63 * (b : ℝ) = 0 := by\n    linarith\n  have h₈ : (a : ℝ) ^ 2 - (b : ℝ) ^ 2 - 63 * (a : ℝ) + 63 * (b : ℝ) = 0 := by\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 30,
+    "column": 161
+   },
+   "endPos": {
+    "line": 30,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 86
+   },
+   "endPos": {
+    "line": 30,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nk : ℝ\na b : ℕ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 63 * x + k\nh₁ : f ↑a = 0 ∧ f ↑b = 0\nh₂ : a ≠ b\nh₃ : a.Prime ∧ b.Prime\nh₄ : ↑a ^ 2 - 63 * ↑a + k = 0\nh₅ : ↑b ^ 2 - 63 * ↑b + k = 0\nh₆ : ↑a ^ 2 - 63 * ↑a = ↑b ^ 2 - 63 * ↑b\nh₇ h₈ : ↑a ^ 2 - ↑b ^ 2 - 63 * ↑a + 63 * ↑b = 0\n⊢ k = 122"
+  }
+ ],
+ "error_step": 23,
+ "error_line": 26,
+ "audit": null,
+ "seconds": 1.355140782892704,
+ "limit": 45
+}

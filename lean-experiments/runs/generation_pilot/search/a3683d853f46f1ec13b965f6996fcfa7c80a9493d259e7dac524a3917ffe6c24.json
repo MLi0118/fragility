@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_128 : ∀ n:ℕ, 6 * 4 ^ n ≡ 6 [ZMOD 9] := by",
+ "body": "  try intro n\n  try\n    have h : (6 : ℤ) * 4 ^ n ≡ 6 [ZMOD 9] := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₁ : (4 : ℤ) ^ n % 9 = 1 ∨ (4 : ℤ) ^ n % 9 = 4 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₂ : ∀ n : ℕ, (4 : ℤ) ^ n % 9 = 1 ∨ (4 : ℤ) ^ n % 9 = 4 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₃ : (4 : ℤ) ^ n % 9 = 1 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₄ : (4 : ℤ) ^ (n + 1) % 9 = 4 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₃ : (4 : ℤ) ^ n % 9 = 4 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 161
+   },
+   "endPos": {
+    "line": 23,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 66
+   },
+   "endPos": {
+    "line": 23,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\n⊢ 6 * 4 ^ n ≡ 6 [ZMOD 9]"
+  }
+ ],
+ "error_step": 20,
+ "error_line": 20,
+ "audit": null,
+ "seconds": 0.5326189724728465
+}

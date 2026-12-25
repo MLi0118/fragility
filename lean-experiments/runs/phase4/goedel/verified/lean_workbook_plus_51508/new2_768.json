@@ -1,0 +1,117 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Expand (A - B)^2 and use the given conditions to simplify.\n  have h1 : (A - B) ^ 2 = A ^ 2 - A * B - B * A + B ^ 2 := by\n    calc\n      (A - B) ^ 2 = (A - B) * (A - B) := by\n        simp [pow_two]\n      _ = A * A - A * B - B * A + B * B := by\n        rw [Matrix.mul_sub, Matrix.sub_mul]\n        <;> simp [Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul]\n        <;> abel\n      _ = A ^ 2 - A * B - B * A + B ^ 2 := by\n        simp [pow_two, Matrix.mul_assoc]\n        <;> abel\n  rw [h1]\n  have h2 : A * B = A := hAB\n  have h3 : B * A = B := hBA\n  have h4 : A ^ 2 = A * A := by simp [pow_two]\n  have h5 : B ^ 2 = B * B := by simp [pow_two]\n  have h6 : A ^ 2 - A * B - B * A + B ^ 2 = 0 := by\n    calc\n      A ^ 2 - A * B - B * A + B ^ 2 = A * A - A * B - B * A + B * B := by simp [h4, h5]\n      _ = (A * A - A * B) - B * A + B * B := by\n        simp [sub_eq_add_neg, add_assoc]\n      _ = (A * (A - B)) - B * A + B * B := by\n        simp [Matrix.mul_sub, sub_mul]\n        <;> abel\n      _ = (A * (A - B)) - B * A + B * B := by rfl\n      _ = 0 := by\n        have h7 : A * (A - B) = A * A - A * B := by\n          simp [Matrix.mul_sub]\n          <;> abel\n        have h8 : B * (A - B) = B * A - B * B := by\n          simp [Matrix.mul_sub]\n          <;> abel\n        calc\n          (A * (A - B)) - B * A + B * B = (A * A - A * B) - B * A + B * B := by rw [h7]\n          _ = A * A - A * B - B * A + B * B := by simp [sub_eq_add_neg, add_assoc]\n          _ = 0 := by\n            have h9 : A * A - A * B - B * A + B * B = 0 := by\n              have h10 : A * A = A * B + B * A := by\n                calc\n                  A * A = A * A := rfl\n                  _ = A * B + B * A := by\n                    have h11 : A * B = A := hAB\n                    have h12 : B * A = B := hBA\n                    rw [h11, h12]\n                    <;> simp [add_comm, add_assoc, add_left_comm]\n                    <;> ring_nf\n                    <;> simp_all [Matrix.mul_assoc]\n                    <;> abel\n              rw [h10]\n              <;> simp [sub_eq_add_neg, add_assoc",
+  "steps": [
+    {
+      "start": 1,
+      "end": 12,
+      "text": "  -- Plan: Expand (A - B)^2 and use the given conditions to simplify.\n  have h1 : (A - B) ^ 2 = A ^ 2 - A * B - B * A + B ^ 2 := by\n    calc\n      (A - B) ^ 2 = (A - B) * (A - B) := by\n        simp [pow_two]\n      _ = A * A - A * B - B * A + B * B := by\n        rw [Matrix.mul_sub, Matrix.sub_mul]\n        <;> simp [Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul]\n        <;> abel\n      _ = A ^ 2 - A * B - B * A + B ^ 2 := by\n        simp [pow_two, Matrix.mul_assoc]\n        <;> abel\n"
+    },
+    {
+      "start": 13,
+      "end": 13,
+      "text": "  rw [h1]\n"
+    },
+    {
+      "start": 14,
+      "end": 14,
+      "text": "  have h2 : A * B = A := hAB\n"
+    },
+    {
+      "start": 15,
+      "end": 15,
+      "text": "  have h3 : B * A = B := hBA\n"
+    },
+    {
+      "start": 16,
+      "end": 16,
+      "text": "  have h4 : A ^ 2 = A * A := by simp [pow_two]\n"
+    },
+    {
+      "start": 17,
+      "end": 17,
+      "text": "  have h5 : B ^ 2 = B * B := by simp [pow_two]\n"
+    },
+    {
+      "start": 18,
+      "end": 51,
+      "text": "  have h6 : A ^ 2 - A * B - B * A + B ^ 2 = 0 := by\n    calc\n      A ^ 2 - A * B - B * A + B ^ 2 = A * A - A * B - B * A + B * B := by simp [h4, h5]\n      _ = (A * A - A * B) - B * A + B * B := by\n        simp [sub_eq_add_neg, add_assoc]\n      _ = (A * (A - B)) - B * A + B * B := by\n        simp [Matrix.mul_sub, sub_mul]\n        <;> abel\n      _ = (A * (A - B)) - B * A + B * B := by rfl\n      _ = 0 := by\n        have h7 : A * (A - B) = A * A - A * B := by\n          simp [Matrix.mul_sub]\n          <;> abel\n        have h8 : B * (A - B) = B * A - B * B := by\n          simp [Matrix.mul_sub]\n          <;> abel\n        calc\n          (A * (A - B)) - B * A + B * B = (A * A - A * B) - B * A + B * B := by rw [h7]\n          _ = A * A - A * B - B * A + B * B := by simp [sub_eq_add_neg, add_assoc]\n          _ = 0 := by\n            have h9 : A * A - A * B - B * A + B * B = 0 := by\n              have h10 : A * A = A * B + B * A := by\n                calc\n                  A * A = A * A := rfl\n                  _ = A * B + B * A := by\n                    have h11 : A * B = A := hAB\n                    have h12 : B * A = B := hBA\n                    rw [h11, h12]\n                    <;> simp [add_comm, add_assoc, add_left_comm]\n                    <;> ring_nf\n                    <;> simp_all [Matrix.mul_assoc]\n                    <;> abel\n              rw [h10]\n              <;> simp [sub_eq_add_neg, add_assoc"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 7,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 54,
+          "column": 49
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 45,
+          "column": 39
+        },
+        "endPos": {
+          "line": 52,
+          "column": 28
+        },
+        "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nh1 : (A - B) ^ 2 = A * A - A - B + B * B\nh4 : A ^ 2 = A * A\nh5 : B ^ 2 = B * B\nh7 : A * (A - B) = A * A - A\nh8 : B * (A - B) = B - B * B\nh11 : A * B = A\nh12 : B * A = B\n⊢ A * A = A + B"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 59
+        },
+        "endPos": {
+          "line": 54,
+          "column": 49
+        },
+        "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\nh1 : (A - B) ^ 2 = A ^ 2 - A * B - B * A + B ^ 2\nh2 : A * B = A\nh3 : B * A = B\nh4 : A ^ 2 = A * A\nh5 : B ^ 2 = B * B\nh7 : A * (A - B) = A * A - A * B\nh8 : B * (A - B) = B * A - B * B\nh10 : A * A = A * B + B * A\n⊢ B * B = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 40,
+          "column": 19
+        },
+        "endPos": {
+          "line": 54,
+          "column": 49
+        },
+        "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\nh1 : (A - B) ^ 2 = A ^ 2 - A * B - B * A + B ^ 2\nh2 : A * B = A\nh3 : B * A = B\nh4 : A ^ 2 = A * A\nh5 : B ^ 2 = B * B\nh7 : A * (A - B) = A * A - A * B\nh8 : B * (A - B) = B * A - B * B\nh9 : A * A - A * B - B * A + B * B = 0\n⊢ A * A - A * B - B * A + B * B = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 131
+        },
+        "endPos": {
+          "line": 54,
+          "column": 49
+        },
+        "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\nh1 : (A - B) ^ 2 = A ^ 2 - A * B - B * A + B ^ 2\nh2 : A * B = A\nh3 : B * A = B\nh4 : A ^ 2 = A * A\nh5 : B ^ 2 = B * B\nh6 : A ^ 2 - A * B - B * A + B ^ 2 = 0\n⊢ A ^ 2 - A * B - B * A + B ^ 2 = 0"
+      }
+    ],
+    "error_step": 50,
+    "error_line": 51,
+    "audit": null
+  },
+  "seconds": 2.0070509677752852,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "c4431011a29688ec6a0d11d3a66e19920bceb2b07c514241a60bc602fa3055dc",
+  "offset": 3,
+  "pid": "lean_workbook_plus_51508",
+  "arm": "new2",
+  "end": 768,
+  "source": "bf5055a062bbe2f54e3703494db6871046318842481d3348a2b66bc4d9c1dbb4"
+}

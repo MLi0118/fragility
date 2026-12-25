@@ -1,0 +1,79 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will prove by induction that for all n, a n > 2.\n  have h_main : ∀ n, a n > 2 := by\n    intro n\n    induction n with\n    | zero =>\n      -- Base case: n = 0\n      -- We need to show a 0 > 2.\n      -- Given a 0 = 3, we have 3 > 2.\n      norm_num [a1]\n    | succ n ih =>\n      -- Inductive step: assume a n > 2, prove a (n + 1) > 2.\n      -- Given a (n + 1) = sqrt(2 + a n), and a n > 2, we have 2 + a n > 4.\n      -- Therefore, sqrt(2 + a n) > sqrt(4) = 2.\n      have h1 : a (n + 1) = Real.sqrt (2 + a n) := a_rec n\n      rw [h1]\n      have h2 : a n > 2 := ih\n      have h3 : 2 + a n > 4 := by linarith\n      have h4 : Real.sqrt (2 + a n) > 2 := by\n        -- Prove that sqrt(2 + a n) > 2 using the fact that 2 + a n > 4.\n        have h5 : Real.sqrt (2 + a n) > 2 := by\n          apply Real.lt_sqrt_of_sq_lt\n          nlinarith\n        exact h5\n      exact h4\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 24,
+      "text": "  -- Plan: We will prove by induction that for all n, a n > 2.\n  have h_main : ∀ n, a n > 2 := by\n    intro n\n    induction n with\n    | zero =>\n      -- Base case: n = 0\n      -- We need to show a 0 > 2.\n      -- Given a 0 = 3, we have 3 > 2.\n      norm_num [a1]\n    | succ n ih =>\n      -- Inductive step: assume a n > 2, prove a (n + 1) > 2.\n      -- Given a (n + 1) = sqrt(2 + a n), and a n > 2, we have 2 + a n > 4.\n      -- Therefore, sqrt(2 + a n) > sqrt(4) = 2.\n      have h1 : a (n + 1) = Real.sqrt (2 + a n) := a_rec n\n      rw [h1]\n      have h2 : a n > 2 := ih\n      have h3 : 2 + a n > 4 := by linarith\n      have h4 : Real.sqrt (2 + a n) > 2 := by\n        -- Prove that sqrt(2 + a n) > 2 using the fact that 2 + a n > 4.\n        have h5 : Real.sqrt (2 + a n) > 2 := by\n          apply Real.lt_sqrt_of_sq_lt\n          nlinarith\n        exact h5\n      exact h4\n"
+    },
+    {
+      "start": 25,
+      "end": 26,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 34
+        },
+        "endPos": {
+          "line": 3,
+          "column": 35
+        },
+        "data": "unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 11
+        },
+        "endPos": {
+          "line": 19,
+          "column": 13
+        },
+        "data": "unused variable `h2`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 11
+        },
+        "endPos": {
+          "line": 20,
+          "column": 13
+        },
+        "data": "unused variable `h3`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_12307' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "source": "3ed65acb229328232bd5031decb3a5db3a4ed2658e3b34ab33e9e716b2b9d4aa",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 0.44993032701313496
+}

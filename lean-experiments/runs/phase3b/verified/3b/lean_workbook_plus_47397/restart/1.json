@@ -1,0 +1,47 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Simplify the left-hand side (LHS) of the equation to match the right-hand side (RHS).\n  intro x\n  have h₁ : sin x * (1 - cos x) / (1 - cos x ^ 2) - sin x * (1 + cos x) / (1 - cos x ^ 2) = -2 * cos x * sin x / sin x ^ 2 := by\n    have h₂ : sin x * (1 - cos x) / (1 - cos x ^ 2) - sin x * (1 + cos x) / (1 - cos x ^ 2) = (sin x * (1 - cos x) - sin x * (1 + cos x)) / (1 - cos x ^ 2) := by\n      ring_nf\n      <;> field_simp [sub_ne_zero]\n      <;> ring_nf\n    rw [h₂]\n    have h₃ : sin x * (1 - cos x) - sin x * (1 + cos x) = -2 * cos x * sin x := by\n      ring_nf\n      <;> nlinarith [sin_sq_add_cos_sq x]\n    rw [h₃]\n    have h₄ : (1 - cos x ^ 2 : ℝ) = (sin x ^ 2 : ℝ) := by\n      nlinarith [sin_sq_add_cos_sq x]\n    rw [h₄]\n    by_cases h₅ : sin x = 0\n    · rw [h₅]\n      <;> simp_all\n      <;> ring_nf\n      <;> field_simp [h₅]\n      <;> nlinarith [sin_sq_add_cos_sq x]\n    · have h₆ : sin x ^ 2 ≠ 0 := by\n        exact pow_ne_zero 2 h₅\n      field_simp [h₆]\n      <;> ring_nf\n      <;> nlinarith [sin_sq_add_cos_sq x]\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Simplify the left-hand side (LHS) of the equation to match the right-hand side (RHS).\n  intro x\n"
+    },
+    {
+      "start": 3,
+      "end": 26,
+      "text": "  have h₁ : sin x * (1 - cos x) / (1 - cos x ^ 2) - sin x * (1 + cos x) / (1 - cos x ^ 2) = -2 * cos x * sin x / sin x ^ 2 := by\n    have h₂ : sin x * (1 - cos x) / (1 - cos x ^ 2) - sin x * (1 + cos x) / (1 - cos x ^ 2) = (sin x * (1 - cos x) - sin x * (1 + cos x)) / (1 - cos x ^ 2) := by\n      ring_nf\n      <;> field_simp [sub_ne_zero]\n      <;> ring_nf\n    rw [h₂]\n    have h₃ : sin x * (1 - cos x) - sin x * (1 + cos x) = -2 * cos x * sin x := by\n      ring_nf\n      <;> nlinarith [sin_sq_add_cos_sq x]\n    rw [h₃]\n    have h₄ : (1 - cos x ^ 2 : ℝ) = (sin x ^ 2 : ℝ) := by\n      nlinarith [sin_sq_add_cos_sq x]\n    rw [h₄]\n    by_cases h₅ : sin x = 0\n    · rw [h₅]\n      <;> simp_all\n      <;> ring_nf\n      <;> field_simp [h₅]\n      <;> nlinarith [sin_sq_add_cos_sq x]\n    · have h₆ : sin x ^ 2 ≠ 0 := by\n        exact pow_ne_zero 2 h₅\n      field_simp [h₆]\n      <;> ring_nf\n      <;> nlinarith [sin_sq_add_cos_sq x]\n"
+    },
+    {
+      "start": 27,
+      "end": 28,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 4
+        },
+        "endPos": {
+          "line": 19,
+          "column": 27
+        },
+        "data": "no goals to be solved"
+      }
+    ],
+    "error_step": 15,
+    "error_line": 16,
+    "audit": null
+  },
+  "source": "37c4d948df796a5ad24f286330c12cae120c5a5df828d0aa9014c98513e1f2e5",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 0.29529938846826553
+}

@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_13064 : ∀ n, (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * n + 1)) < (1 / (2 * n + 1)) := by",
+ "body": "  try\n    have h_main : ∀ n, (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * n + 1)) < (1 / (2 * n + 1)) := by\n      intro n\n      have h₁ : (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) = 0 := by\n        have h₂ : ∃ i ∈ Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2 = 0 := by\n          use 0\n          constructor\n          · -- Prove that 0 is in the range (n+1)\n            simp\n          · -- Prove that the term for i=0 is 0\n            simp\n        obtain ⟨i, hi, h₃⟩ := h₂\n        have h₄ : (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) = 0 := by\n          apply Finset.prod_eq_zero hi\n          exact h₃\n        exact h₄\n      rw [h₁]\n      cases n with\n      | zero =>\n        norm_num\n      | succ n =>\n        simp [Nat.div_eq_of_lt]\n        <;>\n        (try norm_num) <;>\n        (try ring_nf) <;>\n        (try simp_all [Nat.div_eq_of_lt]) <;>\n        (try norm_num) <;>\n        (try omega)\n  try\n    exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 34,
+    "column": 161
+   },
+   "endPos": {
+    "line": 34,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 138
+   },
+   "endPos": {
+    "line": 34,
+    "column": 182
+   },
+   "data": "unsolved goals\n⊢ ∀ (n : ℕ), (∏ i ∈ Finset.range (n + 1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * n + 1)) < 1 / (2 * n + 1)"
+  }
+ ],
+ "error_step": 31,
+ "error_line": 31,
+ "audit": null,
+ "seconds": 0.8191854050382972
+}

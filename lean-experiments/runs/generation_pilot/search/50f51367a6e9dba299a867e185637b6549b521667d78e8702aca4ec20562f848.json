@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_79261 {a : ℕ → ℕ} (h1 : ∀ n, 0 < a n) (ha : a 2 = 2) (h2 : ∀ m n, Nat.Coprime m n → a (m * n) = a m * a n) : ∀ n, a n = n := by",
+ "body": "  -- Plan: We will use the given properties to prove that a(n) = n for all n.\n  have h3 : a 1 = 1 := by\n    have h3₁ : a 1 = 1 := by\n      have h3₂ := h2 1 1\n      have h3₃ : Nat.Coprime 1 1 := by decide\n      have h3₄ := h3₂ h3₃\n      simp at h3₄\n      have h3₅ := h1 1\n      have h3₆ := h1 0\n      have h3₇ := h2 2 0\n      have h3₈ := h2 0 2\n      have h3₉ := h2 0 1\n      have h3₁₀ := h2 1 0\n      simp [Nat.coprime_iff_gcd_eq_one, Nat.gcd_eq_right] at h3₂ h3₄ h3₅ h3₆ h3₇ h3₈ h3₉ h3₁₀\n      <;> norm_num at h3₂ h3₄ h3₅ h3₆ h3₇ h3₈ h3₉ h3₁₀ ⊢\n      <;>\n      (try omega) <;>\n      (try nlinarith) <;>\n      (try\n        {\n          have h4 := h1 2\n          have h5 := h1 3\n          have h6 := h2 2 3\n          have h7 := h2 3 2\n          have h8 := h2 1 2\n          have h9 := h2 2 1\n          have h10 := h2 1 3\n          have h11 := h2 3 1\n          simp [Nat.coprime_iff_gcd_eq_one, Nat.gcd_eq_right] at h6 h7 h8 h9 h10 h11\n          <;> norm_num at h6 h7 h8 h9 h10 h11 ⊢\n          <;> omega\n        }) <;>\n      (try\n        {\n          have h4 := h1 2\n          have h5 := h1 3\n          have h6 := h2 2 3\n          have h7 := h2 3 2\n          have h8 := h2 1 2\n          have h9 := h2 2 1\n          have h10 := h2 1 3\n          have h11 := h2 3 1\n          simp [Nat.coprime_iff_gcd_eq_one, Nat.gcd_eq_right] at h6 h7 h8 h9 h10 h11\n          <;> norm_num at h6 h7 h8 h9 h10 h11 ⊢\n          <;> omega\n        })\n    exact h3₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 51,
+    "column": 161
+   },
+   "endPos": {
+    "line": 51,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 152
+   },
+   "endPos": {
+    "line": 51,
+    "column": 182
+   },
+   "data": "unsolved goals\na : ℕ → ℕ\nh1 : ∀ (n : ℕ), 0 < a n\nha : a 2 = 2\nh2 : ∀ (m n : ℕ), m.Coprime n → a (m * n) = a m * a n\nh3 : a 1 = 1\n⊢ ∀ (n : ℕ), a n = n"
+  }
+ ],
+ "error_step": 47,
+ "error_line": 48,
+ "audit": null,
+ "seconds": 1.4436268173158169
+}

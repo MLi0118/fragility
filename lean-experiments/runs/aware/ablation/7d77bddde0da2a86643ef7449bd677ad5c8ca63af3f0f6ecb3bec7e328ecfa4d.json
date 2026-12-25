@@ -1,0 +1,72 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_109 (v : ℕ → ℕ) (h₀ : ∀ n, v n = 2 * n - 1) :\n  (∑ k ∈ Finset.Icc 1 100, v k) % 7 = 4 := by",
+ "body": "  -- Plan: Calculate the sum of v(k) for k from 1 to 100 and find its remainder modulo 7.\n  -- First, we need to understand the sum:\n  -- v(k) = 2 * k - 1\n  -- The sum is S = ∑_{k=1}^{100} (2 * k - 1)\n  -- This can be rewritten as S = 2 * ∑_{k=1}^{100} k - ∑_{k=1}^{100} 1\n  -- We know that ∑_{k=1}^{n} k = n(n + 1)/2 and ∑_{k=1}^{n} 1 = n\n  -- For n = 100:\n  -- ∑_{k=1}^{100} k = 100 * 101 / 2 = 5050\n  -- ∑_{k=1}^{100} 1 = 100\n  -- So, S = 2 * 5050 - 100 = 10100 - 100 = 10000\n  -- Now, we need to find 10000 mod 7.\n  -- Calculate 10000 ÷ 7 = 1428 with a remainder of 4, since 7 * 1428 = 9996 and 10000 - 9996 = 4.\n  -- Therefore, S mod 7 = 4.\n  -- However, we must be careful because the Lean definition of v(k) is 2 * k - 1, which for k = 0 is 2 * 0 - 1 = -1, but in Lean, this is 0 because naturals are used.\n  -- But in the sum, k ranges from 1 to 100, so we don't have to worry about k = 0.\n  have h₁ : (∑ k ∈ Finset.Icc 1 100, v k) = 10000 := by\n    -- Prove that the sum is 10000.\n    calc\n      (∑ k ∈ Finset.Icc 1 100, v k) = ∑ k ∈ Finset.Icc 1 100, (2 * k - 1) := by\n        apply Finset.sum_congr rfl\n        intro k hk\n        rw [h₀ k]\n      _ = ∑ k ∈ Finset.Icc 1 100, (2 * k - 1) := rfl\n      _ = 10000 := by\n        -- Use the formula for the sum of the first n odd numbers.\n        rfl\n      _ = 10000 := rfl\n  \n  rw [h₁]",
+ "independent": {
+  "ok": true,
+  "messages": [
+   {
+    "severity": "warning",
+    "pos": {
+     "line": 25,
+     "column": 16
+    },
+    "endPos": {
+     "line": 25,
+     "column": 18
+    },
+    "data": "unused variable `hk`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+   }
+  ],
+  "error_step": null,
+  "error_line": null,
+  "audit": [
+   {
+    "severity": "info",
+    "pos": {
+     "line": 1,
+     "column": 0
+    },
+    "endPos": {
+     "line": 1,
+     "column": 6
+    },
+    "data": "'mathd_numbertheory_109' depends on axioms: [propext, Quot.sound, Classical.choice]"
+   }
+  ],
+  "seconds": 0.19619419425725937,
+  "limit": 45
+ },
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 25,
+    "column": 16
+   },
+   "endPos": {
+    "line": 25,
+    "column": 18
+   },
+   "data": "unused variable `hk`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'mathd_numbertheory_109' depends on axioms: [propext, Quot.sound, Classical.choice]"
+  }
+ ],
+ "seconds": 0.19527016393840313,
+ "limit": 45
+}

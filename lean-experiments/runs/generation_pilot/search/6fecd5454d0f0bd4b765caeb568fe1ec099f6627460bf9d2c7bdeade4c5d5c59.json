@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1962_p4 (S : Set ℝ)\n    (h₀ : S = { x : ℝ | Real.cos x ^ 2 + Real.cos (2 * x) ^ 2 + Real.cos (3 * x) ^ 2 = 1 }) :\n    S =\n      { x : ℝ |\n        ∃ m : ℤ,\n          x = Real.pi / 2 + m * Real.pi ∨\n            x = Real.pi / 4 + m * Real.pi / 2 ∨ x = Real.pi / 6 + m * Real.pi / 6 ∨ x = 5 * Real.pi / 6 + m * Real.pi / 6 } := by",
+ "body": "  -- Plan:\n  -- 1. Rewrite the set S in terms of the equation cos^2 x + cos^2 2x + cos^2 3x = 1.\n  -- 2. Use trigonometric identities to simplify the equation.\n  -- 3. Solve for x in terms of integer multiples of pi.\n  -- 4. Combine the results to describe the set S.\n  ext x\n  simp only [h₀, Set.mem_setOf_eq, Set.mem_setOf_eq]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 127
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase h\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\n⊢ x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1 ↔\n    ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.3228722475469112
+}

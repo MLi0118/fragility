@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1984_p5 (a b : ℝ) (h₀ : Real.logb 8 a + Real.logb 4 (b ^ 2) = 5)\n  (h₁ : Real.logb 8 b + Real.logb 4 (a ^ 2) = 7) : a * b = 512 := by",
+ "body": "  try\n    have h₂ : Real.logb 8 a = (Real.logb 2 a) / 3 := by\n      rw [show (8 : ℝ) = 2 ^ 3 by norm_num]\n      simp [Real.logb, Real.log_rpow]\n      <;> ring_nf\n  try\n    have h₃ : Real.logb 4 (b ^ 2) = (2 * Real.logb 2 b) / 2 := by\n      rw [show (4 : ℝ) = 2 ^ 2 by norm_num]\n      simp [Real.logb, Real.log_rpow]\n      <;> ring_nf\n  try\n    have h₄ : Real.logb 8 b = (Real.logb 2 b) / 3 := by\n      rw [show (8 : ℝ) = 2 ^ 3 by norm_num]\n      simp [Real.logb, Real.log_rpow]\n      <;> ring_nf\n  try\n    have h₅ : Real.logb 4 (a ^ 2) = (2 * Real.logb 2 a) / 2 := by\n      rw [show (4 : ℝ) = 2 ^ 2 by norm_num]\n      simp [Real.logb, Real.log_rpow]\n      <;> ring_nf\n  try\n    rw [h₂, h₃] at h₀\n  try\n    rw [h₄, h₅] at h₁\n  try\n    ring_nf at h₀ h₁\n  try\n    have h₆ : Real.logb 2 a = 6 := by\n      nlinarith\n  try\n    have h₇ : Real.logb 2 b = 3 := by\n      nlinarith\n  try\n    have h₈ : a = 2 ^ 6 := by\n      have h₈₀ : Real.logb 2 a = 6 := by\n        nlinarith\n      have h₈₁ : a > 0 := by\n        by_contra h\n        have : Real.logb 2 a = 0 := by\n          simp_all [Real.logb_eq_zero]\n        nlinarith\n      have h₈₂ : Real.logb 2 a = Real.log a / Real.log 2 := by\n        rw [Real.logb]\n      rw [h₈₂] at h₈₀\n      have h₈₃ : Real.log 2 > 0 := Real.log_pos (by norm_num)\n      have h₈₄ : Real.log a = 6 * Real.log 2 := by\n        field_simp at h₈₀ ⊢\n        linarith\n      have h₈₅ : a = 2 ^ 6 := by\n        rw [← Real.exp_log (by positivity : 0 < a)]\n        rw [← Real.exp_log (by positivity : 0 < (2 : ℝ) ^ 6)]\n        simp_all [Real.log_rpow]\n        <;> ring_nf\n        <;> norm_num\n      exact h₈₅\n  try\n    have h₉ : b = 2 ^ 3 := by\n      have h₉₀ : Real.logb 2 b = 3 := by\n        nlinarith\n      have h₉₁ : b > 0 := by\n        by_contra h\n        have : Real.logb 2 b = 0 := by\n          simp_all [Real.logb_eq_zero]\n        nlinarith\n      have h₉₂ : Real.logb 2 b = Real.log b / Real.log 2 := by\n        rw [Real.logb]\n      rw [h₉₂] at h₉₀\n      have h₉₃ : Real.log 2 > 0 := Real.log_pos (by norm_num)\n      have h₉₄ : Real.log b = 3 * Real.log 2 := by\n        field_simp at h₉₀ ⊢\n        linarith\n      have h₉₅ : b = 2 ^ 3 := by\n        rw [← Real.exp_log (by positivity : 0 < b)]\n        rw [← Real.exp_log (by positivity : 0 < (2 : ℝ) ^ 3)]\n        simp_all [Real.log_rpow]\n        <;> ring_nf\n        <;> norm_num\n      exact h₉₅\n  try\n    rw [h₈, h₉]\n  try\n    norm_num\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 87,
+    "column": 161
+   },
+   "endPos": {
+    "line": 87,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 66
+   },
+   "endPos": {
+    "line": 87,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nh₂ : logb 8 a = logb 2 a / 3\nh₃ : logb 4 (b ^ 2) = 2 * logb 2 b / 2\nh₄ : logb 8 b = logb 2 b / 3\nh₅ : logb 4 (a ^ 2) = 2 * logb 2 a / 2\nh₀ : logb 2 a * (1 / 3) + logb 2 b = 5\nh₁ : logb 2 a + logb 2 b * (1 / 3) = 7\nh₆ : logb 2 a = 6\nh₇ : logb 2 b = 3\n⊢ a * b = 512"
+  }
+ ],
+ "error_step": 83,
+ "error_line": 83,
+ "audit": null,
+ "seconds": 4.086981143802404
+}

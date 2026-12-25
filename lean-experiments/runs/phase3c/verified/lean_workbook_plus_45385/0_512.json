@@ -1,0 +1,44 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to prove that the sum of binomial coefficients (k + n choose 2n) over n from 0 to k is equal to the sum of binomial coefficients (k + n choose k - n) over the same range. \n\n  have h_main : ∀ n, n ∈ Finset.range (k + 1) → choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n    intro n hn\n    have h₁ : n < k + 1 := Finset.mem_range.mp hn\n    have h₂ : 2 * n ≤ k + n := by\n      omega\n    have h₃ : k - n ≤ k + n := by\n      omega\n    have h₄ : choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n      have h₅ : choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n        rw [← choose_symm_of_eq_add]\n        <;>\n        (try omega) <;>\n        (try\n          {\n            have h₆ : 2 * n + (k - n) = k + n := by\n              have h₇ : n ≤ k := by omega\n              have h₈ : 2 * n + (k - n) = k + n := by\n                omega\n              exact h₈\n            omega\n          }) <;>\n        (try\n          {\n            have h₆ : 2 * n ≤ k + n := by omega\n            have h₇ : k - n ≤ k + n := by omega\n            omega\n          })\n        <;>\n        (try\n          {\n            have h₆ : 2 * n + (k - n) = k + n := by\n              have h₇ : n ≤ k := by omega\n              have h₈ : 2 * n + (k - n) = k + n := by\n                omega\n              exact h₈\n            omega\n          })\n      exact h₅\n    exact h₄\n  \n  -- Using the main lemma, we can directly prove the theorem.\n  calc\n    ∑ n in Finset.range (k + 1), choose (k + n) (2 * n) =",
+  "steps": [
+    {
+      "start": 1,
+      "end": 41,
+      "text": "  -- Plan: We need to prove that the sum of binomial coefficients (k + n choose 2n) over n from 0 to k is equal to the sum of binomial coefficients (k + n choose k - n) over the same range. \n\n  have h_main : ∀ n, n ∈ Finset.range (k + 1) → choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n    intro n hn\n    have h₁ : n < k + 1 := Finset.mem_range.mp hn\n    have h₂ : 2 * n ≤ k + n := by\n      omega\n    have h₃ : k - n ≤ k + n := by\n      omega\n    have h₄ : choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n      have h₅ : choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n        rw [← choose_symm_of_eq_add]\n        <;>\n        (try omega) <;>\n        (try\n          {\n            have h₆ : 2 * n + (k - n) = k + n := by\n              have h₇ : n ≤ k := by omega\n              have h₈ : 2 * n + (k - n) = k + n := by\n                omega\n              exact h₈\n            omega\n          }) <;>\n        (try\n          {\n            have h₆ : 2 * n ≤ k + n := by omega\n            have h₇ : k - n ≤ k + n := by omega\n            omega\n          })\n        <;>\n        (try\n          {\n            have h₆ : 2 * n + (k - n) = k + n := by\n              have h₇ : n ≤ k := by omega\n              have h₈ : 2 * n + (k - n) = k + n := by\n                omega\n              exact h₈\n            omega\n          })\n      exact h₅\n    exact h₄\n"
+    },
+    {
+      "start": 42,
+      "end": 45,
+      "text": "  \n  -- Using the main lemma, we can directly prove the theorem.\n  calc\n    ∑ n in Finset.range (k + 1), choose (k + n) (2 * n) ="
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 48,
+          "column": 57
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      }
+    ],
+    "error_step": 41,
+    "error_line": 45,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.12408197857439518,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "0eebadc5e8c9f6702bd5d383ad2d2620b721eb59f419c308ed22ed2ba490edf6",
+  "pid": "lean_workbook_plus_45385",
+  "arm": 0,
+  "end": 512,
+  "source": "0f31ff8de027391762bca53e0b88384a43523c3a224f7f3f05266bfeb27f9730"
+}

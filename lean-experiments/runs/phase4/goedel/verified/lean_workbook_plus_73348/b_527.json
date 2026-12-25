@@ -1,0 +1,89 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove that if 10x ≡ 1 mod 21, 5x ≡ 2 mod 6, and 4x ≡ 1 mod 7, then x ≡ 19 mod 42.\n  -- Step 1: Simplify each congruence to find possible values of x modulo 21, 6, and 7.\n  -- Step 2: Use the Chinese Remainder Theorem to find a unique solution modulo 42.\n  intro h\n  have h₁ : x % 42 = 19 := by\n    -- Use the given congruences to derive x % 42 = 19\n    have h₂ : 10 * x % 21 = 1 := by\n      simpa [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] using h.1\n    have h₃ : 5 * x % 6 = 2 := by\n      simpa [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] using h.2.1\n    have h₄ : 4 * x % 7 = 1 := by\n      simpa [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] using h.2.2\n    -- Solve for x modulo 42 using the derived congruences\n    have h₅ : x % 42 = 19 := by\n      -- Use the fact that 42 = 2 * 3 * 7 and solve the system of congruences\n      have h₅₁ : x % 21 = 10 := by\n        -- Solve 10x ≡ 1 mod 21\n        omega\n      have h₅₂ : x % 6 = 4 := by\n        -- Solve 5x ≡ 2 mod 6\n        omega\n      have h₅₃ : x % 7 = 2 := by\n        -- Solve 4x ≡ 1 mod 7\n        omega\n      -- Combine the results to get x % 42 = 19\n      omega\n    exact h₅\n  -- Use the result to prove x ≡ 19 mod 42\n  simpa [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] using h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 4,
+      "text": "  -- Plan: We need to prove that if 10x ≡ 1 mod 21, 5x ≡ 2 mod 6, and 4x ≡ 1 mod 7, then x ≡ 19 mod 42.\n  -- Step 1: Simplify each congruence to find possible values of x modulo 21, 6, and 7.\n  -- Step 2: Use the Chinese Remainder Theorem to find a unique solution modulo 42.\n  intro h\n"
+    },
+    {
+      "start": 5,
+      "end": 27,
+      "text": "  have h₁ : x % 42 = 19 := by\n    -- Use the given congruences to derive x % 42 = 19\n    have h₂ : 10 * x % 21 = 1 := by\n      simpa [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] using h.1\n    have h₃ : 5 * x % 6 = 2 := by\n      simpa [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] using h.2.1\n    have h₄ : 4 * x % 7 = 1 := by\n      simpa [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] using h.2.2\n    -- Solve for x modulo 42 using the derived congruences\n    have h₅ : x % 42 = 19 := by\n      -- Use the fact that 42 = 2 * 3 * 7 and solve the system of congruences\n      have h₅₁ : x % 21 = 10 := by\n        -- Solve 10x ≡ 1 mod 21\n        omega\n      have h₅₂ : x % 6 = 4 := by\n        -- Solve 5x ≡ 2 mod 6\n        omega\n      have h₅₃ : x % 7 = 2 := by\n        -- Solve 4x ≡ 1 mod 7\n        omega\n      -- Combine the results to get x % 42 = 19\n      omega\n    exact h₅\n"
+    },
+    {
+      "start": 28,
+      "end": 30,
+      "text": "  -- Use the result to prove x ≡ 19 mod 42\n  simpa [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] using h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 11
+        },
+        "endPos": {
+          "line": 19,
+          "column": 14
+        },
+        "data": "unused variable `h₅₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 11
+        },
+        "endPos": {
+          "line": 22,
+          "column": 14
+        },
+        "data": "unused variable `h₅₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 11
+        },
+        "endPos": {
+          "line": 25,
+          "column": 14
+        },
+        "data": "unused variable `h₅₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_73348' depends on axioms: [propext, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 1.9629852129146457,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "2a5c0c0f4cef84c51caef2cbf0b71665c6d7048f93c12d58afd79c73ae8f2a82",
+  "offset": 3,
+  "pid": "lean_workbook_plus_73348",
+  "arm": "b",
+  "end": 527,
+  "source": "2dd0e23782f2995118eca17078713ac2e71d566931514307f3b19f2ea235529f"
+}

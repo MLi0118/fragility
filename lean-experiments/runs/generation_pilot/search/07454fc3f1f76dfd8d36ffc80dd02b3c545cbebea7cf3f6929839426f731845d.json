@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_11120 (a : ℝ) (ha : a ∉ Set.range ((↑) : ℚ → ℝ)) :\n   DenseRange (λ n : ℕ => (↑n * a) % 1) := by",
+ "body": "  -- Plan: Prove that the set of fractional parts of n * a is dense in [0, 1)\n  have h₁ : a ∉ Set.range ((↑) : ℚ → ℝ) := ha\n  have h₂ : DenseRange (fun n : ℕ => (n : ℝ) * a % 1) := by\n    -- Use the fact that a is irrational to prove density\n    have h₃ : Irrational a := by\n      intro h\n      -- If a is rational, then a is in the range of the canonical map ℚ → ℝ\n      rcases h with ⟨q, hq⟩\n      have h₄ : a = (q : ℝ) := by solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n      have h₅ : a ∈ Set.range ((↑) : ℚ → ℝ) := by\n        exact ⟨q, by simp [h₄]⟩\n      exact h₁ h₅\n    -- Use the density of fractional parts of irrational numbers\n    have h₄ : DenseRange (fun n : ℕ => (n : ℝ) * a % 1) := by\n      -- Use the fact that the fractional parts of n * a are dense in [0, 1)\n      have h₅ : DenseRange (fun n : ℕ => (n : ℝ) * a % 1) := by\n        -- Use the density of fractional parts of irrational numbers\n        exact by\n          -- Use the fact that the fractional parts of n * a are dense in [0, 1)\n          (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      exact h₅\n    exact h₄\n  exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 24,
+    "column": 174
+   },
+   "endPos": {
+    "line": 24,
+    "column": 178
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 11
+   },
+   "endPos": {
+    "line": 24,
+    "column": 179
+   },
+   "data": "unsolved goals\na : ℝ\nha h₁ : a ∉ Set.range Rat.cast\nh₃ : Irrational a\n⊢ DenseRange fun n => 0"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 20,
+ "audit": null,
+ "seconds": 0.27230270858854055
+}

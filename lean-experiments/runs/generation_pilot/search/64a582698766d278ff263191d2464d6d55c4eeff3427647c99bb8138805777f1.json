@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_15647 (a b c d : ℝ) (h1: a ≤ b ∧ b ≤ c ∧ c ≤ d) (h2: b + c = a + d) : b * c ≥ a * d := by",
+ "body": "  try\n    have h3 : a ≤ d := by\n      linarith\n  try\n    have h4 : b - a = d - c := by\n      linarith\n  try\n    have h5 : b * c ≥ a * d := by\n      nlinarith [sq_nonneg (b - a), sq_nonneg (d - c), sq_nonneg (b + c), sq_nonneg (a + d),\n        mul_nonneg (sub_nonneg.mpr h1.1) (sub_nonneg.mpr h1.2.1),\n        mul_nonneg (sub_nonneg.mpr h1.2.1) (sub_nonneg.mpr h1.2.2),\n        mul_nonneg (sub_nonneg.mpr h1.1) (sub_nonneg.mpr h1.2.2)]\n  try\n    exact h5\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 114
+   },
+   "endPos": {
+    "line": 18,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c d : ℝ\nh1 : a ≤ b ∧ b ≤ c ∧ c ≤ d\nh2 : b + c = a + d\nh3 : a ≤ d\nh4 : b - a = d - c\n⊢ b * c ≥ a * d"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 2.4740066919475794
+}

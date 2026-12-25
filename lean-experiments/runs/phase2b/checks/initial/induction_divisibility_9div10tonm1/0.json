@@ -1,0 +1,88 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the fact that 10 ≡ 1 mod 9 to show that 10^n ≡ 1^n ≡ 1 mod 9, hence 9 divides 10^n - 1.\n  have h₁ : 9 ∣ 10 ^ n - 1 := by\n    -- Use the property that if a ≡ b mod m, then m divides a - b.\n    have h₂ : 10 ^ n % 9 = 1 := by\n      -- Prove that 10^n ≡ 1 mod 9.\n      have h₃ : ∀ n : ℕ, 0 < n → 10 ^ n % 9 = 1 := by\n        intro n hn\n        induction' hn with n hn IH\n        · norm_num -- Base case: when n = 1, 10^1 % 9 = 1.\n        · simp [pow_succ, Nat.mul_mod, IH] -- Inductive step: assume 10^n % 9 = 1, then 10^(n+1) % 9 = 10 * 1 % 9 = 10 % 9 = 1.\n          <;> norm_num <;> omega\n      exact h₃ n h₀\n    -- Use the above result to show that 9 divides 10^n - 1.\n    have h₄ : 9 ∣ 10 ^ n - 1 := by\n      -- Use the fact that 10^n ≡ 1 mod 9 to show that 9 divides 10^n - 1.\n      have h₅ : 10 ^ n % 9 = 1 := h₂\n      have h₆ : 9 ∣ 10 ^ n - 1 := by\n        -- Use the fact that 10^n ≡ 1 mod 9 to show that 9 divides 10^n - 1.\n        omega\n      exact h₆\n    exact h₄\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 21,
+      "text": "  -- Plan: Use the fact that 10 ≡ 1 mod 9 to show that 10^n ≡ 1^n ≡ 1 mod 9, hence 9 divides 10^n - 1.\n  have h₁ : 9 ∣ 10 ^ n - 1 := by\n    -- Use the property that if a ≡ b mod m, then m divides a - b.\n    have h₂ : 10 ^ n % 9 = 1 := by\n      -- Prove that 10^n ≡ 1 mod 9.\n      have h₃ : ∀ n : ℕ, 0 < n → 10 ^ n % 9 = 1 := by\n        intro n hn\n        induction' hn with n hn IH\n        · norm_num -- Base case: when n = 1, 10^1 % 9 = 1.\n        · simp [pow_succ, Nat.mul_mod, IH] -- Inductive step: assume 10^n % 9 = 1, then 10^(n+1) % 9 = 10 * 1 % 9 = 10 % 9 = 1.\n          <;> norm_num <;> omega\n      exact h₃ n h₀\n    -- Use the above result to show that 9 divides 10^n - 1.\n    have h₄ : 9 ∣ 10 ^ n - 1 := by\n      -- Use the fact that 10^n ≡ 1 mod 9 to show that 9 divides 10^n - 1.\n      have h₅ : 10 ^ n % 9 = 1 := h₂\n      have h₆ : 9 ∣ 10 ^ n - 1 := by\n        -- Use the fact that 10^n ≡ 1 mod 9 to show that 9 divides 10^n - 1.\n        omega\n      exact h₆\n    exact h₄\n"
+    },
+    {
+      "start": 22,
+      "end": 23,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 11,
+          "column": 29
+        },
+        "endPos": {
+          "line": 11,
+          "column": 31
+        },
+        "data": "unused variable `hn`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 11
+        },
+        "endPos": {
+          "line": 19,
+          "column": 13
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 14
+        },
+        "endPos": {
+          "line": 14,
+          "column": 22
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 27
+        },
+        "endPos": {
+          "line": 14,
+          "column": 32
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'induction_divisibility_9div10tonm1' depends on axioms: [propext, Quot.sound]"
+      }
+    ]
+  },
+  "source": "aaa5ddc0c1f54a70a7f8e45fdabdcc93d42fb6fe70738a34a332ff357ac50c4b"
+}

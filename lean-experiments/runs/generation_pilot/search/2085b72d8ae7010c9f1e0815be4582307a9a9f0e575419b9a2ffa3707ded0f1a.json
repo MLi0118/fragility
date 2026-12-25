@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_43770 (x y z : ℝ) : y^4 * z^2 + z^4 * x^2 + x^4 * y^2 ≥ y * z * x * (z * x^2 + y^2 * x + z^2 * y) := by",
+ "body": "  -- Plan: Use the non-negativity of squares to establish the inequality\n  have h1 : 0 ≤ (x^2 - y^2)^2 := by nlinarith\n  have h2 : 0 ≤ (y^2 - z^2)^2 := by nlinarith\n  have h3 : 0 ≤ (z^2 - x^2)^2 := by nlinarith\n  have h4 : 0 ≤ (x^2 - x * y)^2 := by nlinarith\n  have h5 : 0 ≤ (y^2 - y * z)^2 := by nlinarith\n  have h6 : 0 ≤ (z^2 - z * x)^2 := by nlinarith\n  have h7 : 0 ≤ (x * y - y * z)^2 := by nlinarith\n  have h8 : 0 ≤ (y * z - z * x)^2 := by nlinarith\n  have h9 : 0 ≤ (z * x - x * y)^2 := by nlinarith\n  -- Use the above inequalities to prove the desired inequality\n  (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n    sq_nonneg (x * y - y * z), sq_nonneg (y * z - z * x), sq_nonneg (z * x - x * y),\n    sq_nonneg (x^2 - x * y), sq_nonneg (y^2 - y * z), sq_nonneg (z^2 - z * x)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 15,
+    "column": 166
+   },
+   "endPos": {
+    "line": 15,
+    "column": 170
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 3
+   },
+   "endPos": {
+    "line": 15,
+    "column": 171
+   },
+   "data": "unsolved goals\nx y z : ℝ\nh1 : 0 ≤ (x ^ 2 - y ^ 2) ^ 2\nh2 : 0 ≤ (y ^ 2 - z ^ 2) ^ 2\nh3 : 0 ≤ (z ^ 2 - x ^ 2) ^ 2\nh4 : 0 ≤ (x ^ 2 - x * y) ^ 2\nh5 : 0 ≤ (y ^ 2 - y * z) ^ 2\nh6 : 0 ≤ (z ^ 2 - z * x) ^ 2\nh7 : 0 ≤ (x * y - y * z) ^ 2\nh8 : 0 ≤ (y * z - z * x) ^ 2\nh9 : 0 ≤ (z * x - x * y) ^ 2\n⊢ y * z ^ 2 * x ^ 3 + y ^ 2 * z ^ 3 * x + y ^ 3 * z * x ^ 2 ≤ y ^ 2 * x ^ 4 + y ^ 4 * z ^ 2 + z ^ 4 * x ^ 2"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 4
+   },
+   "endPos": {
+    "line": 16,
+    "column": 13
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 12,
+ "audit": null,
+ "seconds": 9.726861841976643
+}

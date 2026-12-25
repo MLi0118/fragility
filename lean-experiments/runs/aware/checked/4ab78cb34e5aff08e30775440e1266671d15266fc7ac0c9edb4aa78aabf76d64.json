@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2019_p21 (z : ℂ) (h₀ : z = (1 + Complex.I) / Real.sqrt 2) :\n  ((∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2) * (∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2)) = 36 := by",
+ "body": "  -- Plan: Simplify the expression using the given value of z and properties of complex numbers.\n  have h₁ : z = (1 + Complex.I) / Real.sqrt 2 := by rw [h₀]\n  have h₂ : z ^ 2 = Complex.I := by\n    rw [h₁]\n    field_simp [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq]\n    <;> ring_nf <;> norm_num <;>\n    (try\n      {\n        nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n      }) <;>\n    (try\n      {\n        simp_all [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq]\n        <;> ring_nf <;> norm_num <;>\n        (try\n          {\n            nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n          })\n      })\n  have h₃ : z ^ 4 = -1 := by\n    calc\n      z ^ 4 = (z ^ 2) ^ 2 := by ring\n      _ = Complex.I ^ 2 := by rw [h₂]\n      _ = -1 := by simp [Complex.ext_iff, pow_two, Complex.I_mul_I]\n  have h₄ : z ^ 8 = 1 := by\n    calc\n      z ^ 8 = (z ^ 4) ^ 2 := by ring\n      _ = (-1 : ℂ) ^ 2 := by rw [h₃]\n      _ = 1 := by simp [Complex.ext_iff, pow_two, Complex.I_mul_I]\n  have h₅ : ∀ (n : ℕ), z ^ (8 * n) = 1 := by\n    intro n\n    rw [show 8 * n = 8 * n by rfl]\n    rw [pow_mul]\n    rw [h₄]\n    <;> simp [pow_mul]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 40,
+    "column": 161
+   },
+   "endPos": {
+    "line": 40,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 88
+   },
+   "endPos": {
+    "line": 40,
+    "column": 182
+   },
+   "data": "unsolved goals\nz : ℂ\nh₀ h₁ : z = (1 + Complex.I) / ↑√2\nh₂ : z ^ 2 = Complex.I\nh₃ : z ^ 4 = -1\nh₄ : z ^ 8 = 1\nh₅ : ∀ (n : ℕ), z ^ (8 * n) = 1\n⊢ (∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2) * ∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2 = 36"
+  }
+ ],
+ "error_step": 35,
+ "error_line": 36,
+ "audit": null,
+ "seconds": 1.5920493490993977,
+ "limit": 45
+}

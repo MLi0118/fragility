@@ -1,0 +1,84 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Expand the right-hand side and compare terms to the left-hand side.\n  have h₁ : a ^ 3 + b ^ 3 + c ^ 3 < (a + b + c) * (a * b + b * c + c * a) := by\n    -- Expand the right-hand side: (a + b + c)(ab + bc + ca) = a²b + ab² + abc + b²c + bc² + abc + c²a + ca² + abc\n    -- Simplify: a²b + ab² + abc + b²c + bc² + abc + c²a + ca² + abc = a²b + ab² + b²c + bc² + c²a + ca² + 3abc\n    -- The inequality becomes: a³ + b³ + c³ < a²b + ab² + b²c + bc² + c²a + ca² + 3abc\n    -- Rearrange: a³ + b³ + c³ - a²b - ab² - b²c - bc² - c²a - ca² - 3abc < 0\n    -- Factorize: (a + b + c)(ab + bc + ca) - (a³ + b³ + c³) = a²b + ab² + abc + b²c + bc² + abc + c²a + ca² + abc - a³ - b³ - c³ = a²b + ab² + b²c + bc² + c²a + ca² + 3abc - a³ - b³ - c³\n    -- We need to show that a²b + ab² + b²c + bc² + c²a + ca² + 3abc - a³ - b³ - c³ > 0\n    -- This can be done by using the triangle inequalities and positivity of a, b, c.\n    have h₂ : 0 < a * b := mul_pos hx.1 hx.2.1\n    have h₃ : 0 < b * c := mul_pos hx.2.1 hx.2.2\n    have h₄ : 0 < c * a := mul_pos hx.2.2 hx.1\n    have h₅ : 0 < a * b * c := mul_pos (mul_pos hx.1 hx.2.1) hx.2.2\n    nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n      mul_pos (sub_pos.mpr hab) (sub_pos.mpr hca), mul_pos (sub_pos.mpr hbc) (sub_pos.mpr hab),\n      mul_pos (sub_pos.mpr hca) (sub_pos.mpr hbc), mul_pos (sub_pos.mpr hab) (sub_pos.mpr hbc),\n      mul_pos (sub_pos.mpr hca) (sub_pos.mpr hab), mul_pos (sub_pos.mpr hbc) (sub_pos.mpr hca)]\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 17,
+      "text": "  -- Plan: Expand the right-hand side and compare terms to the left-hand side.\n  have h₁ : a ^ 3 + b ^ 3 + c ^ 3 < (a + b + c) * (a * b + b * c + c * a) := by\n    -- Expand the right-hand side: (a + b + c)(ab + bc + ca) = a²b + ab² + abc + b²c + bc² + abc + c²a + ca² + abc\n    -- Simplify: a²b + ab² + abc + b²c + bc² + abc + c²a + ca² + abc = a²b + ab² + b²c + bc² + c²a + ca² + 3abc\n    -- The inequality becomes: a³ + b³ + c³ < a²b + ab² + b²c + bc² + c²a + ca² + 3abc\n    -- Rearrange: a³ + b³ + c³ - a²b - ab² - b²c - bc² - c²a - ca² - 3abc < 0\n    -- Factorize: (a + b + c)(ab + bc + ca) - (a³ + b³ + c³) = a²b + ab² + abc + b²c + bc² + abc + c²a + ca² + abc - a³ - b³ - c³ = a²b + ab² + b²c + bc² + c²a + ca² + 3abc - a³ - b³ - c³\n    -- We need to show that a²b + ab² + b²c + bc² + c²a + ca² + 3abc - a³ - b³ - c³ > 0\n    -- This can be done by using the triangle inequalities and positivity of a, b, c.\n    have h₂ : 0 < a * b := mul_pos hx.1 hx.2.1\n    have h₃ : 0 < b * c := mul_pos hx.2.1 hx.2.2\n    have h₄ : 0 < c * a := mul_pos hx.2.2 hx.1\n    have h₅ : 0 < a * b * c := mul_pos (mul_pos hx.1 hx.2.1) hx.2.2\n    nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n      mul_pos (sub_pos.mpr hab) (sub_pos.mpr hca), mul_pos (sub_pos.mpr hbc) (sub_pos.mpr hab),\n      mul_pos (sub_pos.mpr hca) (sub_pos.mpr hbc), mul_pos (sub_pos.mpr hab) (sub_pos.mpr hbc),\n      mul_pos (sub_pos.mpr hca) (sub_pos.mpr hab), mul_pos (sub_pos.mpr hbc) (sub_pos.mpr hca)]\n"
+    },
+    {
+      "start": 18,
+      "end": 19,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 9
+        },
+        "endPos": {
+          "line": 13,
+          "column": 11
+        },
+        "data": "unused variable `h₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 9
+        },
+        "endPos": {
+          "line": 14,
+          "column": 11
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 9
+        },
+        "endPos": {
+          "line": 15,
+          "column": 11
+        },
+        "data": "unused variable `h₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_17443' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 2.1304972898215055,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "b79a82541ef923c6f052209b1d87a149e4ace9398cede7a331e793ff1e6faaa3",
+  "pid": "lean_workbook_plus_17443",
+  "arm": 0,
+  "end": 661,
+  "source": "692b7dc645031119a94227da590f8e4c58fcf1d958eb200ffca92dfd240f8824"
+}

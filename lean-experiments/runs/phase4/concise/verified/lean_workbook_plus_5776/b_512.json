@@ -1,0 +1,47 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Expand both sides and simplify using the given equation.\n  -- Step 1: Expand the right-hand side of the given equation.\n  have h₁ : x * y * z = (1 - x) * (1 - y) * (1 - z) := h\n  -- Step 2: Expand the left-hand side of the goal.\n  have h₂ : 2 * x * y * z + x + y + z = x * y + y * z + z * x + 1 := by\n    -- Use the given equation to simplify the goal.\n    calc\n      2 * x * y * z + x + y + z = (x * y * z) + (x * y * z) + x + y + z := by ring\n      _ = (x * y * z) + ((1 - x) * (1 - y) * (1 - z)) + x + y + z := by rw [h₁]\n      _ = x * y + y * z + z * x + 1 := by\n        ring_nf at h₁ ⊢\n        <;> simp_all [Complex.ext_iff, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,\n          Complex.sub_re, Complex.sub_im]\n        <;> ring_nf at *\n        <;> norm_num at *\n        <;>\n        (try constructor <;> nlinarith) <;>\n        (try simp_all [Complex.ext_iff, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,\n          Complex.sub_re, Complex.sub_im]) <;>\n        (try ring_nf at * <;> norm_num at * <;> nlinarith)\n        <;>\n        (try\n          {\n            constructor <;>\n            nlinarith [sq_nonneg (x.re - 1), sq_nonneg (x.im - 1), sq_nonneg (y.re - 1), sq_nonneg (y.im - 1),\n              sq_nonneg (z.re - 1), sq_nonneg (z.im - 1), sq_nonneg (x.re + y.re + z.re - 1),\n              sq_nonneg (x.im + y.im + z.im - 1)]\n          })\n      _ = x * y + y * z + z * x + 1 := by rfl\n  -- Step 3: The result follows from the simplified",
+  "steps": [
+    {
+      "start": 1,
+      "end": 3,
+      "text": "  -- Plan: Expand both sides and simplify using the given equation.\n  -- Step 1: Expand the right-hand side of the given equation.\n  have h₁ : x * y * z = (1 - x) * (1 - y) * (1 - z) := h\n"
+    },
+    {
+      "start": 4,
+      "end": 30,
+      "text": "  -- Step 2: Expand the left-hand side of the goal.\n  have h₂ : 2 * x * y * z + x + y + z = x * y + y * z + z * x + 1 := by\n    -- Use the given equation to simplify the goal.\n    calc\n      2 * x * y * z + x + y + z = (x * y * z) + (x * y * z) + x + y + z := by ring\n      _ = (x * y * z) + ((1 - x) * (1 - y) * (1 - z)) + x + y + z := by rw [h₁]\n      _ = x * y + y * z + z * x + 1 := by\n        ring_nf at h₁ ⊢\n        <;> simp_all [Complex.ext_iff, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,\n          Complex.sub_re, Complex.sub_im]\n        <;> ring_nf at *\n        <;> norm_num at *\n        <;>\n        (try constructor <;> nlinarith) <;>\n        (try simp_all [Complex.ext_iff, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,\n          Complex.sub_re, Complex.sub_im]) <;>\n        (try ring_nf at * <;> norm_num at * <;> nlinarith)\n        <;>\n        (try\n          {\n            constructor <;>\n            nlinarith [sq_nonneg (x.re - 1), sq_nonneg (x.im - 1), sq_nonneg (y.re - 1), sq_nonneg (y.im - 1),\n              sq_nonneg (z.re - 1), sq_nonneg (z.im - 1), sq_nonneg (x.re + y.re + z.re - 1),\n              sq_nonneg (x.im + y.im + z.im - 1)]\n          })\n      _ = x * y + y * z + z * x + 1 := by rfl\n  -- Step 3: The result follows from the simplified"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": null,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 59
+        },
+        "endPos": {
+          "line": 33,
+          "column": 45
+        },
+        "data": "unsolved goals\nx y z : ℂ\nh h₁ : x * y * z = (1 - x) * (1 - y) * (1 - z)\nh₂ : 2 * x * y * z + x + y + z = x * y + y * z + z * x + 1\n⊢ 2 * x * y * z + x + y + z = x * y + y * z + z * x + 1"
+      }
+    ],
+    "error_step": null,
+    "error_line": 0,
+    "audit": null
+  },
+  "seconds": 0.18329604901373386,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "850581c43abe6cc4782263e4c086b40f9e817bb0d36ead737de5581831c6048c",
+  "offset": 4,
+  "pid": "lean_workbook_plus_5776",
+  "arm": "b",
+  "end": 512,
+  "source": "bede4eed8ebb23ee265ff4e3e36168dcb46f46e11c30ba7d0540576dad5b5104"
+}

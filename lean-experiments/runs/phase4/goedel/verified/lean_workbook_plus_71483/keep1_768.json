@@ -1,0 +1,83 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use trigonometric identities to express sin((x + y)/2) in terms of sin x, cos x, sin y, cos y.\n  have h₃ : Real.sin ((x + y) / 2) = Real.sin (x / 2 + y / 2) := by\n    ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n    <;> linarith\n  \n  rw [h₃]\n  have h₄ : Real.sin (x / 2 + y / 2) = Real.sin (x / 2) * Real.cos (y / 2) + Real.cos (x / 2) * Real.sin (y / 2) := by\n    rw [Real.sin_add]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n    <;> linarith\n  \n  rw [h₄]\n  have h₅ : (Real.sin (x / 2) * Real.cos (y / 2) + Real.cos (x / 2) * Real.sin (y / 2)) ^ 2 = 0 := by\n    have h₅₁ : Real.sin x = 2 * Real.sin (x / 2) * Real.cos (x / 2) := by\n      have h₅₁₁ : Real.sin x = Real.sin (2 * (x / 2)) := by ring\n      rw [h₅₁₁]\n      have h₅₁₂ : Real.sin (2 * (x / 2)) = 2 * Real.sin (x / 2) * Real.cos (x / 2) := by\n        rw [Real.sin_two_mul]\n        <;> ring_nf\n        <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n        <;> ring_nf\n        <;> field_simp\n        <;> linarith\n      rw [h₅₁₂]\n      <;> ring_nf\n      <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n      <;> ring_nf\n      <;> field_simp\n      <;> linarith\n    have h₅₂ : Real.sin y = 2 * Real.sin (y / 2) * Real.cos (y / 2) := by\n      have h₅₂₁ : Real.sin y = Real.sin (2 * (y / 2)) := by ring\n      rw [h₅₂₁]\n      have h₅₂₂ : Real.sin (2 * (y / 2)) = 2 * Real.sin (y / 2) * Real.cos (y / 2) := by\n        rw [Real.sin_two_mul]\n        <;> ring_nf\n        <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n        <;> ring_nf\n        <;> field_simp\n        <;> linarith\n      rw [h₅₂₂]\n      <;> ring_nf\n      <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n      <;> ring_nf\n      <;> field_simp\n      <;> linarith\n    have h₅₃ : Real.cos x = 2 * Real.cos (x / 2) ^ 2 - 1 := by\n      have h₅₃₁ : Real.cos x = Real.cos (2 * (x / 2)) := by ring\n      rw [h₅₃₁]\n      have h₅₃₂ : Real.cos (2 * (x / 2)) = 2 * Real.cos (x / 2) ^ 2 - 1 := by\n        rw [Real.cos_two_mul]\n        <;> ring_nf\n        <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n        <;> ring_nf\n        <;> field_simp\n        <;> linarith\n      rw [h₅₃₂]\n      <;> ring_nf\n      <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n      <;> ring_nf\n      <;> field_simp\n      <;> linarith\n    have h₅₄ : Real.cos y = 2 * Real.cos (y / 2) ^ 2 - 1 := by\n      have h₅₄₁ : Real.cos y = Real.cos (2 * (y / 2)) := by ring\n      rw [h₅₄₁]\n      have h₅₄₂ : Real.cos (2 * (y / 2)) = 2 * Real.cos (y / 2) ^ 2 - 1 := by\n        rw [Real.cos_two_mul]\n        <;> ring_nf\n        <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n        <;> ring_nf\n        <;> field_simp\n        <;> linarith\n      rw [h₅₄₂]\n      <;> ring_nf\n      <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n      <;> ring_nf\n      <;> field_simp\n      <;> linarith\n    have h₅₅ : Real.sin x = -Real.sin y := h₂\n    have h₅₆ : Real.cos x = Real.cos y := h₁\n    have h₅₇ : 2 * Real.sin (x / 2) * Real.cos (x / 2) = - (2 * Real.sin (y / 2) * Real.cos (y / 2)) := by\n      linarith\n    have h₅₈ : 2 * Real.cos (x / 2) ^ 2 - 1 = 2 * Real.cos (y / 2) ^ 2 - 1 := by\n      linarith\n    have h₅₉ : Real.sin (x / 2) * Real.cos (y / 2) + Real.cos (x / 2) * Real.sin (y / 2) = 0 := by\n      nlinarith [Real.sin_sq_add_cos_sq (x / 2), Real.sin_sq_add_cos_sq (y / 2),\n        Real.sin_le_one (x / 2), Real.sin_le_one (y / 2), Real.cos_le_one (x / 2),\n        Real.cos_le_one (y / 2), mul_self_nonneg (Real.sin (x / 2) - Real.cos (y / 2)),\n        mul_self_nonneg (Real.cos (x / 2) -",
+  "steps": [
+    {
+      "start": 1,
+      "end": 8,
+      "text": "  -- Plan: Use trigonometric identities to express sin((x + y)/2) in terms of sin x, cos x, sin y, cos y.\n  have h₃ : Real.sin ((x + y) / 2) = Real.sin (x / 2 + y / 2) := by\n    ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n    <;> linarith\n"
+    },
+    {
+      "start": 9,
+      "end": 10,
+      "text": "  \n  rw [h₃]\n"
+    },
+    {
+      "start": 11,
+      "end": 18,
+      "text": "  have h₄ : Real.sin (x / 2 + y / 2) = Real.sin (x / 2) * Real.cos (y / 2) + Real.cos (x / 2) * Real.sin (y / 2) := by\n    rw [Real.sin_add]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n    <;> linarith\n"
+    },
+    {
+      "start": 19,
+      "end": 20,
+      "text": "  \n  rw [h₄]\n"
+    },
+    {
+      "start": 21,
+      "end": 96,
+      "text": "  have h₅ : (Real.sin (x / 2) * Real.cos (y / 2) + Real.cos (x / 2) * Real.sin (y / 2)) ^ 2 = 0 := by\n    have h₅₁ : Real.sin x = 2 * Real.sin (x / 2) * Real.cos (x / 2) := by\n      have h₅₁₁ : Real.sin x = Real.sin (2 * (x / 2)) := by ring\n      rw [h₅₁₁]\n      have h₅₁₂ : Real.sin (2 * (x / 2)) = 2 * Real.sin (x / 2) * Real.cos (x / 2) := by\n        rw [Real.sin_two_mul]\n        <;> ring_nf\n        <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n        <;> ring_nf\n        <;> field_simp\n        <;> linarith\n      rw [h₅₁₂]\n      <;> ring_nf\n      <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n      <;> ring_nf\n      <;> field_simp\n      <;> linarith\n    have h₅₂ : Real.sin y = 2 * Real.sin (y / 2) * Real.cos (y / 2) := by\n      have h₅₂₁ : Real.sin y = Real.sin (2 * (y / 2)) := by ring\n      rw [h₅₂₁]\n      have h₅₂₂ : Real.sin (2 * (y / 2)) = 2 * Real.sin (y / 2) * Real.cos (y / 2) := by\n        rw [Real.sin_two_mul]\n        <;> ring_nf\n        <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n        <;> ring_nf\n        <;> field_simp\n        <;> linarith\n      rw [h₅₂₂]\n      <;> ring_nf\n      <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n      <;> ring_nf\n      <;> field_simp\n      <;> linarith\n    have h₅₃ : Real.cos x = 2 * Real.cos (x / 2) ^ 2 - 1 := by\n      have h₅₃₁ : Real.cos x = Real.cos (2 * (x / 2)) := by ring\n      rw [h₅₃₁]\n      have h₅₃₂ : Real.cos (2 * (x / 2)) = 2 * Real.cos (x / 2) ^ 2 - 1 := by\n        rw [Real.cos_two_mul]\n        <;> ring_nf\n        <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n        <;> ring_nf\n        <;> field_simp\n        <;> linarith\n      rw [h₅₃₂]\n      <;> ring_nf\n      <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n      <;> ring_nf\n      <;> field_simp\n      <;> linarith\n    have h₅₄ : Real.cos y = 2 * Real.cos (y / 2) ^ 2 - 1 := by\n      have h₅₄₁ : Real.cos y = Real.cos (2 * (y / 2)) := by ring\n      rw [h₅₄₁]\n      have h₅₄₂ : Real.cos (2 * (y / 2)) = 2 * Real.cos (y / 2) ^ 2 - 1 := by\n        rw [Real.cos_two_mul]\n        <;> ring_nf\n        <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n        <;> ring_nf\n        <;> field_simp\n        <;> linarith\n      rw [h₅₄₂]\n      <;> ring_nf\n      <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n      <;> ring_nf\n      <;> field_simp\n      <;> linarith\n    have h₅₅ : Real.sin x = -Real.sin y := h₂\n    have h₅₆ : Real.cos x = Real.cos y := h₁\n    have h₅₇ : 2 * Real.sin (x / 2) * Real.cos (x / 2) = - (2 * Real.sin (y / 2) * Real.cos (y / 2)) := by\n      linarith\n    have h₅₈ : 2 * Real.cos (x / 2) ^ 2 - 1 = 2 * Real.cos (y / 2) ^ 2 - 1 := by\n      linarith\n    have h₅₉ : Real.sin (x / 2) * Real.cos (y / 2) + Real.cos (x / 2) * Real.sin (y / 2) = 0 := by\n      nlinarith [Real.sin_sq_add_cos_sq (x / 2), Real.sin_sq_add_cos_sq (y / 2),\n        Real.sin_le_one (x / 2), Real.sin_le_one (y / 2), Real.cos_le_one (x / 2),\n        Real.cos_le_one (y / 2), mul_self_nonneg (Real.sin (x / 2) - Real.cos (y / 2)),\n        mul_self_nonneg (Real.cos (x / 2) -"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 5,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 99,
+          "column": 43
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 99
+        },
+        "endPos": {
+          "line": 99,
+          "column": 43
+        },
+        "data": "unsolved goals\nx y : ℝ\nh₁ : x.cos = y.cos\nh₂ : x.sin = -y.sin\nh₃ : ((x + y) / 2).sin = (x / 2 + y / 2).sin\nh₄ : (x / 2 + y / 2).sin = (x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin\nh₅₁ : x.sin = 2 * (x / 2).sin * (x / 2).cos\nh₅₂ : y.sin = 2 * (y / 2).sin * (y / 2).cos\nh₅₃ : x.cos = 2 * (x / 2).cos ^ 2 - 1\nh₅₄ : y.cos = 2 * (y / 2).cos ^ 2 - 1\nh₅₅ : x.sin = -y.sin\nh₅₆ : x.cos = y.cos\nh₅₇ : 2 * (x / 2).sin * (x / 2).cos = -(2 * (y / 2).sin * (y / 2).cos)\nh₅₈ : 2 * (x / 2).cos ^ 2 - 1 = 2 * (y / 2).cos ^ 2 - 1\nh₅₉ : (x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin = 0\n⊢ ((x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin) ^ 2 = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 142
+        },
+        "endPos": {
+          "line": 99,
+          "column": 43
+        },
+        "data": "unsolved goals\nx y : ℝ\nh₁ : x.cos = y.cos\nh₂ : x.sin = -y.sin\nh₃ : ((x + y) / 2).sin = (x / 2 + y / 2).sin\nh₄ : (x / 2 + y / 2).sin = (x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin\nh₅ : ((x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin) ^ 2 = 0\n⊢ ((x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin) ^ 2 = 0"
+      }
+    ],
+    "error_step": 93,
+    "error_line": 96,
+    "audit": null
+  },
+  "seconds": 0.6659846398979425,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "fc2ab09f81d460dacb262b3d6b68a43fe6d810889a63ee9452b132fc49c85b74",
+  "offset": 3,
+  "pid": "lean_workbook_plus_71483",
+  "arm": "keep1",
+  "end": 768,
+  "source": "e4690e6c9264c217546eea8cef2fc1be83511aa6dc47f404e241e87b55403630"
+}

@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_530 (n k : ℕ) (h₀ : 0 < n ∧ 0 < k) (h₀ : (n : ℝ) / k < 6)\n  (h₁ : (5 : ℝ) < n / k) : 22 ≤ Nat.lcm n k / Nat.gcd n k := by",
+ "body": "  try\n    have h₂ : 0 < n := by linarith\n  try\n    have h₃ : 0 < k := by linarith\n  try\n    have h₄ : 0 < Nat.gcd n k := Nat.gcd_pos_of_pos_left k h₂\n  try\n    have h₅ : 0 < Nat.lcm n k := Nat.lcm_pos h₂ h₃\n  try\n    have h₆ : (Nat.lcm n k : ℝ) / Nat.gcd n k ≥ 22 := by\n      have h₇ : (n : ℝ) / k < 6 := h₀\n      have h₈ : (5 : ℝ) < (n : ℝ) / k := h₁\n      have h₉ : (n : ℝ) / k < 6 := by linarith\n      have h₁₀ : (5 : ℝ) < (n : ℝ) / k := by linarith\n      have h₁₁ : (n : ℝ) / k < 6 := by linarith\n      have h₁₂ : (5 : ℝ) < (n : ℝ) / k := by linarith\n      have h₁₃ : (Nat.lcm n k : ℝ) / Nat.gcd n k ≥ 22 := by\n        have h₁₄ : (Nat.lcm n k : ℝ) / Nat.gcd n k = (n : ℝ) / k := by\n          field_simp [Nat.gcd_eq_right, Nat.gcd_eq_left, Nat.lcm, Nat.gcd_mul_lcm]\n          <;> ring_nf\n          <;> field_simp [h₂.ne', h₃.ne']\n          <;> nlinarith\n        rw [h₁₄]\n        linarith\n      exact h₁₃\n  try\n    have h₇ : 22 ≤ Nat.lcm n k / Nat.gcd n k := by\n      have h₈ : (Nat.lcm n k : ℝ) / Nat.gcd n k ≥ 22 := h₆\n      have h₉ : (Nat.lcm n k : ℝ) / Nat.gcd n k ≥ 22 := by exact_mod_cast h₈\n      have h₁₀ : 22 ≤ Nat.lcm n k / Nat.gcd n k := by\n        have h₁₁ : (Nat.lcm n k : ℝ) / Nat.gcd n k ≥ 22 := h₉\n        have h₁₂ : (Nat.lcm n k : ℝ) / Nat.gcd n k ≥ 22 := by exact_mod_cast h₁₁\n        have h₁₃ : 22 ≤ Nat.lcm n k / Nat.gcd n k := by\n          by_contra h\n          have h₁₄ : Nat.lcm n k / Nat.gcd n k < 22 := by\n            omega\n          have h₁₅ : (Nat.lcm n k : ℝ) / Nat.gcd n k < 22 := by\n            have h₁₆ : (Nat.lcm n k : ℝ) / Nat.gcd n k = (Nat.lcm n k : ℝ) / Nat.gcd n k := rfl\n            rw [h₁₆]\n            norm_cast at h₁₄ ⊢\n            <;>\n            (try omega) <;>\n            (try simp_all [Nat.div_eq_of_lt]) <;>\n            (try norm_num) <;>\n            (try linarith)\n          linarith\n        exact h₁₃\n      exact h₁₀\n  try\n    exact h₇\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 61
+   },
+   "endPos": {
+    "line": 55,
+    "column": 182
+   },
+   "data": "unsolved goals\nn k : ℕ\nh₀✝ : 0 < n ∧ 0 < k\nh₀ : ↑n / ↑k < 6\nh₁ : 5 < ↑n / ↑k\nh₂ : 0 < n\nh₃ : 0 < k\nh₄ : 0 < n.gcd k\nh₅ : 0 < n.lcm k\n⊢ 22 ≤ n.lcm k / n.gcd k"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 2.3128513749688864
+}

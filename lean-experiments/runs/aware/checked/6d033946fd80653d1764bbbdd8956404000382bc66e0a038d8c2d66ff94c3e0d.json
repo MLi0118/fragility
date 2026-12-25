@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_71483 (x y : ℝ) (h₁ : Real.cos x = Real.cos y) (h₂ : Real.sin x = -Real.sin y) : (Real.sin ((x + y) / 2))^2 = 0 := by",
+ "body": "  -- Plan: Use trigonometric identities to simplify the problem.\n  have h₃ := Real.cos_add x y\n  have h₄ := Real.sin_add x y\n  have h₅ := Real.cos_sub x y\n  have h₆ := Real.sin_sub x y\n  -- Simplify the expressions using the given conditions.\n  field_simp [h₁, h₂] at h₃ h₄ h₅ h₆ ⊢\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 161
+   },
+   "endPos": {
+    "line": 11,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 142
+   },
+   "endPos": {
+    "line": 11,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₁ : x.cos = y.cos\nh₂ : x.sin = -y.sin\nh₃ : (x + y).cos = y.cos * y.cos + y.sin * y.sin\nh₄ : (x + y).sin = -(y.sin * y.cos) + y.cos * y.sin\nh₅ : (x - y).cos = y.cos * y.cos + -(y.sin * y.sin)\nh₆ : (x - y).sin = -(y.sin * y.cos) - y.cos * y.sin\n⊢ ((x + y) / 2).sin = 0"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 8,
+ "audit": null,
+ "seconds": 1.4861333621665835,
+ "limit": 45
+}

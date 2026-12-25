@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2002_p12 (f : ℝ → ℝ) (k : ℝ) (a b : ℕ) (h₀ : ∀ x, f x = x ^ 2 - 63 * x + k)\n  (h₁ : f a = 0 ∧ f b = 0) (h₂ : a ≠ b) (h₃ : Nat.Prime a ∧ Nat.Prime b) : k = 122 := by",
+ "body": "  -- Plan: Use the given conditions to derive the value of k.\n  have h₄ : (a : ℝ) ^ 2 - 63 * (a : ℝ) + k = 0 := by\n    have h₄₁ : f a = 0 := h₁.1\n    have h₄₂ : f a = (a : ℝ) ^ 2 - 63 * (a : ℝ) + k := by\n      rw [h₀]\n      <;> norm_cast\n      <;> ring_nf\n      <;> field_simp\n      <;> ring_nf\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 161
+   },
+   "endPos": {
+    "line": 15,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 86
+   },
+   "endPos": {
+    "line": 15,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nk : ℝ\na b : ℕ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 63 * x + k\nh₁ : f ↑a = 0 ∧ f ↑b = 0\nh₂ : a ≠ b\nh₃ : a.Prime ∧ b.Prime\nh₄ : ↑a ^ 2 - 63 * ↑a + k = 0\n⊢ k = 122"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 0.501232173293829,
+ "limit": 45
+}

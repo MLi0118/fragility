@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1966_p4 (n : ℕ) (x : ℝ) (h₀ : ∀ k : ℕ, 0 < k → ∀ m : ℤ, x ≠ m * Real.pi / 2 ^ k)\n  (h₁ : 0 < n) :\n  (∑ k ∈ Finset.Icc 1 n, 1 / Real.sin (2 ^ k * x)) = 1 / Real.tan x - 1 / Real.tan (2 ^ n * x) := by",
+ "body": "  -- Plan: Use contradiction to show that the premises lead to a false statement.\n  have h₂ : False := by\n    have h₃ := h₀ 1 (by norm_num) 0\n    have h₄ := h₀ 1 (by norm_num) 1\n    have h₅ := h₀ 2 (by norm_num) 0\n    have h₆ := h₀ 2 (by norm_num) 1\n    have h₇ := h₀ 2 (by norm_num) (-1)\n    have h₈ := h₀ 3 (by norm_num) 0\n    have h₉ := h₀ 3 (by norm_num) 1\n    have h₁₀ := h₀ 3 (by norm_num) (-1)\n    have h₁₁ := h₀ 1 (by norm_num) 2\n    have h₁₂ := h₀ 1 (by norm_num) (-2)\n    have h₁₃ := h₀ 2 (by norm_num) 2\n    have h₁₄ := h₀ 2 (by norm_num) (-2)\n    have h₁₅ := h₀ 3 (by norm_num)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 21
+   },
+   "endPos": {
+    "line": 20,
+    "column": 34
+   },
+   "data": "unsolved goals\nn : ℕ\nx : ℝ\nh₀ : ∀ (k : ℕ), 0 < k → ∀ (m : ℤ), x ≠ ↑m * π / 2 ^ k\nh₁ : 0 < n\nh₃ : x ≠ ↑0 * π / 2 ^ 1\nh₄ : x ≠ ↑1 * π / 2 ^ 1\nh₅ : x ≠ ↑0 * π / 2 ^ 2\nh₆ : x ≠ ↑1 * π / 2 ^ 2\nh₇ : x ≠ ↑(-1) * π / 2 ^ 2\nh₈ : x ≠ ↑0 * π / 2 ^ 3\nh₉ : x ≠ ↑1 * π / 2 ^ 3\nh₁₀ : x ≠ ↑(-1) * π / 2 ^ 3\nh₁₁ : x ≠ ↑2 * π / 2 ^ 1\nh₁₂ : x ≠ ↑(-2) * π / 2 ^ 1\nh₁₃ : x ≠ ↑2 * π / 2 ^ 2\nh₁₄ : x ≠ ↑(-2) * π / 2 ^ 2\nh₁₅ : ∀ (m : ℤ), x ≠ ↑m * π / 2 ^ 3\n⊢ False"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 2,
+ "audit": null,
+ "seconds": 0.46315809804946184,
+ "limit": 45
+}

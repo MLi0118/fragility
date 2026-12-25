@@ -1,0 +1,106 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Prove that 18 is the least element in the set { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 }\n  have h₁ : 18 ∈ { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } := by\n    -- Prove that 18 satisfies the condition\n    constructor\n    · -- Prove 0 < 18\n      norm_num\n    · -- Prove Nat.lcm 12 18 ^ 3 = (12 * 18) ^ 2\n      norm_num [Nat.lcm, Nat.gcd_eq_right, Nat.pow_succ, Nat.mul_assoc]\n      <;> decide\n  have h₂ : ∀ t ∈ { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 }, 18 ≤ t := by\n    -- Prove that 18 is the least element in the set\n    intro t ht\n    have h₃ : 0 < t := ht.1\n    have h₄ : Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 := ht.2\n    have h₅ : 18 ≤ t := by\n      by_contra h\n      -- If t < 18, then t must be one of the numbers 1, 2, ..., 17\n      have h₆ : t ≤ 17 := by linarith\n      interval_cases t <;> norm_num [Nat.lcm, Nat.gcd_eq_right, Nat.pow_succ, Nat.mul_assoc] at h₄ ⊢ <;>\n        (try omega) <;> (try norm_num at h₄ ⊢) <;> (try contradiction)\n    exact h₅\n  -- Combine the results to conclude that 18 is the least element in the set\n  refine' ⟨h₁, _⟩\n  exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 9,
+      "text": "  -- Plan: Prove that 18 is the least element in the set { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 }\n  have h₁ : 18 ∈ { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } := by\n    -- Prove that 18 satisfies the condition\n    constructor\n    · -- Prove 0 < 18\n      norm_num\n    · -- Prove Nat.lcm 12 18 ^ 3 = (12 * 18) ^ 2\n      norm_num [Nat.lcm, Nat.gcd_eq_right, Nat.pow_succ, Nat.mul_assoc]\n      <;> decide\n"
+    },
+    {
+      "start": 10,
+      "end": 21,
+      "text": "  have h₂ : ∀ t ∈ { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 }, 18 ≤ t := by\n    -- Prove that 18 is the least element in the set\n    intro t ht\n    have h₃ : 0 < t := ht.1\n    have h₄ : Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 := ht.2\n    have h₅ : 18 ≤ t := by\n      by_contra h\n      -- If t < 18, then t must be one of the numbers 1, 2, ..., 17\n      have h₆ : t ≤ 17 := by linarith\n      interval_cases t <;> norm_num [Nat.lcm, Nat.gcd_eq_right, Nat.pow_succ, Nat.mul_assoc] at h₄ ⊢ <;>\n        (try omega) <;> (try norm_num at h₄ ⊢) <;> (try contradiction)\n    exact h₅\n"
+    },
+    {
+      "start": 22,
+      "end": 23,
+      "text": "  -- Combine the results to conclude that 18 is the least element in the set\n  refine' ⟨h₁, _⟩\n"
+    },
+    {
+      "start": 24,
+      "end": 25,
+      "text": "  exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 10
+        },
+        "endPos": {
+          "line": 12,
+          "column": 16
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 8
+        },
+        "endPos": {
+          "line": 23,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 24
+        },
+        "endPos": {
+          "line": 23,
+          "column": 46
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 51
+        },
+        "endPos": {
+          "line": 23,
+          "column": 70
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'mathd_numbertheory_629' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 0.3346486696973443,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "3e26bdadfb91fe7fd229b72daf5f312d11f8cd9814756d78c1f868fd4a3227c3",
+  "offset": 3,
+  "pid": "mathd_numbertheory_629",
+  "arm": "a",
+  "end": 459,
+  "source": "fde87851cf89455552dac2a3f83b021ab377c59a463fb0e2ad0e9d27acf4ec21"
+}

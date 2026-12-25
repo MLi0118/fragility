@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_67806 : ∀ a b c d : ℕ, a * 10 ^ 3 + b * 10 ^ 2 + c * 10 + d ≡ 0 [ZMOD 8] ↔ b * 10 ^ 2 + c * 10 + d ≡ 0 [ZMOD 8] := by",
+ "body": "  -- Plan: Prove that a * 10^3 + b * 10^2 + c * 10 + d ≡ 0 [ZMOD 8] is equivalent to b * 10^2 + c * 10 + d ≡ 0 [ZMOD 8]\n  intro a b c d\n  have h₁ : (a * 10 ^ 3 + b * 10 ^ 2 + c * 10 + d : ℤ) % 8 = (b * 10 ^ 2 + c * 10 + d : ℤ) % 8 := by\n    norm_num [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero]\n    <;> ring_nf at *\n    <;> norm_num\n    <;> omega\n  -- Use the above result to prove the equivalence\n  simp only [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] at h₁ ⊢\n  constructor\n  · intro h\n    -- Prove the forward direction: if a * 10^3 + b * 10^2 + c * 10 +",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 2
+   },
+   "endPos": {
+    "line": 14,
+    "column": 3
+   },
+   "data": "unsolved goals\ncase mp\na b c d : ℕ\nh₁ : (↑a * 10 ^ 3 + ↑b * 10 ^ 2 + ↑c * 10 + ↑d - (↑b * 10 ^ 2 + ↑c * 10 + ↑d)) % 8 = 0\nh : (↑a * 10 ^ 3 + ↑b * 10 ^ 2 + ↑c * 10 + ↑d - 0) % 8 = 0\n⊢ (↑b * 10 ^ 2 + ↑c * 10 + ↑d - 0) % 8 = 0"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 142
+   },
+   "endPos": {
+    "line": 14,
+    "column": 11
+   },
+   "data": "unsolved goals\ncase mpr\na b c d : ℕ\nh₁ : (↑a * 10 ^ 3 + ↑b * 10 ^ 2 + ↑c * 10 + ↑d - (↑b * 10 ^ 2 + ↑c * 10 + ↑d)) % 8 = 0\n⊢ (↑b * 10 ^ 2 + ↑c * 10 + ↑d - 0) % 8 = 0 → (↑a * 10 ^ 3 + ↑b * 10 ^ 2 + ↑c * 10 + ↑d - 0) % 8 = 0"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 0.3136652624234557,
+ "limit": 45
+}

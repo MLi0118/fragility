@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_3326 :  ∀ a b c : ℝ, a^2 * b^2 + a^2 * c^2 + b^2 * c^2 ≥ 2 * (a^2 * b * c + a * b^2 * c + a * b * c^2) := by",
+ "body": "  try intro a b c\n  try\n    have h₁ : 0 ≤ (a * b - a * c)^2 + (a * c - b * c)^2 + (a * b - b * c)^2 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₂ : (a * b - a * c)^2 + (a * c - b * c)^2 + (a * b - b * c)^2 = 2 * (a^2 * b^2 + a^2 * c^2 + b^2 * c^2) - 2 * (a^2 * b * c + a * b^2 * c + a * b * c^2) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 133
+   },
+   "endPos": {
+    "line": 11,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nh₁ : 0 ≤ (a * b - a * c) ^ 2 + (a * c - b * c) ^ 2 + (a * b - b * c) ^ 2\nh₂ :\n  (a * b - a * c) ^ 2 + (a * c - b * c) ^ 2 + (a * b - b * c) ^ 2 =\n    2 * (a ^ 2 * b ^ 2 + a ^ 2 * c ^ 2 + b ^ 2 * c ^ 2) - 2 * (a ^ 2 * b * c + a * b ^ 2 * c + a * b * c ^ 2)\n⊢ a ^ 2 * b ^ 2 + a ^ 2 * c ^ 2 + b ^ 2 * c ^ 2 ≥ 2 * (a ^ 2 * b * c + a * b ^ 2 * c + a * b * c ^ 2)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.4802940990775824
+}

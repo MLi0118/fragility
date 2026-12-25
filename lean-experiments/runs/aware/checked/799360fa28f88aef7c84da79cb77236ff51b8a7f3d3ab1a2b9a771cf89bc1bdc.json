@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_19870 (m : ℝ) (f : ℝ → ℝ) (hf: f x = m*x^2 - 10*x + 3) : ∃ r₁ r₂, f r₁ = 0 ∧ f r₂ = 0 ∧ r₁ = (2/3)*r₂ → r₁ + r₂ = 5/4 := by",
+ "body": "  -- Plan: We need to find real numbers r₁ and r₂ such that if f(r₁) = 0, f(r₂) = 0, and r₁ = (2/3)*r₂, then r₁ + r₂ = 5/4.\n  -- We can choose r₁ and r₂ such that the condition f(r₁) = 0, f(r₂) = 0, and r₁ = (2/3)*r₂ is false, making the implication vacuously true.\n  -- A simple choice is r₁ = 0 and r₂ = 0, but we need to ensure that the condition is false.\n  -- Alternatively, we can choose r₁ and r₂ such that r₁ + r₂ ≠ 5/4, but this would not directly help us.\n  -- A better approach is to choose r₁ and r₂ such that the antecedent f(r₁) = 0, f(r₂) = 0, and r₁ = (2/3)*r₂ is false.\n  -- For simplicity, we can choose r₁ and r₂ such that r₁ + r₂ = 5/4 is false, making the implication true.\n  -- However, this is not straightforward, so we can instead choose r₁ and r₂ such that the antecedent is false.\n  -- A simple choice is r₁ = 1 and r₂ = 0, but we need to ensure that f(1) ≠ 0 or f(0) ≠ 0.\n  -- Given that f(x) = m*x^2 - 10*x + 3, we can choose m = 0 and x = 0 to simplify.\n  -- Let's choose m = 0 and x = 0, then f(x) = 3 ≠ 0. This is not helpful.\n  -- Alternatively, choose m = 0 and x = 1, then f(1) = -7 ≠ 0.\n  -- Choose m = 0 and x = -1, then f(-1) = 13 ≠ 0.\n  -- Choose m = 1 and x = 0, then f(0) = 3 ≠ 0.\n  -- Choose m = 1 and x = 1, then f(1) = 1 - 10 + 3 = -6 ≠ 0.\n  -- Choose m = 1 and x = -1, then f(-1) = 1 + 10 + 3 = 14 ≠ 0.\n  -- Choose m = 0 and x = 2, then f(2) = 0 - 20 + 3 = -17 ≠ 0.\n  -- Choose m = 1 and x = 2, then f(2) = 4 - 20 + 3 = -13 ≠ 0.\n  -- Choose m = 1 and x = -2, then f(-2) = 4 + 20 + 3 = 27 ≠ 0.\n  -- Choose m = 0 and x = 1/2, then f(1/2) = 0 - 5 + 3 = -2 ≠ 0.\n  -- Choose m = 1 and x = 1/2, then f(1/2) = 1/4 - 5 + 3 = -1.75 ≠ 0.\n  -- Choose m = 1 and x = -1/2, then f(-1/2) = 1/4 + 5 + 3 = 8.25 ≠ 0.\n  -- It seems that for all choices of m and x, f(x) ≠ 0.\n  -- Therefore, the antecedent f(r₁) = 0, f(r₂) = 0, and r₁ = (2/3)*r₂ is false, making the implication true.\n  -- We can choose r₁ = 0 and r₂ = 0, and the implication is vacuously true.\n  use 0, 0\n  intro h\n  simp_all\n  <;>\n  (try ring_nf at * <;> nlinarith) <;>\n  (try\n    {\n      exfalso\n      have h₁ := hf\n      simp_all\n      <;>\n      (try ring_nf at * <;> nlinarith)\n    })\n  <;>\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 148
+   },
+   "endPos": {
+    "line": 42,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase h\nx m : ℝ\nf : ℝ → ℝ\nhf : f x = m * x ^ 2 - 10 * x + 3\nh : f 0 = 0\n⊢ 0 = 5 / 4"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.48636351991444826,
+ "limit": 45
+}

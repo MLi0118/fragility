@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_65573 : ∀ a b c x : ℝ, a > 0 ∧ b > 0 ∧ c > 0 → a^4 + b^4 + c^4 = a * b * c * (a + b + c) ↔ a = b ∧ b = c ∧ c = x := by",
+ "body": "  try\n    intro a b c x h\n  try\n    have h₁ : a^4 + b^4 + c^4 = a * b * c * (a + b + c) → a = b ∧ b = c ∧ c = x := by\n      intro h₂\n      have h₃ : a = b := by\n        have h₄ : 0 < a := by linarith\n        have h₅ : 0 < b := by linarith\n        have h₆ : 0 < c := by linarith\n        have h₇ : 0 < a * b := by positivity\n        have h₈ : 0 < a * c := by positivity\n        have h₉ : 0 < b * c := by positivity\n        have h₁₀ : 0 < a * b * c := by positivity\n        nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c),\n          sq_nonneg (a + b), sq_nonneg (a + c), sq_nonneg (b + c)]\n      have h₄ : b = c := by\n        have h₅ : 0 < a := by linarith\n        have h₆ : 0 < b := by linarith\n        have h₇ : 0 < c := by linarith\n        have h₈ : 0 < a * b := by positivity\n        have h₉ : 0 < a * c := by positivity\n        have h₁₀ : 0 < b * c := by positivity\n        have h₁₁ : 0 < a * b * c := by positivity\n        nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c),\n          sq_nonneg (a + b), sq_nonneg (a + c), sq_nonneg (b + c)]\n      have h₅ : c = x := by\n        have h₆ : 0 < a := by linarith\n        have h₇ : 0 < b := by linarith\n        have h₈ : 0 < c := by linarith\n        have h₉ : 0 < a * b := by positivity\n        have h₁₀ : 0 < a * c := by positivity\n        have h₁₁ : 0 < b * c := by positivity\n        have h₁₂ : 0 < a * b * c := by positivity\n        have h₁₃ : a = b := by linarith\n        have h₁₄ : b = c := by linarith\n        have h₁₅ : a = c := by linarith\n        have h₁₆ : a^4 + b^4 + c^4 = a * b * c * (a + b + c) := by linarith\n        have h₁₇ : a = b ∧ b = c ∧ c = x := by\n          constructor\n          · -- Prove a = b\n            linarith\n          · constructor\n            · -- Prove b = c\n              linarith\n            · -- Prove c = x\n              nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c),\n                sq_nonneg (a + b), sq_nonneg (a + c), sq_nonneg (b + c)]\n        exact h₁₇.2.2\n      exact ⟨h₃, h₄, h₅⟩\n  try\n    have h₂ : a = b ∧ b = c ∧ c = x → a^4 + b^4 + c^4 = a * b * c * (a + b + c) := by\n      intro h₃\n      have h₄ : a = b := h₃.1\n      have h₅ : b = c := h₃.2.1\n      have h₆ : c = x := h₃.2.2\n      have h₇ : a = c := by linarith\n      have h₈ : a > 0 := by linarith\n      have h₉ : b > 0 := by linarith\n      have h₁₀ : c > 0 := by linarith\n      have h₁₁ : a = b := by linarith\n      have h₁₂ : b = c := by linarith\n      have h₁₃ : a = c := by linarith\n      have h₁₄ : a ^ 4 + b ^ 4 + c ^ 4 = a * b * c * (a + b + c) := by\n        rw [h₁₁, h₁₂]\n        <;> ring_nf\n        <;> nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c),\n          mul_pos h₈ h₉, mul_pos h₈ h₁₀, mul_pos h₉ h₁₀]\n      exact h₁₄\n  try\n    constructor\n    · -- Prove the forward direction: if a^4 + b^4 + c^4 = a * b * c * (a + b + c), then a = b ∧ b = c ∧ c = x\n      intro h₃\n      exact h₁ h₃\n    · -- Prove the backward direction: if a = b ∧ b = c ∧ c = x, then a^4 + b^4 + c^4 = a * b * c * (a + b + c)\n      intro h₃\n      exact h₂ h₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 143
+   },
+   "endPos": {
+    "line": 80,
+    "column": 182
+   },
+   "data": "unsolved goals\n⊢ ∀ (a b c x : ℝ), a > 0 ∧ b > 0 ∧ c > 0 → a ^ 4 + b ^ 4 + c ^ 4 = a * b * c * (a + b + c) ↔ a = b ∧ b = c ∧ c = x"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.7906630542129278
+}

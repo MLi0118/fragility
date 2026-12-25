@@ -1,0 +1,102 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove this by induction on n.\n  have h_main : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n    intro n\n    have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      intro k hk\n      have h₂ : 1 ≤ k := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₃ : k ≤ n := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₄ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n        have h₅ : k ≥ 1 := h₂\n        have h₆ : k ≤ n := h₃\n        have h₇ : (3 + k) < (k * (k + 1) * (k + 3)) := by\n          cases k with\n          | zero => contradiction\n          | succ k' =>\n            cases k' with\n            | zero => norm_num\n            | succ k'' =>\n              simp [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.mul_zero, Nat.add_assoc] at h₅ h₆ ⊢\n              <;> ring_nf at h₅ h₆ ⊢ <;>\n                (try omega) <;>\n                (try\n                  {\n                    nlinarith [Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1))),\n                      Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1))),\n                      Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1)))]\n                  }) <;>\n                (try\n                  {\n                    nlinarith [Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1))),\n                      Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1))),\n                      Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1)))]\n                  })\n        have h₈ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n          apply Nat.div_eq_of_lt\n          <;> nlinarith\n        exact h₈\n      exact h₄\n    have h₂ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = ∑ k in Finset.Icc 1 n, 0 := by\n      apply Finset.sum_congr rfl\n      intro k hk\n      rw [h₁ k hk]\n    have h₃ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      rw [h₂]\n      simp\n    have h₄ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n      have h₅ : 29 / 6 = 4 := by norm_num\n      have h₆ : 4 / (n + 1) ≥ 0 := by positivity\n      have h₇ : 1 / (n + 2) ≥ 0 := by positivity\n      have h₈ : 1 / (n + 3) ≥ 0 := by positivity\n      have h₉ : 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0 := by\n        have h₁₀ : n ≥ 0 := by positivity\n        have h₁₁ : 29 / 6 = 4 := by norm_num\n        have h₁₂ : 4 / (n + 1) ≤ 4 := by\n          apply Nat.div_le_of_le_mul\n          <;> cases n <;> simp_all [Nat.div_eq_of_lt]\n          <;> norm_num <;> ring_nf <;> omega\n        have h₁₃ : 1 / (n + 2) ≤ 1 := by\n          apply Nat.div_le_of_le_mul\n          <;> cases n <;> simp_all [Nat.div_eq_of_lt]\n          <;> norm_num <;> ring_nf <;> omega\n        have h₁₄ : 1 / (n + 3) ≤ 1 := by\n          apply Nat.div_le_of_le_mul\n          <;> cases n <;> simp_all [Nat.div_eq_of_lt]\n          <;> norm_num <;> ring_nf <;> omega\n        have h₁₅ : 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0 := by\n          have h₁₆ : 29 / 6 = 4 := by norm_num\n          have h₁₇ : 4 / (n + 1) ≤ 4 := by\n            apply Nat.div_le_of_le_mul\n            <;> cases n <;> simp_all [Nat.div_eq_of_lt]\n            <;> norm_num <;> ring_nf <;> omega\n          have h₁₈ : 1 / (n + 2) ≤ 1 := by\n            apply Nat.div_le_of_le_mul\n            <;> cases n <;> simp_all [Nat.div_eq_of_lt]\n            <;> norm_num <;> ring_nf <;> omega\n          have h₁₉ : 1 / (n + 3) ≤ 1 := by\n            apply Nat.div_le_of_le_mul\n            <;> cases n <;> simp_all [Nat.div_eq_of_lt]\n            <;> norm_num <;> ring_nf <;> omega\n          have h₂₀ : 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0 := by\n            omega",
+  "steps": [
+    {
+      "start": 1,
+      "end": 84,
+      "text": "  -- Plan: We will prove this by induction on n.\n  have h_main : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n    intro n\n    have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      intro k hk\n      have h₂ : 1 ≤ k := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₃ : k ≤ n := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₄ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n        have h₅ : k ≥ 1 := h₂\n        have h₆ : k ≤ n := h₃\n        have h₇ : (3 + k) < (k * (k + 1) * (k + 3)) := by\n          cases k with\n          | zero => contradiction\n          | succ k' =>\n            cases k' with\n            | zero => norm_num\n            | succ k'' =>\n              simp [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.mul_zero, Nat.add_assoc] at h₅ h₆ ⊢\n              <;> ring_nf at h₅ h₆ ⊢ <;>\n                (try omega) <;>\n                (try\n                  {\n                    nlinarith [Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1))),\n                      Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1))),\n                      Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1)))]\n                  }) <;>\n                (try\n                  {\n                    nlinarith [Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1))),\n                      Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1))),\n                      Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1)))]\n                  })\n        have h₈ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n          apply Nat.div_eq_of_lt\n          <;> nlinarith\n        exact h₈\n      exact h₄\n    have h₂ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = ∑ k in Finset.Icc 1 n, 0 := by\n      apply Finset.sum_congr rfl\n      intro k hk\n      rw [h₁ k hk]\n    have h₃ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      rw [h₂]\n      simp\n    have h₄ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n      have h₅ : 29 / 6 = 4 := by norm_num\n      have h₆ : 4 / (n + 1) ≥ 0 := by positivity\n      have h₇ : 1 / (n + 2) ≥ 0 := by positivity\n      have h₈ : 1 / (n + 3) ≥ 0 := by positivity\n      have h₉ : 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0 := by\n        have h₁₀ : n ≥ 0 := by positivity\n        have h₁₁ : 29 / 6 = 4 := by norm_num\n        have h₁₂ : 4 / (n + 1) ≤ 4 := by\n          apply Nat.div_le_of_le_mul\n          <;> cases n <;> simp_all [Nat.div_eq_of_lt]\n          <;> norm_num <;> ring_nf <;> omega\n        have h₁₃ : 1 / (n + 2) ≤ 1 := by\n          apply Nat.div_le_of_le_mul\n          <;> cases n <;> simp_all [Nat.div_eq_of_lt]\n          <;> norm_num <;> ring_nf <;> omega\n        have h₁₄ : 1 / (n + 3) ≤ 1 := by\n          apply Nat.div_le_of_le_mul\n          <;> cases n <;> simp_all [Nat.div_eq_of_lt]\n          <;> norm_num <;> ring_nf <;> omega\n        have h₁₅ : 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0 := by\n          have h₁₆ : 29 / 6 = 4 := by norm_num\n          have h₁₇ : 4 / (n + 1) ≤ 4 := by\n            apply Nat.div_le_of_le_mul\n            <;> cases n <;> simp_all [Nat.div_eq_of_lt]\n            <;> norm_num <;> ring_nf <;> omega\n          have h₁₈ : 1 / (n + 2) ≤ 1 := by\n            apply Nat.div_le_of_le_mul\n            <;> cases n <;> simp_all [Nat.div_eq_of_lt]\n            <;> norm_num <;> ring_nf <;> omega\n          have h₁₉ : 1 / (n + 3) ≤ 1 := by\n            apply Nat.div_le_of_le_mul\n            <;> cases n <;> simp_all [Nat.div_eq_of_lt]\n            <;> norm_num <;> ring_nf <;> omega\n          have h₂₀ : 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0 := by\n            omega"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 87,
+          "column": 12
+        },
+        "endPos": {
+          "line": 87,
+          "column": 17
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  0 ≤ b ≤ 1\n  0 ≤ a ≤ 1\n  d ≥ 1\n  0 ≤ a + b + d ≤ 4\nwhere\n a := ↑1 / ↑(n + 2)\n b := ↑1 / ↑(n + 3)\n c := ↑n\n d := ↑(29 / 6 - (4 / (n + 1) + (1 / (n + 2) + 1 / (n + 3))))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 72,
+          "column": 75
+        },
+        "endPos": {
+          "line": 87,
+          "column": 17
+        },
+        "data": "unsolved goals\nn✝ n : ℕ\nh₁ : ∀ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₂ : ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = ∑ k ∈ Finset.Icc 1 n, 0\nh₃ : ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₅ : 29 / 6 = 4\nh₆ : 4 / (n + 1) ≥ 0\nh₇ : 1 / (n + 2) ≥ 0\nh₈ : 1 / (n + 3) ≥ 0\nh₁₀ : n ≥ 0\nh₁₁ : 29 / 6 = 4\nh₁₂ : 4 / (n + 1) ≤ 4\nh₁₃ : 1 / (n + 2) ≤ 1\nh₁₄ : 1 / (n + 3) ≤ 1\nh₁₆ : 29 / 6 = 4\nh₁₇ : 4 / (n + 1) ≤ 4\nh₁₈ : 1 / (n + 2) ≤ 1\nh₁₉ : 1 / (n + 3) ≤ 1\nh₂₀ : 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0\n⊢ 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 57,
+          "column": 72
+        },
+        "endPos": {
+          "line": 87,
+          "column": 17
+        },
+        "data": "unsolved goals\nn✝ n : ℕ\nh₁ : ∀ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₂ : ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = ∑ k ∈ Finset.Icc 1 n, 0\nh₃ : ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₅ : 29 / 6 = 4\nh₆ : 4 / (n + 1) ≥ 0\nh₇ : 1 / (n + 2) ≥ 0\nh₈ : 1 / (n + 3) ≥ 0\nh₁₀ : n ≥ 0\nh₁₁ : 29 / 6 = 4\nh₁₂ : 4 / (n + 1) ≤ 4\nh₁₃ : 1 / (n + 2) ≤ 1\nh₁₄ : 1 / (n + 3) ≤ 1\nh₁₅ : 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0\n⊢ 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 52,
+          "column": 80
+        },
+        "endPos": {
+          "line": 87,
+          "column": 17
+        },
+        "data": "unsolved goals\nn✝ n : ℕ\nh₁ : ∀ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₂ : ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = ∑ k ∈ Finset.Icc 1 n, 0\nh₃ : ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₅ : 29 / 6 = 4\nh₆ : 4 / (n + 1) ≥ 0\nh₇ : 1 / (n + 2) ≥ 0\nh₈ : 1 / (n + 3) ≥ 0\nh₉ : 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0\n⊢ 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 146
+        },
+        "endPos": {
+          "line": 87,
+          "column": 17
+        },
+        "data": "unsolved goals\nn✝ n : ℕ\nh₁ : ∀ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₂ : ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = ∑ k ∈ Finset.Icc 1 n, 0\nh₃ : ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₄ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0\n⊢ ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 164
+        },
+        "endPos": {
+          "line": 87,
+          "column": 17
+        },
+        "data": "unsolved goals\nn : ℕ\nh_main :\n  ∀ (n : ℕ),\n    ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3))\n⊢ ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3))"
+      }
+    ],
+    "error_step": 83,
+    "error_line": 84,
+    "audit": null
+  },
+  "seconds": 3.818600196391344,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "02136be483e5a4621e79e38a0955b3806fd1889c4f804ef7430dfa54d1c7a588",
+  "offset": 3,
+  "pid": "lean_workbook_plus_35818",
+  "arm": "keep2",
+  "end": 768,
+  "source": "1882a57793001ececf20348a507686aca9766fc135df2a57d2a178ceb4dd8962"
+}

@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_451 (σ : Equiv ℝ ℝ) (h₀ : σ.2 (-15) = 0) (h₁ : σ.2 0 = 3) (h₂ : σ.2 3 = 9)\n    (h₃ : σ.2 9 = 20) : σ.1 (σ.1 9) = 0 := by",
+ "body": "  -- Plan: Use the properties of the bijection to find the inverse image of 0 under σ.1\n  have h₄ : σ.1 0 = 9 := by\n    have h₄₁ : σ.2 (σ.1 0) = σ.2 9 := by\n      -- Since σ is a bijection, σ.2 (σ.1 x) = x for any x.\n      have h₄₂ := σ.symm_apply_apply 0\n      -- Simplify the equation using the properties of the bijection.\n      simp_all [Equiv.symm_apply_apply]\n      <;> linarith\n    -- Use the given values to find σ.1 0.\n    have h₄₂ : σ.2 (σ.1 0) = 20 := by\n      rw [h₄₁]\n      exact h₃\n    have h₄₃ : σ.2 9 = 20 := h₃\n    have h₄₄ : σ.2 (σ.1 0) = σ.2 9 := by linarith\n    have h₄₅ : σ.1 0 = 9 := by\n      apply σ.injective\n      simp_all [Equiv.symm_apply_apply]\n      <;> linarith\n    exact h₄₅\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 10
+   },
+   "endPos": {
+    "line": 12,
+    "column": 18
+   },
+   "data": "linarith failed to find a contradiction\nσ : ℝ ≃ ℝ\nh₀ : σ.symm (-15) = 0\nh₁ : σ.symm 0 = 3\nh₂ : σ.symm 3 = 9\nh₃ : σ.symm 9 = 20\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 38
+   },
+   "endPos": {
+    "line": 12,
+    "column": 18
+   },
+   "data": "unsolved goals\nσ : ℝ ≃ ℝ\nh₀ : σ.symm (-15) = 0\nh₁ : σ.symm 0 = 3\nh₂ : σ.symm 3 = 9\nh₃ : σ.symm 9 = 20\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 43
+   },
+   "endPos": {
+    "line": 24,
+    "column": 182
+   },
+   "data": "unsolved goals\nσ : ℝ ≃ ℝ\nh₀ : σ.invFun (-15) = 0\nh₁ : σ.invFun 0 = 3\nh₂ : σ.invFun 3 = 9\nh₃ : σ.invFun 9 = 20\nh₄ : σ.toFun 0 = 9\n⊢ σ.toFun (σ.toFun 9) = 0"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 8,
+ "audit": null,
+ "seconds": 0.9937898563221097,
+ "limit": 45
+}

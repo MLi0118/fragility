@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_422 (x : ℝ) (σ : Equiv ℝ ℝ) (h₀ : ∀ x, σ.1 x = 5 * x - 12)\n  (h₁ : σ.1 (x + 1) = σ.2 x) : x = 47 / 24 := by",
+ "body": "  -- Plan: Simplify the equation using the given hypotheses and solve for x.\n  have h₂ : σ.2 x = 5 * x - 12 := by\n    have h₂₁ := h₀ x\n    have h₂₂ := h₀ (σ.2 x)\n    have h₂₃ := h₀ (σ.1 x)\n    simp [Equiv.invFun_eq] at h₂₁ h₂₂ h₂₃ ⊢\n    <;>\n    (try ring_nf at * <;> linarith) <;>\n    (try simp_all [Equiv.invFun_eq]) <;>\n    (try ring_nf at * <;> linarith)\n    <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n    <;>\n    (try nlinarith [h₀ x, h₀ (σ.2 x), h₀ (σ.1 x)])\n    <;>\n    (try nlinarith [h₀ x, h₀ (σ.2 x), h₀ (σ.1 x), h₁])\n    <;>\n    (try nlinarith [h₀ x, h₀ (σ.2 x), h₀ (\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 18
+   },
+   "endPos": {
+    "line": 25,
+    "column": 20
+   },
+   "data": "unexpected token '|'; expected ')', ',' or ':'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 34
+   },
+   "endPos": {
+    "line": 25,
+    "column": 18
+   },
+   "data": "unsolved goals\nx : ℝ\nσ : ℝ ≃ ℝ\nh₀ : ∀ (x : ℝ), σ.toFun x = 5 * x - 12\nh₁ : σ.toFun (x + 1) = σ.invFun x\nh₂₁ : σ x = 5 * x - 12\nh₂₃ : σ (σ x) = 5 * σ x - 12\nh₂₂ : x = 5 * σ.symm x - 12\n⊢ σ.symm x = 5 * x - 12"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 46
+   },
+   "endPos": {
+    "line": 25,
+    "column": 18
+   },
+   "data": "unsolved goals\nx : ℝ\nσ : ℝ ≃ ℝ\nh₀ : ∀ (x : ℝ), σ.toFun x = 5 * x - 12\nh₁ : σ.toFun (x + 1) = σ.invFun x\nh₂ : σ.invFun x = 5 * x - 12\n⊢ x = 47 / 24"
+  }
+ ],
+ "error_step": 20,
+ "error_line": 21,
+ "audit": null,
+ "seconds": 0.7758103534579277,
+ "limit": 45
+}

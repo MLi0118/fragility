@@ -1,0 +1,75 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the definition of congruence and simplify using properties of modular arithmetic.\n  have h₁ : (a * b ≡ a * c [ZMOD a * d]) ↔ (b ≡ c [ZMOD d]) := by\n    -- Prove the forward direction: if a * b ≡ a * c [ZMOD a * d], then b ≡ c [ZMOD d]\n    constructor\n    · -- Assume a * b ≡ a * c [ZMOD a * d]\n      intro h\n      have h₂ : a * b ≡ a * c [ZMOD a * d] := h\n      -- Use the definition of congruence to simplify\n      rw [Int.ModEq] at h₂ ⊢\n      -- Simplify using the properties of modular arithmetic\n      have h₃ : (a * b) % (a * d) = (a * c) % (a * d) := h₂\n      have h₄ : (a * b) % (a * d) = a * (b % d) := by\n        have h₅ : (a * b) % (a * d) = a * (b % d) := by\n          rw [Int.mul_emod, Int.emod_emod]\n          <;> simp [Int.mul_emod, Int.emod_emod]\n          <;> ring_nf at *\n          <;> omega\n        exact h₅\n      have h₅ : (a * c) % (a * d) = a * (c % d) := by\n        have h₆ : (a * c) % (a * d) = a * (c % d) := by\n          rw [Int.mul_emod, Int.emod_emod]\n          <;> simp [Int.mul_emod, Int.emod_emod]\n          <;> ring_nf at *\n          <;> omega\n        exact h₆\n      rw [h₄, h₅] at h₃\n      -- Simplify the equation to get b ≡ c [ZMOD d]\n      have h₆ : a * (b % d) = a * (c % d) := by\n        omega\n      have h₇ : b % d = c % d := by\n        apply mul_left_cancel₀ (show (a : ℤ) ≠ 0 by exact ha",
+  "steps": [
+    {
+      "start": 1,
+      "end": 31,
+      "text": "  -- Plan: Use the definition of congruence and simplify using properties of modular arithmetic.\n  have h₁ : (a * b ≡ a * c [ZMOD a * d]) ↔ (b ≡ c [ZMOD d]) := by\n    -- Prove the forward direction: if a * b ≡ a * c [ZMOD a * d], then b ≡ c [ZMOD d]\n    constructor\n    · -- Assume a * b ≡ a * c [ZMOD a * d]\n      intro h\n      have h₂ : a * b ≡ a * c [ZMOD a * d] := h\n      -- Use the definition of congruence to simplify\n      rw [Int.ModEq] at h₂ ⊢\n      -- Simplify using the properties of modular arithmetic\n      have h₃ : (a * b) % (a * d) = (a * c) % (a * d) := h₂\n      have h₄ : (a * b) % (a * d) = a * (b % d) := by\n        have h₅ : (a * b) % (a * d) = a * (b % d) := by\n          rw [Int.mul_emod, Int.emod_emod]\n          <;> simp [Int.mul_emod, Int.emod_emod]\n          <;> ring_nf at *\n          <;> omega\n        exact h₅\n      have h₅ : (a * c) % (a * d) = a * (c % d) := by\n        have h₆ : (a * c) % (a * d) = a * (c % d) := by\n          rw [Int.mul_emod, Int.emod_emod]\n          <;> simp [Int.mul_emod, Int.emod_emod]\n          <;> ring_nf at *\n          <;> omega\n        exact h₆\n      rw [h₄, h₅] at h₃\n      -- Simplify the equation to get b ≡ c [ZMOD d]\n      have h₆ : a * (b % d) = a * (c % d) := by\n        omega\n      have h₇ : b % d = c % d := by\n        apply mul_left_cancel₀ (show (a : ℤ) ≠ 0 by exact ha"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 34,
+          "column": 60
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', ',' or ':'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 8,
+          "column": 4
+        },
+        "endPos": {
+          "line": 8,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase mp\na b c d : ℤ\nha : a ≠ 0\nhd : d ≠ 0\nh : a * b ≡ a * c [ZMOD a * d]\nh₂ : a * b % (a * d) = a * c % (a * d)\nh₃ : a * (b % d) = a * (c % d)\nh₄ : a * b % (a * d) = a * (b % d)\nh₅ : a * c % (a * d) = a * (c % d)\nh₆ : a * (b % d) = a * (c % d)\nh₇ : b % d = c % d\n⊢ b % d = c % d"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 63
+        },
+        "endPos": {
+          "line": 34,
+          "column": 60
+        },
+        "data": "unsolved goals\ncase mpr\na b c d : ℤ\nha : a ≠ 0\nhd : d ≠ 0\n⊢ b ≡ c [ZMOD d] → a * b ≡ a * c [ZMOD a * d]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 126
+        },
+        "endPos": {
+          "line": 34,
+          "column": 60
+        },
+        "data": "unsolved goals\na b c d : ℤ\nha : a ≠ 0\nhd : d ≠ 0\nh₁ : a * b ≡ a * c [ZMOD a * d] ↔ b ≡ c [ZMOD d]\n⊢ a * b ≡ a * c [ZMOD a * d] ↔ b ≡ c [ZMOD d]"
+      }
+    ],
+    "error_step": 26,
+    "error_line": 31,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.10349683370441198,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "3aa400465298372e7c31d28a475458d758dbb4b7000a643c2e40f8b90cf1bc64",
+  "pid": "lean_workbook_plus_44546",
+  "arm": 0,
+  "end": 512,
+  "source": "7bf22bad8b041796d3d30d8213d24c4bec77d2b8cfa884a45a3a8ef184d97168"
+}

@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_72336 (x : ℕ) (n : ℕ) (hx : ∃ t, t^2 = x) : ∃ t, t^2 = x^n := by",
+ "body": "  -- Plan: We will find a natural number t such that t^2 = x^n.\n  -- First, use the given condition to get a natural number t such that t^2 = x.\n  obtain ⟨t, ht⟩ := hx\n  -- We need to find a natural number t' such that t'^2 = x^n.\n  -- Consider the case when n = 0. Then x^n = 1, and we can choose t' = 1.\n  -- For n > 0, we can choose t' = t^(n/2) * t^(n % 2) (but this is not directly helpful).\n  -- A better approach is to observe that x^n is a perfect square if x is a perfect square, because:\n  -- x^n = (t^2)^n = (t^n)^2.\n  -- So, we can choose t' = t^n.\n  use t^n\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 89
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase h\nx n t : ℕ\nht : t ^ 2 = x\n⊢ (t ^ n) ^ 2 = x ^ n"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 0.4188194898888469
+}

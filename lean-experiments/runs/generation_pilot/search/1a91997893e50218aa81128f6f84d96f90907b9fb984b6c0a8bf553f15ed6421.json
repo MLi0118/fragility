@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2003_p25 (a b : ℝ) (f : ℝ → ℝ) (h₀ : 0 < b)\n  (h₁ : ∀ x, f x = Real.sqrt (a * x ^ 2 + b * x)) (h₂ : { x | 0 ≤ f x } = f '' { x | 0 ≤ f x }) :\n  a = 0 ∨ a = -4 := by",
+ "body": "  -- Plan:\n  -- 1. Analyze the set equality {x | 0 ≤ f x} = f '' {x | 0 ≤ f x}\n  -- 2. Consider the implications for the function f and its domain\n  -- 3. Simplify the equation using specific values and properties of f\n  -- 4. Solve for a and verify the solutions\n  have h₃ := h₂\n  simp only [Set.ext_iff, h₁, Set.mem_setOf_eq, Set.mem_image] at h₃\n  specialize h₃ (-1)\n  simp at h₃\n  have h₄ := by solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  obtain ⟨x, h₅, h₆⟩ := h₄\n  have h₇ := h₆\n  simp at h₇\n  have h₈ := h₇\n  field_simp [Real.sqrt_eq_zero_of_nonpos] at h₈\n  apply or_iff_not_imp_left.mpr\n  intro h₉\n  apply mul_left_cancel₀ (sub_ne_zero.mpr h₉)\n  nlinarith [Real.sq_sqrt (show 0 ≤ a * (-1) ^ 2 + b * (-1) by nlinarith),\n    Real.sq_sqrt (show 0 ≤ a * x ^ 2 + b * x by nlinarith)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 9
+   },
+   "endPos": {
+    "line": 16,
+    "column": 20
+   },
+   "data": "rcases tactic failed: mpr✝ : (∃ x, 0 ≤ √(a * x ^ 2 + b * x) ∧ √(a * x ^ 2 + b * x) = -1) →\n  0 ≤ √(a + -b) is not an inductive datatype"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 0.15066921431571245
+}

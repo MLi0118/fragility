@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2019_p21 (z : ℂ) (h₀ : z = (1 + Complex.I) / Real.sqrt 2) :\n  ((∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2) * (∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2)) = 36 := by",
+ "body": "  -- Plan: Simplify the problem by computing each sum separately and then multiply them.\n  have h₁ : z = (1 + Complex.I) / Real.sqrt 2 := h₀\n  have h₂ : z.re = 1 / Real.sqrt 2 := by\n    rw [h₁]\n    simp [Complex.ext_iff, Complex.div_re, Complex.div_im, Complex.normSq]\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num <;>\n    field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num\n  have h₃ : z.im = 1 / Real.sqrt 2 := by\n    rw [h₁]\n    simp [Complex.ext_iff, Complex.div_re, Complex.div_im, Complex.normSq]\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num <;>\n    field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num\n  have h₄ : z ^ 2 = Complex.I := by\n    rw [h₁]\n    field_simp [Complex.ext_iff, pow_two, Complex.ext_iff, Complex.I_mul_I, Complex.normSq]\n    <;> ring_nf <;> norm_num <;>\n    simp_all [Complex.ext_iff, pow_two, Complex.ext_iff, Complex.I_mul_I, Complex.normSq]\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num\n    <;>\n    simp_all [Complex.ext_iff, pow_two, Complex.ext_iff, Complex.I_mul_I, Complex.normSq]\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 26,
+    "column": 161
+   },
+   "endPos": {
+    "line": 26,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 88
+   },
+   "endPos": {
+    "line": 26,
+    "column": 182
+   },
+   "data": "unsolved goals\nz : ℂ\nh₀ h₁ : z = (1 + Complex.I) / ↑√2\nh₂ : z.re = 1 / √2\nh₃ : z.im = 1 / √2\nh₄ : z ^ 2 = Complex.I\n⊢ (∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2) * ∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2 = 36"
+  }
+ ],
+ "error_step": 21,
+ "error_line": 22,
+ "audit": null,
+ "seconds": 1.595060084015131,
+ "limit": 45
+}

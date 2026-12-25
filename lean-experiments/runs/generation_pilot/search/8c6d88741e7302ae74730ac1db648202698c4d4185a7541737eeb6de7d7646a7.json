@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_247 (t s : ℝ) (n : ℤ) (h₀ : t = 2 * s - s ^ 2) (h₁ : s = n ^ 2 - 2 ^ n + 1)\n  (_ : n = 3) : t = 0 := by",
+ "body": "  -- Plan: We need to prove that t = 0. Given the hypotheses, we can substitute n = 3 into the expressions for s and t.\n  -- First, we substitute n = 3 into the expression for s.\n  have h₂ : s = (3 : ℝ) ^ 2 - (2 : ℝ) ^ 3 + 1 := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  -- Next, we simplify the expression for s.\n  have h₃ : s = 4 - 8 + 1 := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  -- Simplify s to get s = -3.\n  have h₄ : s = -3 := by\n    norm_num [h₃]\n    <;>\n    (try ring_nf at * <;> norm_num at * <;> linarith) <;>\n    (try nlinarith)\n    <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n  -- Substitute s = -3 into the expression for t.\n  have h₅ : t = 0 := by\n    rw [h₀, h₄]\n    <;>\n    norm_num\n    <;>\n    (try ring_nf at * <;> norm_num at * <;> linarith) <;>\n    (try nlinarith)\n    <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n  -- Finally, we conclude that t = 0.\n  exact h₅\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 152
+   },
+   "endPos": {
+    "line": 11,
+    "column": 162
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 4,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 1.6560502834618092
+}

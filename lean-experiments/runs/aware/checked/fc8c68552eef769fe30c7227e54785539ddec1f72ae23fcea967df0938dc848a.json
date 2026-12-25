@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_73583 : 8 * S^2 - 32 * S + 32 ≥ 0 ↔ (S - 2)^2 ≥ 0 := by",
+ "body": "  -- Plan: Simplify the inequality to show that both sides are equivalent.\n  -- Step 1: Expand (S - 2)^2 to S^2 - 4 * S + 4 and multiply by 8 to get 8 * S^2 - 32 * S + 32.\n  -- Step 2: Observe that 8 * S^2 - 32 * S + 32 = 8 * (S - 2)^2, which is always non-negative.\n  -- Step 3: Since (S - 2)^2 is always non-negative, the inequality holds.\n  have h₁ : 8 * S^2 - 32 * S + 32 = 8 * (S - 2)^2 := by\n    cases S with\n    | zero => simp\n    | succ S' =>\n      cases S' with\n      | zero => simp\n      | succ S'' =>\n        simp [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.pow_succ, Nat.add_assoc]\n        <;> ring_nf at *\n        <;> omega\n  rw [h₁]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 11
+   },
+   "endPos": {
+    "line": 10,
+    "column": 18
+   },
+   "data": "unsolved goals\ncase zero\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 13
+   },
+   "endPos": {
+    "line": 13,
+    "column": 20
+   },
+   "data": "unsolved goals\ncase succ.zero\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 12
+   },
+   "endPos": {
+    "line": 17,
+    "column": 17
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≤ 3\n  b ≥ 0\n  0 ≤ a ≤ 3\nwhere\n a := ↑(S'' ^ 2)\n b := ↑S''"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 17
+   },
+   "endPos": {
+    "line": 17,
+    "column": 17
+   },
+   "data": "unsolved goals\ncase succ.succ\nS'' : ℕ\n⊢ 32 + (32 + S'' * 32 + S'' ^ 2 * 8 - (64 + S'' * 32)) = S'' ^ 2 * 8"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 0.3746773302555084,
+ "limit": 45
+}

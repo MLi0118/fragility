@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_68008 (f : ℝ → ℝ) (h : ∀ x y, (x + y) - f (x + y) = x - f x) : ∃ a, ∀ x, f x = x + a := by",
+ "body": "  -- Plan: We need to find a constant `a` such that `f(x) = x + a` for all `x`.\n  -- Step 1: Use the given condition with specific values to find `a`.\n  have h₁ : f 0 = 0 + f 0 := by\n    have h₂ := h 0 0\n    have h₃ := h 0 (f 0)\n    have h₄ := h (f 0) 0\n    have h₅ := h (f 0) (f 0)\n    have h₆ := h 0 1\n    have h₇ := h 1 0\n    have h₈ := h 1 1\n    have h₉ := h (-1) 1\n    have h₁₀ := h 1 (-1)\n    have h₁₁ := h (-1) (-1)\n    norm_num at *\n    <;> linarith\n  \n  have h₂ : f 0 = 0 := by\n    have h₃ := h 0 0\n    have h₄ := h 0 (f 0)\n    have h₅ := h (f 0) 0\n    have h₆ := h (f 0) (f 0)\n    have h₇ := h 0 1\n    have h₈ := h 1 0\n    have h₉ := h 1 1\n    have h₁₀ := h (-1) 1\n    have h₁₁ := h 1 (-1)\n    have h₁₂ := h (-1) (-1)\n    norm_num at *\n    <;> linarith\n  \n  use f 0\n  intro x\n  have h₃ := h x 0\n  have h₄ := h 0 x\n  have h₅ := h x (-x)\n  have h₆ := h (-x) x\n  have h₇ := h x 1\n  have h₈ := h 1 x\n  have h₉ := h x (-1)\n  have h₁₀ := h (-1) x\n  have h₁₁ := h x (f x)\n  have h₁₂ := h (f x) x\n  have h₁₃ := h x (-f x)\n  have h₁₄ := h (-f x) x\n  have h₁₅ := h x (f x - x)\n  have h₁₆ := h (f x - x) x\n  have h₁₇ := h x (x - f x)\n  have h₁₈ := h (x - f x) x\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 32,
+    "column": 8
+   },
+   "endPos": {
+    "line": 32,
+    "column": 16
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\nf : ℝ → ℝ\nh : ∀ (x y : ℝ), x + y - f (x + y) = x - f x\nh₆ : f 0 + f 0 - f (f 0 + f 0) = f 0 - f (f 0)\nh₁ h₃ : True\nh₄ : f 0 - f (f 0) = -f 0\nh₅ : True\nh₇ : 1 - f 1 = -f 0\nh₈ : True\nh₉ : 2 - f 2 = 1 - f 1\nh₁₀ : -f 0 = -1 - f (-1)\nh₁₁ : -f 0 = 1 - f 1\nh₁₂ : -2 - f (-2) = -1 - f (-1)\na✝ : f 0 < 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 23
+   },
+   "endPos": {
+    "line": 32,
+    "column": 16
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nh : ∀ (x y : ℝ), x + y - f (x + y) = x - f x\nh₆ : f 0 + f 0 - f (f 0 + f 0) = f 0 - f (f 0)\nh₁ h₃ : True\nh₄ : f 0 - f (f 0) = -f 0\nh₅ : True\nh₇ : 1 - f 1 = -f 0\nh₈ : True\nh₉ : 2 - f 2 = 1 - f 1\nh₁₀ : -f 0 = -1 - f (-1)\nh₁₁ : -f 0 = 1 - f 1\nh₁₂ : -2 - f (-2) = -1 - f (-1)\n⊢ f 0 = 0"
+  }
+ ],
+ "error_step": 26,
+ "error_line": 29,
+ "audit": null,
+ "seconds": 8.122091648168862,
+ "limit": 45
+}

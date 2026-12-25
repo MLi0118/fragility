@@ -1,0 +1,108 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_451 (σ : Equiv ℝ ℝ) (h₀ : σ.2 (-15) = 0) (h₁ : σ.2 0 = 3) (h₂ : σ.2 3 = 9)\n    (h₃ : σ.2 9 = 20) : σ.1 (σ.1 9) = 0 := by",
+ "body": "  -- Plan: Use the properties of the bijection σ to find the value of σ.1 (σ.1 9)\n  have h₄ : σ.1 9 = σ.1 (σ.2 9) := by\n    -- Use the definition of the inverse function to rewrite σ.1 9 as σ.1 (σ.2 9)\n    have h₄₁ : σ.1 (σ.2 9) = 9 := by\n      -- Since σ is a bijection, σ.1 (σ.2 9) = 9\n      rw [Equiv.leftInverse_symm σ]\n    have h₄₂ : σ.1 9 = σ.1 (σ.2 9) := by\n      -- Since σ.1 (σ.2 9) = 9, we need to show that σ.1 9 = σ.1 (σ.2 9)\n      have h₄₃ : σ.1 (σ.2 9) = 9 := by\n        rw [Equiv.leftInverse_symm σ]\n      have h₄₄ : σ.1 9 = σ.1 (σ.2 9) := by\n        -- Use the fact that σ.1 is the inverse of σ.2\n        have h₄₅ : σ.1 (σ.2 9) = 9 := by\n          rw [Equiv.leftInverse_symm σ]\n        have h₄₆ : σ.1 9 = σ.1 (σ.2 9) := by\n          -- Since σ.1 is the inverse of σ.2, we have σ.1 (σ.2 9) = 9 and σ.1 9 = σ.1 (σ.2 9)\n          have h₄₇ : σ.1 (σ.2 9) = 9 := by\n            rw [Equiv.leftInverse_symm σ]\n          have h₄₈ : σ.1 9 = σ.1 (σ.2 9) := by\n            -- Use the fact that σ.1 is the inverse of σ.2\n            have h₄₉ : σ.1 (σ.2 9) = 9 := by\n              rw [Equiv.leftInverse_symm σ]\n            have h₅₀ : σ.1 9 = σ.1 (σ.2 9) := by\n              -- Use the fact that σ.1 is the inverse of σ.2\n              simp_all [Equiv.symm_apply_apply]\n              <;>\n                aesop\n            exact h₅₀\n          exact h₄₈\n        exact h₄₆\n      exact h₄₄\n    exact h₄₂\n  have h₅ : σ.1 (σ.1 9) = 0 := by\n    -- Use the given values to find σ.1 (σ.1 9)\n    have h₅₁ : σ.1 (σ.1 9) = 0 := by\n      have h₅₂ : σ.1 9 = σ.1 (σ.2 9) := h₄\n      have h₅₃ : σ.1 (σ.2 9) = 9 := by\n        rw [Equiv.leftInverse_symm σ]\n      have h₅₄ : σ.1 9 = 9 := by\n        linarith\n      have h₅₅ : σ.1 (σ.1 9) = σ.1 9 := by\n        simp [h₅₄]\n      have h₅₆ : σ.1 (σ.1 9) = 9 := by\n        linarith\n      have h₅₇ : σ.1 (σ.1 9) = 0 := by\n        -- Use the given values to find σ.1 (σ.1 9)\n        have h₅₈ : σ.1 (σ.1 9) = 0 := by\n          -- Use the given values to find σ.1 (σ.1 9)\n          have h₅₉ : σ.1 9 = 9 := by\n            linarith\n          have h₆₀ : σ.1 (σ.1 9) = 0 := by\n            -- Use the given values to find σ.1 (σ.1 9)\n            simp_all [Equiv.symm_apply_apply]\n            <;>\n              aesop\n          exact h₆₀\n        exact h₅₈\n      exact h₅₇\n    exact h₅₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 10
+   },
+   "endPos": {
+    "line": 10,
+    "column": 34
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  σ.symm (σ ?x)\nσ : ℝ ≃ ℝ\nh₀ : σ.invFun (-15) = 0\nh₁ : σ.invFun 0 = 3\nh₂ : σ.invFun 3 = 9\nh₃ : σ.invFun 9 = 20\n⊢ σ.toFun (σ.invFun 9) = 9"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 12
+   },
+   "endPos": {
+    "line": 14,
+    "column": 36
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  σ.symm (σ ?x)\nσ : ℝ ≃ ℝ\nh₀ : σ.invFun (-15) = 0\nh₁ : σ.invFun 0 = 3\nh₂ : σ.invFun 3 = 9\nh₃ : σ.invFun 9 = 20\nh₄₁ : σ.toFun (σ.invFun 9) = 9\n⊢ σ.toFun (σ.invFun 9) = 9"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 14
+   },
+   "endPos": {
+    "line": 18,
+    "column": 38
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  σ.symm (σ ?x)\nσ : ℝ ≃ ℝ\nh₀ : σ.invFun (-15) = 0\nh₁ : σ.invFun 0 = 3\nh₂ : σ.invFun 3 = 9\nh₃ : σ.invFun 9 = 20\nh₄₁ h₄₃ : σ.toFun (σ.invFun 9) = 9\n⊢ σ.toFun (σ.invFun 9) = 9"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 22,
+    "column": 16
+   },
+   "endPos": {
+    "line": 22,
+    "column": 40
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  σ.symm (σ ?x)\nσ : ℝ ≃ ℝ\nh₀ : σ.invFun (-15) = 0\nh₁ : σ.invFun 0 = 3\nh₂ : σ.invFun 3 = 9\nh₃ : σ.invFun 9 = 20\nh₄₁ h₄₃ h₄₅ : σ.toFun (σ.invFun 9) = 9\n⊢ σ.toFun (σ.invFun 9) = 9"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 26,
+    "column": 18
+   },
+   "endPos": {
+    "line": 26,
+    "column": 42
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  σ.symm (σ ?x)\nσ : ℝ ≃ ℝ\nh₀ : σ.invFun (-15) = 0\nh₁ : σ.invFun 0 = 3\nh₂ : σ.invFun 3 = 9\nh₃ : σ.invFun 9 = 20\nh₄₁ h₄₃ h₄₅ h₄₇ : σ.toFun (σ.invFun 9) = 9\n⊢ σ.toFun (σ.invFun 9) = 9"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 31,
+    "column": 16
+   },
+   "endPos": {
+    "line": 31,
+    "column": 21
+   },
+   "data": "tactic 'aesop' failed, made no progress\nInitial goal:\n  σ : ℝ ≃ ℝ\n  h₀ : σ.symm (-15) = 0\n  h₁ : σ.symm 0 = 3\n  h₂ : σ.symm 3 = 9\n  h₃ : σ.symm 9 = 20\n  h₄₁ : σ 20 = 9\n  ⊢ σ 9 = 9"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 27,
+    "column": 46
+   },
+   "endPos": {
+    "line": 31,
+    "column": 21
+   },
+   "data": "unsolved goals\nσ : ℝ ≃ ℝ\nh₀ : σ.symm (-15) = 0\nh₁ : σ.symm 0 = 3\nh₂ : σ.symm 3 = 9\nh₃ : σ.symm 9 = 20\nh₄₁ : σ 20 = 9\n⊢ σ 9 = 9"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 42,
+    "column": 12
+   },
+   "endPos": {
+    "line": 42,
+    "column": 36
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  σ.symm (σ ?x)\nσ : ℝ ≃ ℝ\nh₀ : σ.invFun (-15) = 0\nh₁ : σ.invFun 0 = 3\nh₂ : σ.invFun 3 = 9\nh₃ : σ.invFun 9 = 20\nh₄ h₅₂ : σ.toFun 9 = σ.toFun (σ.invFun 9)\n⊢ σ.toFun (σ.invFun 9) = 9"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 6,
+ "audit": null,
+ "seconds": 0.9348111115396023,
+ "limit": 45
+}

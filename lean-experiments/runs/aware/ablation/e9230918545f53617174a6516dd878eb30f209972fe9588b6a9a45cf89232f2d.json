@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_59343 (f : ℝ → ℝ) (hf : ∀ x ≠ 0, f x + (1/x) * f (-1/x) = 3) : f 2 = 3/4 := by",
+ "body": "  -- Plan: We will use the given functional equation to derive f(2) = 3/4.\n  -- Step 1: Use the functional equation with x = 2 to get a relationship involving f(2) and f(-1/2).\n  -- Step 2: Use the functional equation with x = -1/2 to get another relationship involving f(-1/2) and f(2).\n  -- Step 3: Solve the system of equations to find f(2).\n  \n  have h1 : f 2 + (1 / 2 : ℝ) * f (-1 / 2) = 3 := by\n    apply hf\n    norm_num\n  \n  have h2 : f (-1 / 2) + (1 / (-1 / 2 : ℝ)) * f (-1 / (-1 / 2 : ℝ)) = 3 := by\n    apply hf\n    norm_num\n  \n  have h3 : f (-1 / 2) + (1 / (-1 / 2 : ℝ)) * f (2) = 3 := by\n    norm_num at h2 ⊢\n    <;>\n    (try ring_nf at h2 ⊢) <;>\n    (try norm_num at h2 ⊢) <;>\n    (try linarith) <;>\n    (try\n      {\n        simp_all [div_eq_mul_inv, mul_assoc]\n        <;> ring_nf at *\n        <;> norm_num at *\n        <;> linarith\n      })\n    <;>\n    (try\n      {\n        field_simp at h2 ⊢\n        <;> ring_nf at h2 ⊢\n        <;> norm_num at h2 ⊢\n        <;> linarith\n      })\n    <;>\n    (try\n      {\n        norm_num at h2 ⊢\n        <;> linarith\n      })",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 103
+   },
+   "endPos": {
+    "line": 43,
+    "column": 8
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), x ≠ 0 → f x + 1 / x * f (-1 / x) = 3\nh1 : f 2 + 1 / 2 * f (-1 / 2) = 3\nh2 : f (-1 / 2) + 1 / (-1 / 2) * f (-1 / (-1 / 2)) = 3\nh3 : f (-1 / 2) + 1 / (-1 / 2) * f 2 = 3\n⊢ f 2 = 3 / 4"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.4878876283764839,
+ "limit": 45
+}

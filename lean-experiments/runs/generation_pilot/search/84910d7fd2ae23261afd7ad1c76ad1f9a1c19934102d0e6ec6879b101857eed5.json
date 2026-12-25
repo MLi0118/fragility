@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_66898 :\n  Real.logb 4 6 = Real.logb 2 (Real.sqrt 6) := by",
+ "body": "  -- Plan: Use the change of base formula for logarithms to express both sides in terms of natural logarithms.\n  -- Simplify using the properties of logarithms and square roots.\n  have h₁ : Real.logb 4 6 = Real.log 6 / Real.log 4 := by\n    rw [Real.logb]\n    <;> simp [Real.log_mul, Real.log_rpow, Real.log_pow]\n    <;> ring\n    <;> field_simp\n    <;> ring\n  \n  have h₂ : Real.logb 2 (Real.sqrt 6) = Real.log (Real.sqrt 6) / Real.log 2 := by\n    rw [Real.logb]\n    <;> simp [Real.log_mul, Real.log_rpow, Real.log_pow]\n    <;> ring\n    <;> field_simp\n    <;> ring\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 161
+   },
+   "endPos": {
+    "line": 20,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 47
+   },
+   "endPos": {
+    "line": 20,
+    "column": 182
+   },
+   "data": "unsolved goals\nh₁ : logb 4 6 = Real.log 6 / Real.log 4\nh₂ : logb 2 √6 = (√6).log / Real.log 2\n⊢ logb 4 6 = logb 2 √6"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 0.4219182813540101
+}

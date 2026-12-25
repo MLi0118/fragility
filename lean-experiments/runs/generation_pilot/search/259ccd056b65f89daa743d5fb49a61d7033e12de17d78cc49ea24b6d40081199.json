@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_31376 x y : cos (arcsin x) - Real.sqrt (1 - x ^ 2) = cos (arcsin y) - Real.sqrt (1 - y ^ 2) := by",
+ "body": "  -- Plan: Use the Pythagorean identity and properties of trigonometric functions to simplify the expressions.\n  have h1 : cos (arcsin x) = Real.sqrt (1 - x ^ 2) := by\n    rw [Real.cos_arcsin]\n    <;>\n    ring_nf\n    <;>\n    field_simp [Real.sqrt_eq_iff_sq_eq]\n    <;>\n    ring_nf\n    <;>\n    nlinarith [Real.sqrt_nonneg (1 - x ^ 2), Real.sq_sqrt (show 0 ≤ 1 - x ^ 2 by nlinarith [Real.sqrt_nonneg (1 - x ^ 2), Real.sq_sqrt (show 0 ≤ 1 - x ^ 2 by nlinarith)]),\n      Real.sqrt_nonneg (1 - x ^ 2)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 161
+   },
+   "endPos": {
+    "line": 16,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 122
+   },
+   "endPos": {
+    "line": 16,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nh1 : x.arcsin.cos = √(1 - x ^ 2)\n⊢ x.arcsin.cos - √(1 - x ^ 2) = y.arcsin.cos - √(1 - y ^ 2)"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 0.8085518963634968
+}

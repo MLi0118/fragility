@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_5040 : ∀ x ≥ 0, 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by",
+ "body": "  try\n    intro x hx\n  try\n    have h₁ : 0 ≤ Real.sqrt (2 - x ^ 2) := Real.sqrt_nonneg _\n  try\n    cases' le_total 0 (x ^ 4 - 9 * x ^ 2) with h h <;>\n      simp_all [abs_of_nonneg, abs_of_nonpos, sub_nonneg, sub_nonpos]\n    <;>\n      nlinarith [sq_nonneg (x ^ 2 - 3), sq_nonneg (x ^ 2 + 3), Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n        nlinarith), sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 + 1), sq_nonneg (x ^ 2 - 2),\n        sq_nonneg (x ^ 2 + 2)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 95
+   },
+   "endPos": {
+    "line": 15,
+    "column": 182
+   },
+   "data": "unsolved goals\nx : ℝ\nhx : x ≥ 0\nh₁ : 0 ≤ √(2 - x ^ 2)\n⊢ 14 + √(2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2|"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.9953055726364255
+}

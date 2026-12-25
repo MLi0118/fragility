@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_493 (f : ℝ → ℝ) (h₀ : ∀ x, f x = x ^ 2 - 4 * Real.sqrt x + 1) :\n    f (f 4) = 70 := by",
+ "body": "  -- Plan: \n  -- 1. Compute f(4) using the given formula.\n  -- 2. Compute f(f(4)) using the value of f(4) obtained in step 1.\n  -- 3. Simplify the expression to get the final result.\n  \n  have h₁ : f 4 = 4 ^ 2 - 4 * Real.sqrt 4 + 1 := by\n    rw [h₀]\n    <;> norm_num\n    <;> linarith [Real.sqrt_nonneg 4]\n  \n  have h₂ : Real.sqrt 4 = 2 := by\n    rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n  \n  have h₃ : f 4 = 4 ^ 2 - 4 * 2 + 1 := by\n    rw [h₁]\n    rw [h₂]\n    <;> norm_num\n  \n  have h₄ : f 4 = 9 := by\n    rw [h₃]\n    <;> norm_num\n  \n  have h₅ : f (f 4) = f 9 := by\n    rw [h₄]\n    <;> norm_num\n  \n  have h₆ : f 9 = 9 ^ 2 - 4 * Real.sqrt 9 + 1 := by\n    rw [h₀]\n    <;> norm_num\n    <;> linarith [Real.sqrt_nonneg 9]\n  \n  have h₇ : Real.sqrt 9 = 3 := by\n    rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n  \n  have h₈ : f 9 = 9 ^ 2 - 4 * 3 + 1 := by\n    rw [h₆]\n    rw [h₇]\n    <;> norm_num\n  \n  have h₉ : f 9 = 64 := by\n    rw [h₈]\n    <;> norm_num\n  \n  have h₁₀ : f (f 4) = 64 := by\n    rw [h₅]\n    rw [h₉]\n    <;> norm_num\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 44,
+    "column": 24
+   },
+   "endPos": {
+    "line": 46,
+    "column": 16
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 4 * √x + 1\nh₁ : f 4 = 4 ^ 2 - 4 * √4 + 1\nh₂ : √4 = 2\nh₃ : f 4 = 4 ^ 2 - 4 * 2 + 1\nh₄ : f 4 = 9\nh₅ : f (f 4) = f 9\nh₆ : f 9 = 9 ^ 2 - 4 * √9 + 1\nh₇ : √9 = 3\nh₈ : f 9 = 9 ^ 2 - 4 * 3 + 1\n⊢ False"
+  }
+ ],
+ "error_step": 27,
+ "error_line": 40,
+ "audit": null,
+ "seconds": 0.26063221134245396,
+ "limit": 45
+}

@@ -1,0 +1,59 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Expand the squares and simplify using trigonometric identities.\n  have h_main : ∀ x : ℝ, (sin (2 * x) * (1 + 2 * cos x)) ^ 2 + (cos (2 * x) * (1 + 2 * cos x)) ^ 2 = 1 := by\n    intro x\n    have h1 : sin (2 * x) = 2 * sin x * cos x := by\n      rw [sin_two_mul]\n      <;> ring\n    have h2 : cos (2 * x) = 2 * cos x ^ 2 - 1 := by\n      rw [cos_two_mul]\n      <;> ring\n    rw [h1, h2]\n    have h3 : (2 * sin x * cos x * (1 + 2 * cos x)) ^ 2 + ((2 * cos x ^ 2 - 1) * (1 + 2 * cos x)) ^ 2 = 1 := by\n      nlinarith [sin_sq_add_cos_sq x, sin_le_one x, cos_le_one x, sq_nonneg (sin x + cos x),\n        sq_nonneg (sin x - cos x), sq_nonneg (2 * cos x + 1), sq_nonneg (2 * cos x - 1),\n        sq_nonneg (sin x * cos x + cos x ^ 2), sq_nonneg (sin x * cos x - cos x ^ 2),\n        sq_nonneg (sin x * cos x + sin x), sq_nonneg (sin x * cos x - sin x),\n        sq_nonneg (cos x ^ 2 + sin x), sq_nonneg (cos x ^ 2 - sin x)]\n    nlinarith [sin_sq_add_cos_sq x, sin_le_one x, cos_le_one x, sq_nonneg (sin x + cos x),\n      sq_nonneg (sin x - cos x), sq_nonneg (2 * cos x + 1), sq_nonneg (2 * cos x - 1),\n      sq_nonneg (sin x * cos x + cos x ^ 2), sq_nonneg (sin x * cos x - cos x ^ 2),\n      sq_nonneg (sin x * cos x + sin x), sq_nonneg (sin x * cos x - sin x),\n      sq_nonneg (cos x ^ 2 + sin x), sq_nonneg (cos x ^ 2 - sin x)]\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 21,
+      "text": "  -- Plan: Expand the squares and simplify using trigonometric identities.\n  have h_main : ∀ x : ℝ, (sin (2 * x) * (1 + 2 * cos x)) ^ 2 + (cos (2 * x) * (1 + 2 * cos x)) ^ 2 = 1 := by\n    intro x\n    have h1 : sin (2 * x) = 2 * sin x * cos x := by\n      rw [sin_two_mul]\n      <;> ring\n    have h2 : cos (2 * x) = 2 * cos x ^ 2 - 1 := by\n      rw [cos_two_mul]\n      <;> ring\n    rw [h1, h2]\n    have h3 : (2 * sin x * cos x * (1 + 2 * cos x)) ^ 2 + ((2 * cos x ^ 2 - 1) * (1 + 2 * cos x)) ^ 2 = 1 := by\n      nlinarith [sin_sq_add_cos_sq x, sin_le_one x, cos_le_one x, sq_nonneg (sin x + cos x),\n        sq_nonneg (sin x - cos x), sq_nonneg (2 * cos x + 1), sq_nonneg (2 * cos x - 1),\n        sq_nonneg (sin x * cos x + cos x ^ 2), sq_nonneg (sin x * cos x - cos x ^ 2),\n        sq_nonneg (sin x * cos x + sin x), sq_nonneg (sin x * cos x - sin x),\n        sq_nonneg (cos x ^ 2 + sin x), sq_nonneg (cos x ^ 2 - sin x)]\n    nlinarith [sin_sq_add_cos_sq x, sin_le_one x, cos_le_one x, sq_nonneg (sin x + cos x),\n      sq_nonneg (sin x - cos x), sq_nonneg (2 * cos x + 1), sq_nonneg (2 * cos x - 1),\n      sq_nonneg (sin x * cos x + cos x ^ 2), sq_nonneg (sin x * cos x - cos x ^ 2),\n      sq_nonneg (sin x * cos x + sin x), sq_nonneg (sin x * cos x - sin x),\n      sq_nonneg (cos x ^ 2 + sin x), sq_nonneg (cos x ^ 2 - sin x)]\n"
+    },
+    {
+      "start": 22,
+      "end": 23,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 6
+        },
+        "endPos": {
+          "line": 19,
+          "column": 69
+        },
+        "data": "linarith failed to find a contradiction\ncase h1.h\nx : ℝ\nh1 : (2 * x).sin = 2 * x.sin * x.cos\nh2 : (2 * x).cos = 2 * x.cos ^ 2 - 1\na✝ : (2 * x.sin * x.cos * (1 + 2 * x.cos)) ^ 2 + ((2 * x.cos ^ 2 - 1) * (1 + 2 * x.cos)) ^ 2 < 1\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 2
+        },
+        "endPos": {
+          "line": 25,
+          "column": 14
+        },
+        "data": "type mismatch\n  h_main\nhas type\n  ∀ (x : ℝ), ((2 * x).sin * (1 + 2 * x.cos)) ^ 2 + ((2 * x).cos * (1 + 2 * x.cos)) ^ 2 = 1 : Prop\nbut is expected to have type\n  ∀ (x : ℝ), (sin 2 * x * (1 + 2 * x.cos)) ^ 2 + (cos 2 * x * (1 + 2 * x.cos)) ^ 2 = 1 : Prop"
+      }
+    ],
+    "error_step": 11,
+    "error_line": 12,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 41.927142636850476,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "b504d3b10bbe51e0e35be7b787356f8d71a7318bfce904e19ed89b900df4aa40",
+  "pid": "lean_workbook_plus_72837",
+  "arm": 1,
+  "end": 529,
+  "source": "3e34452243d44b30d47dd21fc1e1eb6b3b152495a04ab2d06f958171426da141"
+}

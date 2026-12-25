@@ -1,0 +1,59 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_72837 : ∀ x : ℝ, (sin 2*x*(1 + 2*cos x))^2 + (cos 2*x*(1 + 2*cos x))^2 = 1 := by",
+ "body": "  -- Plan: We will simplify the expression using trigonometric identities and algebraic manipulations.\n  have h₁ : ∀ x : ℝ, (sin (2 * x) * (1 + 2 * cos x))^2 + (cos (2 * x) * (1 + 2 * cos x))^2 = 1 := by\n    intro x\n    have h₂ : sin (2 * x) = 2 * sin x * cos x := by\n      rw [sin_two_mul]\n      <;> ring\n    have h₃ : cos (2 * x) = 2 * cos x ^ 2 - 1 := by\n      rw [cos_two_mul]\n      <;> ring\n    rw [h₂, h₃]\n    have h₄ : sin x ^ 2 + cos x ^ 2 = 1 := by\n      rw [sin_sq_add_cos_sq]\n    have h₅ : (2 * sin x * cos x * (1 + 2 * cos x)) ^ 2 + (2 * cos x ^ 2 - 1) ^ 2 * (1 + 2 * cos x) ^ 2 = 1 := by\n      (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n        sq_nonneg (sin x - 2 * cos x), sq_nonneg (sin x + 2 * cos x), sq_nonneg (cos x - 2 * sin x),\n        sq_nonneg (cos x + 2 * sin x), sq_nonneg (sin x ^ 2 - cos x ^ 2), sq_nonneg (sin x ^ 2 + cos x ^ 2),\n        sq_nonneg (2 * sin x * cos x), sq_nonneg (2 * cos x ^ 2 - 1), sq_nonneg (1 + 2 * cos x),\n        sq_nonneg (sin x ^ 2 - 2 * sin x * cos x), sq_nonneg (cos x ^ 2 - 2 * sin x * cos x)]\n    nlinarith [sin_le_one x, cos_le_one x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x),\n      sq_nonneg (sin x - 2 * cos x), sq_nonneg (sin x + 2 * cos x), sq_nonneg (cos x - 2 * sin x),\n      sq_nonneg (cos x + 2 * sin x), sq_nonneg (sin x ^ 2 - cos x ^ 2), sq_nonneg (sin x ^ 2 + cos x ^ 2),\n      sq_nonneg (2 * sin x * cos x), sq_nonneg (2 * cos x ^ 2 - 1), sq_nonneg (1 + 2 * cos x),\n      sq_nonneg (sin x ^ 2 - 2 * sin x * cos x), sq_nonneg (cos x ^ 2 - 2 * sin x * cos x)]\n  (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 155
+   },
+   "endPos": {
+    "line": 17,
+    "column": 165
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 98
+   },
+   "endPos": {
+    "line": 17,
+    "column": 176
+   },
+   "data": "unsolved goals\nx : ℝ\nh₂ : (2 * x).sin = 2 * x.sin * x.cos\nh₃ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₄ : x.sin ^ 2 + x.cos ^ 2 = 1\nh₅ : (2 * x.sin * x.cos * (1 + 2 * x.cos)) ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 * (1 + 2 * x.cos) ^ 2 = 1\n⊢ (2 * x.sin * x.cos * (1 + 2 * x.cos)) ^ 2 + ((2 * x.cos ^ 2 - 1) * (1 + 2 * x.cos)) ^ 2 = 1"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 105
+   },
+   "endPos": {
+    "line": 17,
+    "column": 176
+   },
+   "data": "unsolved goals\nh₁ : ∀ (x : ℝ), ((2 * x).sin * (1 + 2 * x.cos)) ^ 2 + ((2 * x).cos * (1 + 2 * x.cos)) ^ 2 = 1\n⊢ ∀ (x : ℝ), (sin 2 * x * (1 + 2 * x.cos)) ^ 2 + (cos 2 * x * (1 + 2 * x.cos)) ^ 2 = 1"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 8
+   },
+   "endPos": {
+    "line": 18,
+    "column": 17
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 1.2822627052664757
+}

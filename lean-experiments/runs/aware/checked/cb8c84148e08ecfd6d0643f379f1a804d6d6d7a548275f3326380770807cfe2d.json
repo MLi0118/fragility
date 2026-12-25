@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2021_p21 (S : Finset ℝ)\n  (h₀ : ∀ x : ℝ, x ∈ S ↔ 0 < x ∧ x ^ (2 : ℝ) ^ Real.sqrt 2 = Real.sqrt 2 ^ (2 : ℝ) ^ x) :\n  (↑2 ≤ ∑ k ∈ S, k) ∧ (∑ k ∈ S, k) < 6 := by",
+ "body": "  -- Plan: 1. Prove that S is nonempty and contains 1. 2. Prove that S is bounded above by 2.\n  -- 3. Prove that the sum of elements in S is at least 2 and less than 6.\n  have h₁ : (1 : ℝ) ∈ S := by\n    rw [h₀]\n    constructor\n    · norm_num\n    · -- Prove that 1 ^ (2 : ℝ) ^ Real.sqrt 2 = Real.sqrt 2 ^ (2 : ℝ) ^ 1\n      have h₂ : (1 : ℝ) ^ (2 : ℝ) ^ Real.sqrt 2 = 1 := by\n        norm_num\n      have h₃ : Real.sqrt 2 ^ (2 : ℝ) ^ (1 : ℝ) = Real.sqrt 2 ^ 2 := by\n        norm_num\n      have h₄ : Real.sqrt 2 ^ 2 = 2 := by\n        norm_num [Real.sqrt_eq_iff_sq_eq]\n      have h₅ : (1 : ℝ) ^ (2 : ℝ) ^ Real.sqrt 2 = Real.sqrt 2 ^ (2 : ℝ) ^ (1 : ℝ) := by\n        rw [h₂, h₃, h₄]\n        <;> norm_num\n      exact h₅\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 85
+   },
+   "endPos": {
+    "line": 21,
+    "column": 20
+   },
+   "data": "unsolved goals\nS : Finset ℝ\nh₀ : ∀ (x : ℝ), x ∈ S ↔ 0 < x ∧ x ^ 2 ^ √2 = √2 ^ 2 ^ x\nh₂ : 1 ^ 2 ^ √2 = 1\nh₃ : √2 ^ 2 ^ 1 = √2 ^ 2\nh₄ : √2 ^ 2 = 2\n⊢ False"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 0.20839862152934074,
+ "limit": 45
+}

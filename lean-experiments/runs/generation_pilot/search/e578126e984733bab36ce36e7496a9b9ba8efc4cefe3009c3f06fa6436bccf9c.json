@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_77 (a b : ℝ) (f : ℝ → ℝ) (h₀ : a ≠ 0 ∧ b ≠ 0) (h₁ : a ≠ b)\n  (h₂ : ∀ x, f x = x ^ 2 + a * x + b) (h₃ : f a = 0) (h₄ : f b = 0) : a = 1 ∧ b = -2 := by",
+ "body": "  -- Plan:\n  -- 1. Substitute the given function definition into the given equations.\n  have h₅ : a ^ 2 + a * a + b = 0 := by simp_all only [h₂, mul_comm]\n  have h₆ : b ^ 2 + a * b + b = 0 := by simp_all only [h₂, mul_comm]\n  -- 2. Factor the equations and solve for a and b.\n  have h₇ : a = 1 := by\n    apply mul_left_cancel₀ (sub_ne_zero.mpr h₁)\n    nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr h₀.1), sq_pos_of_ne_zero (sub_ne_zero.mpr h₀.2)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 161
+   },
+   "endPos": {
+    "line": 13,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 88
+   },
+   "endPos": {
+    "line": 13,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nf : ℝ → ℝ\nh₀ : a ≠ 0 ∧ b ≠ 0\nh₁ : a ≠ b\nh₂ : ∀ (x : ℝ), f x = x ^ 2 + a * x + b\nh₃ : f a = 0\nh₄ : f b = 0\nh₅ : a ^ 2 + a * a + b = 0\nh₆ : b ^ 2 + a * b + b = 0\nh₇ : a = 1\n⊢ a = 1 ∧ b = -2"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 1.5276937568560243
+}

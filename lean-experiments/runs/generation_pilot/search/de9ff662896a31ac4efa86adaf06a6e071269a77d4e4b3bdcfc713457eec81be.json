@@ -1,0 +1,59 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1991_p6 (r : ℝ) (h₀ : (∑ k ∈ Finset.Icc (19 : ℕ) 91, Int.floor (r + k / 100)) = 546) :\n  Int.floor (100 * r) = 743 := by",
+ "body": "  try\n    have h₁ : ∑ k in Finset.Icc 19 91, Int.floor (r + k / 100) = 546 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₂ : Int.floor (r + 91 / 100) = Int.floor (r + 0.91) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₃ : Int.floor (r + 19 / 100) = Int.floor (r + 0.19) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₅ : Int.floor (100 * r) = 743 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 10,
+    "column": 46
+   },
+   "endPos": {
+    "line": 10,
+    "column": 50
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 13,
+    "column": 46
+   },
+   "endPos": {
+    "line": 13,
+    "column": 50
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 161
+   },
+   "endPos": {
+    "line": 17,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 31
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\nr : ℝ\nh₀ : ∑ k ∈ Finset.Icc 19 91, ⌊r + ↑k / 100⌋ = 546\nh₂ : ⌊r + 91 / 100⌋ = ⌊r + 0.91⌋\nh₃ : ⌊r + 19 / 100⌋ = ⌊r + 0.19⌋\n⊢ ⌊100 * r⌋ = 743"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 0.7796252276748419
+}

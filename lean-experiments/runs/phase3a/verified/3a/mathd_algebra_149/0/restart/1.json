@@ -1,0 +1,117 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Find all real numbers x such that f(x) = 10 and sum them up.\n  have h₃ : (f ⁻¹' {10}).toFinset = { -3, -10 } := by\n    apply Finset.ext\n    intro x\n    simp only [Finset.mem_insert, Finset.mem_singleton, Set.mem_preimage, Set.mem_setOf_eq]\n    constructor\n    · intro h\n      have h₄ : f x = 10 := by simpa using h\n      have h₅ : x < -5 ∨ x ≥ -5 := by by_cases h₅ : x < -5 <;> [exact Or.inl h₅; exact Or.inr (by linarith)]\n      cases h₅ with\n      | inl h₅ =>\n        have h₆ : f x = x ^ 2 + 5 := h₀ x h₅\n        rw [h₆] at h₄\n        have h₇ : x ^ 2 + 5 = 10 := by linarith\n        have h₈ : x ^ 2 = 5 := by linarith\n        have h₉ : x = -10 ∨ x = -5 := by\n          have h₉₁ : x < -5 := h₅\n          have h₉₂ : x ^ 2 = 5 := h₈\n          have h₉₃ : x = -10 ∨ x = -5 := by\n            apply or_iff_not_imp_left.mpr\n            intro h₉₄\n            apply eq_of_sub_eq_zero\n            apply mul_left_cancel₀ (sub_ne_zero.mpr h₉₄)\n            nlinarith\n          exact h₉₃\n        cases h₉ with\n        | inl h₉ =>\n          simp_all\n          <;> norm_num at * <;> linarith\n        | inr h₉ =>\n          simp_all\n          <;> norm_num at * <;> linarith\n      | inr h₅ =>\n        have h₆ : f x = 3 * x - 8 := h₁ x h₅\n        rw [h₆] at h₄\n        have h₇ : 3 * x - 8 = 10 := by linarith\n        have h₈ : 3 * x = 18 := by linarith\n        have h₉ : x = 6 := by linarith\n        simp_all\n        <;> norm_num at * <;> linarith\n    · intro h\n      have h₄ : x = -3 ∨ x = -10 := by simpa using h\n      cases h₄ with\n      | inl h₄ =>\n        have h₅ : x = -3 := h₄\n        have h₆ : f x = 10 := by\n          rw [h₅]\n          have h₇ : f (-3 : ℝ) = 10 := by\n            have h₇₁ : (-3 : ℝ) ≥ -5 := by norm_num\n            have h₇₂ : f (-3 : ℝ) = 3 * (-3 : ℝ) - 8 := h₁ (-3 : ℝ) h₇₁\n            rw [h₇₂]\n            norm_num\n          exact h₇\n        simpa using h₆\n      | inr h₄ =>\n        have h₅ : x = -10 := h₄\n        have h₆ : f x = 10 := by\n          rw [h₅]\n          have h₇ : f (-10 : ℝ) = 10 := by\n            have h₇₁ : (-10 : ℝ) < -5 := by norm_num\n            have h₇₂ : f (-10 : ℝ) = (-10 : ℝ) ^ 2 + 5 := h₀ (-10 : ℝ) h₇₁\n            rw [h₇₂]\n            norm_num\n          exact h₇\n        simpa using h₆\n  have h₄ : (∑ k ∈ (f ⁻¹' {10}).toFinset, k) = 6 := by\n    rw [h₃]\n    norm_num\n    <;>\n    simp [Finset.sum_pair (show (-3 : ℝ) ≠ -10 by norm_num)]\n    <;>\n    norm_num\n    <;>\n    linarith\n  exact h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 65,
+      "text": "  -- Plan: Find all real numbers x such that f(x) = 10 and sum them up.\n  have h₃ : (f ⁻¹' {10}).toFinset = { -3, -10 } := by\n    apply Finset.ext\n    intro x\n    simp only [Finset.mem_insert, Finset.mem_singleton, Set.mem_preimage, Set.mem_setOf_eq]\n    constructor\n    · intro h\n      have h₄ : f x = 10 := by simpa using h\n      have h₅ : x < -5 ∨ x ≥ -5 := by by_cases h₅ : x < -5 <;> [exact Or.inl h₅; exact Or.inr (by linarith)]\n      cases h₅ with\n      | inl h₅ =>\n        have h₆ : f x = x ^ 2 + 5 := h₀ x h₅\n        rw [h₆] at h₄\n        have h₇ : x ^ 2 + 5 = 10 := by linarith\n        have h₈ : x ^ 2 = 5 := by linarith\n        have h₉ : x = -10 ∨ x = -5 := by\n          have h₉₁ : x < -5 := h₅\n          have h₉₂ : x ^ 2 = 5 := h₈\n          have h₉₃ : x = -10 ∨ x = -5 := by\n            apply or_iff_not_imp_left.mpr\n            intro h₉₄\n            apply eq_of_sub_eq_zero\n            apply mul_left_cancel₀ (sub_ne_zero.mpr h₉₄)\n            nlinarith\n          exact h₉₃\n        cases h₉ with\n        | inl h₉ =>\n          simp_all\n          <;> norm_num at * <;> linarith\n        | inr h₉ =>\n          simp_all\n          <;> norm_num at * <;> linarith\n      | inr h₅ =>\n        have h₆ : f x = 3 * x - 8 := h₁ x h₅\n        rw [h₆] at h₄\n        have h₇ : 3 * x - 8 = 10 := by linarith\n        have h₈ : 3 * x = 18 := by linarith\n        have h₉ : x = 6 := by linarith\n        simp_all\n        <;> norm_num at * <;> linarith\n    · intro h\n      have h₄ : x = -3 ∨ x = -10 := by simpa using h\n      cases h₄ with\n      | inl h₄ =>\n        have h₅ : x = -3 := h₄\n        have h₆ : f x = 10 := by\n          rw [h₅]\n          have h₇ : f (-3 : ℝ) = 10 := by\n            have h₇₁ : (-3 : ℝ) ≥ -5 := by norm_num\n            have h₇₂ : f (-3 : ℝ) = 3 * (-3 : ℝ) - 8 := h₁ (-3 : ℝ) h₇₁\n            rw [h₇₂]\n            norm_num\n          exact h₇\n        simpa using h₆\n      | inr h₄ =>\n        have h₅ : x = -10 := h₄\n        have h₆ : f x = 10 := by\n          rw [h₅]\n          have h₇ : f (-10 : ℝ) = 10 := by\n            have h₇₁ : (-10 : ℝ) < -5 := by norm_num\n            have h₇₂ : f (-10 : ℝ) = (-10 : ℝ) ^ 2 + 5 := h₀ (-10 : ℝ) h₇₁\n            rw [h₇₂]\n            norm_num\n          exact h₇\n        simpa using h₆\n"
+    },
+    {
+      "start": 66,
+      "end": 74,
+      "text": "  have h₄ : (∑ k ∈ (f ⁻¹' {10}).toFinset, k) = 6 := by\n    rw [h₃]\n    norm_num\n    <;>\n    simp [Finset.sum_pair (show (-3 : ℝ) ≠ -10 by norm_num)]\n    <;>\n    norm_num\n    <;>\n    linarith\n"
+    },
+    {
+      "start": 75,
+      "end": 76,
+      "text": "  exact h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 45,
+          "column": 30
+        },
+        "endPos": {
+          "line": 45,
+          "column": 38
+        },
+        "data": "linarith failed to find a contradiction\ncase a.mp.inr\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₂ : Fintype ↑(f ⁻¹' {10})\nx : ℝ\nh₁ : ∀ (x : ℝ), -5 ≤ x → f x = 3 * x - 8\nh₉ : x = 6\nh h₅ h₈ : True\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 15
+        },
+        "endPos": {
+          "line": 45,
+          "column": 38
+        },
+        "data": "unsolved goals\ncase a.mp.inr\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₂ : Fintype ↑(f ⁻¹' {10})\nx : ℝ\nh₁ : ∀ (x : ℝ), -5 ≤ x → f x = 3 * x - 8\nh₉ : x = 6\nh h₅ h₈ : True\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 53,
+          "column": 39
+        },
+        "endPos": {
+          "line": 57,
+          "column": 20
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₁ : ∀ x ≥ -5, f x = 3 * x - 8\nh₂ : Fintype ↑(f ⁻¹' {10})\nx : ℝ\nh : x = -3 ∨ x = -10\nh₄ h₅ : x = -3\nh₇₁ : -3 ≥ -5\nh₇₂ : f (-3) = 3 * -3 - 8\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 64,
+          "column": 40
+        },
+        "endPos": {
+          "line": 68,
+          "column": 20
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₁ : ∀ x ≥ -5, f x = 3 * x - 8\nh₂ : Fintype ↑(f ⁻¹' {10})\nx : ℝ\nh : x = -3 ∨ x = -10\nh₄ h₅ : x = -10\nh₇₁ : -10 < -5\nh₇₂ : f (-10) = (-10) ^ 2 + 5\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 75,
+          "column": 4
+        },
+        "endPos": {
+          "line": 75,
+          "column": 60
+        },
+        "data": "simp made no progress"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 79,
+          "column": 4
+        },
+        "endPos": {
+          "line": 79,
+          "column": 12
+        },
+        "data": "linarith failed to find a contradiction\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₁ : ∀ x ≥ -5, f x = 3 * x - 8\nh₂ : Fintype ↑(f ⁻¹' {10})\nh₃ : (f ⁻¹' {10}).toFinset = {-3, -10}\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 71,
+          "column": 52
+        },
+        "endPos": {
+          "line": 79,
+          "column": 12
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₁ : ∀ x ≥ -5, f x = 3 * x - 8\nh₂ : Fintype ↑(f ⁻¹' {10})\nh₃ : (f ⁻¹' {10}).toFinset = {-3, -10}\n⊢ False"
+      }
+    ],
+    "error_step": 39,
+    "error_line": 40,
+    "audit": null
+  },
+  "source": "b1dd64608326945c2dd31b6fbb651d049d28d6c5dad8f7161de2e7370ed6ce6a",
+  "timeout": 45
+}

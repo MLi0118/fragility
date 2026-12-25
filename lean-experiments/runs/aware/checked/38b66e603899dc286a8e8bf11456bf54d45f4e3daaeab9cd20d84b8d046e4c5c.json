@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_46977 (x : ℝ) (t : ℝ) (ht : t = sin x + cos x) : sin x * cos x = (t^2 - 1) / 2 ∧ |t| ≤ Real.sqrt 2 := by",
+ "body": "  -- Plan: Prove two parts: 1) sin x * cos x = (t^2 - 1) / 2, and 2) |t| ≤ Real.sqrt 2\n  have h1 : sin x * cos x = (t^2 - 1) / 2 := by\n    rw [ht]\n    have h1 : (sin x + cos x) ^ 2 = sin x ^ 2 + cos x ^ 2 + 2 * (sin x * cos x) := by\n      ring\n    have h2 : sin x ^ 2 + cos x ^ 2 = 1 := by\n      rw [Real.sin_sq_add_cos_sq]\n    have h3 : (sin x + cos x) ^ 2 = 1 + 2 * (sin x * cos x) := by\n      linarith\n    have h4 : (sin x + cos x) ^ 2 = t ^ 2 := by\n      rw [ht]\n      <;> ring\n    have h5 : t ^ 2 = 1 + 2 * (sin x * cos x) := by\n      linarith\n    have h6 : sin x * cos x = (t ^ 2 - 1) / 2 := by\n      linarith\n    exact h6\n  \n  have h2 : |t| ≤ Real.sqrt 2 := by\n    rw [ht]\n    have h3 : (sin x + cos x) ^ 2 ≤ 2 := by\n      nlinarith [sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x),\n        sq_nonneg (sin x - cos x + sin x + cos x), sq_nonneg (sin x - cos x - sin x - cos x)]\n    have h4 : |sin x + cos x| ≤ Real.sqrt 2 := by\n      rw [abs_le]\n      constructor <;> nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n        Real.sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x)]\n    exact h4\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 4
+   },
+   "endPos": {
+    "line": 20,
+    "column": 12
+   },
+   "data": "type mismatch\n  h6\nhas type\n  x.sin * x.cos = (t ^ 2 - 1) / 2 : Prop\nbut is expected to have type\n  x.sin * x.cos = ((x.sin + x.cos) ^ 2 - 1) / 2 : Prop"
+  }
+ ],
+ "error_step": 16,
+ "error_line": 17,
+ "audit": null,
+ "seconds": 2.7127956161275506,
+ "limit": 45
+}

@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_58450 : ∀ n ≥ 6, 7*n - 12 ≥ 2^(n-1) := by",
+ "body": "  -- Plan: Prove the inequality by induction on n ≥ 6\n  have h_main : ∀ n ≥ 6, 7*n - 12 ≥ 2^(n-1) := by\n    intro n hn\n    have h₁ : ∀ n ≥ 6, 7*n - 12 ≥ 2^(n-1) := by\n      intro n hn\n      induction' hn with n hn IH\n      · -- Base case: n = 6\n        norm_num\n      · -- Inductive step: assume the statement holds for n, prove for n + 1\n        cases n with\n        | zero => contradiction -- n cannot be zero since hn : n ≥ 6\n        | succ n =>\n          cases n with\n          | zero => contradiction -- n cannot be one since hn : n ≥ 6\n          | succ n =>\n            cases n with\n            | zero => contradiction -- n cannot be two since hn : n ≥ 6\n            | succ n =>\n              cases n with\n              | zero => contradiction -- n cannot be three since hn : n ≥ 6\n              | succ n =>\n                cases n with\n                | zero => contradiction -- n cannot be four since hn : n ≥ 6\n                | succ n =>\n                  cases n with\n                  | zero => contradiction -- n cannot be five since hn : n ≥ 6\n                  | succ n =>\n                    cases n with\n                    | zero =>\n                      -- n = 6\n                      norm_num at *\n                    | succ n =>\n                      simp_all [Nat.pow_succ, Nat.mul_succ]\n                      <;> ring_nf at *\n                      <;> (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n    exact h₁ n hn\n  exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 6
+   },
+   "endPos": {
+    "line": 10,
+    "column": 7
+   },
+   "data": "unsolved goals\ncase refl\nn✝ : ℕ\nhn : n✝ ≥ 6\nn : ℕ\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 38,
+    "column": 175
+   },
+   "endPos": {
+    "line": 38,
+    "column": 185
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 35,
+    "column": 29
+   },
+   "endPos": {
+    "line": 38,
+    "column": 196
+   },
+   "data": "unsolved goals\ncase step.succ.succ.succ.succ.succ.succ.succ\nn✝¹ n✝ n : ℕ\nhn : 6 ≤ n✝¹\nIH : 2 ^ n * 64 ≤ 37 + n * 7\n⊢ 2 ^ n * 128 ≤ 44 + n * 7"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 1.0414645420387387
+}

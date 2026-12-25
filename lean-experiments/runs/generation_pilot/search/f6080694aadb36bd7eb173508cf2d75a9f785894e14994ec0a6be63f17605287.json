@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_50118 : ∀ n, ∑ k in Finset.range n, k = n * (n + 1) / 2 := by",
+ "body": "  -- Plan: We will use induction on n to prove the statement.\n  have h_main : ∀ n, ∑ k in Finset.range n, k = n * (n + 1) / 2 := by\n    intro n\n    induction n with\n    | zero =>\n      -- Base case: When n = 0, the sum is 0 and the formula holds.\n      simp\n    | succ n ih =>\n      -- Inductive step: Assume the statement holds for n, prove for n + 1.\n      rw [Finset.sum_range_succ, ih]\n      -- Simplify the expression using the inductive hypothesis and algebraic manipulation.\n      cases n with\n      | zero =>\n        -- Base case: When n = 1, the sum is 0 and the formula holds.\n        simp\n      | succ n =>\n        -- Use the fact that n is a natural number to simplify the expression.\n        simp [Nat.succ_eq_add_one, Nat.mul_add, Nat.add_mul, Nat.add_assoc]\n        -- Use the `ring` tactic to simplify the expression further.\n        <;> ring_nf at *\n        <;> (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 13
+   },
+   "endPos": {
+    "line": 18,
+    "column": 12
+   },
+   "data": "unsolved goals\ncase succ.zero\nih : ∑ k ∈ Finset.range 0, k = 0 * (0 + 1) / 2\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 161
+   },
+   "endPos": {
+    "line": 24,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 15
+   },
+   "endPos": {
+    "line": 24,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase succ.succ\nn : ℕ\nih : ∑ x ∈ Finset.range (1 + n), x = (2 + n * 3 + n ^ 2) / 2\n⊢ 1 + n + (2 + n * 3 + n ^ 2) / 2 = (6 + n * 5 + n ^ 2) / 2"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 0.9356708498671651
+}

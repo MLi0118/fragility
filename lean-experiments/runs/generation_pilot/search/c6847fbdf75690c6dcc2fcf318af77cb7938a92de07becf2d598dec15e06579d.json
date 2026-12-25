@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_79261 {a : ℕ → ℕ} (h1 : ∀ n, 0 < a n) (ha : a 2 = 2) (h2 : ∀ m n, Nat.Coprime m n → a (m * n) = a m * a n) : ∀ n, a n = n := by",
+ "body": "  -- Plan: We will prove by induction that a(n) = n for all natural numbers n.\n  have h3 : a 1 = 1 := by\n    have h4 := h2 1 1\n    have h5 : Nat.Coprime 1 1 := by decide\n    have h6 := h4 h5\n    have h7 : a (1 * 1) = a 1 * a 1 := by simpa using h6\n    have h8 : a (1 * 1) = a 1 := by simp\n    have h9 : a 1 * a 1 = a 1 := by linarith\n    have h10 : a 1 = 1 := by\n      have h11 : 0 < a 1 := h1 1\n      nlinarith\n    exact h10\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 161
+   },
+   "endPos": {
+    "line": 16,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 152
+   },
+   "endPos": {
+    "line": 16,
+    "column": 182
+   },
+   "data": "unsolved goals\na : ℕ → ℕ\nh1 : ∀ (n : ℕ), 0 < a n\nha : a 2 = 2\nh2 : ∀ (m n : ℕ), m.Coprime n → a (m * n) = a m * a n\nh3 : a 1 = 1\n⊢ ∀ (n : ℕ), a n = n"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 1.1597756911069155
+}

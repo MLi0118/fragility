@@ -1,0 +1,106 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove that a * b + b * c + c * a ≥ 3 * (a + b + c) / (1 / a + 1 / b + 1 / c).\n  -- Given h₁: 1 / a + 1 / b + 1 / c = 1, the inequality simplifies to a * b + b * c + c * a ≥ 3 * (a + b + c).\n  -- First, prove that a * b + b * c + c * a ≥ 3 * (a + b + c) using AM-GM and the given condition.\n  have h₂ : a * b + b * c + c * a ≥ 3 * (a + b + c) := by\n    have h₃ : 0 < a := by linarith\n    have h₄ : 0 < b := by linarith\n    have h₅ : 0 < c := by linarith\n    have h₆ : 0 < a * b := by positivity\n    have h₇ : 0 < b * c := by positivity\n    have h₈ : 0 < c * a := by positivity\n    have h₉ : 0 < a * b * c := by positivity\n    field_simp [h₃.ne', h₄.ne', h₅.ne'] at h₁ ⊢\n    nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n      sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b),\n      mul_pos h₃ h₄, mul_pos h₄ h₅, mul_pos h₅ h₃,\n      mul_pos (sq_pos_of_pos h₃) (sq_pos_of_pos h₄),\n      mul_pos (sq_pos_of_pos h₄) (sq_pos_of_pos h₅),\n      mul_pos (sq_pos_of_pos h₅) (sq_pos_of_pos h₃)]\n  have h₃ : 3 * (a + b + c) / (1 / a + 1 / b + 1 / c) = 3 * (a + b + c) := by\n    have h₄ : 1 / a + 1 / b + 1 / c = 1 := h₁\n    rw [h₄]\n    <;> ring\n    <;> field_simp [h₀.1.ne', h₀.2.1.ne', h₀.2.2.ne']\n    <;> nlinarith\n  have h₄ : a * b + b * c + c * a ≥ 3 * (a + b + c) / (1 / a + 1 / b + 1 / c) := by\n    rw [h₃]\n    linarith\n  exact h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 18,
+      "text": "  -- Plan: We need to prove that a * b + b * c + c * a ≥ 3 * (a + b + c) / (1 / a + 1 / b + 1 / c).\n  -- Given h₁: 1 / a + 1 / b + 1 / c = 1, the inequality simplifies to a * b + b * c + c * a ≥ 3 * (a + b + c).\n  -- First, prove that a * b + b * c + c * a ≥ 3 * (a + b + c) using AM-GM and the given condition.\n  have h₂ : a * b + b * c + c * a ≥ 3 * (a + b + c) := by\n    have h₃ : 0 < a := by linarith\n    have h₄ : 0 < b := by linarith\n    have h₅ : 0 < c := by linarith\n    have h₆ : 0 < a * b := by positivity\n    have h₇ : 0 < b * c := by positivity\n    have h₈ : 0 < c * a := by positivity\n    have h₉ : 0 < a * b * c := by positivity\n    field_simp [h₃.ne', h₄.ne', h₅.ne'] at h₁ ⊢\n    nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n      sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b),\n      mul_pos h₃ h₄, mul_pos h₄ h₅, mul_pos h₅ h₃,\n      mul_pos (sq_pos_of_pos h₃) (sq_pos_of_pos h₄),\n      mul_pos (sq_pos_of_pos h₄) (sq_pos_of_pos h₅),\n      mul_pos (sq_pos_of_pos h₅) (sq_pos_of_pos h₃)]\n"
+    },
+    {
+      "start": 19,
+      "end": 24,
+      "text": "  have h₃ : 3 * (a + b + c) / (1 / a + 1 / b + 1 / c) = 3 * (a + b + c) := by\n    have h₄ : 1 / a + 1 / b + 1 / c = 1 := h₁\n    rw [h₄]\n    <;> ring\n    <;> field_simp [h₀.1.ne', h₀.2.1.ne', h₀.2.2.ne']\n    <;> nlinarith\n"
+    },
+    {
+      "start": 25,
+      "end": 27,
+      "text": "  have h₄ : a * b + b * c + c * a ≥ 3 * (a + b + c) / (1 / a + 1 / b + 1 / c) := by\n    rw [h₃]\n    linarith\n"
+    },
+    {
+      "start": 28,
+      "end": 29,
+      "text": "  exact h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 9
+        },
+        "endPos": {
+          "line": 17,
+          "column": 11
+        },
+        "data": "unused variable `h₉`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 29,
+          "column": 8
+        },
+        "endPos": {
+          "line": 29,
+          "column": 53
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 30,
+          "column": 8
+        },
+        "endPos": {
+          "line": 30,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 4
+        },
+        "endPos": {
+          "line": 28,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_72797' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 6,
+  "seconds": 20.246703799813986,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "d0f03291669384ea4a04e0efd77f03cabd489c56bf0b59afe6d26ee99f341f49",
+  "pid": "lean_workbook_plus_72797",
+  "arm": 1,
+  "end": 645,
+  "source": "c315acb144a23850970b1fbf3ad804e405e5a28062a164a04ef413bad7fae575"
+}

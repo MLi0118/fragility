@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_60488 :  ∀ n : ℕ, (∑ i in Finset.range (n + 1), i)^2 = (∑ i in Finset.range (n + 1), choose i 1)^2 ∧ (∑ i in Finset.range (n + 1), choose i 1)^2 = choose (n + 1) 2 ^ 2 ∧ choose (n + 1) 2 ^ 2 = ((n + 1) * n / 2)^2 ∧ ((n + 1) * n / 2)^2 = n^4 / 4 + n^3 / 2 + n^2 / 4 := by",
+ "body": "  try intro n\n  try\n    have h₁ : (∑ i in Finset.range (n + 1), i) = n * (n + 1) / 2 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₂ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₂ : (∑ i in Finset.range (n + 1), choose i 1) = n * (n + 1) / 2 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₃ : ∑ i in Finset.range (n + 1), choose i 1 = ∑ i in Finset.range (n + 1), i := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₄ : i ∈ Finset.range (n + 1) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₅ : i < n + 1 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 295
+   },
+   "endPos": {
+    "line": 23,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nh₃ : ∑ i ∈ Finset.range (n + 1), i.choose 1 = ∑ i ∈ Finset.range (n + 1), i\n⊢ (∑ i ∈ Finset.range (n + 1), i) ^ 2 = (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 ∧\n    (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 = (n + 1).choose 2 ^ 2 ∧\n      (n + 1).choose 2 ^ 2 = ((n + 1) * n / 2) ^ 2 ∧ ((n + 1) * n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.3869371768087149
+}

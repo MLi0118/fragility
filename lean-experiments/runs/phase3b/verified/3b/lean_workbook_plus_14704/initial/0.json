@@ -1,0 +1,52 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the definition of modular equivalence and basic arithmetic properties to derive the result.\n  intro a b c d p k h\n  have h₁ : a + d - b - c ≡ 0 [ZMOD p ^ k] := h\n  have h₂ : a ≡ b + c - d [ZMOD p ^ k] := by\n    -- Use the definition of modular equivalence to rewrite the hypothesis and goal.\n    rw [Int.ModEq] at h₁ ⊢\n    -- Simplify the expressions using the properties of modular arithmetic.\n    have h₃ : (a + d - b - c) % (p ^ k : ℤ) = 0 := by simpa using h₁\n    have h₄ : (a - (b + c - d)) % (p ^ k : ℤ) = 0 := by\n      -- Use the fact that the difference between a and b + c - d is congruent to 0 modulo p^k.\n      have h₅ : (a + d - b - c) % (p ^ k : ℤ) = 0 := h₃\n      have h₆ : (a - (b + c - d)) % (p ^ k : ℤ) = 0 := by\n        -- Use the properties of modular arithmetic to show the congruence.\n        have h₇ : a - (b + c - d) = a + d - b - c := by\n          ring\n        rw [h₇]\n        exact h₅\n      exact h₆\n    -- Use the fact that the difference between a and b + c - d is congruent to 0 modulo p^k.\n    simpa [Int.emod_eq_emod_iff_emod_sub_eq_zero] using h₄\n  exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use the definition of modular equivalence and basic arithmetic properties to derive the result.\n  intro a b c d p k h\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₁ : a + d - b - c ≡ 0 [ZMOD p ^ k] := h\n"
+    },
+    {
+      "start": 4,
+      "end": 20,
+      "text": "  have h₂ : a ≡ b + c - d [ZMOD p ^ k] := by\n    -- Use the definition of modular equivalence to rewrite the hypothesis and goal.\n    rw [Int.ModEq] at h₁ ⊢\n    -- Simplify the expressions using the properties of modular arithmetic.\n    have h₃ : (a + d - b - c) % (p ^ k : ℤ) = 0 := by simpa using h₁\n    have h₄ : (a - (b + c - d)) % (p ^ k : ℤ) = 0 := by\n      -- Use the fact that the difference between a and b + c - d is congruent to 0 modulo p^k.\n      have h₅ : (a + d - b - c) % (p ^ k : ℤ) = 0 := h₃\n      have h₆ : (a - (b + c - d)) % (p ^ k : ℤ) = 0 := by\n        -- Use the properties of modular arithmetic to show the congruence.\n        have h₇ : a - (b + c - d) = a + d - b - c := by\n          ring\n        rw [h₇]\n        exact h₅\n      exact h₆\n    -- Use the fact that the difference between a and b + c - d is congruent to 0 modulo p^k.\n    simpa [Int.emod_eq_emod_iff_emod_sub_eq_zero] using h₄\n"
+    },
+    {
+      "start": 21,
+      "end": 22,
+      "text": "  exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_14704' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "source": "1b20d4efc38fdc9a31416bc2b6f698e5878aab95bc670bd415b94c84e7ba21d8",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 0.3228162191808224
+}

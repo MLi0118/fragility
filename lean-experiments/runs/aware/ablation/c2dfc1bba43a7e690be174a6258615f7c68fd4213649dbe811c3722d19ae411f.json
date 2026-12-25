@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_14479 :\n  ∀ a b c K : ℝ, a > 0 ∧ b > 0 ∧ c > 0 ∧ K > 0 ∧ a + b > c ∧ a + c > b ∧ b + c > a ∧ a^2 + b^2 + c^2 = 2 * (a * b + b * c + c * a) →\n  Real.sqrt (a^2 * b^2 - 4 * K^2) = a * b * Real.cos c := by",
+ "body": "  -- Plan: We will show that the given conditions lead to a contradiction, making the statement vacuously true.\n  intro a b c K h\n  have h₁ : a > 0 := h.1\n  have h₂ : b > 0 := h.2.1\n  have h₃ : c > 0 := h.2.2.1\n  have h₄ : K > 0 := h.2.2.2.1\n  have h₅ : a + b > c := h.2.2.2.2.1\n  have h₆ : a + c > b := h.2.2.2.2.2.1\n  have h₇ : b + c > a := h.2.2.2.2.2.2.1\n  have h₈ : a^2 + b^2 + c^2 = 2 * (a * b + b * c + c * a) := h.2.2.2.2.2.2.2\n  -- Simplify the given equation to find a contradiction.\n  have h₉ : a^2 + b^2 + c^2 = 2 * (a * b + b * c + c * a) := by linarith\n  have h₁₀ : (a - b - c)^2 = 0 := by\n    nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)]\n  have h₁₁ : a - b - c = 0 := by\n    nlinarith\n  have h₁₂ : a = b + c := by linarith\n  have h₁₃ : a + b > c := by linarith\n  have h₁₄ : a + c > b := by linarith\n  have h₁₅ : b + c > a := by linarith\n  have h₁₆ : a = b + c := by linarith",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 58
+   },
+   "endPos": {
+    "line": 26,
+    "column": 37
+   },
+   "data": "unsolved goals\na b c K : ℝ\nh :\n  a > 0 ∧\n    b > 0 ∧ c > 0 ∧ K > 0 ∧ a + b > c ∧ a + c > b ∧ b + c > a ∧ a ^ 2 + b ^ 2 + c ^ 2 = 2 * (a * b + b * c + c * a)\nh₁ : a > 0\nh₂ : b > 0\nh₃ : c > 0\nh₄ : K > 0\nh₅ : a + b > c\nh₆ : a + c > b\nh₇ : b + c > a\nh₈ h₉ : a ^ 2 + b ^ 2 + c ^ 2 = 2 * (a * b + b * c + c * a)\nh₁₀ : (a - b - c) ^ 2 = 0\nh₁₁ : a - b - c = 0\nh₁₂ : a = b + c\nh₁₃ : a + b > c\nh₁₄ : a + c > b\nh₁₅ : b + c > a\nh₁₆ : a = b + c\n⊢ √(a ^ 2 * b ^ 2 - 4 * K ^ 2) = a * b * c.cos"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 6.639620914123952,
+ "limit": 45
+}

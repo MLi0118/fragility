@@ -1,0 +1,92 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Prove that for all x in the interval [-π/2, π/2], sin² x + cos x - 5/4 ≤ 0.\n  intro x hx\n  have h₁ : -Real.pi / 2 ≤ x := by exact hx.1\n  have h₂ : x ≤ Real.pi / 2 := by exact hx.2\n  have h₃ : Real.cos x ≥ 0 := by\n    -- Prove that cos x is non-negative in the interval [-π/2, π/2]\n    apply Real.cos_nonneg_of_mem_Icc\n    constructor <;> linarith [Real.pi_pos]\n  have h₄ : (Real.sin x)^2 + Real.cos x - 5 / 4 ≤ 0 := by\n    -- Prove the inequality using the Pythagorean identity and the fact that cos x is non-negative\n    have h₅ : (Real.sin x)^2 = 1 - (Real.cos x)^2 := by\n      rw [Real.sin_sq]\n      <;> ring\n    rw [h₅]\n    have h₆ : 1 - (Real.cos x)^2 + Real.cos x - 5 / 4 ≤ 0 := by\n      -- Use the quadratic inequality to prove the result\n      nlinarith [sq_nonneg (Real.cos x - 1 / 2), Real.cos_le_one x, Real.sin_le_one x, sq_nonneg (Real.cos x - 1 / 2),\n        Real.cos_le_one x, Real.sin_le_one x, Real.sin_sq_add_cos_sq x]\n    linarith\n  exact h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove that for all x in the interval [-π/2, π/2], sin² x + cos x - 5/4 ≤ 0.\n  intro x hx\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₁ : -Real.pi / 2 ≤ x := by exact hx.1\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₂ : x ≤ Real.pi / 2 := by exact hx.2\n"
+    },
+    {
+      "start": 5,
+      "end": 8,
+      "text": "  have h₃ : Real.cos x ≥ 0 := by\n    -- Prove that cos x is non-negative in the interval [-π/2, π/2]\n    apply Real.cos_nonneg_of_mem_Icc\n    constructor <;> linarith [Real.pi_pos]\n"
+    },
+    {
+      "start": 9,
+      "end": 19,
+      "text": "  have h₄ : (Real.sin x)^2 + Real.cos x - 5 / 4 ≤ 0 := by\n    -- Prove the inequality using the Pythagorean identity and the fact that cos x is non-negative\n    have h₅ : (Real.sin x)^2 = 1 - (Real.cos x)^2 := by\n      rw [Real.sin_sq]\n      <;> ring\n    rw [h₅]\n    have h₆ : 1 - (Real.cos x)^2 + Real.cos x - 5 / 4 ≤ 0 := by\n      -- Use the quadratic inequality to prove the result\n      nlinarith [sq_nonneg (Real.cos x - 1 / 2), Real.cos_le_one x, Real.sin_le_one x, sq_nonneg (Real.cos x - 1 / 2),\n        Real.cos_le_one x, Real.sin_le_one x, Real.sin_sq_add_cos_sq x]\n    linarith\n"
+    },
+    {
+      "start": 20,
+      "end": 21,
+      "text": "  exact h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 9,
+          "column": 7
+        },
+        "endPos": {
+          "line": 9,
+          "column": 9
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 10
+        },
+        "endPos": {
+          "line": 17,
+          "column": 14
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_52484' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 4,
+  "seconds": 0.9450592724606395,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "b5d4ff4d3f7c02556d944b88cf494f2b4073335c5494cffbf15e22e93096694f",
+  "pid": "lean_workbook_plus_52484",
+  "arm": 0,
+  "end": 352,
+  "source": "4f8b345e9112732680d208113207125ca7677b224e9ff83683c947d8aabb6fcc"
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2003_p17 (x y : ℝ) (h₀ : 0 < x ∧ 0 < y) (h₁ : Real.log (x * y ^ 3) = 1)\n  (h₂ : Real.log (x ^ 2 * y) = 1) : Real.log (x * y) = 3 / 5 := by",
+ "body": "  -- Plan: We need to find log(x * y) = 3/5. We will use the given logarithmic equations to derive this.\n  have h₃ : Real.log x + 3 * Real.log y = 1 := by\n    -- Derive the first equation from h₁\n    have h₃₁ : Real.log (x * y ^ 3) = Real.log x + Real.log (y ^ 3) := by\n      rw [Real.log_mul (by linarith) (by\n        -- Prove y ^ 3 > 0\n        have h₃₂ : 0 < y := by linarith\n        positivity)]\n      <;> ring\n    have h₃₂ : Real.log (y ^ 3) = 3 * Real.log y := by\n      rw [Real.log_pow]\n      <;> ring\n      <;> norm_num\n    have h₃₃ : Real.log (x * y ^ 3) = Real.log x + 3 * Real.log y := by\n      rw [h₃₁, h₃₂]\n      <;> ring\n    have h₃₄ : Real.log x + 3 * Real.log y = 1 := by\n      linarith\n    exact h₃₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 64
+   },
+   "endPos": {
+    "line": 24,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₀ : 0 < x ∧ 0 < y\nh₁ : (x * y ^ 3).log = 1\nh₂ : (x ^ 2 * y).log = 1\nh₃ : x.log + 3 * y.log = 1\n⊢ (x * y).log = 3 / 5"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.6007031183689833,
+ "limit": 45
+}

@@ -1,0 +1,64 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: 1. For x ≥ 0, analyze the expression inside the square root and the absolute value.\n  --       2. Consider cases based on the value of x to simplify the absolute value and square root.\n  --       3. Use the fact that the square root is always non-negative to bound the expression.\n  intro x hx\n  have h₁ : 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n    -- Step 1: Analyze the square root term.\n    have h₂ : Real.sqrt (2 - x ^ 2) ≥ 0 := Real.sqrt_nonneg _\n    -- Step 2: Consider the cases for the absolute value.\n    cases' le_or_lt 0 (x ^ 4 - 9 * x ^ 2) with h₃ h₃\n    · -- Case 1: x^4 - 9x^2 ≥ 0\n      rw [abs_of_nonneg h₃]\n      -- Use nlinarith to prove the inequality.\n      nlinarith [Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n        by_contra h₄\n        have h₅ : 2 - x ^ 2 < 0 := by linarith\n        have h₆ : Real.sqrt (2 - x ^ 2) = 0 := by\n          rw [Real.sqrt_eq_zero_of_nonpos] <;> linarith\n        nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3)]\n      ), sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3)]\n    · -- Case 2: x^4 - 9x^2 < 0\n      rw [abs_of_neg h₃]\n      -- Use nlinarith to prove the inequality.\n      nlinarith [Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n        by_contra h₄\n        have h₅ : 2 - x ^ 2 < 0 := by linarith\n        have h₆ : Real.sqrt (2 - x ^ 2) = 0 := by\n          rw [Real.sqrt_eq_zero_of_nonpos] <;> linarith\n        nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3)]\n      ), sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3)]\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 4,
+      "text": "  -- Plan: 1. For x ≥ 0, analyze the expression inside the square root and the absolute value.\n  --       2. Consider cases based on the value of x to simplify the absolute value and square root.\n  --       3. Use the fact that the square root is always non-negative to bound the expression.\n  intro x hx\n"
+    },
+    {
+      "start": 5,
+      "end": 29,
+      "text": "  have h₁ : 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n    -- Step 1: Analyze the square root term.\n    have h₂ : Real.sqrt (2 - x ^ 2) ≥ 0 := Real.sqrt_nonneg _\n    -- Step 2: Consider the cases for the absolute value.\n    cases' le_or_lt 0 (x ^ 4 - 9 * x ^ 2) with h₃ h₃\n    · -- Case 1: x^4 - 9x^2 ≥ 0\n      rw [abs_of_nonneg h₃]\n      -- Use nlinarith to prove the inequality.\n      nlinarith [Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n        by_contra h₄\n        have h₅ : 2 - x ^ 2 < 0 := by linarith\n        have h₆ : Real.sqrt (2 - x ^ 2) = 0 := by\n          rw [Real.sqrt_eq_zero_of_nonpos] <;> linarith\n        nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3)]\n      ), sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3)]\n    · -- Case 2: x^4 - 9x^2 < 0\n      rw [abs_of_neg h₃]\n      -- Use nlinarith to prove the inequality.\n      nlinarith [Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n        by_contra h₄\n        have h₅ : 2 - x ^ 2 < 0 := by linarith\n        have h₆ : Real.sqrt (2 - x ^ 2) = 0 := by\n          rw [Real.sqrt_eq_zero_of_nonpos] <;> linarith\n        nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3)]\n      ), sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3)]\n"
+    },
+    {
+      "start": 30,
+      "end": 31,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 21,
+          "column": 8
+        },
+        "endPos": {
+          "line": 21,
+          "column": 87
+        },
+        "data": "linarith failed to find a contradiction\nx : ℝ\nhx : x ≥ 0\nh₂ : √(2 - x ^ 2) ≥ 0\nh₃ : 0 ≤ x ^ 4 - 9 * x ^ 2\nh₄ : ¬0 ≤ 2 - x ^ 2\nh₅ : 2 - x ^ 2 < 0\nh₆ : √(2 - x ^ 2) = 0\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 8
+        },
+        "endPos": {
+          "line": 31,
+          "column": 87
+        },
+        "data": "linarith failed to find a contradiction\nx : ℝ\nhx : x ≥ 0\nh₂ : √(2 - x ^ 2) ≥ 0\nh₃ : x ^ 4 - 9 * x ^ 2 < 0\nh₄ : ¬0 ≤ 2 - x ^ 2\nh₅ : 2 - x ^ 2 < 0\nh₆ : √(2 - x ^ 2) = 0\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 12,
+    "error_line": 18,
+    "audit": null
+  },
+  "seconds": 0.7596204094588757,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "883ff48e09a0004de2becb76bda41e215b558b129abc1a8f62b5592e2c4ee5ed",
+  "offset": 3,
+  "pid": "lean_workbook_plus_5040",
+  "arm": "b",
+  "end": 619,
+  "source": "881747c0f9b8aa80c6bb3ecbcaddba5b8e69c069431806322a6999fc7e1ef691"
+}

@@ -1,0 +1,66 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the definition of evenness and properties of integers to prove the statement.\n  -- If m * n is even, then either m is even or n is even.\n  -- Use the fact that if a product is even, at least one of the factors is even.\n  rw [Int.even_iff] at h ⊢\n  -- Simplify the goal using the definition of evenness.\n  -- We need to show that m % 2 = 0 or n % 2 = 0 given that (m * n) % 2 = 0.\n  have h₁ : (m * n) % 2 = 0 := by simpa using h\n  have h₂ : m % 2 = 0 ∨ n % 2 = 0 := by\n    -- Use the fact that if the product of two numbers is even, at least one of them must be even.\n    have h₃ : (m * n) % 2 = 0 := h₁\n    have h₄ : m % 2 = 0 ∨ n % 2 = 0 := by\n      -- Use the fact that if the product of two numbers is even, at least one of them must be even.\n      have h₅ : m % 2 = 0 ∨ m % 2 = 1 := by omega\n      have h₆ : n % 2 = 0 ∨ n % 2 = 1 := by omega\n      rcases h₅ with (h₅ | h₅) <;> rcases h₆ with (h₆ | h₆) <;>\n        simp [h₅, h₆, Int.mul_emod, Int.add_emod, pow_two] at h₃ ⊢ <;>\n        (try omega) <;> (try simp_all [Int.even_iff]) <;> (try omega)\n    exact h₄\n  -- Use the fact that if m % 2 = 0 or n % 2 = 0, then m is even or n is even.\n  cases h₂ with\n  | inl h₂ =>\n    -- If m % 2 = 0, then m is even.\n    exact Or.inl (by simpa [Int.even_iff] using h₂)\n  | inr h₂ =>\n    -- If n % 2 = 0, then n is",
+  "steps": [
+    {
+      "start": 1,
+      "end": 4,
+      "text": "  -- Plan: Use the definition of evenness and properties of integers to prove the statement.\n  -- If m * n is even, then either m is even or n is even.\n  -- Use the fact that if a product is even, at least one of the factors is even.\n  rw [Int.even_iff] at h ⊢\n"
+    },
+    {
+      "start": 5,
+      "end": 7,
+      "text": "  -- Simplify the goal using the definition of evenness.\n  -- We need to show that m % 2 = 0 or n % 2 = 0 given that (m * n) % 2 = 0.\n  have h₁ : (m * n) % 2 = 0 := by simpa using h\n"
+    },
+    {
+      "start": 8,
+      "end": 18,
+      "text": "  have h₂ : m % 2 = 0 ∨ n % 2 = 0 := by\n    -- Use the fact that if the product of two numbers is even, at least one of them must be even.\n    have h₃ : (m * n) % 2 = 0 := h₁\n    have h₄ : m % 2 = 0 ∨ n % 2 = 0 := by\n      -- Use the fact that if the product of two numbers is even, at least one of them must be even.\n      have h₅ : m % 2 = 0 ∨ m % 2 = 1 := by omega\n      have h₆ : n % 2 = 0 ∨ n % 2 = 1 := by omega\n      rcases h₅ with (h₅ | h₅) <;> rcases h₆ with (h₆ | h₆) <;>\n        simp [h₅, h₆, Int.mul_emod, Int.add_emod, pow_two] at h₃ ⊢ <;>\n        (try omega) <;> (try simp_all [Int.even_iff]) <;> (try omega)\n    exact h₄\n"
+    },
+    {
+      "start": 19,
+      "end": 25,
+      "text": "  -- Use the fact that if m % 2 = 0 or n % 2 = 0, then m is even or n is even.\n  cases h₂ with\n  | inl h₂ =>\n    -- If m % 2 = 0, then m is even.\n    exact Or.inl (by simpa [Int.even_iff] using h₂)\n  | inr h₂ =>\n    -- If n % 2 = 0, then n is"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 28,
+          "column": 30
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '?', '_' or '{'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 27,
+          "column": 11
+        },
+        "endPos": {
+          "line": 27,
+          "column": 13
+        },
+        "data": "unsolved goals\ncase inr\nm n : ℤ\nh h₁ : m * n % 2 = 0\nh₂ : n % 2 = 0\n⊢ m % 2 = 0 ∨ Even n"
+      }
+    ],
+    "error_step": null,
+    "error_line": 25,
+    "audit": null
+  },
+  "seconds": 0.2645603697746992,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "7807653d86f771b994bc45916281a5f370ad5d01d91620a3fa949d066fa751af",
+  "offset": 3,
+  "pid": "lean_workbook_plus_79087",
+  "arm": "b",
+  "end": 512,
+  "source": "abeef734863ee51e5c30bc9b74b5ae86d19e51f328f7c43896e56be840cd08a8"
+}

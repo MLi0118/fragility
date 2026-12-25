@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_873 (x : ℝ) (a b : ℝ) (ha : a = (x + 7)^(1/3)) (hb : b = (28 - x)^(1/3)) : a^3 + b^3 = 35 ∧ a + b = 5 := by",
+ "body": "  -- Plan: Simplify the expressions for `a` and `b` using the given hypotheses.\n  have h₁ : a = 1 := by\n    norm_num [ha]\n    <;>\n    (try norm_num) <;>\n    (try ring_nf) <;>\n    (try field_simp) <;>\n    (try linarith)\n    <;>\n    (try norm_num at *) <;>\n    (try ring_nf at *) <;>\n    (try field_simp at *) <;>\n    (try linarith)\n  \n  have h₂ : b = 4 := by\n    norm_num [hb]\n    <;>\n    (try norm_num) <;>\n    (try ring_nf) <;>\n    (try field_simp) <;>\n    (try linarith)\n    <;>\n    (try norm_num at *) <;>\n    (try ring_nf at *) <;>\n    (try field_simp at *) <;>\n    (try linarith)\n  \n  have h₃ : a^3 + b^3 = 35 := by\n    rw [h₁, h₂]\n    <;> norm_num\n  \n  have h₄ : a + b = 5 := by\n    rw [h₁, h₂]\n    <;> norm_num\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 21
+   },
+   "endPos": {
+    "line": 29,
+    "column": 18
+   },
+   "data": "unsolved goals\nx a b : ℝ\nh₁ ha : a = 1\nhb : b = 1\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 31,
+    "column": 30
+   },
+   "endPos": {
+    "line": 33,
+    "column": 16
+   },
+   "data": "unsolved goals\nx a b : ℝ\nha : a = (x + 7) ^ (1 / 3)\nhb : b = (28 - x) ^ (1 / 3)\nh₁ : a = 1\nh₂ : b = 4\n⊢ False"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 0.4114386783912778,
+ "limit": 45
+}

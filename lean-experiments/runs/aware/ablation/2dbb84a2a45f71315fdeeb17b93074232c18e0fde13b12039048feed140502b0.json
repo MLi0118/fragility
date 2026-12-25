@@ -1,0 +1,22 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_151 : Int.ceil (Real.sqrt 27) - Int.floor (Real.sqrt 26) = 1 := by",
+ "body": "  -- Plan: We need to prove that the ceiling of the square root of 27 minus the floor of the square root of 26 equals 1.\n  have h₁ : Int.ceil (Real.sqrt 27) = 6 := by\n    -- Prove that the ceiling of the square root of 27 is 6.\n    norm_num [Int.ceil_eq_iff, Real.le_sqrt, Real.sqrt_lt, Real.lt_sqrt, Nat.cast_lt]\n    <;>\n    (try norm_num) <;>\n    (try\n      {\n        nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show (0 : ℝ) ≤ 27 by norm_num)]\n      }) <;>\n    (try\n      {\n        constructor <;> nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show (0 : ℝ) ≤ 27 by norm_num)]\n      })\n    <;>\n    (try\n      {\n        nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show (0 : ℝ) ≤ 27 by norm_num)]\n      })\n  \n  have h₂ : Int.floor (Real.sqrt 26) = 5 := by\n    -- Prove that the floor of the square root of 26 is 5.\n    norm_num [Int.floor_eq_iff, Real.le_sqrt, Real.sqrt_lt, Real.lt_sqrt, Nat.cast_lt]\n    <;>\n    (try norm_num) <;>\n    (try\n      {\n        nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show (0 : ℝ) ≤ 26 by norm_num)]\n      }) <;>\n    (try\n      {\n        constructor <;> nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show (0 : ℝ) ≤ 26 by norm_num)]\n      })\n    <;>\n    (try\n      {\n        nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show (0 : ℝ) ≤ 26 by norm_num)]\n      })\n  \n  -- Combine the results to prove the final statement.\n  rw [h₁, h₂]\n  <;> norm_num\n  <;>\n  (try norm_num) <;>",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 47,
+    "column": 20
+   },
+   "endPos": null,
+   "data": "unexpected end of input; expected '['"
+  }
+ ],
+ "error_step": 38,
+ "error_line": 44,
+ "audit": null,
+ "seconds": 0.22226434107869864,
+ "limit": 45
+}

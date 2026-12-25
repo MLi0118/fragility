@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12_2000_p15 (f : ℂ → ℂ) (h₀ : ∀ x, f (x / 3) = x ^ 2 + x + 1)\n  (h₁ : Fintype (f ⁻¹' {7})) : (∑ y ∈ (f ⁻¹' {7}).toFinset, y / 3) = -1 / 9 := by",
+ "body": "  -- Plan: Use the given property of f to find the preimages of 7 and compute the sum.\n  -- Step 1: Understand the property of f.\n  have h₂ : ∀ (x : ℂ), f (x / 3) = x ^ 2 + x + 1 := by simpa using h₀\n  -- Step 2: Find the preimages of 7 under f.\n  have h₃ : ∀ (y : ℂ), y ∈ (f ⁻¹' {7}).toFinset ↔ f y = 7 := by\n    simp [Set.mem_preimage, Set.mem_singleton_iff]\n    <;>\n    aesop\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 79
+   },
+   "endPos": {
+    "line": 13,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℂ → ℂ\nh₀ : ∀ (x : ℂ), f (x / 3) = x ^ 2 + x + 1\nh₁ : Fintype ↑(f ⁻¹' {7})\nh₂ : ∀ (x : ℂ), f (x / 3) = x ^ 2 + x + 1\nh₃ : ∀ (y : ℂ), y ∈ (f ⁻¹' {7}).toFinset ↔ f y = 7\n⊢ ∑ y ∈ (f ⁻¹' {7}).toFinset, y / 3 = -1 / 9"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.4453181969001889,
+ "limit": 45
+}

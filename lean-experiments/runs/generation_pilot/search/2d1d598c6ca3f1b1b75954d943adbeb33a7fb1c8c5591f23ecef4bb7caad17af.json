@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_23198 : ∀ a b c : ℝ, (a^2 + b^2 * c) / (b + c) + (b^2 + c^2 * a) / (a + c) + (c^2 + a^2 * b) / (a + b) ≥ 2 / 3 := by",
+ "body": "  -- Plan: Use symmetry and assume a = b = c to find the minimum.\n  -- First, consider the case when a = b = c.\n  have h_main : ∀ (a b c : ℝ), (a^2 + b^2 * c) / (b + c) + (b^2 + c^2 * a) / (a + c) + (c^2 + a^2 * b) / (a + b) ≥ 2 / 3 := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 7,
+    "column": 167
+   },
+   "endPos": {
+    "line": 7,
+    "column": 171
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 4
+   },
+   "endPos": {
+    "line": 7,
+    "column": 172
+   },
+   "data": "unsolved goals\n⊢ ∀ (a b c : ℝ),\n    2 / 3 ≤\n      a * c ^ 2 * (a + c)⁻¹ + a ^ 2 * b * (a + b)⁻¹ + a ^ 2 * (b + c)⁻¹ + b ^ 2 * c * (b + c)⁻¹ + b ^ 2 * (a + c)⁻¹ +\n        c ^ 2 * (a + b)⁻¹"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 1.2256329646334052
+}

@@ -1,0 +1,79 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: We will show that t_n = 20 for all n ≥ 1.\n  have h₃ : ∀ n ≥ 1, t n = 20 := by\n    intro n hn\n    induction n using Nat.strong_induction_on with\n    | h n ih =>\n      match n with\n      | 0 =>\n        -- This case is impossible because hn : 0 ≥ 1 is false.\n        contradiction\n      | 1 =>\n        -- Base case: n = 1\n        norm_num [h₀]\n      | 2 =>\n        -- Base case: n = 2\n        norm_num [h₁]\n      | k + 3 =>\n        -- Inductive step: assume the statement holds for all m < k + 3, prove for k + 3\n        have h₄ := h₂ (k + 3) (by omega)\n        have h₅ := ih (k + 2) (by omega)\n        have h₆ := ih (k + 1) (by omega)\n        have h₇ := ih k (by omega)\n        simp [h₅, h₆, h₇, h₀, h₁] at h₄ ⊢\n        <;> ring_nf at h₄ ⊢ <;> norm_num at h₄ ⊢ <;>\n        (try omega) <;> (try linarith) <;> (try field_simp at h₄ ⊢ <;> ring_nf at h₄ ⊢ <;> norm_num at h₄ ⊢ <;> linarith)\n        <;> simp_all [h₀, h₁]\n        <;> ring_nf at h₄ ⊢ <;> norm_num at h₄ ⊢ <;> linarith\n  -- Now we know t_n = 20 for all n ≥ 1.\n  have h₄ : t 2020 = 20 := by\n    apply h₃\n    <;> norm_num\n  -- Since t_2020 = 20, we have t_2020.num = 20 and t_2020.den = 1.\n  have h₅ : (t 2020).den = 1 := by\n    rw [h₄]\n    <;> norm_cast\n    <;> simp [Rat.den_nz]\n    <;> norm_num\n  have h₆ : (t 2020).num = 20 := by\n    rw [h₄]\n    <;> norm_cast\n    <;> simp [Rat.num_div_den]\n    <;> norm_num\n  -- Therefore, (t_2020).den + (t_2020).num = 1 + 20 = 21.\n  have h₇ : ↑(t 2020).den + (t 2020).num = 626 := by\n    rw [h₅, h₆]\n    <;> norm_num\n  exact h₇\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 26,
+      "text": "  -- Plan: We will show that t_n = 20 for all n ≥ 1.\n  have h₃ : ∀ n ≥ 1, t n = 20 := by\n    intro n hn\n    induction n using Nat.strong_induction_on with\n    | h n ih =>\n      match n with\n      | 0 =>\n        -- This case is impossible because hn : 0 ≥ 1 is false.\n        contradiction\n      | 1 =>\n        -- Base case: n = 1\n        norm_num [h₀]\n      | 2 =>\n        -- Base case: n = 2\n        norm_num [h₁]\n      | k + 3 =>\n        -- Inductive step: assume the statement holds for all m < k + 3, prove for k + 3\n        have h₄ := h₂ (k + 3) (by omega)\n        have h₅ := ih (k + 2) (by omega)\n        have h₆ := ih (k + 1) (by omega)\n        have h₇ := ih k (by omega)\n        simp [h₅, h₆, h₇, h₀, h₁] at h₄ ⊢\n        <;> ring_nf at h₄ ⊢ <;> norm_num at h₄ ⊢ <;>\n        (try omega) <;> (try linarith) <;> (try field_simp at h₄ ⊢ <;> ring_nf at h₄ ⊢ <;> norm_num at h₄ ⊢ <;> linarith)\n        <;> simp_all [h₀, h₁]\n        <;> ring_nf at h₄ ⊢ <;> norm_num at h₄ ⊢ <;> linarith\n"
+    },
+    {
+      "start": 27,
+      "end": 30,
+      "text": "  -- Now we know t_n = 20 for all n ≥ 1.\n  have h₄ : t 2020 = 20 := by\n    apply h₃\n    <;> norm_num\n"
+    },
+    {
+      "start": 31,
+      "end": 36,
+      "text": "  -- Since t_2020 = 20, we have t_2020.num = 20 and t_2020.den = 1.\n  have h₅ : (t 2020).den = 1 := by\n    rw [h₄]\n    <;> norm_cast\n    <;> simp [Rat.den_nz]\n    <;> norm_num\n"
+    },
+    {
+      "start": 37,
+      "end": 41,
+      "text": "  have h₆ : (t 2020).num = 20 := by\n    rw [h₄]\n    <;> norm_cast\n    <;> simp [Rat.num_div_den]\n    <;> norm_num\n"
+    },
+    {
+      "start": 42,
+      "end": 45,
+      "text": "  -- Therefore, (t_2020).den + (t_2020).num = 1 + 20 = 21.\n  have h₇ : ↑(t 2020).den + (t 2020).num = 626 := by\n    rw [h₅, h₆]\n    <;> norm_num\n"
+    },
+    {
+      "start": 46,
+      "end": 47,
+      "text": "  exact h₇\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 18,
+          "column": 10
+        },
+        "endPos": {
+          "line": 31,
+          "column": 61
+        },
+        "data": "unsolved goals\nt : ℕ → ℚ\nh₀ : t 1 = 20\nh₁ : t 2 = 21\nh₂ : ∀ n ≥ 3, t n = (5 * t (n - 1) + 1) / (25 * t (n - 2))\nn : ℕ\nih : ∀ m < 2, m ≥ 1 → t m = 20\nhn : 2 ≥ 1\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 48,
+          "column": 50
+        },
+        "endPos": {
+          "line": 50,
+          "column": 16
+        },
+        "data": "unsolved goals\nt : ℕ → ℚ\nh₀ : t 1 = 20\nh₁ : t 2 = 21\nh₂ : ∀ n ≥ 3, t n = (5 * t (n - 1) + 1) / (25 * t (n - 2))\nh₃ : ∀ n ≥ 1, t n = 20\nh₄ : t 2020 = 20\nh₅ : (t 2020).den = 1\nh₆ : (t 2020).num = 20\n⊢ False"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 13,
+    "audit": null
+  },
+  "seconds": 0.53642045147717,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "74d473c6fd7546d835a1708a902dcfd978c7c9b3b486b63ec12f9fa474459a7b",
+  "offset": 5,
+  "pid": "aimeII_2020_p6",
+  "arm": "b",
+  "end": 676,
+  "source": "c8c04299b87dba9dee6c944832c04662a980d800fdda4134132614a2b1e69b3d"
+}

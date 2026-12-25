@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_5668 (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) : (a + 2 * b + c) * (a + b + c) ^ 2 ≥ 4 * (a + b) * (b + c) * (c + a) := by",
+ "body": "  -- Plan: Expand and simplify the inequality to a form that can be proven using non-negativity of squares and products.\n  (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n    mul_nonneg ha hb, mul_nonneg hb hc, mul_nonneg hc ha, mul_nonneg (sq_nonneg (a - b)) hc,\n    mul_nonneg (sq_nonneg (b - c)) ha, mul_nonneg (sq_nonneg (c - a)) hb,\n    mul_nonneg (sq_nonneg (a + b - 2 * c)) hc, mul_nonneg (sq_nonneg (b + c - 2 * a)) ha,\n    mul_nonneg (sq_nonneg (c + a - 2 * b)) hb]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 5,
+    "column": 166
+   },
+   "endPos": {
+    "line": 5,
+    "column": 170
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 3
+   },
+   "endPos": {
+    "line": 5,
+    "column": 171
+   },
+   "data": "unsolved goals\na b c : ℝ\nha : 0 ≤ a\nhb : 0 ≤ b\nhc : 0 ≤ c\n⊢ a * b * c * 8 + a * b ^ 2 * 4 + a * c ^ 2 * 4 + a ^ 2 * b * 4 + a ^ 2 * c * 4 + b * c ^ 2 * 4 + b ^ 2 * c * 4 ≤\n    a * b * c * 8 + a * b ^ 2 * 5 + a * c ^ 2 * 3 + a ^ 2 * b * 4 + a ^ 2 * c * 3 + a ^ 3 + b * c ^ 2 * 4 +\n          b ^ 2 * c * 5 +\n        b ^ 3 * 2 +\n      c ^ 3"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 4
+   },
+   "endPos": {
+    "line": 6,
+    "column": 14
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 2,
+ "audit": null,
+ "seconds": 0.8328445022925735
+}

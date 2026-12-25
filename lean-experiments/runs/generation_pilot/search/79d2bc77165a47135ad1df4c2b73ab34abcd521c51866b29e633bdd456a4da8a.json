@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_55751 : ∀ a b c : ℝ, a * b * (a + b) + b * c * (b + c) + c * a * (c + a) + 2 * Real.sqrt (a ^ 2 * b * c * (a + b) * (a + c)) + 2 * Real.sqrt (a * b ^ 2 * c * (b + a) * (b + c)) + 2 * Real.sqrt (a * b * c ^ 2 * (c + a) * (c + b)) ≥ 4 * a * b * c + (a + b) * (b + c) * (c + a) := by",
+ "body": "  -- Plan: Use the AM-GM inequality to bound the square root terms from below.\n  -- We will show that each square root term is non-negative and use this to establish the inequality.\n  intro a b c\n  have h₁ : a * b * (a + b) + b * c * (b + c) + c * a * (c + a) + 2 * Real.sqrt (a ^ 2 * b * c * (a + b) * (a + c)) + 2 * Real.sqrt (a * b ^ 2 * c * (b + a) * (b + c)) + 2 * Real.sqrt (a * b * c ^ 2 * (c + a) * (c + b)) ≥ 4 * a * b * c + (a + b) * (b + c) * (c + a) := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 8,
+    "column": 167
+   },
+   "endPos": {
+    "line": 8,
+    "column": 171
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 4
+   },
+   "endPos": {
+    "line": 8,
+    "column": 172
+   },
+   "data": "unsolved goals\na b c : ℝ\n⊢ a * b * c * 6 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c ≤\n    a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c +\n          √(a ^ 2 * b ^ 2 * c ^ 2 + a ^ 3 * b * c ^ 2 + a ^ 3 * b ^ 2 * c + a ^ 4 * b * c) * 2 +\n        √(a * b ^ 3 * c ^ 2 + a * b ^ 4 * c + a ^ 2 * b ^ 2 * c ^ 2 + a ^ 2 * b ^ 3 * c) * 2 +\n      √(a * b * c ^ 4 + a * b ^ 2 * c ^ 3 + a ^ 2 * b * c ^ 3 + a ^ 2 * b ^ 2 * c ^ 2) * 2"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 5,
+ "audit": null,
+ "seconds": 3.6302181389182806
+}

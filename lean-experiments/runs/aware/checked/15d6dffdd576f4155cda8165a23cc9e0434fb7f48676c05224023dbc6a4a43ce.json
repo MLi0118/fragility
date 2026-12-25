@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_61758 {a b : ℤ} (hab : a * b = 1) (n : ℕ) : a ^ n * b ^ n = 1 := by",
+ "body": "  -- Plan: Use the fact that `a * b = 1` to show that `a` and `b` are units and thus their powers multiply to 1.\n  have h₁ : a = 1 ∨ a = -1 := by\n    -- Prove that `a` must be either 1 or -1 because `a * b = 1`.\n    have h₂ : a ∣ 1 := by\n      use b\n      linarith\n    have h₃ : a = 1 ∨ a = -1 := by\n      rw [← Int.natAbs_dvd_natAbs] at h₂\n      -- Since `a` divides 1, the absolute value of `a` must be 1.\n      have h₄ : a.natAbs ∣ 1 := by simpa [Int.natAbs] using h₂\n      have h₅ : a.natAbs = 1 := by\n        -- The only positive divisors of 1 are 1.\n        have h₆ : a.natAbs ∣ 1 := h₄\n        have h₇ : a.natAbs ≤ 1 := Nat.le_of_dvd (by decide) h₆\n        interval_cases a.natAbs <;> norm_num at h₆ ⊢ <;> omega\n      -- If the absolute value of `a` is 1, then `a` is either 1 or -1.\n      have h₈ : a = 1 ∨ a = -1 := by\n        have h₉ : a.natAbs = 1 := h₅\n        have h₁₀ : a = 1 ∨ a = -1 := by\n          rw [Int.natAbs_eq_iff] at h₉\n          tauto\n        exact h₁₀\n      exact h₈\n    exact h₃\n  have h₂ : b = 1 ∨ b = -1 := by\n    -- Similarly, prove that `b` must be either 1 or -1.\n    have h₃ : b ∣ 1 := by\n      use a\n      linarith\n    have h₄ : b = 1 ∨ b = -1 := by\n      rw [← Int.natAbs_dvd_natAbs] at h₃\n      -- Since `b` divides 1, the absolute value of `b` must be 1.\n      have h₅ : b.natAbs ∣ 1 := by simpa [Int.natAbs] using h₃\n      have h₆ : b.natAbs = 1 := by\n        -- The only positive divisors of 1 are 1.\n        have h₇ : b.natAbs ∣ 1 := h₅\n        have h₈ : b.natAbs ≤ 1 := Nat.le_of_dvd (by decide) h₇\n        interval_cases b.natAbs <;> norm_num at h₇ ⊢ <;> omega\n      -- If the absolute value of `b` is 1, then `b` is either 1 or -1.\n      have h₉ : b = 1 ∨ b = -1 := by\n        have h₁₀ : b.natAbs = 1 := h₆\n        have h₁₁ : b = 1 ∨ b = -1 := by\n          rw [Int.natAbs_eq_iff] at h₁₀\n          tauto\n        exact h₁₁\n      exact h₉\n    exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 51,
+    "column": 161
+   },
+   "endPos": {
+    "line": 51,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 92
+   },
+   "endPos": {
+    "line": 51,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℤ\nhab : a * b = 1\nn : ℕ\nh₁ : a = 1 ∨ a = -1\nh₂ : b = 1 ∨ b = -1\n⊢ a ^ n * b ^ n = 1"
+  }
+ ],
+ "error_step": 39,
+ "error_line": 48,
+ "audit": null,
+ "seconds": 0.556504825130105,
+ "limit": 45
+}

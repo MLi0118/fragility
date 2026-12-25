@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_1299 (x y : ℝ) (hx : 0 < x) (hy : 0 < y) : (1 / (x * (x + 3 * y)) + 1 / (y * (y + 3 * x)) = 1 → x * y ≤ 1 / 2) := by",
+ "body": "  -- Plan: We will prove that if the sum of the two fractions equals 1, then x * y ≤ 1 / 2.\n  intro h\n  have h₁ : 0 < x * y := mul_pos hx hy\n  have h₂ : 0 < x * (x + 3 * y) := by positivity\n  have h₃ : 0 < y * (y + 3 * x) := by positivity\n  have h₄ : 0 < x * y * (x + 3 * y) := by positivity\n  have h₅ : 0 < x * y * (y + 3 * x) := by positivity\n  field_simp [h₂.ne', h₃.ne', h₄.ne', h₅.ne'] at h\n  ring_nf at h\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 141
+   },
+   "endPos": {
+    "line": 13,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nhx : 0 < x\nhy : 0 < y\nh₁ : 0 < x * y\nh₂ : 0 < x * (x + 3 * y)\nh₃ : 0 < y * (y + 3 * x)\nh₄ : 0 < x * y * (x + 3 * y)\nh₅ : 0 < x * y * (y + 3 * x)\nh : y * x * 6 + y ^ 2 + x ^ 2 = y * x ^ 3 * 3 + y ^ 2 * x ^ 2 * 10 + y ^ 3 * x * 3\n⊢ x * y ≤ 1 / 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.7154481587931514
+}

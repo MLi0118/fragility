@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem induction_ineq_nsqlefactn (n : ℕ) (h₀ : 4 ≤ n) : n ^ 2 ≤ n ! := by",
+ "body": "  -- Plan: Prove by induction on n ≥ 4 that n² ≤ n!\n  have h₁ : ∀ k : ℕ, 4 ≤ k → k ^ 2 ≤ k ! := by\n    intro k hk\n    induction' hk with k hk IH\n    · -- Base case: k = 4\n      norm_num [Nat.factorial]\n    · -- Inductive step: assume true for k, prove for k + 1\n      cases k with\n      | zero => contradiction -- k cannot be zero since hk : 4 ≤ k\n      | succ k' =>\n        cases k' with\n        | zero => contradiction -- k cannot be one since hk : 4 ≤ k\n        | succ k'' =>\n          cases k'' with\n          | zero => contradiction -- k cannot be two since hk : 4 ≤ k\n          | succ k''' =>\n            cases k''' with\n            | zero => contradiction -- k cannot be three since hk : 4 ≤ k\n            | succ k'''' =>\n              simp_all [Nat.factorial, Nat.mul_assoc]\n              <;>\n                nlinarith",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 72
+   },
+   "endPos": {
+    "line": 25,
+    "column": 25
+   },
+   "data": "unsolved goals\nn : ℕ\nh₀ : 4 ≤ n\nh₁ : ∀ (k : ℕ), 4 ≤ k → k ^ 2 ≤ k !\n⊢ n ^ 2 ≤ n !"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.48858396988362074,
+ "limit": 45
+}

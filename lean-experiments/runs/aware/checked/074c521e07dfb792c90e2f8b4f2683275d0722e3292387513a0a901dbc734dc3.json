@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_79087 {m n : ℤ} (h : Even (m * n)) : Even m ∨ Even n := by",
+ "body": "  -- Plan: Use the definition of evenness and properties of integers to prove the statement.\n  -- If m * n is even, then either m is even or n is even.\n  -- Use the fact that if a product is even, at least one of the factors is even.\n  rw [Int.even_iff] at h ⊢\n  -- Simplify the goal using the definition of evenness.\n  -- We need to show that m % 2 = 0 or n % 2 = 0 given that (m * n) % 2 = 0.\n  have h₁ : (m * n) % 2 = 0 := by simpa using h\n  have h₂ : m % 2 = 0 ∨ n % 2 = 0 := by\n    -- Use the fact that if the product of two numbers is even, at least one of them must be even.\n    have h₃ : (m * n) % 2 = 0 := h₁\n    have h₄ : m % 2 = 0 ∨ n % 2 = 0 := by\n      -- Use the fact that if the product of two numbers is even, at least one of them must be even.\n      have h₅ : m % 2 = 0 ∨ m % 2 = 1 := by omega\n      have h₆ : n % 2 = 0 ∨ n % 2 = 1 := by omega\n      rcases h₅ with (h₅ | h₅) <;> rcases h₆ with (h₆ | h₆) <;>\n        simp [h₅, h₆, Int.mul_emod, Int.add_emod, pow_two] at h₃ ⊢ <;>\n        (try omega) <;> (try simp_all [Int.even_iff]) <;> (try omega)\n    exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 83
+   },
+   "endPos": {
+    "line": 22,
+    "column": 182
+   },
+   "data": "unsolved goals\nm n : ℤ\nh h₁ : m * n % 2 = 0\nh₂ : m % 2 = 0 ∨ n % 2 = 0\n⊢ m % 2 = 0 ∨ Even n"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.4868683824315667,
+ "limit": 45
+}

@@ -1,0 +1,120 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the AM-GM inequality to show that 1/(2a²) + 1/(2b²) ≥ 1/(|ab|).\n  have h_main : ∀ (a b : ℝ), a * b ≠ 0 → 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n    intro a b h\n    have h₁ : a ≠ 0 := by\n      by_contra h₁\n      have h₂ : a = 0 := by simpa using h₁\n      rw [h₂] at h\n      norm_num at h ⊢\n      <;> simp_all\n    have h₂ : b ≠ 0 := by\n      by_contra h₂\n      have h₃ : b = 0 := by simpa using h₂\n      rw [h₃] at h\n      norm_num at h ⊢\n      <;> simp_all\n    have h₃ : 0 < a ^ 2 := by positivity\n    have h₄ : 0 < b ^ 2 := by positivity\n    have h₅ : 0 < a ^ 2 * b ^ 2 := by positivity\n    have h₆ : 0 < |a * b| := by\n      apply abs_pos.mpr\n      exact mul_ne_zero h₁ h₂\n    have h₇ : 0 < 2 * a ^ 2 := by positivity\n    have h₈ : 0 < 2 * b ^ 2 := by positivity\n    have h₉ : 0 < 2 * a ^ 2 * (2 * b ^ 2) := by positivity\n    -- Use the AM-GM inequality to prove the desired inequality\n    have h₁₀ : 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n      have h₁₁ : 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n        field_simp [h₁, h₂, h₆.ne']\n        rw [div_le_div_iff (by positivity) (by positivity)]\n        cases' le_total 0 (a * b) with h₁₂ h₁₂\n        · -- Case 1: a * b ≥ 0\n          have h₁₃ : |a * b| = a * b := by\n            rw [abs_of_nonneg h₁₂]\n          rw [h₁₃]\n          nlinarith [sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (a ^ 2 + b ^ 2), sq_nonneg (a * b)]\n        · -- Case 2: a * b ≤ 0\n          have h₁₃ : |a * b| = -(a * b) := by\n            rw [abs_of_nonpos h₁₂]\n          rw [h₁₃]\n          nlinarith [sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (a ^ 2 + b ^ 2), sq_nonneg (a * b)]\n      exact h₁₁\n    exact h₁₀\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 42,
+      "text": "  -- Plan: Use the AM-GM inequality to show that 1/(2a²) + 1/(2b²) ≥ 1/(|ab|).\n  have h_main : ∀ (a b : ℝ), a * b ≠ 0 → 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n    intro a b h\n    have h₁ : a ≠ 0 := by\n      by_contra h₁\n      have h₂ : a = 0 := by simpa using h₁\n      rw [h₂] at h\n      norm_num at h ⊢\n      <;> simp_all\n    have h₂ : b ≠ 0 := by\n      by_contra h₂\n      have h₃ : b = 0 := by simpa using h₂\n      rw [h₃] at h\n      norm_num at h ⊢\n      <;> simp_all\n    have h₃ : 0 < a ^ 2 := by positivity\n    have h₄ : 0 < b ^ 2 := by positivity\n    have h₅ : 0 < a ^ 2 * b ^ 2 := by positivity\n    have h₆ : 0 < |a * b| := by\n      apply abs_pos.mpr\n      exact mul_ne_zero h₁ h₂\n    have h₇ : 0 < 2 * a ^ 2 := by positivity\n    have h₈ : 0 < 2 * b ^ 2 := by positivity\n    have h₉ : 0 < 2 * a ^ 2 * (2 * b ^ 2) := by positivity\n    -- Use the AM-GM inequality to prove the desired inequality\n    have h₁₀ : 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n      have h₁₁ : 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n        field_simp [h₁, h₂, h₆.ne']\n        rw [div_le_div_iff (by positivity) (by positivity)]\n        cases' le_total 0 (a * b) with h₁₂ h₁₂\n        · -- Case 1: a * b ≥ 0\n          have h₁₃ : |a * b| = a * b := by\n            rw [abs_of_nonneg h₁₂]\n          rw [h₁₃]\n          nlinarith [sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (a ^ 2 + b ^ 2), sq_nonneg (a * b)]\n        · -- Case 2: a * b ≤ 0\n          have h₁₃ : |a * b| = -(a * b) := by\n            rw [abs_of_nonpos h₁₂]\n          rw [h₁₃]\n          nlinarith [sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (a ^ 2 + b ^ 2), sq_nonneg (a * b)]\n      exact h₁₁\n    exact h₁₀\n"
+    },
+    {
+      "start": 43,
+      "end": 44,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 9
+        },
+        "endPos": {
+          "line": 21,
+          "column": 11
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 9
+        },
+        "endPos": {
+          "line": 25,
+          "column": 11
+        },
+        "data": "unused variable `h₇`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 9
+        },
+        "endPos": {
+          "line": 26,
+          "column": 11
+        },
+        "data": "unused variable `h₈`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 9
+        },
+        "endPos": {
+          "line": 27,
+          "column": 11
+        },
+        "data": "unused variable `h₉`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 10
+        },
+        "endPos": {
+          "line": 12,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 10
+        },
+        "endPos": {
+          "line": 18,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_16007' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 2.0630311090499163,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "67a11651bfd84c4d9791440ab0b65aa64f0d753c6044352eb044eb1078e2ef54",
+  "pid": "lean_workbook_plus_16007",
+  "arm": 0,
+  "end": 727,
+  "source": "3ead4c4df13459d57fd3b2863861710bd6a00eaa7308dda29517b8ca82afe8a2"
+}

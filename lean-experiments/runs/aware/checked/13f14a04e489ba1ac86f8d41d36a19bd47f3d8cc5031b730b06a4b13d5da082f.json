@@ -1,0 +1,45 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_72336 (x : ℕ) (n : ℕ) (hx : ∃ t, t^2 = x) : ∃ t, t^2 = x^n := by",
+ "body": "  -- Plan: We need to find a natural number `t` such that `t² = x^n`.\n  -- Given `hx : ∃ t, t² = x`, we can use this to find `t`.\n  -- We will use the fact that `x^n` is a perfect square when `x` is a perfect square and `n` is even.\n  -- If `x` is a perfect square, then `x^n` is also a perfect square.\n  have h_main : ∃ t, t^2 = x^n := by\n    -- Use the fact that `x` is a perfect square to find `t` such that `t² = x^n`.\n    obtain ⟨t, ht⟩ := hx\n    -- We need to find `t'` such that `(t')² = x^n`.\n    -- Notice that `x^n = (t²)^n = t^(2n) = (t^n)²`.\n    use t^n\n    -- We need to verify that `(t^n)² = x^n`.\n    calc\n      (t^n)^2 = t^(2*n) := by ring\n      _ = (t²)^n := by rw [← pow_mul, mul_comm]\n      _ = x^n := by rw [ht]\n      _ = x^n := by rfl\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 12
+   },
+   "endPos": null,
+   "data": "expected token"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 34
+   },
+   "endPos": {
+    "line": 17,
+    "column": 12
+   },
+   "data": "unsolved goals\ncase h.calc.step\nx n t : ℕ\nht : t ^ 2 = x\n⊢ t = x ^ n"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 89
+   },
+   "endPos": {
+    "line": 17,
+    "column": 12
+   },
+   "data": "unsolved goals\nx n : ℕ\nhx : ∃ t, t ^ 2 = x\nh_main : ∃ t, t ^ 2 = x ^ n\n⊢ ∃ t, t ^ 2 = x ^ n"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 0.08825044240802526,
+ "limit": 45
+}

@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_72536 (n : ℕ) (k : ℕ) (h₁ : k > n) (h₂ : 0 < n) : ¬∃ x : ℕ → ℕ, (∑ i in Finset.range n, (x i)^2) = k * ∏ i in Finset.range n, x i := by",
+ "body": "  -- Plan: We will show that no such function x exists that satisfies the given equation.\n  rintro ⟨x, hx⟩\n  have h₃ : ∑ i in Finset.range n, (x i)^2 = k * ∏ i in Finset.range n, x i := hx\n  have h₄ : ∏ i in Finset.range n, x i ≤ ∑ i in Finset.range n, (x i)^2 := by\n    -- Using the fact that each term in the product is less than or equal to the corresponding term in the sum of squares.\n    calc\n      (∏ i in Finset.range n, x i) ≤ ∏ i in Finset.range n, (x i)^2 := by\n        apply Finset.prod_le_prod\n        · intro i hi\n          nlinarith\n        · intro i hi\n          nlinarith\n      _ ≤ ∑ i in Finset.range n, (x i)^2 := by\n        -- Since the product of squares is less than or equal to the sum of squares.\n        exact Finset.prod_le_sum (fun i hi => by nlinarith)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 14
+   },
+   "endPos": {
+    "line": 18,
+    "column": 59
+   },
+   "data": "unknown constant 'Finset.prod_le_sum'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 161
+   },
+   "endPos": {
+    "line": 19,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 160
+   },
+   "endPos": {
+    "line": 19,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase intro\nn k : ℕ\nh₁ : k > n\nh₂ : 0 < n\nx : ℕ → ℕ\nhx h₃ : ∑ i ∈ Finset.range n, x i ^ 2 = k * ∏ i ∈ Finset.range n, x i\nh₄ : ∏ i ∈ Finset.range n, x i ≤ ∑ i ∈ Finset.range n, x i ^ 2\n⊢ False"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 1.0713345557451248,
+ "limit": 45
+}

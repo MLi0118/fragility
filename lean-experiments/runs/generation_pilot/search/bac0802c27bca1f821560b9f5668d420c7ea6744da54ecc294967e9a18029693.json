@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_44792 (h : ℕ) : (2^(2 * h) * Real.sqrt ((2^(2 * h))) : ℝ) = 2^(3 * h) := by",
+ "body": "  -- Plan: Use properties of exponents and square roots to simplify the expression.\n  have h₁ : (2 : ℝ) ^ (2 * h) ≥ 0 := by positivity\n  have h₂ : Real.sqrt ((2 : ℝ) ^ (2 * h)) = (2 : ℝ) ^ h := by\n    rw [Real.sqrt_eq_iff_sq_eq (by positivity) (by positivity)]\n    -- We need to show that ((2 : ℝ) ^ (2 * h)) = ((2 : ℝ) ^ h) ^ 2\n    have h₃ : ((2 : ℝ) ^ (2 * h)) = ((2 : ℝ) ^ h) ^ 2 := by\n      -- Use the property of exponents: (a^m)^n = a^(m*n)\n      calc\n        ((2 : ℝ) ^ (2 * h)) = ((2 : ℝ) ^ (h + h)) := by ring_nf\n        _ = ((2 : ℝ) ^ h * (2 : ℝ) ^ h) := by rw [pow_add]\n        _ = ((2 : ℝ) ^ h) ^ 2 := by ring\n        _ = ((2 : ℝ) ^ h) ^ 2 := by rfl\n    -- Now we can use the above result to prove the equality\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 18,
+    "column": 160
+   },
+   "endPos": {
+    "line": 18,
+    "column": 181
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 18,
+    "column": 117
+   },
+   "endPos": {
+    "line": 18,
+    "column": 120
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 18,
+    "column": 144
+   },
+   "endPos": {
+    "line": 18,
+    "column": 147
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'lean_workbook_plus_44792' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "seconds": 0.8315747575834394
+}

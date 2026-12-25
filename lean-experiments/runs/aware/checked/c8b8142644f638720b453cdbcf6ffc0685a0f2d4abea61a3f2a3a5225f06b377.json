@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_44546 (a b c d : ℤ) (ha : a ≠ 0) (hd : d ≠ 0) : (a * b ≡ a * c [ZMOD a * d]) ↔ (b ≡ c [ZMOD d]) := by",
+ "body": "  -- Plan: Use the definition of congruence and simplify using properties of modular arithmetic.\n  have h₁ : (a * b ≡ a * c [ZMOD a * d]) ↔ (b ≡ c [ZMOD d]) := by\n    -- Prove the forward direction: if a * b ≡ a * c [ZMOD a * d], then b ≡ c [ZMOD d]\n    constructor\n    · -- Assume a * b ≡ a * c [ZMOD a * d]\n      intro h\n      have h₂ : a * b ≡ a * c [ZMOD a * d] := h\n      -- Use the definition of congruence to simplify\n      rw [Int.ModEq] at h₂ ⊢\n      -- Simplify using the properties of modular arithmetic\n      have h₃ : (a * b) % (a * d) = (a * c) % (a * d) := h₂\n      have h₄ : (a * b) % (a * d) = a * (b % d) := by\n        have h₅ : (a * b) % (a * d) = a * (b % d) := by\n          rw [Int.mul_emod, Int.emod_emod]\n          <;> simp [Int.mul_emod, Int.emod_emod]\n          <;> ring_nf at *\n          <;> omega\n        exact h₅\n      have h₅ : (a * c) % (a * d) = a * (c % d) := by\n        have h₆ : (a * c) % (a * d) = a * (c % d) := by\n          rw [Int.mul_emod, Int.emod_emod]\n          <;> simp [Int.mul_emod, Int.emod_emod]\n          <;> ring_nf at *\n          <;> omega\n        exact h₆\n      rw [h₄, h₅] at h₃\n      -- Simplify the equation to get b ≡ c [ZMOD d]\n      have h₆ : a * (b % d) = a * (c % d) := by\n        omega\n      have h₇ : b % d = c % d := by\n        apply mul_left_cancel₀ (show (a : ℤ) ≠ 0 by exact ha)\n        linarith\n      exact h₇\n    · -- Prove the reverse direction: if b ≡ c [ZMOD d], then a * b ≡ a * c [ZMOD a * d]\n      intro h\n      have h₂ : b ≡ c [ZMOD d] := h\n      -- Use the definition of congruence to simplify\n      rw [Int.ModEq] at h₂ ⊢\n      -- Simplify using the properties of modular arithmetic\n      have h₃ : b % d = c % d := h₂\n      have h₄ : (a * b) % (a * d) = a * (b % d) := by\n        have h₅ : (a * b) % (a * d) = a * (b % d) := by\n          rw [Int.mul_emod, Int.emod_emod]\n          <;> simp [Int.mul_emod, Int.emod_emod]\n          <;> ring_nf at *\n          <;> omega\n        exact h₅\n      have h₅ : (a * c) % (a * d) = a * (c % d) := by\n        have h₆ : (a * c) % (a * d) = a * (c % d) := by\n          rw [Int.mul_emod, Int.emod_emod]\n          <;> simp [Int.mul_emod, Int.emod_emod]\n          <;> ring_nf at *\n          <;> omega\n        exact h₆\n      rw [h₄, h₅]\n      -- Simplify the equation to get a * b ≡ a * c [ZMOD a * d]\n      have h₆ : a * (b % d) = a * (c % d) := by\n        rw [h₃]\n      exact h₆\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 28
+   },
+   "endPos": {
+    "line": 17,
+    "column": 41
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ?a % ?b % ?b\na b c d : ℤ\nha : a ≠ 0\nhd : d ≠ 0\nh : a * b ≡ a * c [ZMOD a * d]\nh₂ h₃ : a * b % (a * d) = a * c % (a * d)\n⊢ a % (a * d) * (b % (a * d)) % (a * d) = a * (b % d)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 28
+   },
+   "endPos": {
+    "line": 24,
+    "column": 41
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ?a % ?b % ?b\na b c d : ℤ\nha : a ≠ 0\nhd : d ≠ 0\nh : a * b ≡ a * c [ZMOD a * d]\nh₂ h₃ : a * b % (a * d) = a * c % (a * d)\nh₄ : a * b % (a * d) = a * (b % d)\n⊢ a % (a * d) * (c % (a * d)) % (a * d) = a * (c % d)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 46,
+    "column": 28
+   },
+   "endPos": {
+    "line": 46,
+    "column": 41
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ?a % ?b % ?b\na b c d : ℤ\nha : a ≠ 0\nhd : d ≠ 0\nh : b ≡ c [ZMOD d]\nh₂ h₃ : b % d = c % d\n⊢ a % (a * d) * (b % (a * d)) % (a * d) = a * (b % d)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 53,
+    "column": 28
+   },
+   "endPos": {
+    "line": 53,
+    "column": 41
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ?a % ?b % ?b\na b c d : ℤ\nha : a ≠ 0\nhd : d ≠ 0\nh : b ≡ c [ZMOD d]\nh₂ h₃ : b % d = c % d\nh₄ : a * b % (a * d) = a * (b % d)\n⊢ a % (a * d) * (c % (a * d)) % (a * d) = a * (c % d)"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 0.22144998330622911,
+ "limit": 45
+}

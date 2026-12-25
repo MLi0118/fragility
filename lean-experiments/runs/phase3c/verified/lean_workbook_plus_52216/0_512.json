@@ -1,0 +1,78 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the cosine addition and subtraction formulas to simplify the right-hand side.\n  intro a b\n  have h1 : cos a + cos b = 2 * cos ((a + b) / 2) * cos ((a - b) / 2) := by\n    have h1 : cos a = cos (((a + b) / 2) + ((a - b) / 2)) := by\n      ring_nf\n      <;> field_simp\n      <;> ring_nf\n    have h2 : cos b = cos (((a + b) / 2) - ((a - b) / 2)) := by\n      ring_nf\n      <;> field_simp\n      <;> ring_nf\n    rw [h1, h2]\n    have h3 : cos (((a + b) / 2) + ((a - b) / 2)) = cos ((a + b) / 2) * cos ((a - b) / 2) - sin ((a + b) / 2) * sin ((a - b) / 2) := by\n      rw [cos_add]\n    have h4 : cos (((a + b) / 2) - ((a - b) / 2)) = cos ((a + b) / 2) * cos ((a - b) / 2) + sin ((a + b) / 2) * sin ((a - b) / 2) := by\n      rw [cos_sub]\n    rw [h3, h4]\n    ring_nf\n    <;> simp [sin_add, cos_add, sin_sub, cos_sub]\n    <;> ring_nf\n    <;> linarith [sin_le_one ((a + b) / 2), sin_le_one ((a - b) / 2), cos_le_one ((a + b) / 2), cos_le_one ((a - b) / 2)]\n  have h2 : 2 * cos (a + b) / 2 * cos (a - b) / 2 = cos (a + b) / 2 * cos (a - b) := by\n    ring\n  have h3 : cos a + cos b = 2 * cos (a + b) / 2 * cos (a - b) / 2 := by\n    rw [h1]\n    have h4 :",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use the cosine addition and subtraction formulas to simplify the right-hand side.\n  intro a b\n"
+    },
+    {
+      "start": 3,
+      "end": 21,
+      "text": "  have h1 : cos a + cos b = 2 * cos ((a + b) / 2) * cos ((a - b) / 2) := by\n    have h1 : cos a = cos (((a + b) / 2) + ((a - b) / 2)) := by\n      ring_nf\n      <;> field_simp\n      <;> ring_nf\n    have h2 : cos b = cos (((a + b) / 2) - ((a - b) / 2)) := by\n      ring_nf\n      <;> field_simp\n      <;> ring_nf\n    rw [h1, h2]\n    have h3 : cos (((a + b) / 2) + ((a - b) / 2)) = cos ((a + b) / 2) * cos ((a - b) / 2) - sin ((a + b) / 2) * sin ((a - b) / 2) := by\n      rw [cos_add]\n    have h4 : cos (((a + b) / 2) - ((a - b) / 2)) = cos ((a + b) / 2) * cos ((a - b) / 2) + sin ((a + b) / 2) * sin ((a - b) / 2) := by\n      rw [cos_sub]\n    rw [h3, h4]\n    ring_nf\n    <;> simp [sin_add, cos_add, sin_sub, cos_sub]\n    <;> ring_nf\n    <;> linarith [sin_le_one ((a + b) / 2), sin_le_one ((a - b) / 2), cos_le_one ((a + b) / 2), cos_le_one ((a - b) / 2)]\n"
+    },
+    {
+      "start": 22,
+      "end": 23,
+      "text": "  have h2 : 2 * cos (a + b) / 2 * cos (a - b) / 2 = cos (a + b) / 2 * cos (a - b) := by\n    ring\n"
+    },
+    {
+      "start": 24,
+      "end": 26,
+      "text": "  have h3 : cos a + cos b = 2 * cos (a + b) / 2 * cos (a - b) / 2 := by\n    rw [h1]\n    have h4 :"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 13
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 27,
+          "column": 69
+        },
+        "endPos": {
+          "line": 29,
+          "column": 13
+        },
+        "data": "unsolved goals\ncase h4\na b : ℝ\nh1 : a.cos + b.cos = 2 * ((a + b) / 2).cos * ((a - b) / 2).cos\nh2 : 2 * (a + b).cos / 2 * (a - b).cos / 2 = (a + b).cos / 2 * (a - b).cos\n⊢ sorryAx (Sort ?u.7286) true\n\na b : ℝ\nh1 : a.cos + b.cos = 2 * ((a + b) / 2).cos * ((a - b) / 2).cos\nh2 : 2 * (a + b).cos / 2 * (a - b).cos / 2 = (a + b).cos / 2 * (a - b).cos\nh4 : sorryAx (Sort ?u.7286) true\n⊢ 2 * ((a + b) / 2).cos * ((a - b) / 2).cos = 2 * (a + b).cos / 2 * (a - b).cos / 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 103
+        },
+        "endPos": {
+          "line": 29,
+          "column": 13
+        },
+        "data": "unsolved goals\na b : ℝ\nh1 : a.cos + b.cos = 2 * ((a + b) / 2).cos * ((a - b) / 2).cos\nh2 : 2 * (a + b).cos / 2 * (a - b).cos / 2 = (a + b).cos / 2 * (a - b).cos\nh3 : a.cos + b.cos = 2 * (a + b).cos / 2 * (a - b).cos / 2\n⊢ a.cos + b.cos = 2 * (a + b).cos / 2 * (a - b).cos / 2"
+      }
+    ],
+    "error_step": 25,
+    "error_line": 26,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.2566220909357071,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "b47dacbfcc9211541e7fbec6ebaa5ab9a1c89bdc7b8853c57254621b7ddcab9c",
+  "pid": "lean_workbook_plus_52216",
+  "arm": 0,
+  "end": 512,
+  "source": "1d7da2ff0f52e12fb8e0960688cf756218aa07c123ca756599c131d1686b4da6"
+}

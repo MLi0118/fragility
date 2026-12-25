@@ -1,0 +1,49 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_11690 (a b : ℝ)\n  (h₀ : 0 < a ∧ 0 < b) :\n  a / (a^4 + b^2) + b / (a^2 + b^4) ≤ 1 / (a * b) := by",
+ "body": "  -- Plan: Use the AM-GM inequality to bound each denominator\n  have h₁ : 0 < a := by linarith\n  have h₂ : 0 < b := by linarith\n  have h₃ : 0 < a * b := by positivity\n  have h₄ : 0 < a ^ 2 := by positivity\n  have h₅ : 0 < b ^ 2 := by positivity\n  have h₆ : 0 < a ^ 4 := by positivity\n  have h₇ : 0 < b ^ 4 := by positivity\n  have h₈ : a ^ 4 + b ^ 2 ≥ 2 * a ^ 2 * b := by\n    nlinarith [sq_nonneg (a ^ 2 - b), sq_nonneg (a ^ 2 + b)]\n  have h₉ : a ^ 2 + b ^ 4 ≥ 2 * a * b ^ 2 := by\n    nlinarith [sq_nonneg (a - b ^ 2), sq_nonneg (a + b ^ 2)]\n  have h₁₀ : a / (a ^ 4 + b ^ 2) ≤ a / (2 * a ^ 2 * b) := by\n    apply div_le_div_of_le_left (by positivity) (by positivity)\n    linarith\n  have h₁₁ : b / (a ^ 2 + b ^ 4) ≤ b / (2 * a * b ^ 2) := by\n    apply div_le_div_of_le_left (by positivity) (by positivity)\n    linarith\n  have h₁₂ : a / (2 * a ^ 2 * b) = 1 / (2 * a * b) := by\n    field_simp\n    <;> ring\n    <;> field_simp\n    <;> ring\n  have h₁₃ : b / (2 * a * b ^ 2) = 1 / (2 * a * b) := by\n    field_simp\n    <;> ring\n    <;> field_simp\n    <;> ring",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 19,
+    "column": 10
+   },
+   "endPos": {
+    "line": 19,
+    "column": 31
+   },
+   "data": "`div_le_div_of_le_left` has been deprecated, use `div_le_div_of_nonneg_left` instead"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 22,
+    "column": 10
+   },
+   "endPos": {
+    "line": 22,
+    "column": 31
+   },
+   "data": "`div_le_div_of_le_left` has been deprecated, use `div_le_div_of_nonneg_left` instead"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 53
+   },
+   "endPos": {
+    "line": 33,
+    "column": 12
+   },
+   "data": "unsolved goals\na b : ℝ\nh₀ : 0 < a ∧ 0 < b\nh₁ : 0 < a\nh₂ : 0 < b\nh₃ : 0 < a * b\nh₄ : 0 < a ^ 2\nh₅ : 0 < b ^ 2\nh₆ : 0 < a ^ 4\nh₇ : 0 < b ^ 4\nh₈ : a ^ 4 + b ^ 2 ≥ 2 * a ^ 2 * b\nh₉ : a ^ 2 + b ^ 4 ≥ 2 * a * b ^ 2\nh₁₀ : a / (a ^ 4 + b ^ 2) ≤ a / (2 * a ^ 2 * b)\nh₁₁ : b / (a ^ 2 + b ^ 4) ≤ b / (2 * a * b ^ 2)\nh₁₂ : a / (2 * a ^ 2 * b) = 1 / (2 * a * b)\nh₁₃ : b / (2 * a * b ^ 2) = 1 / (2 * a * b)\n⊢ a / (a ^ 4 + b ^ 2) + b / (a ^ 2 + b ^ 4) ≤ 1 / (a * b)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.4873313885182142,
+ "limit": 45
+}

@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_433 (f : ℝ → ℝ) (h₀ : ∀ x, f x = 3 * Real.sqrt (2 * x - 7) - 8) : f 8 = 19 := by",
+ "body": "  -- Plan:\n  -- 1. Substitute x = 8 into the function.\n  -- 2. Simplify the expression inside the square root.\n  -- 3. Evaluate the square root.\n  -- 4. Multiply by 3 and subtract 8.\n  -- 5. Verify the result.\n  have h₁ : Real.sqrt (2 * 8 - 7) = 3 := by\n    rw [Real.sqrt_eq_iff_mul_self_eq] <;> norm_num\n    <;> nlinarith\n  -- Calculate f(8) using the given function and the simplified square root value.\n  simp_all only [h₀, h₁, sub_eq_add_neg, neg_mul, neg_neg]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 161
+   },
+   "endPos": {
+    "line": 15,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 100
+   },
+   "endPos": {
+    "line": 15,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = 3 * √(2 * x + -7) + -8\nh₁ : √(2 * 8 + -7) = 3\n⊢ 3 * 3 + -8 = 19"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 12,
+ "audit": null,
+ "seconds": 0.22064615599811077,
+ "limit": 45
+}

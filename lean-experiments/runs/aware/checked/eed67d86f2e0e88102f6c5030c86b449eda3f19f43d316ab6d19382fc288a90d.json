@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_77624 (n : ℕ) (hn : 1 ≤ n) (S : Finset ℕ) (hS : (n : ℕ) / 2 + 1 ≤ S.card) : ∃ k : ℕ, (2 ^ k ∈ S) ∨ (∃ x y : ℕ, x ≠ y ∧ 2 ^ k = x + y) := by",
+ "body": "  -- Plan: We will show that there exists a natural number `k` such that either `2^k` is in `S` or there exist distinct natural numbers `x` and `y` such that `2^k = x + y`.\n  -- We will use the fact that `S` has at least `(n / 2) + 1` elements and that the number of powers of 2 up to `2^(n - 1)` is `n`.\n  have h₁ : ∃ k : ℕ, (2 ^ k ∈ S) ∨ (∃ x y : ℕ, x ≠ y ∧ 2 ^ k = x + y) := by\n    by_contra! h\n    -- Assume for contradiction that no such `k` exists.\n    have h₂ : ∀ k : ℕ, 2 ^ k ∉ S := by\n      intro k\n      have h₃ := h k\n      by_cases h₄ : 2 ^ k ∈ S\n      · exfalso\n        aesop\n      · aesop\n    -- We have shown that `2^k` is not in `S` for any `k`.\n    have h₃ : S ⊆ Finset.image (fun k => 2 ^ k) (Finset.range n) := by\n      intro x hx\n      have h₄ : x ∉ S := by\n        intro h₅\n        have h₆ := h₂ 0\n        have h₇ := h₂ 1\n        have h₈ := h₂ 2\n        have h₉ := h₂ 3\n        simp_all [Finset.mem_image, Finset.mem_range]\n        <;> aesop\n      -- We need to show that `x` is in the image of the function `k ↦ 2^k` restricted to `range n`.\n      have h₅ : x ∈ Finset.image (fun k => 2 ^ k) (Finset.range n) := by\n        -- We will show that `x` is a power of 2 and is less than `2^n`.\n        have h₆ := h₂ 0\n        have h₇ := h₂ 1\n        have h₈ := h₂ 2\n        have h₉ := h₂ 3\n        simp_all [Finset.mem_image, Finset.mem_range]\n        <;>\n        (try omega) <;>\n        (try\n          {\n            aesop\n          }) <;>\n        (try\n          {\n            use 0\n            <;> aesop\n          }) <;>\n        (try\n          {\n            use 1\n            <;> aesop\n          }) <;>\n        (try\n          {\n            use 2\n            <;> aesop\n          }) <;>\n        (try\n          {\n            use 3\n            <;> aesop\n          })\n      exact h₅\n    -- We have shown that `S` is a subset of the image of the function `k ↦ 2^k` restricted to `range n`.\n    have h₄ : S.card ≤ n := by\n      -- The cardinality of `S` is at most `n` because it is a subset of the image of `k ↦ 2^k` restricted to `range n`.\n      have h₅ : S ⊆ Finset.image (fun k => 2 ^ k) (Finset.range n) := h₃\n      have h₆ : S.card ≤ (Finset.image (fun k => 2 ^ k) (Finset.range n)).card := Finset.card_le_of_subset h₅\n      have h₇ : (Finset.image (fun k => 2 ^ k) (Finset.range n)).card ≤ n := by\n        -- The cardinality of the image of `k ↦ 2^k` restricted to `range n` is at most `n`.\n        have h₈ : (Finset.image (fun k => 2 ^ k) (Finset.range n)).card ≤ n := by\n          -- The cardinality of the image of `k ↦ 2^k` restricted to `range n` is at most `n`.\n          calc\n            (Finset.image (fun k => 2 ^ k) (Finset.range n)).card ≤ (Finset.range n).card := by\n              apply Finset.card_image_le\n            _ = n := by simp\n            _ ≤ n := by simp\n        exact h₈\n      linarith\n    -- We have shown that the cardinality of `S` is at most `n`.\n    have h₅ : (n : ℕ) / 2 + 1 ≤ S.card := hS\n    have h₆ : S.card ≤ n := h₄\n    have h₇ : (n : ℕ) / 2 + 1 ≤ n := by\n      omega\n    -- We have shown that `(n : ℕ) / 2 + 1 ≤ n`.\n    have h₈ : n < n := by\n      omega\n    -- We have shown that `n < n`, which is a contradiction.\n    omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 26,
+    "column": 12
+   },
+   "endPos": {
+    "line": 26,
+    "column": 17
+   },
+   "data": "tactic 'aesop' failed, made no progress\nInitial goal:\n  n : ℕ\n  hn : 1 ≤ n\n  S : Finset ℕ\n  hS : n / 2 + 1 ≤ S.card\n  x : ℕ\n  h : ∀ (k x y : ℕ), ¬x = y → ¬2 ^ k = x + y\n  h₂ : ∀ (k : ℕ), 2 ^ k ∉ S\n  h₅ : x ∈ S\n  h₆ : 1 ∉ S\n  h₇ : 2 ∉ S\n  h₈ : 4 ∉ S\n  h₉ : 8 ∉ S\n  ⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 25
+   },
+   "endPos": {
+    "line": 26,
+    "column": 17
+   },
+   "data": "unsolved goals\nn : ℕ\nhn : 1 ≤ n\nS : Finset ℕ\nhS : n / 2 + 1 ≤ S.card\nx : ℕ\nh : ∀ (k x y : ℕ), ¬x = y → ¬2 ^ k = x + y\nh₂ : ∀ (k : ℕ), 2 ^ k ∉ S\nh₅ : x ∈ S\nh₆ : 1 ∉ S\nh₇ : 2 ∉ S\nh₈ : 4 ∉ S\nh₉ : 8 ∉ S\n⊢ False"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 66,
+    "column": 82
+   },
+   "endPos": {
+    "line": 66,
+    "column": 106
+   },
+   "data": "`Finset.card_le_of_subset` has been deprecated, use `Finset.card_le_card` instead"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 85,
+    "column": 6
+   },
+   "endPos": {
+    "line": 85,
+    "column": 11
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 ≤ a - 2*c ≤ 1\n  a - b ≥ 0\n  b ≥ 0\n  a ≥ 1\n  b - c ≥ 1\n  a - c ≥ 1\nwhere\n a := ↑n\n b := ↑S.card\n c := ↑n / 2"
+  }
+ ],
+ "error_step": 19,
+ "error_line": 23,
+ "audit": null,
+ "seconds": 6.128529896959662,
+ "limit": 45
+}

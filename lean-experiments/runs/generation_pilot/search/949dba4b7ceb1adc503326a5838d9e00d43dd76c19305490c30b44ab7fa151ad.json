@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_15342 (x : ℝ) (hx : x ≠ 37) : (x - 67) / (x - 37) = (x - 37 + 30) / (x - 37) := by",
+ "body": "  try\n    have h₁ : x - 67 = (x - 37) + (-30) := by ring\n  try\n    have h₂ : (x - 67) / (x - 37) = ((x - 37) + (-30)) / (x - 37) := by rw [h₁]\n  try\n    have h₃ : ((x - 37) + (-30)) / (x - 37) = (x - 37 + 30) / (x - 37) := by\n      ring_nf\n      <;> field_simp [sub_ne_zero.mpr hx]\n      <;> ring\n  try\n    rw [h₂, h₃]\n    <;> simp_all\n    <;> field_simp [sub_ne_zero.mpr hx]\n    <;> ring\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 161
+   },
+   "endPos": {
+    "line": 18,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 107
+   },
+   "endPos": {
+    "line": 18,
+    "column": 182
+   },
+   "data": "unsolved goals\nx : ℝ\nhx : x ≠ 37\nh₁ : x - 67 = x - 37 + -30\nh₂ : (x - 67) / (x - 37) = (x - 37 + -30) / (x - 37)\n⊢ (x - 67) / (x - 37) = (x - 37 + 30) / (x - 37)"
+  }
+ ],
+ "error_step": 15,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 1.859762417152524
+}

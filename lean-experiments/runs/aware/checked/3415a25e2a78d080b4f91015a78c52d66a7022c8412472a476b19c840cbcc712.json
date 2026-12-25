@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_67827 (a : ℝ) (h : a > 0) : a - 1 / 4 ≤ (a^2 + 2) ^ 2 / (2 * Real.sqrt 3) ^ 2 := by",
+ "body": "  -- Plan: Prove that a - 1/4 ≤ (a² + 2)² / (2√3)²\n  have h₁ : 0 < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)\n  have h₂ : 0 < 2 * Real.sqrt 3 := by positivity\n  have h₃ : (2 * Real.sqrt 3) ^ 2 = 12 := by\n    nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n  have h₄ : (a^2 + 2) ^ 2 / (2 * Real.sqrt 3) ^ 2 = (a^2 + 2) ^ 2 / 12 := by\n    rw [h₃]\n    <;> ring_nf\n  rw [h₄]\n  have h₅ : a - 1 / 4 ≤ (a^2 + 2) ^ 2 / 12 := by\n    -- Use nlinarith to prove the inequality\n    nlinarith [sq_nonneg (a - 1 / 2), sq_nonneg (a - 1 / 6), sq_nonneg (a + 1 / 6),\n      sq_nonneg (a + 1 / 2), Real.sq_sqrt (show 0 ≤ 3 by norm_num),\n      sq_nonneg (a - 2 * Real.sqrt 3 / 3), sq_nonneg (a + 2 * Real.sqrt 3 / 3)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 4
+   },
+   "endPos": {
+    "line": 17,
+    "column": 79
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na : ℝ\nh : a > 0\nh₁ : 0 < √3\nh₂ : 0 < 2 * √3\nh₃ : (2 * √3) ^ 2 = 12\nh₄ : (a ^ 2 + 2) ^ 2 / (2 * √3) ^ 2 = (a ^ 2 + 2) ^ 2 / 12\na✝ : a - 1 / 4 > (a ^ 2 + 2) ^ 2 / 12\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 12,
+ "audit": null,
+ "seconds": 5.214583531953394,
+ "limit": 45
+}

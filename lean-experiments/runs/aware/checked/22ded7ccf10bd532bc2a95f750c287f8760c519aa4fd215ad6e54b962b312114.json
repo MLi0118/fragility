@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_403 : (∑ k ∈ Nat.properDivisors 198, k) = 270 := by",
+ "body": "  -- Plan: Compute the sum of proper divisors of 198 by factoring 198 and using the formula for the sum of divisors.\n  rw [show (198 : ℕ) = 2 * 3^2 * 11 by norm_num]\n  rw [Nat.properDivisors_mul, Nat.properDivisors_mul] <;>\n  norm_num [Nat.properDivisors_prime_pow, Nat.prime_iff, Nat.divisors, Finset.sum_const, Finset.card_range]\n  <;>\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 6
+   },
+   "endPos": {
+    "line": 6,
+    "column": 28
+   },
+   "data": "unknown constant 'Nat.properDivisors_mul'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 6
+   },
+   "endPos": {
+    "line": 6,
+    "column": 28
+   },
+   "data": "tactic 'rewrite' failed, equality or iff proof expected\n  ?m.668\n⊢ ∑ k ∈ (2 * 3 ^ 2 * 11).properDivisors, k = 270"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 0.07425107806921005,
+ "limit": 45
+}

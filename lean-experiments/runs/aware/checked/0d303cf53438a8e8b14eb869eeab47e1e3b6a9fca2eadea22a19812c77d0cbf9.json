@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_206 (a b : ℝ) (f : ℝ → ℝ) (h₀ : ∀ x, f x = x ^ 2 + a * x + b) (h₁ : 2 * a ≠ b)\n  (h₂ : f (2 * a) = 0) (h₃ : f b = 0) : a + b = -1 := by",
+ "body": "  -- Plan: 1. Expand f(2a) = 0 and f(b) = 0 using the given form of f. 2. Solve for a and b using the equations.\n  have h₄ : (2 * a) ^ 2 + a * (2 * a) + b = 0 := by\n    have h₄₁ : f (2 * a) = 0 := h₂\n    have h₄₂ : f (2 * a) = (2 * a) ^ 2 + a * (2 * a) + b := by rw [h₀]\n    linarith\n  have h₅ : b ^ 2 + a * b + b = 0 := by\n    have h₅₁ : f b = 0 := h₃\n    have h₅₂ : f b = b ^ 2 + a * b + b := by rw [h₀]\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 54
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 + a * x + b\nh₁ : 2 * a ≠ b\nh₂ : f (2 * a) = 0\nh₃ : f b = 0\nh₄ : (2 * a) ^ 2 + a * (2 * a) + b = 0\nh₅ : b ^ 2 + a * b + b = 0\n⊢ a + b = -1"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 0.5636066431179643,
+ "limit": 45
+}

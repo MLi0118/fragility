@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_77641 : ∀ n : ℕ, ((n + 1).choose (n + 1) - ∑ k in Finset.range (n + 1), ((-1 : ℤ)^(k + 1) / (k + 1) * (n + 1).choose k)) = 1 / (n + 1) := by",
+ "body": "  -- Plan: We will prove this by induction on `n`.\n  intro n\n  have h₁ : ((n + 1).choose (n + 1) : ℤ) - ∑ k in Finset.range (n + 1), ((-1 : ℤ)^(k + 1) / (k + 1) * (n + 1).choose k) = 1 / (n + 1) := by\n    -- Base case: n = 0\n    have h₂ : ∀ n : ℕ, ((n + 1).choose (n + 1) : ℤ) - ∑ k in Finset.range (n + 1), ((-1 : ℤ)^(k + 1) / (k + 1) * (n + 1).choose k) = 1 / (n + 1) := by\n      intro n\n      induction n with\n      | zero =>\n        -- Base case: n = 0\n        norm_num [Nat.choose_succ_succ, Finset.sum_range_succ, Finset.sum_range_zero]\n        <;> (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      | succ n ih =>\n        -- Inductive step: assume the statement holds for n, prove for n + 1\n        simp_all [Nat.choose_succ_succ, Finset.sum_range_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n        <;> ring_nf at *\n        <;> norm_num at *\n        <;>\n        (try omega) <;>\n        (try\n          {\n            cases n with\n            | zero => norm_num\n            | succ n =>\n              simp_all [Finset.sum_range_succ, Nat.choose_succ_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n              <;> ring_nf at *\n              <;> norm_num at *\n              <;> omega\n          }) <;>\n        (try\n          {\n            simp_all [Finset.sum_range_succ, Nat.choose_succ_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n            <;> ring_nf at *\n            <;> norm_num at *\n            <;> omega\n          }) <;>\n        (try\n          {\n            simp_all [Finset.sum_range_succ, Nat.choose_succ_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n            <;> ring_nf at *\n            <;> norm_num at *\n            <;> omega\n          })\n    exact h₂ n\n  -- Convert the result back to natural number division\n  norm_cast at h₁ ⊢\n  <;> simp_all [Nat.div_eq_of_lt]\n  <;> omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 13
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase zero\nn : ℕ\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 18
+   },
+   "endPos": {
+    "line": 45,
+    "column": 12
+   },
+   "data": "unsolved goals\ncase succ\nn✝ n : ℕ\nih :\n  1 - (∑ x ∈ Finset.range n, (-1) ^ (x + 1) / (↑x + 1) * ↑((n + 1).choose x) + (-1) ^ (n + 1) / (↑n + 1) * (↑n + 1)) =\n    1 / (↑n + 1)\n⊢ 1 -\n      (∑ x ∈ Finset.range n, (-1) ^ (x + 1) / (↑x + 1) * ↑((n + 1 + 1).choose x) +\n          (-1) ^ (n + 1) / (↑n + 1) * ↑((n + 1 + 1).choose n) +\n        (-1) ^ (n + 1 + 1) / (↑n + 1 + 1) * (↑n + 1 + 1)) =\n    1 / (↑n + 1 + 1)"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 3.137266010977328
+}

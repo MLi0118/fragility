@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_79049 (n r : ℕ) : choose (n + 2) (r + 2) = choose n r + 2 * choose n (r + 1) + choose n (r + 2) := by",
+ "body": "  -- Plan: Use the recurrence relation for binomial coefficients to prove the identity.\n  have h₁ : choose (n + 2) (r + 2) = choose n (r + 2) + choose n (r + 1) + choose n r := by\n    -- Prove the identity using the recurrence relation for binomial coefficients.\n    have h₂ : choose (n + 2) (r + 2) = choose (n + 1) (r + 1) + choose (n + 1) (r + 2) := by\n      -- Use the Pascal's identity to split the binomial coefficient.\n      rw [choose_succ_succ, add_comm]\n      <;> simp [add_comm, add_assoc, add_left_comm]\n    have h₃ : choose (n + 1) (r + 1) = choose n (r + 1) + choose n r := by\n      -- Use the Pascal's identity to split the binomial coefficient.\n      rw [choose_succ_succ, add_comm]\n      <;> simp [add_comm, add_assoc, add_left_comm]\n    have h₄ : choose (n + 1) (r + 2) = choose n (r + 2) + choose n (r + 1) := by\n      -- Use the Pascal's identity to split the binomial coefficient.\n      rw [choose_succ_succ, add_comm]\n      <;> simp [add_comm, add_assoc, add_left_comm]\n    -- Combine the results to prove the final identity.\n    rw [h₂, h₃, h₄]\n    <;> ring_nf\n    <;> simp [add_assoc, add_comm, add_left_comm]\n  -- Combine the results to prove the final identity.\n  have h₂ : choose (n + 2) (r + 2) = choose n r + 2 * choose n (r + 1) + choose n (r + 2) := by\n    rw [h₁]\n    <;> ring_nf\n    <;> simp [add_assoc, add_comm, add_left_comm]\n    <;> omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 89
+   },
+   "endPos": {
+    "line": 22,
+    "column": 49
+   },
+   "data": "unsolved goals\nn r : ℕ\nh₂ : (n + 2).choose (r + 2) = (n + 1).choose (r + 1) + (n + 1).choose (r + 2)\nh₃ : (n + 1).choose (r + 1) = n.choose (r + 1) + n.choose r\nh₄ : (n + 1).choose (r + 2) = n.choose (r + 2) + n.choose (r + 1)\n⊢ n.choose (r + 1) * 2 = n.choose (r + 1)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 28,
+    "column": 8
+   },
+   "endPos": {
+    "line": 28,
+    "column": 13
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 1\n  c ≥ 0\n  a + b + c ≥ 0\n  a ≥ 0\nwhere\n a := ↑(n.choose (r + 2))\n b := ↑(n.choose (r + 1))\n c := ↑(n.choose r)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 93
+   },
+   "endPos": {
+    "line": 28,
+    "column": 13
+   },
+   "data": "unsolved goals\nn r : ℕ\nh₁ : (n + 2).choose (r + 2) = n.choose (r + 2) + n.choose (r + 1) + n.choose r\n⊢ n.choose (r + 1) = n.choose (r + 1) * 2"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 2,
+ "audit": null,
+ "seconds": 0.33720059134066105,
+ "limit": 45
+}

@@ -1,0 +1,64 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Prove the statement for n ≥ 6 using induction.\n  -- Base case: Verify for n = 6.\n  -- Inductive step: Assume the statement holds for n = k, and prove for n = k + 1.\n  intro n hn\n  have h₁ : ∀ n ≥ 6, 7 * n - 12 ≥ 2 ^ (n - 1) := by\n    intro n hn\n    induction' hn with n hn IH\n    · -- Base case: n = 6\n      norm_num\n    · -- Inductive step: assume the statement holds for n, prove for n + 1\n      cases n with\n      | zero => contradiction -- n cannot be zero since hn : n ≥ 6\n      | succ n =>\n        cases n with\n        | zero => contradiction -- n cannot be one since hn : n ≥ 6\n        | succ n =>\n          cases n with\n          | zero => contradiction -- n cannot be two since hn : n ≥ 6\n          | succ n =>\n            cases n with\n            | zero => contradiction -- n cannot be three since hn : n ≥ 6\n            | succ n =>\n              cases n with\n              | zero => contradiction -- n cannot be four since hn : n ≥ 6\n              | succ n =>\n                cases n with\n                | zero => contradiction -- n cannot be five since hn : n ≥ 6\n                | succ n =>\n                  simp_all [Nat.pow_succ, Nat.mul_succ]\n                  <;>\n                  (try omega) <;>\n                  (try ring_nf at *) <;>\n                  (try omega) <;>\n                  (try\n                    {\n                      cases n with\n                      | zero => contradiction\n                      | succ n =>\n                        cases n with\n                        | zero => contradiction\n                        | succ n =>\n                          cases n with\n                          | zero => contradiction\n                          | succ n =>\n                            cases n with\n                            | zero => contradiction\n                            | succ n =>\n                              cases n with\n                              | zero => contradiction\n                              | succ n =>\n                                cases n with\n                                | zero => contradiction\n                                | succ n =>\n                                  simp_all [Nat.pow_succ, Nat.mul_succ]\n                                  <;> ring_nf at *\n                                  <;> omega\n                    }) <;>\n                  (try omega) <;>\n                  (try\n                    {\n                      ring_nf at *\n                      omega\n                    })\n  exact h₁ n hn\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 4,
+      "text": "  -- Plan: Prove the statement for n ≥ 6 using induction.\n  -- Base case: Verify for n = 6.\n  -- Inductive step: Assume the statement holds for n = k, and prove for n = k + 1.\n  intro n hn\n"
+    },
+    {
+      "start": 5,
+      "end": 63,
+      "text": "  have h₁ : ∀ n ≥ 6, 7 * n - 12 ≥ 2 ^ (n - 1) := by\n    intro n hn\n    induction' hn with n hn IH\n    · -- Base case: n = 6\n      norm_num\n    · -- Inductive step: assume the statement holds for n, prove for n + 1\n      cases n with\n      | zero => contradiction -- n cannot be zero since hn : n ≥ 6\n      | succ n =>\n        cases n with\n        | zero => contradiction -- n cannot be one since hn : n ≥ 6\n        | succ n =>\n          cases n with\n          | zero => contradiction -- n cannot be two since hn : n ≥ 6\n          | succ n =>\n            cases n with\n            | zero => contradiction -- n cannot be three since hn : n ≥ 6\n            | succ n =>\n              cases n with\n              | zero => contradiction -- n cannot be four since hn : n ≥ 6\n              | succ n =>\n                cases n with\n                | zero => contradiction -- n cannot be five since hn : n ≥ 6\n                | succ n =>\n                  simp_all [Nat.pow_succ, Nat.mul_succ]\n                  <;>\n                  (try omega) <;>\n                  (try ring_nf at *) <;>\n                  (try omega) <;>\n                  (try\n                    {\n                      cases n with\n                      | zero => contradiction\n                      | succ n =>\n                        cases n with\n                        | zero => contradiction\n                        | succ n =>\n                          cases n with\n                          | zero => contradiction\n                          | succ n =>\n                            cases n with\n                            | zero => contradiction\n                            | succ n =>\n                              cases n with\n                              | zero => contradiction\n                              | succ n =>\n                                cases n with\n                                | zero => contradiction\n                                | succ n =>\n                                  simp_all [Nat.pow_succ, Nat.mul_succ]\n                                  <;> ring_nf at *\n                                  <;> omega\n                    }) <;>\n                  (try omega) <;>\n                  (try\n                    {\n                      ring_nf at *\n                      omega\n                    })\n"
+    },
+    {
+      "start": 64,
+      "end": 65,
+      "text": "  exact h₁ n hn\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 11,
+          "column": 4
+        },
+        "endPos": {
+          "line": 11,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase refl\nn✝ : ℕ\nhn : n✝ ≥ 6\nn : ℕ\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 25
+        },
+        "endPos": {
+          "line": 66,
+          "column": 22
+        },
+        "data": "unsolved goals\ncase step.succ.succ.succ.succ.succ.succ\nn✝¹ n✝ n : ℕ\nhn : 6 ≤ n✝¹\nIH : 2 ^ n * 32 ≤ 30 + n * 7\n⊢ 2 ^ n * 64 ≤ 37 + n * 7"
+      }
+    ],
+    "error_step": 5,
+    "error_line": 8,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.6931164572015405,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "15b0f90535d1ffd9aca68e24794a9b3871e1df4bf095645d13adfd9218c72a35",
+  "pid": "lean_workbook_plus_58450",
+  "arm": 1,
+  "end": 512,
+  "source": "505288a7abde5908bbfe0af65ffe62e5dc9424c0c5381567487071866193e0f8"
+}

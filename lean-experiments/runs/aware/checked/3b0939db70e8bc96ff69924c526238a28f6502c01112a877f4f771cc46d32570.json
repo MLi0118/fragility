@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1991_p1 (x y : ℕ) (h₀ : 0 < x ∧ 0 < y) (h₁ : x * y + (x + y) = 71)\n  (h₂ : x ^ 2 * y + x * y ^ 2 = 880) : x ^ 2 + y ^ 2 = 146 := by",
+ "body": "  -- Plan: Find all possible pairs (x, y) that satisfy the given equations and then verify the conclusion.\n  have h₃ : x ≤ 71 := by\n    by_contra h\n    have h₄ : x ≥ 72 := by linarith\n    have h₅ : x * y + (x + y) ≥ x * y + x + y := by\n      nlinarith\n    have h₆ : x * y + x + y > 71 := by\n      nlinarith [mul_pos h₀.1 h₀.2]\n    nlinarith\n  have h₄ : y ≤ 71 := by\n    by_contra h\n    have h₅ : y ≥ 72 := by linarith\n    have h₆ : x * y + (x + y) ≥ x * y + x + y := by\n      nlinarith\n    have h₇ : x * y + x + y > 71 := by\n      nlinarith [mul_pos h₀.1 h₀.2]\n    nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 22,
+    "column": 161
+   },
+   "endPos": {
+    "line": 22,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 62
+   },
+   "endPos": {
+    "line": 22,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℕ\nh₀ : 0 < x ∧ 0 < y\nh₁ : x * y + (x + y) = 71\nh₂ : x ^ 2 * y + x * y ^ 2 = 880\nh₃ : x ≤ 71\nh₄ : y ≤ 71\n⊢ x ^ 2 + y ^ 2 = 146"
+  }
+ ],
+ "error_step": 17,
+ "error_line": 18,
+ "audit": null,
+ "seconds": 3.5222352435812354,
+ "limit": 45
+}

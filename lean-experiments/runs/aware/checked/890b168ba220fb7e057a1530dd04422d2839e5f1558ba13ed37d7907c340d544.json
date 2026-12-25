@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_34871 : ∀ x : ℕ, ∑ n in Finset.range x, 2^(n-1) = 2^x - 1 := by",
+ "body": "  -- Plan: Prove the statement by induction on x.\n  intro x\n  have h : ∑ n in Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1 := by\n    -- Base case: when x = 0, the sum is 0 and 2^0 - 1 = 0.\n    -- Inductive step: assume the statement holds for x, prove for x + 1.\n    have h₁ : ∀ x : ℕ, ∑ n in Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1 := by\n      intro x\n      -- Use the known formula for the sum of a geometric series.\n      have h₂ : ∑ n in Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1 := by\n        -- Prove by induction on x.\n        induction x with\n        | zero =>\n          -- Base case: x = 0.\n          simp\n        | succ x ih =>\n          -- Inductive step: assume the statement holds for x, prove for x + 1.\n          cases x with\n          | zero =>\n            -- Base case: x = 1.\n            simp [Finset.sum_range_succ]\n          | succ x =>\n            -- Inductive step: x = x + 1.\n            simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n            <;> ring_nf at *\n            <;> omega\n      exact h₂\n    exact h₁ x\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 28,
+    "column": 16
+   },
+   "endPos": {
+    "line": 28,
+    "column": 21
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a - 2*b ≤ -1\n  b ≥ 1\nwhere\n a := ↑2 ^ (x - 1)\n b := ↑2 ^ x"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 19
+   },
+   "endPos": {
+    "line": 28,
+    "column": 21
+   },
+   "data": "unsolved goals\ncase succ.succ\nx✝ x : ℕ\nih : ∑ x ∈ Finset.range x, 2 ^ (x - 1) + 2 ^ (x - 1) = 2 ^ x * 2 - 1\n⊢ 2 ^ x * 2 - 1 + 2 ^ x = 2 ^ x * 4 - 1"
+  }
+ ],
+ "error_step": 16,
+ "error_line": 25,
+ "audit": null,
+ "seconds": 0.9289258988574147,
+ "limit": 45
+}

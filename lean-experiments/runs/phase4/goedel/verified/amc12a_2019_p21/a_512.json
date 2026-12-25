@@ -1,0 +1,79 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Simplify the expression using the given value of z and properties of complex numbers.\n  have h₁ : z = (1 + Complex.I) / Real.sqrt 2 := by rw [h₀]\n  have h₂ : z ^ 2 = Complex.I := by\n    rw [h₁]\n    field_simp [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq]\n    <;> ring_nf <;> norm_num <;>\n    (try\n      {\n        nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n      }) <;>\n    (try\n      {\n        simp_all [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq]\n        <;> ring_nf <;> norm_num <;>\n        (try\n          {\n            nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n          })\n      })\n  have h₃ : z ^ 4 = -1 := by\n    calc\n      z ^ 4 = (z ^ 2) ^ 2 := by ring\n      _ = Complex.I ^ 2 := by rw [h₂]\n      _ = -1 := by simp [Complex.ext_iff, pow_two, Complex.I_mul_I]\n  have h₄ : z ^ 8 = 1 := by\n    calc\n      z ^ 8 = (z ^ 4) ^ 2 := by ring\n      _ = (-1 : ℂ) ^ 2 := by rw [h₃]\n      _ = 1 := by simp [Complex.ext_iff, pow_two, Complex.I_mul_I]\n  have h₅ : ∀ (n : ℕ), z ^ (8 * n) = 1 := by\n    intro n\n    rw [show 8 * n = 8 * n by rfl]\n    rw [pow_mul]\n    rw [h₄]\n    <;> simp [pow_mul]\n  have h₆ : ∀ (n : ℕ), z ^ (8 * n + 4) = -1 := by\n    intro n\n    calc\n      z ^ (8 * n + 4) = z ^ (8 * n) * z ^ 4 := by\n        rw [← pow_add]\n        <;> ring",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Simplify the expression using the given value of z and properties of complex numbers.\n  have h₁ : z = (1 + Complex.I) / Real.sqrt 2 := by rw [h₀]\n"
+    },
+    {
+      "start": 3,
+      "end": 19,
+      "text": "  have h₂ : z ^ 2 = Complex.I := by\n    rw [h₁]\n    field_simp [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq]\n    <;> ring_nf <;> norm_num <;>\n    (try\n      {\n        nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n      }) <;>\n    (try\n      {\n        simp_all [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq]\n        <;> ring_nf <;> norm_num <;>\n        (try\n          {\n            nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n          })\n      })\n"
+    },
+    {
+      "start": 20,
+      "end": 24,
+      "text": "  have h₃ : z ^ 4 = -1 := by\n    calc\n      z ^ 4 = (z ^ 2) ^ 2 := by ring\n      _ = Complex.I ^ 2 := by rw [h₂]\n      _ = -1 := by simp [Complex.ext_iff, pow_two, Complex.I_mul_I]\n"
+    },
+    {
+      "start": 25,
+      "end": 29,
+      "text": "  have h₄ : z ^ 8 = 1 := by\n    calc\n      z ^ 8 = (z ^ 4) ^ 2 := by ring\n      _ = (-1 : ℂ) ^ 2 := by rw [h₃]\n      _ = 1 := by simp [Complex.ext_iff, pow_two, Complex.I_mul_I]\n"
+    },
+    {
+      "start": 30,
+      "end": 35,
+      "text": "  have h₅ : ∀ (n : ℕ), z ^ (8 * n) = 1 := by\n    intro n\n    rw [show 8 * n = 8 * n by rfl]\n    rw [pow_mul]\n    rw [h₄]\n    <;> simp [pow_mul]\n"
+    },
+    {
+      "start": 36,
+      "end": 41,
+      "text": "  have h₆ : ∀ (n : ℕ), z ^ (8 * n + 4) = -1 := by\n    intro n\n    calc\n      z ^ (8 * n + 4) = z ^ (8 * n) * z ^ 4 := by\n        rw [← pow_add]\n        <;> ring"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 6,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 40,
+          "column": 47
+        },
+        "endPos": {
+          "line": 45,
+          "column": 16
+        },
+        "data": "unsolved goals\ncase calc.step\nz : ℂ\nh₀ h₁ : z = (1 + Complex.I) / ↑√2\nh₂ : z ^ 2 = Complex.I\nh₃ : z ^ 4 = -1\nh₄ : z ^ 8 = 1\nh₅ : ∀ (n : ℕ), z ^ (8 * n) = 1\nn : ℕ\n⊢ z ^ (8 * n) * z ^ 4 = -1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 88
+        },
+        "endPos": {
+          "line": 45,
+          "column": 16
+        },
+        "data": "unsolved goals\nz : ℂ\nh₀ h₁ : z = (1 + Complex.I) / ↑√2\nh₂ : z ^ 2 = Complex.I\nh₃ : z ^ 4 = -1\nh₄ : z ^ 8 = 1\nh₅ : ∀ (n : ℕ), z ^ (8 * n) = 1\nh₆ : ∀ (n : ℕ), z ^ (8 * n + 4) = -1\n⊢ (∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2) * ∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2 = 36"
+      }
+    ],
+    "error_step": 35,
+    "error_line": 36,
+    "audit": null
+  },
+  "seconds": 0.6707396954298019,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "375f1acbe3591647277e4c6f847a486ea11724ac67654ad860a4206da5db7d10",
+  "offset": 4,
+  "pid": "amc12a_2019_p21",
+  "arm": "a",
+  "end": 512,
+  "source": "78ddf143820b365d11072a3f3dba191a4b7be7f904eee563653f2972738e69b7"
+}

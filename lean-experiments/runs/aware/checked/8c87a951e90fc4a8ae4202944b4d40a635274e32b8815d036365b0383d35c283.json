@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1990_p2 :\n  (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by",
+ "body": "  -- Plan: Use the properties of exponents and square roots to simplify the expression.\n  have h₁ : Real.sqrt 43 ≥ 0 := Real.sqrt_nonneg _\n  have h₂ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) * Real.sqrt (52 + 6 * Real.sqrt 43) := by\n    -- Use the property of exponents to simplify the expression.\n    have h₃ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (1 + (1 : ℝ) / 2) := by\n      ring_nf\n      <;> field_simp\n      <;> ring_nf\n    rw [h₃]\n    have h₄ : (52 + 6 * Real.sqrt 43) ^ (1 + (1 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (1 : ℝ) * (52 + 6 * Real.sqrt 43) ^ ((1 : ℝ) / 2) := by\n      rw [Real.rpow_add] <;> norm_num <;> nlinarith [Real.sqrt_nonneg 43, Real.sq_sqrt (show 0 ≤ 43 by norm_num)]\n    rw [h₄]\n    have h₅ : (52 + 6 * Real.sqrt 43) ^ ((1 : ℝ) / 2) = Real.sqrt (52 + 6 * Real.sqrt 43) := by\n      rw [Real.sqrt_eq_rpow]\n      <;> simp [Real.sqrt_eq_rpow]\n      <;> ring_nf\n    rw [h₅]\n    <;> simp [Real.sqrt_eq_rpow]\n    <;> ring_nf\n  have h₃ : (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) * Real.sqrt (52 - 6 * Real.sqrt 43) := by\n    -- Use the property of exponents to simplify the expression.\n    have h₄ : (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (1 + (1 : ℝ) / 2) := by\n      ring_nf\n      <;> field_simp\n      <;> ring_nf\n    rw [h₄]\n    have h₅ : (52 - 6 * Real.sqrt 43) ^ (1 + (1 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (1 : ℝ) * (52 - 6 * Real.sqrt 43) ^ ((1 : ℝ) / 2) := by\n      rw [Real.rpow_add] <;> norm_num <;> nlinarith [Real.sqrt_nonneg 43, Real.sq_sqrt (show 0 ≤ 43 by norm_num)]\n    rw [h₅]\n    have h₆ : (52 - 6 * Real.sqrt 43) ^ ((1 : ℝ) / 2) = Real.sqrt (52 - 6 * Real.sqrt 43) := by\n      rw [Real.sqrt_eq_rpow]\n      <;> simp [Real.sqrt_eq_rpow]\n      <;> ring_nf\n    rw [h₆]\n    <;> simp [Real.sqrt_eq_rpow]\n    <;> ring_nf\n  rw [h₂, h₃]\n  have h₄ : Real.sqrt (52 + 6 * Real.sqrt 43) ≥ 0 := Real.sqrt_nonneg _\n  have h₅ : Real.sqrt (52 - 6 * Real.sqrt 43) ≥ 0 := Real.sqrt_nonneg _\n  have h₆ : Real.sqrt (52 + 6 * Real.sqrt 43) * Real.sqrt (52 - 6 * Real.sqrt 43) = 0 := by\n    have h₇ : Real.sqrt (52 + 6 * Real.sqrt 43) * Real.sqrt (52 - 6 * Real.sqrt 43) = Real.sqrt ((52 + 6 * Real.sqrt 43) * (52 - 6 * Real.sqrt 43)) := by\n      rw [Real.sqrt_mul] <;> nlinarith [Real.sqrt_nonneg 43, Real.sq_sqrt (show 0 ≤ 43 by norm_num)]\n    rw [h₇]\n    have h₈ : (52 + 6 * Real.sqrt 43) * (52 - 6 * Real.sqrt 43) = 0 := by\n      nlinarith [Real.sqrt_nonneg 43, Real.sq_sqrt (show 0 ≤ 43 by norm_num)]\n    rw [h₈]\n    <;> simp [Real.sqrt_zero]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 49,
+    "column": 6
+   },
+   "endPos": {
+    "line": 49,
+    "column": 77
+   },
+   "data": "linarith failed to find a contradiction\ncase h2.h\nh₁ : √43 ≥ 0\nh₂ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) * √(52 + 6 * √43)\nh₃ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) * √(52 - 6 * √43)\nh₄ : √(52 + 6 * √43) ≥ 0\nh₅ : √(52 - 6 * √43) ≥ 0\nh₇ : √(52 + 6 * √43) * √(52 - 6 * √43) = √((52 + 6 * √43) * (52 - 6 * √43))\na✝ : 0 < (52 + 6 * √43) * (52 - 6 * √43)\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 52,
+    "column": 161
+   },
+   "endPos": {
+    "line": 52,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 93
+   },
+   "endPos": {
+    "line": 52,
+    "column": 182
+   },
+   "data": "unsolved goals\nh₁ : √43 ≥ 0\nh₂ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) * √(52 + 6 * √43)\nh₃ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) * √(52 - 6 * √43)\nh₄ : √(52 + 6 * √43) ≥ 0\nh₅ : √(52 - 6 * √43) ≥ 0\nh₆ : √(52 + 6 * √43) * √(52 - 6 * √43) = 0\n⊢ (52 + 6 * √43) * √(52 + 6 * √43) - (52 - 6 * √43) * √(52 - 6 * √43) = 828"
+  }
+ ],
+ "error_step": 42,
+ "error_line": 45,
+ "audit": null,
+ "seconds": 2.3718382073566318,
+ "limit": 45
+}

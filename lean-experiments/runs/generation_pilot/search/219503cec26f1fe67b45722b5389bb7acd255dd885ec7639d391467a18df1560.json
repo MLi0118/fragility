@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_433 (f : ℝ → ℝ) (h₀ : ∀ x, f x = 3 * Real.sqrt (2 * x - 7) - 8) : f 8 = 19 := by",
+ "body": "  try\n    have h₁ : f 8 = 3 * Real.sqrt (2 * 8 - 7) - 8 := by\n      rw [h₀]\n      <;> norm_num\n  try\n    have h₂ : Real.sqrt (2 * 8 - 7) = 5 := by\n      have h₂₁ : Real.sqrt (2 * 8 - 7) = 5 := by\n        rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n      rw [h₂₁]\n  try\n    have h₃ : f 8 = 3 * 5 - 8 := by\n      rw [h₁, h₂]\n      <;> norm_num\n  try\n    have h₄ : f 8 = 19 := by\n      rw [h₃]\n      <;> norm_num\n  try\n    exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 161
+   },
+   "endPos": {
+    "line": 23,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 100
+   },
+   "endPos": {
+    "line": 23,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = 3 * √(2 * x - 7) - 8\nh₁ : f 8 = 3 * √(2 * 8 - 7) - 8\n⊢ f 8 = 19"
+  }
+ ],
+ "error_step": 20,
+ "error_line": 20,
+ "audit": null,
+ "seconds": 0.4666316267102957
+}

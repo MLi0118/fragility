@@ -1,0 +1,75 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to solve the equation 10^x * 100^(2x) = 1000^5 for x.\n  -- First, simplify the equation using logarithms or by expressing everything in terms of powers of 10.\n  -- Notice that 100 = 10^2 and 1000 = 10^3.\n  -- Rewrite the equation as 10^x * (10^2)^(2x) = (10^3)^5.\n  -- Simplify using exponent rules: 10^x * 10^(4x) = 10^15.\n  -- Combine the exponents on the left: 10^(5x) = 10^15.\n  -- Since the bases are equal and greater than 1, the exponents must be equal: 5x = 15.\n  -- Solve for x: x = 3.\n  have h₁ : x = 3 := by\n    -- Use the property of logarithms to solve for x.\n    have h₂ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log (1000 ^ 5) := by rw [h₀]\n    -- Use the logarithm power rule.\n    have h₃ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log ((10 : ℝ) ^ x) + Real.log (100 ^ (2 * x)) := by\n      rw [Real.log_mul (by positivity) (by positivity)]\n    rw [h₃] at h₂\n    -- Simplify the logarithms using the power rule.\n    have h₄ : Real.log ((10 : ℝ) ^ x) = x * Real.log 10 := by\n      rw [Real.log_rpow (by norm_num : (10 : ℝ) > 0)]\n    have h₅ : Real.log (100 ^ (2 * x)) = (2 * x) * Real.log 100 := by\n      rw [Real.log_rpow (by positivity : (100 : ℝ) > 0)]\n      <;> ring_nf\n    rw [h₄, h₅] at h₂\n    have h₆ : Real.log (1000 ^ 5) = 5 * Real.log 1000 := by\n      rw [Real.log_pow]\n      <;> ring_nf\n      <;> norm_num\n    rw [h₆] at h₂\n    have h₇ : Real.log 100 = 2 * Real.log 10 := by\n      have h₇₁ : Real.log 100 = Real.log (10 ^ 2) := by norm_num\n      rw [h₇₁]\n      have h₇₂ : Real.log (10 ^ 2) = 2 * Real.log 10 := by\n        rw [Real.log_pow] <;> norm_num\n      rw [h₇₂]\n    have h₈ : Real.log 1000 = 3 * Real.log 10 := by\n      have h₈₁ : Real.log 1000 = Real.log (10 ^ 3) := by norm_num\n      rw [h₈₁]\n      have h₈₂ : Real.log (10 ^ 3) = 3 * Real.log 10 := by\n        rw [Real.log_pow] <;> norm_num\n      rw [h₈₂]\n    rw [h₇, h₈] at h₂\n    -- Solve for x using linear arithmetic.\n    have h₉ : x * Real.log 10 + (2 * x) * (2 * Real.log 10) = 5 * (3 * Real.log 10) := by linarith\n    have h₁₀ : Real.log 10 > 0 := Real.log_pos (by norm_num)\n    have h₁₁ : x * Real.log 10 + (2 * x) * (2 * Real.log 10) = 5 * (3 * Real.log 10) := by linarith\n    have h₁₂ : x * Real.log 10 + 4 * x * Real.log 10 = 15 * Real.log 10 := by\n      ring_nf at h₁₁ ⊢\n      <;> linarith\n    have h₁₃ : 5 * x * Real.log 10 = 15 * Real.log 10 := by\n      ring_nf at h₁₂ ⊢\n      <",
+  "steps": [
+    {
+      "start": 1,
+      "end": 50,
+      "text": "  -- Plan: We need to solve the equation 10^x * 100^(2x) = 1000^5 for x.\n  -- First, simplify the equation using logarithms or by expressing everything in terms of powers of 10.\n  -- Notice that 100 = 10^2 and 1000 = 10^3.\n  -- Rewrite the equation as 10^x * (10^2)^(2x) = (10^3)^5.\n  -- Simplify using exponent rules: 10^x * 10^(4x) = 10^15.\n  -- Combine the exponents on the left: 10^(5x) = 10^15.\n  -- Since the bases are equal and greater than 1, the exponents must be equal: 5x = 15.\n  -- Solve for x: x = 3.\n  have h₁ : x = 3 := by\n    -- Use the property of logarithms to solve for x.\n    have h₂ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log (1000 ^ 5) := by rw [h₀]\n    -- Use the logarithm power rule.\n    have h₃ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log ((10 : ℝ) ^ x) + Real.log (100 ^ (2 * x)) := by\n      rw [Real.log_mul (by positivity) (by positivity)]\n    rw [h₃] at h₂\n    -- Simplify the logarithms using the power rule.\n    have h₄ : Real.log ((10 : ℝ) ^ x) = x * Real.log 10 := by\n      rw [Real.log_rpow (by norm_num : (10 : ℝ) > 0)]\n    have h₅ : Real.log (100 ^ (2 * x)) = (2 * x) * Real.log 100 := by\n      rw [Real.log_rpow (by positivity : (100 : ℝ) > 0)]\n      <;> ring_nf\n    rw [h₄, h₅] at h₂\n    have h₆ : Real.log (1000 ^ 5) = 5 * Real.log 1000 := by\n      rw [Real.log_pow]\n      <;> ring_nf\n      <;> norm_num\n    rw [h₆] at h₂\n    have h₇ : Real.log 100 = 2 * Real.log 10 := by\n      have h₇₁ : Real.log 100 = Real.log (10 ^ 2) := by norm_num\n      rw [h₇₁]\n      have h₇₂ : Real.log (10 ^ 2) = 2 * Real.log 10 := by\n        rw [Real.log_pow] <;> norm_num\n      rw [h₇₂]\n    have h₈ : Real.log 1000 = 3 * Real.log 10 := by\n      have h₈₁ : Real.log 1000 = Real.log (10 ^ 3) := by norm_num\n      rw [h₈₁]\n      have h₈₂ : Real.log (10 ^ 3) = 3 * Real.log 10 := by\n        rw [Real.log_pow] <;> norm_num\n      rw [h₈₂]\n    rw [h₇, h₈] at h₂\n    -- Solve for x using linear arithmetic.\n    have h₉ : x * Real.log 10 + (2 * x) * (2 * Real.log 10) = 5 * (3 * Real.log 10) := by linarith\n    have h₁₀ : Real.log 10 > 0 := Real.log_pos (by norm_num)\n    have h₁₁ : x * Real.log 10 + (2 * x) * (2 * Real.log 10) = 5 * (3 * Real.log 10) := by linarith\n    have h₁₂ : x * Real.log 10 + 4 * x * Real.log 10 = 15 * Real.log 10 := by\n      ring_nf at h₁₁ ⊢\n      <;> linarith\n    have h₁₃ : 5 * x * Real.log 10 = 15 * Real.log 10 := by\n      ring_nf at h₁₂ ⊢\n      <"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 53,
+          "column": 7
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 51,
+          "column": 57
+        },
+        "endPos": {
+          "line": 52,
+          "column": 22
+        },
+        "data": "unsolved goals\nx : ℝ\nh₀ : 10 ^ x * 100 ^ (2 * x) = 1000 ^ 5\nh₂ : x * Real.log 10 + 2 * x * (2 * Real.log 10) = 5 * (3 * Real.log 10)\nh₃ : (10 ^ x * 100 ^ (2 * x)).log = (10 ^ x).log + (100 ^ (2 * x)).log\nh₄ : (10 ^ x).log = x * Real.log 10\nh₅ : (100 ^ (2 * x)).log = 2 * x * Real.log 100\nh₆ : (1000 ^ 5).log = 5 * Real.log 1000\nh₇ : Real.log 100 = 2 * Real.log 10\nh₈ : Real.log 1000 = 3 * Real.log 10\nh₉ : x * Real.log 10 + 2 * x * (2 * Real.log 10) = 5 * (3 * Real.log 10)\nh₁₀ : Real.log 10 > 0\nh₁₁ : x * Real.log 10 + 2 * x * (2 * Real.log 10) = 5 * (3 * Real.log 10)\nh₁₂✝ : x * Real.log 10 + 4 * x * Real.log 10 = 15 * Real.log 10\nh₁₂ : x * Real.log 10 * 5 = Real.log 10 * 15\n⊢ ?m.13188"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 12,
+          "column": 21
+        },
+        "endPos": {
+          "line": 53,
+          "column": 7
+        },
+        "data": "unsolved goals\nx : ℝ\nh₀ : 10 ^ x * 100 ^ (2 * x) = 1000 ^ 5\nh₂ : x * Real.log 10 + 2 * x * (2 * Real.log 10) = 5 * (3 * Real.log 10)\nh₃ : (10 ^ x * 100 ^ (2 * x)).log = (10 ^ x).log + (100 ^ (2 * x)).log\nh₄ : (10 ^ x).log = x * Real.log 10\nh₅ : (100 ^ (2 * x)).log = 2 * x * Real.log 100\nh₆ : (1000 ^ 5).log = 5 * Real.log 1000\nh₇ : Real.log 100 = 2 * Real.log 10\nh₈ : Real.log 1000 = 3 * Real.log 10\nh₉ : x * Real.log 10 + 2 * x * (2 * Real.log 10) = 5 * (3 * Real.log 10)\nh₁₀ : Real.log 10 > 0\nh₁₁ : x * Real.log 10 + 2 * x * (2 * Real.log 10) = 5 * (3 * Real.log 10)\nh₁₂ : x * Real.log 10 + 4 * x * Real.log 10 = 15 * Real.log 10\nh₁₃ : 5 * x * Real.log 10 = 15 * Real.log 10\n⊢ x = 3"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 89
+        },
+        "endPos": {
+          "line": 53,
+          "column": 7
+        },
+        "data": "unsolved goals\nx : ℝ\nh₀ : 10 ^ x * 100 ^ (2 * x) = 1000 ^ 5\nh₁ : x = 3\n⊢ x = 3"
+      }
+    ],
+    "error_step": 38,
+    "error_line": 50,
+    "audit": null
+  },
+  "seconds": 0.4881553491577506,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "155705e1b456e14a45d7773f7f1a6db38769a9b191a7d7618c614f20bbd9a327",
+  "offset": 3,
+  "pid": "amc12a_2016_p2",
+  "arm": "b",
+  "end": 1024,
+  "source": "1bf81e275d5f35cea598c020a509921f6084c0521da16b5e9cb74239c5b116a4"
+}

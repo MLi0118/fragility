@@ -1,0 +1,117 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: \n  -- 1. Understand the set `s` and its membership condition.\n  -- 2. Rewrite the membership condition using the definition of `f`.\n  -- 3. Find all integers `x` such that `|x + 4| < 9`.\n  -- 4. The set `s` is exactly the set of integers `x` such that `|x + 4| < 9`.\n  -- 5. The inequality `|x + 4| < 9` is equivalent to `-9 < x + 4 < 9`, or `-13 < x < 5`.\n  -- 6. The integers satisfying `-13 < x < 5` are `x ∈ {-12, -11, ..., 4}`, which are `17` integers.\n  -- 7. Thus, `s.card = 17`.\n\n  have h₂ : s = Finset.Icc (-12) 4 := by\n    apply Finset.ext\n    intro x\n    simp only [Finset.mem_Icc, h₁, h₀]\n    constructor\n    · -- Prove the forward direction: if `|x + 4| < 9`, then `-12 ≤ x ≤ 4`.\n      intro h\n      have h₃ : -9 < x + 4 := by\n        cases' abs_cases (x + 4) with h₄ h₄ <;> linarith\n      have h₄ : x + 4 < 9 := by\n        cases' abs_cases (x + 4) with h₅ h₅ <;> linarith\n      have h₅ : -12 ≤ x := by linarith\n      have h₆ : x ≤ 4 := by linarith\n      exact ⟨h₅, h₆⟩\n    · -- Prove the reverse direction: if `-12 ≤ x ≤ 4`, then `|x + 4| < 9`.\n      intro h\n      have h₃ : -12 ≤ x := h.1\n      have h₄ : x ≤ 4 := h.2\n      have h₅ : -9 < x + 4 := by linarith\n      have h₆ : x + 4 < 9 := by linarith\n      have h₇ : |x + 4| < 9 := by\n        rw [abs_lt]\n        constructor <;> linarith\n      exact h₇\n  rw [h₂]\n  -- Calculate the cardinality of `Finset.Icc (-12) 4`.\n  norm_num\n  <;> rfl\n  <;> decide\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 33,
+      "text": "  -- Plan: \n  -- 1. Understand the set `s` and its membership condition.\n  -- 2. Rewrite the membership condition using the definition of `f`.\n  -- 3. Find all integers `x` such that `|x + 4| < 9`.\n  -- 4. The set `s` is exactly the set of integers `x` such that `|x + 4| < 9`.\n  -- 5. The inequality `|x + 4| < 9` is equivalent to `-9 < x + 4 < 9`, or `-13 < x < 5`.\n  -- 6. The integers satisfying `-13 < x < 5` are `x ∈ {-12, -11, ..., 4}`, which are `17` integers.\n  -- 7. Thus, `s.card = 17`.\n\n  have h₂ : s = Finset.Icc (-12) 4 := by\n    apply Finset.ext\n    intro x\n    simp only [Finset.mem_Icc, h₁, h₀]\n    constructor\n    · -- Prove the forward direction: if `|x + 4| < 9`, then `-12 ≤ x ≤ 4`.\n      intro h\n      have h₃ : -9 < x + 4 := by\n        cases' abs_cases (x + 4) with h₄ h₄ <;> linarith\n      have h₄ : x + 4 < 9 := by\n        cases' abs_cases (x + 4) with h₅ h₅ <;> linarith\n      have h₅ : -12 ≤ x := by linarith\n      have h₆ : x ≤ 4 := by linarith\n      exact ⟨h₅, h₆⟩\n    · -- Prove the reverse direction: if `-12 ≤ x ≤ 4`, then `|x + 4| < 9`.\n      intro h\n      have h₃ : -12 ≤ x := h.1\n      have h₄ : x ≤ 4 := h.2\n      have h₅ : -9 < x + 4 := by linarith\n      have h₆ : x + 4 < 9 := by linarith\n      have h₇ : |x + 4| < 9 := by\n        rw [abs_lt]\n        constructor <;> linarith\n      exact h₇\n"
+    },
+    {
+      "start": 34,
+      "end": 34,
+      "text": "  rw [h₂]\n"
+    },
+    {
+      "start": 35,
+      "end": 39,
+      "text": "  -- Calculate the cardinality of `Finset.Icc (-12) 4`.\n  norm_num\n  <;> rfl\n  <;> decide\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 30,
+          "column": 11
+        },
+        "endPos": {
+          "line": 30,
+          "column": 13
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 31,
+          "column": 11
+        },
+        "endPos": {
+          "line": 31,
+          "column": 13
+        },
+        "data": "unused variable `h₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 32,
+          "column": 11
+        },
+        "endPos": {
+          "line": 32,
+          "column": 13
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 33,
+          "column": 11
+        },
+        "endPos": {
+          "line": 33,
+          "column": 13
+        },
+        "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 42,
+          "column": 6
+        },
+        "endPos": {
+          "line": 42,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 41,
+          "column": 2
+        },
+        "endPos": {
+          "line": 41,
+          "column": 5
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'mathd_algebra_185' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "source": "3f8052e27bcb60ba416e3cede5ff77361a7ea49b8f4d8d8eda7dfdf1fc7c43eb"
+}

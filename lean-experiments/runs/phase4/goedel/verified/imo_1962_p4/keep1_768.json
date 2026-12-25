@@ -1,0 +1,167 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove that S is the union of four families of solutions.\n  -- 1. Use trigonometric identities to simplify the condition.\n  -- 2. Solve the simplified equation to find the general solutions.\n  -- 3. Show that the general solutions can be expressed in terms of π/2, π/4, π/6, and 5π/6 with integer multiples of π.\n  rw [h₀]\n  apply Set.ext\n  intro x\n  simp only [Set.mem_setOf_eq, Set.mem_setOf_eq]\n  constructor\n  · -- Prove the forward direction: if x is in S, then x is one of the specified forms.\n    intro h\n    have h₁ : Real.cos x ^ 2 + Real.cos (2 * x) ^ 2 + Real.cos (3 * x) ^ 2 = 1 := h\n    have h₂ : Real.cos (2 * x) = 2 * Real.cos x ^ 2 - 1 := by\n      rw [Real.cos_two_mul]\n      <;> ring_nf\n      <;> simp [Real.cos_sq]\n      <;> ring\n    have h₃ : Real.cos (3 * x) = 4 * Real.cos x ^ 3 - 3 * Real.cos x := by\n      rw [Real.cos_three_mul]\n    rw [h₂, h₃] at h₁\n    have h₄ : Real.cos x ^ 2 + (2 * Real.cos x ^ 2 - 1) ^ 2 + (4 * Real.cos x ^ 3 - 3 * Real.cos x) ^ 2 = 1 := by\n      linarith\n    have h₅ : Real.cos x = 1 ∨ Real.cos x = -1 ∨ Real.cos x = 1 / 2 ∨ Real.cos x = -1 / 2 ∨ Real.cos x = 0 := by\n      have h₅₁ : Real.cos x = 1 ∨ Real.cos x = -1 ∨ Real.cos x = 1 / 2 ∨ Real.cos x = -1 / 2 ∨ Real.cos x = 0 := by\n        apply or_iff_not_imp_left.mpr\n        intro h₅₂\n        apply or_iff_not_imp_left.mpr\n        intro h₅₃\n        apply or_iff_not_imp_left.mpr\n        intro h₅₄\n        apply or_iff_not_imp_left.mpr\n        intro h₅₅\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₅₂)\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₅₃)\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₅₄)\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₅₅)\n        nlinarith [Real.cos_le_one x, Real.cos_le_one (2 * x), Real.cos_le_one (3 * x), Real.sin_le_one x, Real.sin_le_one (2 * x), Real.sin_le_one (3 * x),\n          Real.cos_sq_add_sin_sq x, Real.cos_sq_add_sin_sq (2 * x), Real.cos_sq_add_sin_sq (3 * x)]\n      exact h₅₁\n    rcases h₅ with (h₅ | h₅ | h₅ | h₅ | h₅)\n    · -- Case cos x = 1\n      have h₆ : x = Real.pi / 2 + Real.pi * ↑(⌊(x - Real.pi / 2) / Real.pi⌋ : ℤ) := by\n        have h₆₁ : Real.cos x = 1 := h₅\n        have h₆₂ : ∃ (m : ℤ), x = Real.pi / 2 + m * Real.pi := by\n          use ⌊(x - Real.pi / 2) / Real.pi⌋\n          have h₆₃ : Real.cos x = 1 := h₅\n          have h₆₄ : Real.cos x = 1 := by linarith\n          have h₆₅ : ∃ (m : ℤ), x = Real.pi / 2 + m * Real.pi := by\n            -- Use the fact that cos x = 1 implies x = π/2 + 2πm for some integer m\n            have h₆₆ : Real.cos x = 1 := h₆₄\n            have h₆₇ : ∃ (m : ℤ), x = Real.pi / 2 + m * Real.pi := by\n              -- Use the fact that cos x = 1 implies x = π/2 + 2πm for some integer m\n              rw [Real.cos_eq_one_iff] at h₆₆\n              obtain ⟨m, hm⟩ := h₆₆\n              use m\n              <;> linarith\n            exact h₆₇\n          exact h₆₅\n        obtain ⟨m, hm⟩ := h₆₂\n        have h₆₃ : x = Real.pi / 2 + m * Real.pi := hm\n        have h₆₄ : x = Real.pi / 2 + Real.pi * ↑(⌊(x - Real.pi / 2) / Real.pi⌋ : ℤ) := by\n          have h₆₅ : m = ⌊(x - Real.pi / 2) / Real.pi⌋ := by\n            have h₆₆ : Real.cos x = 1 := h₅\n            have h₆₇ : ∃ (m : ℤ), x = Real.pi / 2 + m * Real.pi := by\n              -- Use the fact that cos x = 1 implies x = π/2 + 2πm for some integer m\n              rw [Real.cos_eq_one_iff] at h₆₆\n              obtain ⟨m, hm⟩ := h₆₆\n              use m\n              <;> linarith\n            obtain ⟨m, hm⟩ := h₆₇\n            have h₆₈ : x = Real.pi / 2 + m * Real.pi := hm\n            have h₆₉ : m = ⌊(x - Real.pi / 2) / Real.pi⌋ := by\n              -- Prove that m = floor((x - π/2)/π)\n              have h₆₁₀ : (x - Real.pi / 2) / Real.pi = m := by\n                have h₆₁₁ : x = Real.pi / 2 + m * Real.pi := h₆₈\n                rw [h₆₁₁]\n                field_simp\n                <;> ring_nf\n                <;> field_simp\n                <;> ring_nf\n                <;> norm_num\n                <;> linarith [Real.pi_pos]\n              have h₆₁₂ : ⌊(x - Real.pi / 2) / Real.pi⌋ = m := by\n                rw [h₆₁₀]\n                <;> simp [Int.floor_eq",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Prove that S is the union of four families of solutions.\n  -- 1. Use trigonometric identities to simplify the condition.\n  -- 2. Solve the simplified equation to find the general solutions.\n  -- 3. Show that the general solutions can be expressed in terms of π/2, π/4, π/6, and 5π/6 with integer multiples of π.\n  rw [h₀]\n"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "text": "  apply Set.ext\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  intro x\n"
+    },
+    {
+      "start": 8,
+      "end": 8,
+      "text": "  simp only [Set.mem_setOf_eq, Set.mem_setOf_eq]\n"
+    },
+    {
+      "start": 9,
+      "end": 85,
+      "text": "  constructor\n  · -- Prove the forward direction: if x is in S, then x is one of the specified forms.\n    intro h\n    have h₁ : Real.cos x ^ 2 + Real.cos (2 * x) ^ 2 + Real.cos (3 * x) ^ 2 = 1 := h\n    have h₂ : Real.cos (2 * x) = 2 * Real.cos x ^ 2 - 1 := by\n      rw [Real.cos_two_mul]\n      <;> ring_nf\n      <;> simp [Real.cos_sq]\n      <;> ring\n    have h₃ : Real.cos (3 * x) = 4 * Real.cos x ^ 3 - 3 * Real.cos x := by\n      rw [Real.cos_three_mul]\n    rw [h₂, h₃] at h₁\n    have h₄ : Real.cos x ^ 2 + (2 * Real.cos x ^ 2 - 1) ^ 2 + (4 * Real.cos x ^ 3 - 3 * Real.cos x) ^ 2 = 1 := by\n      linarith\n    have h₅ : Real.cos x = 1 ∨ Real.cos x = -1 ∨ Real.cos x = 1 / 2 ∨ Real.cos x = -1 / 2 ∨ Real.cos x = 0 := by\n      have h₅₁ : Real.cos x = 1 ∨ Real.cos x = -1 ∨ Real.cos x = 1 / 2 ∨ Real.cos x = -1 / 2 ∨ Real.cos x = 0 := by\n        apply or_iff_not_imp_left.mpr\n        intro h₅₂\n        apply or_iff_not_imp_left.mpr\n        intro h₅₃\n        apply or_iff_not_imp_left.mpr\n        intro h₅₄\n        apply or_iff_not_imp_left.mpr\n        intro h₅₅\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₅₂)\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₅₃)\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₅₄)\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₅₅)\n        nlinarith [Real.cos_le_one x, Real.cos_le_one (2 * x), Real.cos_le_one (3 * x), Real.sin_le_one x, Real.sin_le_one (2 * x), Real.sin_le_one (3 * x),\n          Real.cos_sq_add_sin_sq x, Real.cos_sq_add_sin_sq (2 * x), Real.cos_sq_add_sin_sq (3 * x)]\n      exact h₅₁\n    rcases h₅ with (h₅ | h₅ | h₅ | h₅ | h₅)\n    · -- Case cos x = 1\n      have h₆ : x = Real.pi / 2 + Real.pi * ↑(⌊(x - Real.pi / 2) / Real.pi⌋ : ℤ) := by\n        have h₆₁ : Real.cos x = 1 := h₅\n        have h₆₂ : ∃ (m : ℤ), x = Real.pi / 2 + m * Real.pi := by\n          use ⌊(x - Real.pi / 2) / Real.pi⌋\n          have h₆₃ : Real.cos x = 1 := h₅\n          have h₆₄ : Real.cos x = 1 := by linarith\n          have h₆₅ : ∃ (m : ℤ), x = Real.pi / 2 + m * Real.pi := by\n            -- Use the fact that cos x = 1 implies x = π/2 + 2πm for some integer m\n            have h₆₆ : Real.cos x = 1 := h₆₄\n            have h₆₇ : ∃ (m : ℤ), x = Real.pi / 2 + m * Real.pi := by\n              -- Use the fact that cos x = 1 implies x = π/2 + 2πm for some integer m\n              rw [Real.cos_eq_one_iff] at h₆₆\n              obtain ⟨m, hm⟩ := h₆₆\n              use m\n              <;> linarith\n            exact h₆₇\n          exact h₆₅\n        obtain ⟨m, hm⟩ := h₆₂\n        have h₆₃ : x = Real.pi / 2 + m * Real.pi := hm\n        have h₆₄ : x = Real.pi / 2 + Real.pi * ↑(⌊(x - Real.pi / 2) / Real.pi⌋ : ℤ) := by\n          have h₆₅ : m = ⌊(x - Real.pi / 2) / Real.pi⌋ := by\n            have h₆₆ : Real.cos x = 1 := h₅\n            have h₆₇ : ∃ (m : ℤ), x = Real.pi / 2 + m * Real.pi := by\n              -- Use the fact that cos x = 1 implies x = π/2 + 2πm for some integer m\n              rw [Real.cos_eq_one_iff] at h₆₆\n              obtain ⟨m, hm⟩ := h₆₆\n              use m\n              <;> linarith\n            obtain ⟨m, hm⟩ := h₆₇\n            have h₆₈ : x = Real.pi / 2 + m * Real.pi := hm\n            have h₆₉ : m = ⌊(x - Real.pi / 2) / Real.pi⌋ := by\n              -- Prove that m = floor((x - π/2)/π)\n              have h₆₁₀ : (x - Real.pi / 2) / Real.pi = m := by\n                have h₆₁₁ : x = Real.pi / 2 + m * Real.pi := h₆₈\n                rw [h₆₁₁]\n                field_simp\n                <;> ring_nf\n                <;> field_simp\n                <;> ring_nf\n                <;> norm_num\n                <;> linarith [Real.pi_pos]\n              have h₆₁₂ : ⌊(x - Real.pi / 2) / Real.pi⌋ = m := by\n                rw [h₆₁₀]\n                <;> simp [Int.floor_eq"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 5,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 94,
+          "column": 38
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 60,
+          "column": 67
+        },
+        "endPos": {
+          "line": 65,
+          "column": 26
+        },
+        "data": "unsolved goals\ncase h\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₁ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₂ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₃ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₄ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₅ h₆₁ h₆₃ h₆₄ : x.cos = 1\nm : ℤ\nhm : ↑m * (2 * π) = x\n⊢ x = π / 2 + ↑m * π"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 73,
+          "column": 67
+        },
+        "endPos": {
+          "line": 78,
+          "column": 26
+        },
+        "data": "unsolved goals\ncase h\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₁ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₂ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₃ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₄ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₅ h₆₁ : x.cos = 1\nm✝ : ℤ\nhm✝ h₆₃ : x = π / 2 + ↑m✝ * π\nm : ℤ\nhm : ↑m * (2 * π) = x\n⊢ x = π / 2 + ↑m * π"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 81,
+          "column": 60
+        },
+        "endPos": {
+          "line": 94,
+          "column": 38
+        },
+        "data": "unsolved goals\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₁ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₂ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₃ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₄ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₅ h₆₁ : x.cos = 1\nm✝ : ℤ\nhm✝ h₆₃ : x = π / 2 + ↑m✝ * π\nh₆₆ : x.cos = 1\nm : ℤ\nhm h₆₈ : x = π / 2 + ↑m * π\nh₆₁₀ : (x - π / 2) / π = ↑m\nh₆₁₂ : ⌊(x - π / 2) / π⌋ = m\n⊢ m = ⌊(x - π / 2) / π⌋"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 71,
+          "column": 58
+        },
+        "endPos": {
+          "line": 94,
+          "column": 38
+        },
+        "data": "unsolved goals\ncase intro\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₁ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₂ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₃ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₄ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₅ h₆₁ : x.cos = 1\nm✝ : ℤ\nhm✝ h₆₃ : x = π / 2 + ↑m✝ * π\nh₆₆ : x.cos = 1\nm : ℤ\nhm h₆₈ : x = π / 2 + ↑m * π\nh₆₉ : m = ⌊(x - π / 2) / π⌋\n⊢ m✝ = ⌊(x - π / 2) / π⌋"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 70,
+          "column": 87
+        },
+        "endPos": {
+          "line": 94,
+          "column": 38
+        },
+        "data": "unsolved goals\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₁ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₂ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₃ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₄ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₅ h₆₁ : x.cos = 1\nm : ℤ\nhm h₆₃ : x = π / 2 + ↑m * π\nh₆₅ : m = ⌊(x - π / 2) / π⌋\n⊢ x = π / 2 + π * ↑⌊(x - π / 2) / π⌋"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 51,
+          "column": 84
+        },
+        "endPos": {
+          "line": 94,
+          "column": 38
+        },
+        "data": "unsolved goals\ncase intro\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₁ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₂ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₃ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₄ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₅ h₆₁ : x.cos = 1\nm : ℤ\nhm h₆₃ : x = π / 2 + ↑m * π\nh₆₄ : x = π / 2 + π * ↑⌊(x - π / 2) / π⌋\n⊢ x = π / 2 + π * ↑⌊(x - π / 2) / π⌋"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 50,
+          "column": 4
+        },
+        "endPos": {
+          "line": 50,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase h.mp.inl\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₁ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₂ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₃ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₄ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₅ : x.cos = 1\nh₆ : x = π / 2 + π * ↑⌊(x - π / 2) / π⌋\n⊢ ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 2
+        },
+        "endPos": {
+          "line": 19,
+          "column": 3
+        },
+        "data": "unsolved goals\ncase h.mp.inr.inl\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₁ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₂ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₃ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₄ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₅ : x.cos = -1\n⊢ ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6\n\ncase h.mp.inr.inr.inl\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₁ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₂ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₃ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₄ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₅ : x.cos = 1 / 2\n⊢ ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6\n\ncase h.mp.inr.inr.inr.inl\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₁ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₂ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₃ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₄ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₅ : x.cos = -1 / 2\n⊢ ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6\n\ncase h.mp.inr.inr.inr.inr\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₁ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₂ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₃ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₄ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₅ : x.cos = 0\n⊢ ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 9,
+          "column": 127
+        },
+        "endPos": {
+          "line": 94,
+          "column": 38
+        },
+        "data": "unsolved goals\ncase h.mpr\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\n⊢ (∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6) →\n    x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1"
+      }
+    ],
+    "error_step": 77,
+    "error_line": 85,
+    "audit": null
+  },
+  "seconds": 24.425741811282933,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "97bff2661a04085fe722fae7b1c478467d6bbb3edf858c754db03e353a7d91df",
+  "offset": 9,
+  "pid": "imo_1962_p4",
+  "arm": "keep1",
+  "end": 768,
+  "source": "480de2471918d75bb2b4e4dbc285a6d981c736f121e9d312312e189cafee466b"
+}

@@ -1,0 +1,128 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will use the fact that for any real numbers a, b, c, the following inequality holds:\n  -- a^2 / (4 * b * c) ≥ (a / (b + c))^2.\n  -- The proof will involve considering cases where the denominators are zero and using the fact that the square of any real number is non-negative.\n  intro a b c\n  by_cases h : (b + c = 0)\n  · -- Case: b + c = 0\n    have h₁ : a ^ 2 / (4 * b * c) ≥ (a / (b + c)) ^ 2 := by\n      have h₂ : (a / (b + c)) ^ 2 = 0 := by\n        rw [h]\n        simp\n      rw [h₂]\n      have h₃ : a ^ 2 / (4 * b * c) ≥ 0 := by\n        by_cases h₄ : 4 * b * c = 0\n        · -- Subcase: 4 * b * c = 0\n          simp [h₄]\n          <;> positivity\n        · -- Subcase: 4 * b * c ≠ 0\n          have h₅ : a ^ 2 / (4 * b * c) ≥ 0 := by\n            apply div_nonneg\n            · -- Prove a ^ 2 ≥ 0\n              nlinarith [sq_nonneg a]\n            · -- Prove 4 * b * c > 0 or 4 * b * c < 0\n              by_cases h₆ : 4 * b * c > 0\n              · -- Subcase: 4 * b * c > 0\n                linarith\n              · -- Subcase: 4 * b * c < 0\n                have h₇ : 4 * b * c < 0 := by\n                  by_contra h₇\n                  have h₈ : 4 * b * c ≥ 0 := by linarith\n                  have h₉ : 4 * b * c = 0 := by\n                    by_contra h₉\n                    have h₁₀ : 4 * b * c > 0 := by\n                      cases' lt_or_gt_of_ne h₉ with h₁₀ h₁₀\n                      · exfalso\n                        linarith\n                      · exact",
+  "steps": [
+    {
+      "start": 1,
+      "end": 4,
+      "text": "  -- Plan: We will use the fact that for any real numbers a, b, c, the following inequality holds:\n  -- a^2 / (4 * b * c) ≥ (a / (b + c))^2.\n  -- The proof will involve considering cases where the denominators are zero and using the fact that the square of any real number is non-negative.\n  intro a b c\n"
+    },
+    {
+      "start": 5,
+      "end": 36,
+      "text": "  by_cases h : (b + c = 0)\n  · -- Case: b + c = 0\n    have h₁ : a ^ 2 / (4 * b * c) ≥ (a / (b + c)) ^ 2 := by\n      have h₂ : (a / (b + c)) ^ 2 = 0 := by\n        rw [h]\n        simp\n      rw [h₂]\n      have h₃ : a ^ 2 / (4 * b * c) ≥ 0 := by\n        by_cases h₄ : 4 * b * c = 0\n        · -- Subcase: 4 * b * c = 0\n          simp [h₄]\n          <;> positivity\n        · -- Subcase: 4 * b * c ≠ 0\n          have h₅ : a ^ 2 / (4 * b * c) ≥ 0 := by\n            apply div_nonneg\n            · -- Prove a ^ 2 ≥ 0\n              nlinarith [sq_nonneg a]\n            · -- Prove 4 * b * c > 0 or 4 * b * c < 0\n              by_cases h₆ : 4 * b * c > 0\n              · -- Subcase: 4 * b * c > 0\n                linarith\n              · -- Subcase: 4 * b * c < 0\n                have h₇ : 4 * b * c < 0 := by\n                  by_contra h₇\n                  have h₈ : 4 * b * c ≥ 0 := by linarith\n                  have h₉ : 4 * b * c = 0 := by\n                    by_contra h₉\n                    have h₁₀ : 4 * b * c > 0 := by\n                      cases' lt_or_gt_of_ne h₉ with h₁₀ h₁₀\n                      · exfalso\n                        linarith\n                      · exact"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 39,
+          "column": 29
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 33,
+          "column": 45
+        },
+        "endPos": {
+          "line": 39,
+          "column": 29
+        },
+        "data": "unsolved goals\na b c : ℝ\nh : b + c = 0\nh₂ : (a / (b + c)) ^ 2 = 0\nh₄ : ¬4 * b * c = 0\nh₆ : ¬4 * b * c > 0\nh₇ : ¬4 * b * c < 0\nh₈ : 4 * b * c ≥ 0\nh₉ : ¬4 * b * c = 0\nh₁₀ : 4 * b * c > 0\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 30,
+          "column": 43
+        },
+        "endPos": {
+          "line": 39,
+          "column": 29
+        },
+        "data": "unsolved goals\na b c : ℝ\nh : b + c = 0\nh₂ : (a / (b + c)) ^ 2 = 0\nh₄ : ¬4 * b * c = 0\nh₆ : ¬4 * b * c > 0\nh₇ : ¬4 * b * c < 0\nh₈ : 4 * b * c ≥ 0\nh₉ : 4 * b * c = 0\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 14
+        },
+        "endPos": {
+          "line": 29,
+          "column": 15
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh : b + c = 0\nh₂ : (a / (b + c)) ^ 2 = 0\nh₄ : ¬4 * b * c = 0\nh₆ : ¬4 * b * c > 0\nh₇ : 4 * b * c < 0\n⊢ 0 ≤ 4 * b * c"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 8
+        },
+        "endPos": {
+          "line": 20,
+          "column": 9
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh : b + c = 0\nh₂ : (a / (b + c)) ^ 2 = 0\nh₄ : ¬4 * b * c = 0\nh₅ : a ^ 2 / (4 * b * c) ≥ 0\n⊢ a ^ 2 / (4 * b * c) ≥ 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 10,
+          "column": 57
+        },
+        "endPos": {
+          "line": 39,
+          "column": 29
+        },
+        "data": "unsolved goals\na b c : ℝ\nh : b + c = 0\nh₂ : (a / (b + c)) ^ 2 = 0\nh₃ : a ^ 2 / (4 * b * c) ≥ 0\n⊢ a ^ 2 / (4 * b * c) ≥ 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 9,
+          "column": 2
+        },
+        "endPos": {
+          "line": 9,
+          "column": 3
+        },
+        "data": "unsolved goals\ncase pos\na b c : ℝ\nh : b + c = 0\nh₁ : a ^ 2 / (4 * b * c) ≥ (a / (b + c)) ^ 2\n⊢ a ^ 2 / (4 * b * c) ≥ (a / (b + c)) ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 87
+        },
+        "endPos": {
+          "line": 39,
+          "column": 29
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh : ¬b + c = 0\n⊢ a ^ 2 / (4 * b * c) ≥ (a / (b + c)) ^ 2"
+      }
+    ],
+    "error_step": 33,
+    "error_line": 36,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.27638988476246595,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "09ec8d275eeb83ec5e61690c251705525d8e1ba07176407ca816be007973afe5",
+  "pid": "lean_workbook_plus_45771",
+  "arm": 0,
+  "end": 512,
+  "source": "9553deef2ef926d039b40092f9870369f66c66f23aac54c16c580de3ad8982cc"
+}

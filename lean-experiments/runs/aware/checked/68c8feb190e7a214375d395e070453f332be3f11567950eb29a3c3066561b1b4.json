@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_10124 (f : ℝ → ℝ) (hf: f 0 = 1/2) (h: ∃ a:ℝ, ∀ x y:ℝ, f (a - y) * f x + f (a - x) * f y = f (x + y)) : ∃ k:ℝ, ∀ x:ℝ, f x = k * x := by",
+ "body": "  -- Plan: We need to find a constant `k` such that `f(x) = k * x` for all `x`.\n  -- Step 1: Use the given condition to derive properties of `f`.\n  -- Step 2: Assume `a` is the point in the condition and derive a functional equation.\n  -- Step 3: Find a candidate for `k` by evaluating `f` at specific points.\n  -- Step 4: Prove that `f(x) = k * x` using the derived properties.\n  obtain ⟨a, ha⟩ := h\n  have h₁ : f a = 1 / 2 := by\n    have h₂ := ha a a\n    have h₃ := ha 0 0\n    have h₄ := ha a 0\n    have h₅ := ha 0 a\n    have h₆ := ha a (a - a)\n    have h₇ := ha 0 (a - a)\n    have h₈ := ha (a - a) a\n    have h₉ := ha (a - a) 0\n    have h₁₀ := ha a (-a)\n    have h₁₁ := ha 0 (-a)\n    have h₁₂ := ha (-a) a\n    have h₁₃ := ha (-a) 0\n    have h₁₄ := ha a (a + a)\n    have h₁₅ := ha 0 (a + a)\n    have h₁₆ := ha (a + a) a\n    have h₁₇ := ha (a + a) 0\n    norm_num [hf, sub_eq_add_neg, add_assoc] at h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆ h₁₇ ⊢\n    <;> nlinarith\n  have h₂ : ∀ x : ℝ, f x = 0 := by\n    intro x\n    have h₃ := ha x x\n    have h₄ := ha x 0\n    have h₅ := ha 0 x\n    have h₆ := ha x (-x)\n    have h₇ := ha 0 (-x)\n    have h₈ := ha (-x) x\n    have h₉ := ha (-x) 0\n    have h₁₀ := ha x (a - x)\n    have h₁₁ := ha 0 (a - x)\n    have h₁₂ := ha (a - x) x\n    have h₁₃ := ha (a - x) 0\n    have h₁₄ := ha x (x - a)\n    have h₁₅ := ha 0 (x - a)\n    have h₁₆ := ha (x - a) x\n    have h₁₇ := ha (x - a) 0\n    have h₁₈ := ha x (a + x)\n    have h₁₉ := ha 0 (a + x)\n    have h₂₀ := ha (a + x) x\n    have h₂₁ := ha (a + x) 0\n    norm_num [hf, h₁, sub_eq_add_neg, add_assoc] at h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆ h₁₇ h₁₈ h₁₉ h₂₀ h₂₁ ⊢\n    <;> nlinarith\n  -- Step 5: Derive a contradiction or find `k`.\n  use 0\n  intro x\n  have h₃ := h₂ x\n  have h₄ := h₂ 0\n  have h₅ := h₂ 1\n  have h₆ := h₂ (-1)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 51,
+    "column": 8
+   },
+   "endPos": {
+    "line": 51,
+    "column": 17
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\nf : ℝ → ℝ\nhf : f 0 = 1 / 2\na : ℝ\nha : ∀ (x y : ℝ), f (a - y) * f x + f (a - x) * f y = f (x + y)\nh₁ : f a = 1 / 2\nx : ℝ\nh₃ : f (a + -x) * f x + f (a + -x) * f x = f (x + x)\nh₄ : 1 / 2 * f x + f (a + -x) * (1 / 2) = f x\nh₅ : f (a + -x) * (1 / 2) + 1 / 2 * f x = f x\nh₆ : f (a + x) * f x + f (a + -x) * f (-x) = 1 / 2\nh₇ : f (a + x) * (1 / 2) + 1 / 2 * f (-x) = f (-x)\nh₈ : f (a + -x) * f (-x) + f (a + x) * f x = 1 / 2\nh₉ : 1 / 2 * f (-x) + f (a + x) * (1 / 2) = f (-x)\nh₁₀ : f x * f x + f (a + -x) * f (a + -x) = 1 / 2\nh₁₁ : f x * (1 / 2) + 1 / 2 * f (a + -x) = f (a + -x)\nh₁₂ : f (a + -x) * f (a + -x) + f x * f x = 1 / 2\nh₁₃ : 1 / 2 * f (a + -x) + f x * (1 / 2) = f (a + -x)\nh₁₄ : f (a + (a + -x)) * f x + f (a + -x) * f (x + -a) = f (x + (x + -a))\nh₁₅ : f (a + (a + -x)) * (1 / 2) + 1 / 2 * f (x + -a) = f (x + -a)\nh₁₆ : f (a + -x) * f (x + -a) + f (a + (a + -x)) * f x = f (x + (-a + x))\nh₁₇ : 1 / 2 * f (x + -a) + f (a + (a + -x)) * (1 / 2) = f (x + -a)\nh₁₈ : f (-x) * f x + f (a + -x) * f (a + x) = f (x + (a + x))\nh₁₉ : f (-x) * (1 / 2) + 1 / 2 * f (a + x) = f (a + x)\nh₂₀ : f (a + -x) * f (a + x) + f (-x) * f x = f (a + (x + x))\nh₂₁ : 1 / 2 * f (a + x) + f (-x) * (1 / 2) = f (a + x)\na✝ : f x < 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 29,
+    "column": 32
+   },
+   "endPos": {
+    "line": 51,
+    "column": 17
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nhf : f 0 = 1 / 2\na : ℝ\nha : ∀ (x y : ℝ), f (a - y) * f x + f (a - x) * f y = f (x + y)\nh₁ : f a = 1 / 2\nx : ℝ\nh₃ : f (a + -x) * f x + f (a + -x) * f x = f (x + x)\nh₄ : 1 / 2 * f x + f (a + -x) * (1 / 2) = f x\nh₅ : f (a + -x) * (1 / 2) + 1 / 2 * f x = f x\nh₆ : f (a + x) * f x + f (a + -x) * f (-x) = 1 / 2\nh₇ : f (a + x) * (1 / 2) + 1 / 2 * f (-x) = f (-x)\nh₈ : f (a + -x) * f (-x) + f (a + x) * f x = 1 / 2\nh₉ : 1 / 2 * f (-x) + f (a + x) * (1 / 2) = f (-x)\nh₁₀ : f x * f x + f (a + -x) * f (a + -x) = 1 / 2\nh₁₁ : f x * (1 / 2) + 1 / 2 * f (a + -x) = f (a + -x)\nh₁₂ : f (a + -x) * f (a + -x) + f x * f x = 1 / 2\nh₁₃ : 1 / 2 * f (a + -x) + f x * (1 / 2) = f (a + -x)\nh₁₄ : f (a + (a + -x)) * f x + f (a + -x) * f (x + -a) = f (x + (x + -a))\nh₁₅ : f (a + (a + -x)) * (1 / 2) + 1 / 2 * f (x + -a) = f (x + -a)\nh₁₆ : f (a + -x) * f (x + -a) + f (a + (a + -x)) * f x = f (x + (-a + x))\nh₁₇ : 1 / 2 * f (x + -a) + f (a + (a + -x)) * (1 / 2) = f (x + -a)\nh₁₈ : f (-x) * f x + f (a + -x) * f (a + x) = f (x + (a + x))\nh₁₉ : f (-x) * (1 / 2) + 1 / 2 * f (a + x) = f (a + x)\nh₂₀ : f (a + -x) * f (a + x) + f (-x) * f x = f (a + (x + x))\nh₂₁ : 1 / 2 * f (a + x) + f (-x) * (1 / 2) = f (a + x)\n⊢ f x = 0"
+  }
+ ],
+ "error_step": 43,
+ "error_line": 48,
+ "audit": null,
+ "seconds": 7.805011293850839,
+ "limit": 45
+}

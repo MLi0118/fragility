@@ -1,0 +1,95 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_70252 : a + b = -c → a^2 + b^2 + 2*a*b = c^2 := by",
+ "body": "  -- Plan: We will prove the theorem by considering the cases where a, b, and c are natural numbers.\n  -- The given condition is a + b = -c. Since a, b, and c are natural numbers, the right-hand side is non-negative, and the left-hand side is also non-negative.\n  -- Therefore, we can directly use the condition to substitute and simplify the expression.\n  have h_main : a + b = -c → a^2 + b^2 + 2*a*b = c^2 := by\n    intro h\n    have h₁ : a + b = -c := h\n    have h₂ : a ≥ 0 := by\n      by_contra h₃\n      -- If a < 0, then a + b = -c < 0, but a + b ≥ 0 because a, b, and c are natural numbers.\n      have h₄ : a < 0 := by linarith\n      have h₅ : a + b ≥ 0 := by\n        (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n    have h₃ : b ≥ 0 := by\n      by_contra h₄\n      -- If b < 0, then a + b = -c < 0, but a + b ≥ 0 because a, b, and c are natural numbers.\n      have h₅ : b < 0 := by linarith\n      have h₆ : a + b ≥ 0 := by\n        (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n    have h₄ : c ≥ 0 := by\n      by_contra h₅\n      -- If c < 0, then -c > 0, but a + b ≥ 0 because a, b, and c are natural numbers.\n      have h₆ : c < 0 := by linarith\n      have h₇ : a + b ≥ 0 := by\n        omega\n      (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n    -- Simplify the expression using the given condition and properties of natural numbers.\n    have h₅ : a^2 + b^2 + 2*a*b = c^2 := by\n      have h₆ : a + b = -c := h₁\n      have h₇ : a + b ≥ 0 := by\n        omega\n      have h₈ : -c ≥ 0 := by\n        omega\n      have h₉ : c = 0 := by\n        omega\n      have h₁₀ : a + b = 0 := by\n        omega\n      have h₁₁ : a = 0 := by\n        omega\n      have h₁₂ : b = 0 := by\n        omega\n      simp [h₉, h₁₁, h₁₂]\n      <;> ring_nf at *\n      <;> nlinarith\n    exact h₅\n  exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 15,
+    "column": 172
+   },
+   "endPos": {
+    "line": 15,
+    "column": 176
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 9
+   },
+   "endPos": {
+    "line": 15,
+    "column": 177
+   },
+   "data": "unsolved goals\na b c : ℤ\nh h₁ : a + b = -c\nh₃ : ¬a ≥ 0\nh₄ : a < 0\n⊢ 0 ≤ a + b"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 155
+   },
+   "endPos": {
+    "line": 16,
+    "column": 165
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 22,
+    "column": 172
+   },
+   "endPos": {
+    "line": 22,
+    "column": 176
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 22,
+    "column": 9
+   },
+   "endPos": {
+    "line": 22,
+    "column": 177
+   },
+   "data": "unsolved goals\na b c : ℤ\nh h₁ : a + b = -c\nh₂ : a ≥ 0\nh₄ : ¬b ≥ 0\nh₅ : b < 0\n⊢ 0 ≤ a + b"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 155
+   },
+   "endPos": {
+    "line": 23,
+    "column": 165
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 30,
+    "column": 155
+   },
+   "endPos": {
+    "line": 30,
+    "column": 165
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 12,
+ "audit": null,
+ "seconds": 1.6964351013302803
+}

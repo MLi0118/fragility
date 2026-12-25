@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_21624 : ∀ a b c : ℝ, (b * c) / (b ^ 5 + c ^ 5 + b * c) + (c * a) / (c ^ 5 + a ^ 5 + c * a) + (a * b) / (a ^ 5 + b ^ 5 + a * b) ≤ 1 := by",
+ "body": "  try intro a b c\n  try\n    have h₁ : (b * c) / (b ^ 5 + c ^ 5 + b * c) ≤ 1 / 3 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₂ : 0 < b ^ 5 + c ^ 5 + b * c := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₃ : b ^ 5 + c ^ 5 + b * c ≤ 0 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₄ : b ^ 5 + c ^ 5 + b * c = 0 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 161
+   },
+   "endPos": {
+    "line": 17,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 161
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\n⊢ b * c / (b ^ 5 + c ^ 5 + b * c) + c * a / (c ^ 5 + a ^ 5 + c * a) + a * b / (a ^ 5 + b ^ 5 + a * b) ≤ 1"
+  }
+ ],
+ "error_step": 14,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 1.0563399670645595
+}

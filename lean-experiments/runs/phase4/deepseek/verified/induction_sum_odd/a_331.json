@@ -1,0 +1,55 @@
+{
+  "status": "solved",
+  "body": "  -- Plan:\n  -- 1. **Base Case**: Verify the statement for `n = 0`.\n  -- 2. **Inductive Step**: Assume the statement holds for some `n = m`, and prove it for `n = m + 1`.\n  induction' n with n ih\n  -- Base Case: When `n = 0`, the sum is `0` and `0^2 = 0`.\n  · simp\n  -- Inductive Step: Assume the statement holds for `n = m`, i.e., `∑ k ∈ Finset.range m, (2 * k + 1) = m ^ 2`.\n  -- We need to prove it for `n = m + 1`, i.e., `∑ k ∈ Finset.range (m + 1), (2 * k + 1) = (m + 1) ^ 2`.\n  · cases n with\n    | zero => simp\n    | succ m =>\n      -- Use the induction hypothesis `ih` to simplify the sum for `n = m + 1`.\n      simp_all [Finset.sum_range_succ, Nat.succ_eq_add_one, pow_two, mul_add, mul_one, add_mul, add_assoc, add_comm, add_left_comm]\n      -- Simplify the expression to match the form `(m + 1) ^ 2`.\n      <;> linarith\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 16,
+      "text": "  -- Plan:\n  -- 1. **Base Case**: Verify the statement for `n = 0`.\n  -- 2. **Inductive Step**: Assume the statement holds for some `n = m`, and prove it for `n = m + 1`.\n  induction' n with n ih\n  -- Base Case: When `n = 0`, the sum is `0` and `0^2 = 0`.\n  · simp\n  -- Inductive Step: Assume the statement holds for `n = m`, i.e., `∑ k ∈ Finset.range m, (2 * k + 1) = m ^ 2`.\n  -- We need to prove it for `n = m + 1`, i.e., `∑ k ∈ Finset.range (m + 1), (2 * k + 1) = (m + 1) ^ 2`.\n  · cases n with\n    | zero => simp\n    | succ m =>\n      -- Use the induction hypothesis `ih` to simplify the sum for `n = m + 1`.\n      simp_all [Finset.sum_range_succ, Nat.succ_eq_add_one, pow_two, mul_add, mul_one, add_mul, add_assoc, add_comm, add_left_comm]\n      -- Simplify the expression to match the form `(m + 1) ^ 2`.\n      <;> linarith\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 6
+        },
+        "endPos": {
+          "line": 18,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'induction_sum_odd' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 0.6016098847612739,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "3da57e8256dc1dde25ad570ffcc5c51c36baf6841c531dfdb5c1bf3fff0c13b4",
+  "offset": 3,
+  "pid": "induction_sum_odd",
+  "arm": "a",
+  "end": 331,
+  "source": "d52919d3a9fddfa53d5d628c13e84c7a49385cf5a3721d5c548c908fee597757"
+}

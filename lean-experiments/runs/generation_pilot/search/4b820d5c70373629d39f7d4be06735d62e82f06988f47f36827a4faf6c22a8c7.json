@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_43815 (a b c : ℝ) (h₁ : (a + b) ^ 2 + c ^ 2 = 169) (h₂ : a + b + c = 17) : a = 5 ∧ b = 6 ∧ c = 6 := by",
+ "body": "  try\n    have h₃ : a = 5 := by\n      have h₃₁ : a + b = 17 - c := by linarith\n      have h₃₂ : (17 - c) ^ 2 + c ^ 2 = 169 := by\n        rw [h₃₁] at h₁\n        exact h₁\n      have h₃₃ : c = 6 := by\n        nlinarith [sq_nonneg (c - 6), sq_nonneg (c + 6)]\n      have h₃₄ : a + b = 11 := by\n        rw [h₃₃] at h₃₁\n        linarith\n      have h₃₅ : a = 5 := by\n        nlinarith [sq_nonneg (a - 5), sq_nonneg (b - 6)]\n      exact h₃₅\n  try\n    have h₄ : b = 6 := by\n      have h₄₁ : a + b = 17 - c := by linarith\n      have h₄₂ : (17 - c) ^ 2 + c ^ 2 = 169 := by\n        rw [h₄₁] at h₁\n        exact h₁\n      have h₄₃ : c = 6 := by\n        nlinarith [sq_nonneg (c - 6), sq_nonneg (c + 6)]\n      have h₄₄ : a + b = 11 := by\n        rw [h₄₃] at h₄₁\n        linarith\n      have h₄₅ : b = 6 := by\n        nlinarith [sq_nonneg (b - 6), sq_nonneg (a - 5)]\n      exact h₄₅\n  try\n    have h₅ : c = 6 := by\n      have h₅₁ : a + b = 17 - c := by linarith\n      have h₅₂ : (17 - c) ^ 2 + c ^ 2 = 169 := by\n        rw [h₅₁] at h₁\n        exact h₁\n      have h₅₃ : c = 6 := by\n        nlinarith [sq_nonneg (c - 6), sq_nonneg (c + 6)]\n      exact h₅₃\n  try\n    exact ⟨h₃, h₄, h₅⟩\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 43,
+    "column": 161
+   },
+   "endPos": {
+    "line": 43,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 127
+   },
+   "endPos": {
+    "line": 43,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nh₁ : (a + b) ^ 2 + c ^ 2 = 169\nh₂ : a + b + c = 17\n⊢ a = 5 ∧ b = 6 ∧ c = 6"
+  }
+ ],
+ "error_step": 40,
+ "error_line": 40,
+ "audit": null,
+ "seconds": 1.5459386631846428
+}

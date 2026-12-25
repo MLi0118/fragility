@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_32437 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a - b) ^ 4 / (a ^ 2 * b ^ 2) + (b - c) ^ 4 / (b ^ 2 * c ^ 2) + (c - a) ^ 4 / (c ^ 2 * a ^ 2) ≥ 1 / 2 * ((a - b) ^ 2 / (a * b) + (b - c) ^ 2 / (b * c) + (c - a) ^ 2 / (c * a)) ^ 2 := by",
+ "body": "  -- Plan: Use the Cauchy-Schwarz inequality to bound the sum of squares.\n  have h₁ : (a - b) ^ 4 / (a ^ 2 * b ^ 2) + (b - c) ^ 4 / (b ^ 2 * c ^ 2) + (c - a) ^ 4 / (c ^ 2 * a ^ 2) ≥ 1 / 2 * ((a - b) ^ 2 / (a * b) + (b - c) ^ 2 / (b * c) + (c - a) ^ 2 / (c * a)) ^ 2 := by\n    have h₂ : 0 < a * b := by positivity\n    have h₃ : 0 < b * c := by positivity\n    have h₄ : 0 < c * a := by positivity\n    have h₅ : 0 < a * b * c := by positivity\n    have h₆ : 0 < a * b * c * a := by positivity\n    have h₇ : 0 < a * b * c * b := by positivity\n    have h₈ : 0 < a * b * c * c := by positivity\n    -- Use the fact that the square of a real number is non-negative to prove the inequality.\n    have h₉ : (a - b) ^ 4 / (a ^ 2 * b ^ 2) = ((a - b) ^ 2 / (a * b)) ^ 2 := by\n      field_simp [h₂.ne', h₃.ne', h₄.ne', h₅.ne', h₆.ne', h₇.ne', h₈.ne']\n      <;> ring_nf\n      <;> field_simp [h₂.ne', h₃.ne', h₄.ne', h₅.ne', h₆.ne', h₇.ne', h₈.ne']\n      <;> ring_nf\n    have h₁₀ : (b - c) ^ 4 / (b ^ 2 * c ^ 2) = ((b - c) ^ 2 / (b * c)) ^ 2 := by\n      field_simp [h₂.ne', h₃.ne', h₄.ne', h₅.ne', h₆.ne', h₇.ne', h₈.ne']\n      <;> ring_nf\n      <;> field_simp [h₂.ne', h₃.ne', h₄.ne', h₅.ne', h₆.ne', h₇.ne', h₈.ne']\n      <;> ring_nf\n    have h₁₁ : (c - a) ^ 4 / (c ^ 2 * a ^ 2) = ((c - a) ^ 2 / (c * a)) ^ 2 := by\n      field_simp [h₂.ne', h₃.ne', h₄.ne', h₅.ne', h₆.ne', h₇.ne', h₈.ne']\n      <;> ring_nf\n      <;> field_simp [h₂.ne', h₃.ne', h₄.ne', h₅.ne', h₆.ne', h₇.ne', h₈.ne']\n      <;> ring_nf\n    rw [h₉, h₁₀, h₁₁]\n    have h₁₂ : ((a - b) ^ 2 / (a * b) + (b - c) ^ 2 / (b * c) + (c - a) ^ 2 / (c * a)) ^ 2 ≤ 2 * (((a - b) ^ 2 / (a * b)) ^ 2 + ((b - c) ^ 2 / (b * c)) ^ 2 + ((c - a) ^ 2 / (c * a)) ^ 2) := by\n      (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n    nlinarith\n  exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 31,
+    "column": 155
+   },
+   "endPos": {
+    "line": 31,
+    "column": 165
+   },
+   "data": "tactic 'simp' failed, nested error:\n(deterministic) timeout at `simp`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 32,
+    "column": 4
+   },
+   "endPos": {
+    "line": 32,
+    "column": 13
+   },
+   "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 269
+   },
+   "endPos": {
+    "line": 34,
+    "column": 182
+   },
+   "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  }
+ ],
+ "error_step": 26,
+ "error_line": 28,
+ "audit": null,
+ "seconds": 20.85104254912585
+}

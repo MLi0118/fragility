@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_17338 (a b c : ℝ) : (a+b+c)^2 - 9*a*b >= 0 ∨ (a+b+c)^2 - 9*b*c >= 0 ∨ (a+b+c)^2 - 9*c*a >= 0 := by",
+ "body": "  -- Plan: Use the fact that the sum of squares is non-negative to establish the inequality.\n  -- We will use the fact that the square of any real number is non-negative to prove the inequality.\n  have h₁ : (a + b + c) ^ 2 - 9 * a * b ≥ 0 ∨ (a + b + c) ^ 2 - 9 * b * c ≥ 0 ∨ (a + b + c) ^ 2 - 9 * c * a ≥ 0 := by\n    by_contra! h\n    have h₂ : (a + b + c) ^ 2 - 9 * a * b < 0 := by linarith\n    have h₃ : (a + b + c) ^ 2 - 9 * b * c < 0 := by linarith\n    have h₄ : (a + b + c) ^ 2 - 9 * c * a < 0 := by linarith\n    -- Use the fact that the sum of squares is non-negative to derive a contradiction.\n    have h₅ : (a + b + c) ^ 2 < 9 * a * b := by linarith\n   \n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 115
+   },
+   "endPos": {
+    "line": 12,
+    "column": 56
+   },
+   "data": "unsolved goals\na b c : ℝ\nh : (a + b + c) ^ 2 - 9 * a * b < 0 ∧ (a + b + c) ^ 2 - 9 * b * c < 0 ∧ (a + b + c) ^ 2 - 9 * c * a < 0\nh₂ : (a + b + c) ^ 2 - 9 * a * b < 0\nh₃ : (a + b + c) ^ 2 - 9 * b * c < 0\nh₄ : (a + b + c) ^ 2 - 9 * c * a < 0\nh₅ : (a + b + c) ^ 2 < 9 * a * b\n⊢ False"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 0.17392546962946653,
+ "limit": 45
+}

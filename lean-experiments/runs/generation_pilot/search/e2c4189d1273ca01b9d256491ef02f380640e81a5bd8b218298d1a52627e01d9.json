@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_21456 :\n  ∀ t : ℝ, (Real.sqrt 3 * Real.sin t * (1 - Real.sin t - Real.cos t) + (Real.sqrt 3 - 2 * Real.sqrt 2) * (1 - Real.cos t)) = 0 := by",
+ "body": "  -- Plan: We will simplify the expression using trigonometric identities and algebraic manipulations.\n  -- Step 1: Expand the expression.\n  -- Step 2: Use the Pythagorean identity sin² t + cos² t = 1 to simplify.\n  -- Step 3: Collect like terms and simplify further.\n  -- Step 4: Observe that all terms cancel out to zero.\n\n  intro t\n  have h1 : Real.sqrt 3 * Real.sin t * (1 - Real.sin t - Real.cos t) + (Real.sqrt 3 - 2 * Real.sqrt 2) * (1 - Real.cos t) = 0 := by\n    have h2 : Real.sin t ^ 2 + Real.cos t ^ 2 = 1 := Real.sin_sq_add_cos_sq t\n    have h3 : Real.sqrt 3 ≥ 0 := Real.sqrt_nonneg _\n    have h4 : Real.sqrt 2 ≥ 0 := Real.sqrt_nonneg _\n    -- Expand and simplify the expression using algebraic manipulations.\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      Real.sq_sqrt (show 0 ≤ 3 by norm_num), Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n      sq_nonneg (Real.sin t - Real.cos t), sq_nonneg (Real.sin t + Real.cos t),\n      sq_nonneg (Real.sin t - 1 / 2), sq_nonneg (Real.cos t - 1 / 2),\n      sq_nonneg (Real.sin t + 1 / 2), sq_nonneg (Real.cos t + 1 / 2)]\n  exact h1\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 153
+   },
+   "endPos": {
+    "line": 17,
+    "column": 163
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 130
+   },
+   "endPos": {
+    "line": 17,
+    "column": 174
+   },
+   "data": "unsolved goals\nt : ℝ\nh1 : √3 * t.sin * (1 - t.sin - t.cos) + (√3 - 2 * √2) * (1 - t.cos) = 0\n⊢ √3 * t.sin * (1 - t.sin - t.cos) + (√3 - 2 * √2) * (1 - t.cos) = 0"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 6
+   },
+   "endPos": {
+    "line": 18,
+    "column": 18
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 0.8405207134783268
+}

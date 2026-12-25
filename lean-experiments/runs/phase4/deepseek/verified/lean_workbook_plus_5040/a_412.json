@@ -1,0 +1,76 @@
+{
+  "status": "failed",
+  "body": "  -- Plan:\n  -- 1. We need to show that 14 + sqrt(2 - x^2) ≥ |x^4 - 9x^2| for all x ≥ 0.\n  -- 2. Consider the cases where x^4 - 9x^2 ≥ 0 and x^4 - 9x^2 < 0.\n  -- 3. For x^4 - 9x^2 ≥ 0, we need to show 14 + sqrt(2 - x^2) ≥ x^4 - 9x^2.\n  -- 4. For x^4 - 9x^2 < 0, we need to show 14 + sqrt(2 - x^2) ≥ -(x^4 - 9x^2).\n  -- 5. Combine the results to conclude the inequality holds in all cases.\n  intro x hx\n  have h₁ : 0 ≤ Real.sqrt (2 - x ^ 2) := Real.sqrt_nonneg _\n  cases' le_total 0 (x ^ 4 - 9 * x ^ 2) with h h <;>\n    simp_all [abs_of_nonneg, abs_of_nonpos, sub_nonneg, sub_nonpos]\n  <;>\n    nlinarith [sq_nonneg (x ^ 2 - 3), sq_nonneg (x ^ 2 + 3), Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n      nlinarith), sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 + 1), sq_nonneg (x ^ 2 - 2),\n      sq_nonneg (x ^ 2 + 2)]\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 7,
+      "text": "  -- Plan:\n  -- 1. We need to show that 14 + sqrt(2 - x^2) ≥ |x^4 - 9x^2| for all x ≥ 0.\n  -- 2. Consider the cases where x^4 - 9x^2 ≥ 0 and x^4 - 9x^2 < 0.\n  -- 3. For x^4 - 9x^2 ≥ 0, we need to show 14 + sqrt(2 - x^2) ≥ x^4 - 9x^2.\n  -- 4. For x^4 - 9x^2 < 0, we need to show 14 + sqrt(2 - x^2) ≥ -(x^4 - 9x^2).\n  -- 5. Combine the results to conclude the inequality holds in all cases.\n  intro x hx\n"
+    },
+    {
+      "start": 8,
+      "end": 8,
+      "text": "  have h₁ : 0 ≤ Real.sqrt (2 - x ^ 2) := Real.sqrt_nonneg _\n"
+    },
+    {
+      "start": 9,
+      "end": 15,
+      "text": "  cases' le_total 0 (x ^ 4 - 9 * x ^ 2) with h h <;>\n    simp_all [abs_of_nonneg, abs_of_nonpos, sub_nonneg, sub_nonpos]\n  <;>\n    nlinarith [sq_nonneg (x ^ 2 - 3), sq_nonneg (x ^ 2 + 3), Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n      nlinarith), sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 + 1), sq_nonneg (x ^ 2 - 2),\n      sq_nonneg (x ^ 2 + 2)]\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 6
+        },
+        "endPos": {
+          "line": 16,
+          "column": 15
+        },
+        "data": "linarith failed to find a contradiction\ncase a\nx : ℝ\nhx : 0 ≤ x\nh₁ : 0 ≤ √(2 - x ^ 2)\nh : 9 * x ^ 2 ≤ x ^ 4\na✝ : 0 > 2 - x ^ 2\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 6
+        },
+        "endPos": {
+          "line": 16,
+          "column": 15
+        },
+        "data": "linarith failed to find a contradiction\ncase a\nx : ℝ\nhx : 0 ≤ x\nh₁ : 0 ≤ √(2 - x ^ 2)\nh : x ^ 4 ≤ 9 * x ^ 2\na✝ : 0 > 2 - x ^ 2\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 95
+        },
+        "endPos": {
+          "line": 17,
+          "column": 28
+        },
+        "data": "unsolved goals\ncase inl\nx : ℝ\nhx : 0 ≤ x\nh₁ : 0 ≤ √(2 - x ^ 2)\nh : 9 * x ^ 2 ≤ x ^ 4\n⊢ x ^ 4 ≤ 14 + √(2 - x ^ 2) + 9 * x ^ 2\n\ncase inr\nx : ℝ\nhx : 0 ≤ x\nh₁ : 0 ≤ √(2 - x ^ 2)\nh : x ^ 4 ≤ 9 * x ^ 2\n⊢ 9 * x ^ 2 ≤ 14 + √(2 - x ^ 2) + x ^ 4"
+      }
+    ],
+    "error_step": 7,
+    "error_line": 13,
+    "audit": null
+  },
+  "seconds": 0.5282762553542852,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "1761928c0c771786973b4686175f1891b690d2e29523ba44caa71b289271d7fb",
+  "offset": 3,
+  "pid": "lean_workbook_plus_5040",
+  "arm": "a",
+  "end": 412,
+  "source": "0e6180e0b698f303a792d127b889a854885037c72ffe74bfbfede241889b1756"
+}

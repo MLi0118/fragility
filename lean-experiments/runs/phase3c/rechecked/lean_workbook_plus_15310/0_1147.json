@@ -1,0 +1,151 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove that x is in the set {2, 1/2 * Real.logb 2 1022, 1/2 * Real.logb 2 1023, 5} if and only if x is one of the four specified values.\n  constructor\n  · -- Prove the forward direction: if x is in the set, then x is one of the four values.\n    intro h\n    have h₁ : x = 2 ∨ x = 1/2 * Real.logb 2 1022 ∨ x = 1/2 * Real.logb 2 1023 ∨ x = 5 := by\n      -- Consider each possible value of x in the set.\n      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h\n      -- For each case, derive the corresponding conclusion.\n      rcases h with (rfl | rfl | rfl | rfl) <;> norm_num\n      <;>\n      (try norm_num) <;>\n      (try\n        {\n          -- Use the properties of logarithms to simplify expressions.\n          have h₂ : Real.logb 2 1022 = Real.log 1022 / Real.log 2 := by\n            rw [Real.logb]\n          have h₃ : Real.logb 2 1023 = Real.log 1023 / Real.log 2 := by\n            rw [Real.logb]\n          norm_num [h₂, h₃] at * <;>\n          (try ring_nf at *) <;>\n          (try norm_num at *) <;>\n          (try linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2), Real.log_pos (by norm_num : (1 : ℝ) < 2)])\n        }) <;>\n      (try\n        {\n          -- Use the properties of logarithms to simplify expressions.\n          have h₂ : Real.logb 2 1022 = Real.log 1022 / Real.log 2 := by\n            rw [Real.logb]\n          have h₃ : Real.logb 2 1023 = Real.log 1023 / Real.log 2 := by\n            rw [Real.logb]\n          norm_num [h₂, h₃] at * <;>\n          (try ring_nf at *) <;>\n          (try norm_num at *) <;>\n          (try linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2), Real.log_pos (by norm_num : (1 : ℝ) < 2)])\n        })\n    exact h₁\n  · -- Prove the backward direction: if x is one of the four values, then x is in the set.\n    intro h\n    have h₁ : x = 2 ∨ x = 1/2 * Real.logb 2 1022 ∨ x = 1/2 * Real.logb 2 1023 ∨ x = 5 := by tauto\n    have h₂ : x ∈ ({2, 1/2 * Real.logb 2 1022, 1/2 * Real.logb 2 1023, 5} : Set ℝ) := by\n      -- For each case, show that x is in the set.\n      rcases h₁ with (rfl | rfl | rfl | rfl)\n      · -- Case x = 2\n        norm_num\n      · -- Case x = 1/2 * Real.logb 2 1022\n        norm_num [Real.logb]\n        <;>\n        (try ring_nf) <;>\n        (try norm_num) <;>\n        (try\n          {\n            -- Use the properties of logarithms to simplify expressions.\n            have h₃ : Real.logb 2 1022 = Real.log 1022 / Real.log 2 := by\n              rw [Real.logb]\n            norm_num [h₃] at * <;>\n            (try ring_nf at *) <;>\n            (try norm_num at *) <;>\n            (try linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2), Real.log_pos (by norm_num : (1 : ℝ) < 2)])\n          })\n      · -- Case x = 1/2 * Real.logb 2 1023\n        norm_num [Real.logb]\n        <;>\n        (try ring_nf) <;>\n        (try norm_num) <;>\n        (try\n          {\n            -- Use the properties of logarithms to simplify expressions.\n            have h₃ : Real.logb 2 1023 = Real.log 1023 / Real.log 2 := by\n              rw [Real.logb]\n            norm_num [h₃] at * <;>\n            (try ring_nf at *) <;>\n            (try norm_num at *) <;>\n            (try linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2), Real.log_pos (by norm_num : (1 : ℝ) < 2)])\n          })\n      · -- Case x = 5\n        norm_num\n    exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 78,
+      "text": "  -- Plan: We need to prove that x is in the set {2, 1/2 * Real.logb 2 1022, 1/2 * Real.logb 2 1023, 5} if and only if x is one of the four specified values.\n  constructor\n  · -- Prove the forward direction: if x is in the set, then x is one of the four values.\n    intro h\n    have h₁ : x = 2 ∨ x = 1/2 * Real.logb 2 1022 ∨ x = 1/2 * Real.logb 2 1023 ∨ x = 5 := by\n      -- Consider each possible value of x in the set.\n      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h\n      -- For each case, derive the corresponding conclusion.\n      rcases h with (rfl | rfl | rfl | rfl) <;> norm_num\n      <;>\n      (try norm_num) <;>\n      (try\n        {\n          -- Use the properties of logarithms to simplify expressions.\n          have h₂ : Real.logb 2 1022 = Real.log 1022 / Real.log 2 := by\n            rw [Real.logb]\n          have h₃ : Real.logb 2 1023 = Real.log 1023 / Real.log 2 := by\n            rw [Real.logb]\n          norm_num [h₂, h₃] at * <;>\n          (try ring_nf at *) <;>\n          (try norm_num at *) <;>\n          (try linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2), Real.log_pos (by norm_num : (1 : ℝ) < 2)])\n        }) <;>\n      (try\n        {\n          -- Use the properties of logarithms to simplify expressions.\n          have h₂ : Real.logb 2 1022 = Real.log 1022 / Real.log 2 := by\n            rw [Real.logb]\n          have h₃ : Real.logb 2 1023 = Real.log 1023 / Real.log 2 := by\n            rw [Real.logb]\n          norm_num [h₂, h₃] at * <;>\n          (try ring_nf at *) <;>\n          (try norm_num at *) <;>\n          (try linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2), Real.log_pos (by norm_num : (1 : ℝ) < 2)])\n        })\n    exact h₁\n  · -- Prove the backward direction: if x is one of the four values, then x is in the set.\n    intro h\n    have h₁ : x = 2 ∨ x = 1/2 * Real.logb 2 1022 ∨ x = 1/2 * Real.logb 2 1023 ∨ x = 5 := by tauto\n    have h₂ : x ∈ ({2, 1/2 * Real.logb 2 1022, 1/2 * Real.logb 2 1023, 5} : Set ℝ) := by\n      -- For each case, show that x is in the set.\n      rcases h₁ with (rfl | rfl | rfl | rfl)\n      · -- Case x = 2\n        norm_num\n      · -- Case x = 1/2 * Real.logb 2 1022\n        norm_num [Real.logb]\n        <;>\n        (try ring_nf) <;>\n        (try norm_num) <;>\n        (try\n          {\n            -- Use the properties of logarithms to simplify expressions.\n            have h₃ : Real.logb 2 1022 = Real.log 1022 / Real.log 2 := by\n              rw [Real.logb]\n            norm_num [h₃] at * <;>\n            (try ring_nf at *) <;>\n            (try norm_num at *) <;>\n            (try linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2), Real.log_pos (by norm_num : (1 : ℝ) < 2)])\n          })\n      · -- Case x = 1/2 * Real.logb 2 1023\n        norm_num [Real.logb]\n        <;>\n        (try ring_nf) <;>\n        (try norm_num) <;>\n        (try\n          {\n            -- Use the properties of logarithms to simplify expressions.\n            have h₃ : Real.logb 2 1023 = Real.log 1023 / Real.log 2 := by\n              rw [Real.logb]\n            norm_num [h₃] at * <;>\n            (try ring_nf at *) <;>\n            (try norm_num at *) <;>\n            (try linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2), Real.log_pos (by norm_num : (1 : ℝ) < 2)])\n          })\n      · -- Case x = 5\n        norm_num\n    exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 6
+        },
+        "endPos": {
+          "line": 14,
+          "column": 20
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 6
+        },
+        "endPos": {
+          "line": 26,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 6
+        },
+        "endPos": {
+          "line": 38,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 51,
+          "column": 8
+        },
+        "endPos": {
+          "line": 51,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 52,
+          "column": 8
+        },
+        "endPos": {
+          "line": 52,
+          "column": 22
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 53,
+          "column": 8
+        },
+        "endPos": {
+          "line": 62,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 66,
+          "column": 8
+        },
+        "endPos": {
+          "line": 66,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 67,
+          "column": 8
+        },
+        "endPos": {
+          "line": 67,
+          "column": 22
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 68,
+          "column": 8
+        },
+        "endPos": {
+          "line": 77,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_15310' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 2.5925052957609296,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "d89d4d01c0424f0a4b1ee16248c2a3c94c19a72213a3c19563650df4a659833d",
+  "pid": "lean_workbook_plus_15310",
+  "arm": 0,
+  "end": 1147,
+  "source": "4345f195c9c2b3b38e6a328081b621f761240c086ec7a5222649da56d6374d2d"
+}

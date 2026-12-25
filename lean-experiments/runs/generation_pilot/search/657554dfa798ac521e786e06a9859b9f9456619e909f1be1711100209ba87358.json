@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2003_p9 (a b : ℝ) (f : ℝ → ℝ) (h₀ : ∀ x, f x = a * x + b) (h₁ : f 6 - f 2 = 12) :\n    f 12 - f 2 = 30 := by",
+ "body": "  -- Plan: \n  -- 1. Use the given function definition to express f(6) and f(2) in terms of a and b.\n  -- 2. Simplify the given equation f(6) - f(2) = 12 to find a relationship between a and b.\n  -- 3. Express f(12) and f(2) in terms of a and b.\n  -- 4. Calculate f(12) - f(2) using the relationship found in step 2.\n  have h₂ : a = 2 := by\n    have h₂₁ : f 6 - f 2 = 12 := h₁\n    have h₂₂ : f 6 = a * 6 + b := by rw [h₀]\n    have h₂₃ : f 2 = a * 2 + b := by rw [h₀]\n    rw [h₂₂, h₂₃] at h₂₁\n    ring_nf at h₂₁ ⊢\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  have h₃ : b = b := by rfl\n  have h₄ : f 12 - f 2 = 30 := by\n    have h₄₁ : f 12 = a * 12 + b := by rw [h₀]\n    have h₄₂ : f 2 = a * 2 + b := by rw [h₀]\n    rw [h₄₁, h₄₂]\n    rw [h₂]\n    <;> ring_nf\n    <;> (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 153
+   },
+   "endPos": {
+    "line": 16,
+    "column": 163
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 31
+   },
+   "endPos": {
+    "line": 24,
+    "column": 178
+   },
+   "data": "unsolved goals\na b : ℝ\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = a * x + b\nh₁ : f 6 - f 2 = 12\nh₂ : a = 2\nh₃ : b = b\nh₄₁ : f 12 = a * 12 + b\nh₄₂ : f 2 = a * 2 + b\n⊢ 20 = 30"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 12,
+ "audit": null,
+ "seconds": 1.0263931108638644
+}

@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_12106 (a b : ℝ) : sin a * cos a + sin b * cos b = sin (a + b) * cos (a - b) := by",
+ "body": "  -- Plan: Use trigonometric identities to simplify both sides of the equation.\n  have h1 : sin (a + b) * cos (a - b) = (sin a * cos b + cos a * sin b) * (cos a * cos b + sin a * sin b) := by\n    have h1₁ : sin (a + b) = sin a * cos b + cos a * sin b := by\n      rw [sin_add]\n    have h1₂ : cos (a - b) = cos a * cos b + sin a * sin b := by\n      rw [cos_sub]\n    rw [h1₁, h1₂]\n    <;> ring\n    <;> simp [sin_add, cos_add, sin_sub, cos_sub]\n    <;> ring\n    <;> simp [sin_sq, cos_sq]\n    <;> ring\n    <;> simp [sin_sq, cos_sq]\n    <;> ring\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 161
+   },
+   "endPos": {
+    "line": 18,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 106
+   },
+   "endPos": {
+    "line": 18,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nh1 : (a + b).sin * (a - b).cos = (a.sin * b.cos + a.cos * b.sin) * (a.cos * b.cos + a.sin * b.sin)\n⊢ a.sin * a.cos + b.sin * b.cos = (a + b).sin * (a - b).cos"
+  }
+ ],
+ "error_step": 14,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 0.47079591546207666,
+ "limit": 45
+}

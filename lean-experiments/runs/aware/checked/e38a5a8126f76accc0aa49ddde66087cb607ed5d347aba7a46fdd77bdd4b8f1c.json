@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_49384 : ∃ l : ℝ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, n ≥ N → |(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) - l| < ε := by",
+ "body": "  -- Plan: We will choose `l = 1` and show that for any `ε > 0`, there exists an `N` such that for all `n ≥ N`, the expression `(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1))` is within `ε` of `1`.\n  -- The key observation is that for `n ≥ 1`, `(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) = 1` because `1/(n+1) = 0` in integer arithmetic.\n  -- Therefore, the absolute difference `|(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) - 1| = 0 < ε`.\n  use 1\n  intro ε hε\n  use 1\n  intro n hn\n  have h₁ : (∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) = 1 := by\n    -- Prove that the expression equals `1` for `n ≥ 1`.\n    have h₂ : n ≥ 1 := by linarith\n    have h₃ : 1 / (n + 1) = 0 := by\n      have h₄ : n + 1 ≥ 2 := by linarith\n      have h₅ : 1 / (n + 1) = 0 := by\n        apply Nat.div_eq_of_lt\n        <;> omega\n      exact h₅\n    have h₄ : (∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) = 1 := by\n      rw [h₃]\n      <;> simp\n    exact h₄\n  rw [h₁]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 6
+   },
+   "endPos": {
+    "line": 24,
+    "column": 8
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1))\ncase h\nε : ℝ\nhε : 0 < ε\nn : ℕ\nhn : n ≥ 1\nh₁ : (∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) = 1\n⊢ |↑(∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) - 1| < ε"
+  }
+ ],
+ "error_step": 17,
+ "error_line": 21,
+ "audit": null,
+ "seconds": 0.25539879500865936,
+ "limit": 45
+}

@@ -1,0 +1,71 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Simplify the problem by computing each sum separately and then multiply them.\n  have h₁ : z = (1 + Complex.I) / Real.sqrt 2 := h₀\n  have h₂ : z.re = 1 / Real.sqrt 2 := by\n    rw [h₁]\n    simp [Complex.ext_iff, Complex.div_re, Complex.div_im, Complex.normSq]\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num <;>\n    field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num\n  have h₃ : z.im = 1 / Real.sqrt 2 := by\n    rw [h₁]\n    simp [Complex.ext_iff, Complex.div_re, Complex.div_im, Complex.normSq]\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num <;>\n    field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num\n  have h₄ : z ^ 2 = Complex.I := by\n    rw [h₁]\n    field_simp [Complex.ext_iff, pow_two, Complex.ext_iff, Complex.I_mul_I, Complex.normSq]\n    <;> ring_nf <;> norm_num <;>\n    simp_all [Complex.ext_iff, pow_two, Complex.ext_iff, Complex.I_mul_I, Complex.normSq]\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num\n    <;>\n    simp_all [Complex.ext_iff, pow_two, Complex.ext_iff, Complex.I_mul_I, Complex.normSq]\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num\n  have h₅ : ∀ n : ℕ, z ^ (2 * n) = (Complex.I) ^ n := by\n    intro n\n    rw [show (2 * n : ℕ) = 2 * n by rfl]\n    rw [show z ^ (2 * n) = (z ^ 2) ^ n by\n      rw [← pow_mul, mul_comm]\n      <;> ring_nf]\n    rw [h₄]\n    <;> simp [pow_mul]\n    <;> simp_all [Complex.ext_iff, pow_mul, pow_two",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Simplify the problem by computing each sum separately and then multiply them.\n  have h₁ : z = (1 + Complex.I) / Real.sqrt 2 := h₀\n"
+    },
+    {
+      "start": 3,
+      "end": 7,
+      "text": "  have h₂ : z.re = 1 / Real.sqrt 2 := by\n    rw [h₁]\n    simp [Complex.ext_iff, Complex.div_re, Complex.div_im, Complex.normSq]\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num <;>\n    field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num\n"
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "text": "  have h₃ : z.im = 1 / Real.sqrt 2 := by\n    rw [h₁]\n    simp [Complex.ext_iff, Complex.div_re, Complex.div_im, Complex.normSq]\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num <;>\n    field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num\n"
+    },
+    {
+      "start": 13,
+      "end": 21,
+      "text": "  have h₄ : z ^ 2 = Complex.I := by\n    rw [h₁]\n    field_simp [Complex.ext_iff, pow_two, Complex.ext_iff, Complex.I_mul_I, Complex.normSq]\n    <;> ring_nf <;> norm_num <;>\n    simp_all [Complex.ext_iff, pow_two, Complex.ext_iff, Complex.I_mul_I, Complex.normSq]\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num\n    <;>\n    simp_all [Complex.ext_iff, pow_two, Complex.ext_iff, Complex.I_mul_I, Complex.normSq]\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;> norm_num\n"
+    },
+    {
+      "start": 22,
+      "end": 30,
+      "text": "  have h₅ : ∀ n : ℕ, z ^ (2 * n) = (Complex.I) ^ n := by\n    intro n\n    rw [show (2 * n : ℕ) = 2 * n by rfl]\n    rw [show z ^ (2 * n) = (z ^ 2) ^ n by\n      rw [← pow_mul, mul_comm]\n      <;> ring_nf]\n    rw [h₄]\n    <;> simp [pow_mul]\n    <;> simp_all [Complex.ext_iff, pow_mul, pow_two"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 5,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 34,
+          "column": 51
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 88
+        },
+        "endPos": {
+          "line": 34,
+          "column": 51
+        },
+        "data": "unsolved goals\nz : ℂ\nh₀ h₁ : z = (1 + Complex.I) / ↑√2\nh₂ : z.re = 1 / √2\nh₃ : z.im = 1 / √2\nh₄ : z ^ 2 = Complex.I\nh₅ : ∀ (n : ℕ), z ^ (2 * n) = Complex.I ^ n\n⊢ (∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2) * ∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2 = 36"
+      }
+    ],
+    "error_step": 29,
+    "error_line": 30,
+    "audit": null
+  },
+  "seconds": 0.6774350190535188,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "abf38c9d3cf3201f5e4fb58d9a5cf16a9423c1bc9969f4f670b0a8c301d3c9ca",
+  "offset": 4,
+  "pid": "amc12a_2019_p21",
+  "arm": "b",
+  "end": 512,
+  "source": "35d7da58fab3ae85512805d1feddd9927b592d6ba86d81099b9394a715bea3b3"
+}

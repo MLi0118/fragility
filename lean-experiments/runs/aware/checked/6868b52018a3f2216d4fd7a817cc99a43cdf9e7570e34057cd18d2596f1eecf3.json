@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_31659 : (3 / 4) * (1 - a * d + b * c) ^ 2 = (3 / 4) * (a ^ 2 * d ^ 2 - 2 * a * b * c * d - 2 * a * d + b ^ 2 * c ^ 2 + 2 * b * c + 1) := by",
+ "body": "  -- Plan: Expand the left-hand side and simplify to match the right-hand side.\n  have h₀ : (3 / 4) * (1 - a * d + b * c) ^ 2 = (3 / 4) * (a ^ 2 * d ^ 2 - 2 * a * b * c * d - 2 * a * d + b ^ 2 * c ^ 2 + 2 * b * c + 1) := by\n    -- Simplify the left-hand side using the `norm_num` tactic and algebraic manipulation.\n    rcases a with (_ | _ | a) <;> rcases b with (_ | _ | b) <;> rcases c with (_ | _ | c) <;> rcases d with (_ | _ | d) <;>\n      norm_num [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.add_assoc, Nat.add_sub_assoc, Nat.add_sub_cancel,\n        Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] at * <;>\n      ring_nf at * <;>\n      norm_num at * <;>\n      omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 6
+   },
+   "endPos": {
+    "line": 9,
+    "column": 60
+   },
+   "data": "tactic 'simp' failed, nested error:\n(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 6
+   },
+   "endPos": {
+    "line": 9,
+    "column": 60
+   },
+   "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 21
+   },
+   "endPos": {
+    "line": 13,
+    "column": 31
+   },
+   "data": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 5,
+ "audit": null,
+ "seconds": 12.461274966597557,
+ "limit": 45
+}

@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_6417 : ∀ n : ℕ, (∑ i in Finset.range n, i^2)/n ≥ (∏ i in Finset.range n, i^2)^(1/n) := by",
+ "body": "  try intro n\n  try\n    have h_main : (∑ i in Finset.range n, i^2) / n ≥ (∏ i in Finset.range n, i^2) ^ (1 / n) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₁ : (∑ i in Finset.range (n + 1), i ^ 2) / (n + 1) ≥ (∏ i in Finset.range (n + 1), i ^ 2) ^ (1 / (n + 1)) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₂ : (∑ i in Finset.range (n.succ.succ), i ^ 2) / (n.succ.succ) ≥ (∏ i in Finset.range (n.succ.succ), i ^ 2) ^ (1 / (n.succ.succ)) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₃ : ∏ i in Finset.range (n.succ.succ), i ^ 2 = 0 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 114
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\n⊢ (∑ i ∈ Finset.range n, i ^ 2) / n ≥ (∏ i ∈ Finset.range n, i ^ 2) ^ (1 / n)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.5922441966831684
+}

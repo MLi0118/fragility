@@ -1,0 +1,59 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_6501 : ∀ a b c : ℝ, 2 * (a ^ 4 + b ^ 4) * (b ^ 4 + c ^ 4) * (c ^ 4 + a ^ 4) ≥ (a * b ^ 2 + b * c ^ 2 + c * a ^ 2 - a * b * c) ^ 4 := by",
+ "body": "  -- Plan: Use the AM-GM inequality to bound the left side and compare with the right side.\n  intro a b c\n  have h₁ : 0 ≤ (a * b ^ 2 + b * c ^ 2 + c * a ^ 2 - a * b * c) ^ 2 := by positivity\n  have h₂ : 0 ≤ (a ^ 2 + b ^ 2) ^ 2 := by positivity\n  have h₃ : 0 ≤ (b ^ 2 + c ^ 2) ^ 2 := by positivity\n  have h₄ : 0 ≤ (c ^ 2 + a ^ 2) ^ 2 := by positivity\n  have h₅ : 0 ≤ (a ^ 2 * b ^ 2 + b ^ 2 * c ^ 2 + c ^ 2 * a ^ 2) ^ 2 := by positivity\n  have h₆ : 2 * (a ^ 4 + b ^ 4) * (b ^ 4 + c ^ 4) * (c ^ 4 + a ^ 4) ≥ (a * b ^ 2 + b * c ^ 2 + c * a ^ 2 - a * b * c) ^ 4 := by\n    -- Use nlinarith to prove the inequality by leveraging the non-negativity of squares and products.\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      sq_nonneg (a ^ 2 - a * b), sq_nonneg (b ^ 2 - b * c), sq_nonneg (c ^ 2 - c * a),\n      sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b),\n      mul_nonneg (sq_nonneg (a * b ^ 2 + b * c ^ 2 + c * a ^ 2 - a * b * c)) (sq_nonneg (a ^ 2 + b ^ 2)),\n      mul_nonneg (sq_nonneg (a * b ^ 2 + b * c ^ 2 + c * a ^ 2 - a * b * c)) (sq_nonneg (b ^ 2 + c ^ 2)),\n      mul_nonneg (sq_nonneg (a * b ^ 2 + b * c ^ 2 + c * a ^ 2 - a * b * c)) (sq_nonneg (c ^ 2 + a ^ 2)),\n      mul_nonneg (sq_nonneg (a * b ^ 2 + b * c ^ 2 + c * a ^ 2 - a * b * c)) (sq_nonneg (a * b * c))]\n  exact h₆\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 13,
+    "column": 168
+   },
+   "endPos": {
+    "line": 13,
+    "column": 172
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 5
+   },
+   "endPos": {
+    "line": 13,
+    "column": 173
+   },
+   "data": "unsolved goals\na b c : ℝ\nh₁ : 0 ≤ (a * b ^ 2 + b * c ^ 2 + c * a ^ 2 - a * b * c) ^ 2\nh₂ : 0 ≤ (a ^ 2 + b ^ 2) ^ 2\nh₃ : 0 ≤ (b ^ 2 + c ^ 2) ^ 2\nh₄ : 0 ≤ (c ^ 2 + a ^ 2) ^ 2\nh₅ : 0 ≤ (a ^ 2 * b ^ 2 + b ^ 2 * c ^ 2 + c ^ 2 * a ^ 2) ^ 2\n⊢ -(a * b ^ 4 * c ^ 7 * 4) + a * b ^ 5 * c ^ 6 * 4 + a ^ 2 * b ^ 3 * c ^ 7 * 4 +\n                                          (a ^ 2 * b ^ 4 * c ^ 6 * 6 - a ^ 2 * b ^ 5 * c ^ 5 * 12) +\n                                        (a ^ 2 * b ^ 6 * c ^ 4 * 6 - a ^ 3 * b ^ 3 * c ^ 6 * 12) +\n                                      a ^ 3 * b ^ 4 * c ^ 5 * 8 +\n                                    (a ^ 3 * b ^ 5 * c ^ 4 * 12 - a ^ 3 * b ^ 6 * c ^ 3 * 12) +\n                                  a ^ 3 * b ^ 7 * c ^ 2 * 4 +\n                                a ^ 4 * b ^ 2 * c ^ 6 * 6 +\n                              (a ^ 4 * b ^ 3 * c ^ 5 * 12 - a ^ 4 * b ^ 4 * c ^ 4 * 23) +\n                            a ^ 4 * b ^ 5 * c ^ 3 * 8 +\n                          (a ^ 4 * b ^ 6 * c ^ 2 * 6 - a ^ 4 * b ^ 7 * c * 4) +\n                        (a ^ 4 * b ^ 8 - a ^ 5 * b ^ 2 * c ^ 5 * 12) +\n                      a ^ 5 * b ^ 3 * c ^ 4 * 8 +\n                    (a ^ 5 * b ^ 4 * c ^ 3 * 12 - a ^ 5 * b ^ 5 * c ^ 2 * 12) +\n                  a ^ 5 * b ^ 6 * c * 4 +\n                a ^ 6 * b * c ^ 5 * 4 +\n              (a ^ 6 * b ^ 2 * c ^ 4 * 6 - a ^ 6 * b ^ 3 * c ^ 3 * 12) +\n            (a ^ 6 * b ^ 4 * c ^ 2 * 6 - a ^ 7 * b * c ^ 4 * 4) +\n          a ^ 7 * b ^ 2 * c ^ 3 * 4 +\n        a ^ 8 * c ^ 4 +\n      b ^ 4 * c ^ 8 ≤\n    a ^ 4 * b ^ 4 * c ^ 4 * 4 + a ^ 4 * b ^ 8 * 2 + a ^ 4 * c ^ 8 * 2 + a ^ 8 * b ^ 4 * 2 + a ^ 8 * c ^ 4 * 2 +\n        b ^ 4 * c ^ 8 * 2 +\n      b ^ 8 * c ^ 4 * 2"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 160
+   },
+   "endPos": {
+    "line": 13,
+    "column": 174
+   },
+   "data": "unsolved goals\na b c : ℝ\nh₁ : 0 ≤ (a * b ^ 2 + b * c ^ 2 + c * a ^ 2 - a * b * c) ^ 2\nh₂ : 0 ≤ (a ^ 2 + b ^ 2) ^ 2\nh₃ : 0 ≤ (b ^ 2 + c ^ 2) ^ 2\nh₄ : 0 ≤ (c ^ 2 + a ^ 2) ^ 2\nh₅ : 0 ≤ (a ^ 2 * b ^ 2 + b ^ 2 * c ^ 2 + c ^ 2 * a ^ 2) ^ 2\nh₆ : 2 * (a ^ 4 + b ^ 4) * (b ^ 4 + c ^ 4) * (c ^ 4 + a ^ 4) ≥ (a * b ^ 2 + b * c ^ 2 + c * a ^ 2 - a * b * c) ^ 4\n⊢ 2 * (a ^ 4 + b ^ 4) * (b ^ 4 + c ^ 4) * (c ^ 4 + a ^ 4) ≥ (a * b ^ 2 + b * c ^ 2 + c * a ^ 2 - a * b * c) ^ 4"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 6
+   },
+   "endPos": {
+    "line": 14,
+    "column": 15
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 5.801985046826303
+}

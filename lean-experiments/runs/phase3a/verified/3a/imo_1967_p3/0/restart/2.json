@@ -1,0 +1,152 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will show that the product of c(i) for i from 1 to n divides the difference of products.\n  have h₄ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n    have h₅ : ∀ s, c s = s * (s + 1) := h₁\n    have h₆ : 0 < k := h₀.1\n    have h₇ : 0 < m := h₀.2.1\n    have h₈ : 0 < n := h₀.2.2\n    have h₉ : n + 1 < k + m + 1 := h₃\n    have h₁₀ : n < k + m := by linarith\n    -- Simplify the product using the definition of c\n    have h₁₁ : ∏ i ∈ Finset.Icc 1 n, c i = ∏ i ∈ Finset.Icc 1 n, (i * (i + 1)) := by\n      apply Finset.prod_congr rfl\n      intro i hi\n      rw [h₅ i]\n    have h₁₂ : ∏ i ∈ Finset.Icc 1 n, c (m + i) = ∏ i ∈ Finset.Icc 1 n, ((m + i) * (m + i + 1)) := by\n      apply Finset.prod_congr rfl\n      intro i hi\n      rw [h₅ (m + i)]\n      <;> ring_nf\n    have h₁₃ : ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k = ∏ i ∈ Finset.Icc 1 n, ((m + i) * (m + i + 1)) - c k := by\n      rw [h₁₂]\n    rw [h₁₁, h₁₃]\n    -- Use the fact that the product divides itself\n    have h₁₄ : ∏ i ∈ Finset.Icc 1 n, (i * (i + 1)) ∣ ∏ i ∈ Finset.Icc 1 n, ((m + i) * (m + i + 1)) - c k := by\n      -- Use the fact that the product divides itself\n      have h₁₅ : ∏ i ∈ Finset.Icc 1 n, (i * (i + 1)) ∣ ∏ i ∈ Finset.Icc 1 n, ((m + i) * (m + i + 1)) := by\n        -- Use the fact that the product divides itself\n        apply Finset.prod_dvd_prod_of_dvd\n        intro i hi\n        have h₁₆ : i ∈ Finset.Icc 1 n := hi\n        have h₁₇ : 1 ≤ i ∧ i ≤ n := Finset.mem_Icc.mp h₁₆\n        have h₁₈ : i * (i + 1) ∣ (m + i) * (m + i + 1) := by\n          -- Use the fact that the product divides itself\n          have h₁₉ : i ≤ n := h₁₇.2\n          have h₂₀ : 1 ≤ i := h₁₇.1\n          have h₂₁ : i * (i + 1) ∣ (m + i) * (m + i + 1) := by\n            -- Use the fact that the product divides itself\n            use (m + i + 1) / (i + 1) * i\n            have h₂₂ : (m + i + 1) = (i + 1) * ((m + i + 1) / (i + 1)) := by\n              have h₂₃ : (i + 1) ∣ (m + i + 1) := by\n                -- Use the fact that the product divides itself\n                have h₂₄ : i ≤ m + i := by linarith\n                have h₂₅ : i + 1 ≤ m + i + 1 := by linarith\n                have h₂₆ : (i + 1) ∣ (m + i + 1) := by\n                  -- Use the fact that the product divides itself\n                  use (m + i + 1) / (i + 1)\n                  have h₂₇ : (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1 := by\n                    apply Nat.mul_div_cancel'\n                    have h₂₈ : (i + 1) ∣ (",
+  "steps": [
+    {
+      "start": 1,
+      "end": 48,
+      "text": "  -- Plan: We will show that the product of c(i) for i from 1 to n divides the difference of products.\n  have h₄ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n    have h₅ : ∀ s, c s = s * (s + 1) := h₁\n    have h₆ : 0 < k := h₀.1\n    have h₇ : 0 < m := h₀.2.1\n    have h₈ : 0 < n := h₀.2.2\n    have h₉ : n + 1 < k + m + 1 := h₃\n    have h₁₀ : n < k + m := by linarith\n    -- Simplify the product using the definition of c\n    have h₁₁ : ∏ i ∈ Finset.Icc 1 n, c i = ∏ i ∈ Finset.Icc 1 n, (i * (i + 1)) := by\n      apply Finset.prod_congr rfl\n      intro i hi\n      rw [h₅ i]\n    have h₁₂ : ∏ i ∈ Finset.Icc 1 n, c (m + i) = ∏ i ∈ Finset.Icc 1 n, ((m + i) * (m + i + 1)) := by\n      apply Finset.prod_congr rfl\n      intro i hi\n      rw [h₅ (m + i)]\n      <;> ring_nf\n    have h₁₃ : ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k = ∏ i ∈ Finset.Icc 1 n, ((m + i) * (m + i + 1)) - c k := by\n      rw [h₁₂]\n    rw [h₁₁, h₁₃]\n    -- Use the fact that the product divides itself\n    have h₁₄ : ∏ i ∈ Finset.Icc 1 n, (i * (i + 1)) ∣ ∏ i ∈ Finset.Icc 1 n, ((m + i) * (m + i + 1)) - c k := by\n      -- Use the fact that the product divides itself\n      have h₁₅ : ∏ i ∈ Finset.Icc 1 n, (i * (i + 1)) ∣ ∏ i ∈ Finset.Icc 1 n, ((m + i) * (m + i + 1)) := by\n        -- Use the fact that the product divides itself\n        apply Finset.prod_dvd_prod_of_dvd\n        intro i hi\n        have h₁₆ : i ∈ Finset.Icc 1 n := hi\n        have h₁₇ : 1 ≤ i ∧ i ≤ n := Finset.mem_Icc.mp h₁₆\n        have h₁₈ : i * (i + 1) ∣ (m + i) * (m + i + 1) := by\n          -- Use the fact that the product divides itself\n          have h₁₉ : i ≤ n := h₁₇.2\n          have h₂₀ : 1 ≤ i := h₁₇.1\n          have h₂₁ : i * (i + 1) ∣ (m + i) * (m + i + 1) := by\n            -- Use the fact that the product divides itself\n            use (m + i + 1) / (i + 1) * i\n            have h₂₂ : (m + i + 1) = (i + 1) * ((m + i + 1) / (i + 1)) := by\n              have h₂₃ : (i + 1) ∣ (m + i + 1) := by\n                -- Use the fact that the product divides itself\n                have h₂₄ : i ≤ m + i := by linarith\n                have h₂₅ : i + 1 ≤ m + i + 1 := by linarith\n                have h₂₆ : (i + 1) ∣ (m + i + 1) := by\n                  -- Use the fact that the product divides itself\n                  use (m + i + 1) / (i + 1)\n                  have h₂₇ : (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1 := by\n                    apply Nat.mul_div_cancel'\n                    have h₂₈ : (i + 1) ∣ ("
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 53,
+          "column": 42
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', '↑', '↥' or '⇑'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 51,
+          "column": 78
+        },
+        "endPos": {
+          "line": 53,
+          "column": 42
+        },
+        "data": "unsolved goals\ncase h₂₈\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ : ∀ (s : ℕ), c s = s * (s + 1)\nh₆ : 0 < k\nh₇ : 0 < m\nh₈ : 0 < n\nh₉ : n + 1 < k + m + 1\nh₁₀ : n < k + m\nh₁₁ : ∏ i ∈ Finset.Icc 1 n, c i = ∏ i ∈ Finset.Icc 1 n, i * (i + 1)\nh₁₂ : ∏ i ∈ Finset.Icc 1 n, c (m + i) = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1)\nh₁₃ : ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k\ni : ℕ\nhi h₁₆ : i ∈ Finset.Icc 1 n\nh₁₇ : 1 ≤ i ∧ i ≤ n\nh₁₉ : i ≤ n\nh₂₀ : 1 ≤ i\nh₂₄ : i ≤ m + i\nh₂₅ : i + 1 ≤ m + i + 1\n⊢ i + 1 ∣ sorryAx ℕ true\n\ncase H\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ : ∀ (s : ℕ), c s = s * (s + 1)\nh₆ : 0 < k\nh₇ : 0 < m\nh₈ : 0 < n\nh₉ : n + 1 < k + m + 1\nh₁₀ : n < k + m\nh₁₁ : ∏ i ∈ Finset.Icc 1 n, c i = ∏ i ∈ Finset.Icc 1 n, i * (i + 1)\nh₁₂ : ∏ i ∈ Finset.Icc 1 n, c (m + i) = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1)\nh₁₃ : ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k\ni : ℕ\nhi h₁₆ : i ∈ Finset.Icc 1 n\nh₁₇ : 1 ≤ i ∧ i ≤ n\nh₁₉ : i ≤ n\nh₂₀ : 1 ≤ i\nh₂₄ : i ≤ m + i\nh₂₅ : i + 1 ≤ m + i + 1\nh₂₈ : i + 1 ∣ sorryAx ℕ true\n⊢ i + 1 ∣ m + i + 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 48,
+          "column": 52
+        },
+        "endPos": {
+          "line": 53,
+          "column": 42
+        },
+        "data": "unsolved goals\ncase h\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ : ∀ (s : ℕ), c s = s * (s + 1)\nh₆ : 0 < k\nh₇ : 0 < m\nh₈ : 0 < n\nh₉ : n + 1 < k + m + 1\nh₁₀ : n < k + m\nh₁₁ : ∏ i ∈ Finset.Icc 1 n, c i = ∏ i ∈ Finset.Icc 1 n, i * (i + 1)\nh₁₂ : ∏ i ∈ Finset.Icc 1 n, c (m + i) = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1)\nh₁₃ : ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k\ni : ℕ\nhi h₁₆ : i ∈ Finset.Icc 1 n\nh₁₇ : 1 ≤ i ∧ i ≤ n\nh₁₉ : i ≤ n\nh₂₀ : 1 ≤ i\nh₂₄ : i ≤ m + i\nh₂₅ : i + 1 ≤ m + i + 1\nh₂₇ : (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1\n⊢ m + i + 1 = (i + 1) * ((m + i + 1) / (i + 1))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 44,
+          "column": 50
+        },
+        "endPos": {
+          "line": 53,
+          "column": 42
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ : ∀ (s : ℕ), c s = s * (s + 1)\nh₆ : 0 < k\nh₇ : 0 < m\nh₈ : 0 < n\nh₉ : n + 1 < k + m + 1\nh₁₀ : n < k + m\nh₁₁ : ∏ i ∈ Finset.Icc 1 n, c i = ∏ i ∈ Finset.Icc 1 n, i * (i + 1)\nh₁₂ : ∏ i ∈ Finset.Icc 1 n, c (m + i) = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1)\nh₁₃ : ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k\ni : ℕ\nhi h₁₆ : i ∈ Finset.Icc 1 n\nh₁₇ : 1 ≤ i ∧ i ≤ n\nh₁₉ : i ≤ n\nh₂₀ : 1 ≤ i\nh₂₄ : i ≤ m + i\nh₂₅ : i + 1 ≤ m + i + 1\nh₂₆ : i + 1 ∣ m + i + 1\n⊢ i + 1 ∣ m + i + 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 43,
+          "column": 74
+        },
+        "endPos": {
+          "line": 53,
+          "column": 42
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ : ∀ (s : ℕ), c s = s * (s + 1)\nh₆ : 0 < k\nh₇ : 0 < m\nh₈ : 0 < n\nh₉ : n + 1 < k + m + 1\nh₁₀ : n < k + m\nh₁₁ : ∏ i ∈ Finset.Icc 1 n, c i = ∏ i ∈ Finset.Icc 1 n, i * (i + 1)\nh₁₂ : ∏ i ∈ Finset.Icc 1 n, c (m + i) = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1)\nh₁₃ : ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k\ni : ℕ\nhi h₁₆ : i ∈ Finset.Icc 1 n\nh₁₇ : 1 ≤ i ∧ i ≤ n\nh₁₉ : i ≤ n\nh₂₀ : 1 ≤ i\nh₂₃ : i + 1 ∣ m + i + 1\n⊢ m + i + 1 = (i + 1) * ((m + i + 1) / (i + 1))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 40,
+          "column": 60
+        },
+        "endPos": {
+          "line": 53,
+          "column": 42
+        },
+        "data": "unsolved goals\ncase h\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ : ∀ (s : ℕ), c s = s * (s + 1)\nh₆ : 0 < k\nh₇ : 0 < m\nh₈ : 0 < n\nh₉ : n + 1 < k + m + 1\nh₁₀ : n < k + m\nh₁₁ : ∏ i ∈ Finset.Icc 1 n, c i = ∏ i ∈ Finset.Icc 1 n, i * (i + 1)\nh₁₂ : ∏ i ∈ Finset.Icc 1 n, c (m + i) = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1)\nh₁₃ : ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k\ni : ℕ\nhi h₁₆ : i ∈ Finset.Icc 1 n\nh₁₇ : 1 ≤ i ∧ i ≤ n\nh₁₉ : i ≤ n\nh₂₀ : 1 ≤ i\nh₂₂ : m + i + 1 = (i + 1) * ((m + i + 1) / (i + 1))\n⊢ (m + i) * (m + i + 1) = i * (i + 1) * ((m + i + 1) / (i + 1) * i)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 58
+        },
+        "endPos": {
+          "line": 53,
+          "column": 42
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ : ∀ (s : ℕ), c s = s * (s + 1)\nh₆ : 0 < k\nh₇ : 0 < m\nh₈ : 0 < n\nh₉ : n + 1 < k + m + 1\nh₁₀ : n < k + m\nh₁₁ : ∏ i ∈ Finset.Icc 1 n, c i = ∏ i ∈ Finset.Icc 1 n, i * (i + 1)\nh₁₂ : ∏ i ∈ Finset.Icc 1 n, c (m + i) = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1)\nh₁₃ : ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k\ni : ℕ\nhi h₁₆ : i ∈ Finset.Icc 1 n\nh₁₇ : 1 ≤ i ∧ i ≤ n\nh₁₉ : i ≤ n\nh₂₀ : 1 ≤ i\nh₂₁ : i * (i + 1) ∣ (m + i) * (m + i + 1)\n⊢ i * (i + 1) ∣ (m + i) * (m + i + 1)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 30,
+          "column": 104
+        },
+        "endPos": {
+          "line": 53,
+          "column": 42
+        },
+        "data": "unsolved goals\ncase h\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ : ∀ (s : ℕ), c s = s * (s + 1)\nh₆ : 0 < k\nh₇ : 0 < m\nh₈ : 0 < n\nh₉ : n + 1 < k + m + 1\nh₁₀ : n < k + m\nh₁₁ : ∏ i ∈ Finset.Icc 1 n, c i = ∏ i ∈ Finset.Icc 1 n, i * (i + 1)\nh₁₂ : ∏ i ∈ Finset.Icc 1 n, c (m + i) = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1)\nh₁₃ : ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k\ni : ℕ\nhi h₁₆ : i ∈ Finset.Icc 1 n\nh₁₇ : 1 ≤ i ∧ i ≤ n\nh₁₈ : i * (i + 1) ∣ (m + i) * (m + i + 1)\n⊢ i * (i + 1) ∣ (m + i) * (m + i + 1)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 28,
+          "column": 108
+        },
+        "endPos": {
+          "line": 53,
+          "column": 42
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ : ∀ (s : ℕ), c s = s * (s + 1)\nh₆ : 0 < k\nh₇ : 0 < m\nh₈ : 0 < n\nh₉ : n + 1 < k + m + 1\nh₁₀ : n < k + m\nh₁₁ : ∏ i ∈ Finset.Icc 1 n, c i = ∏ i ∈ Finset.Icc 1 n, i * (i + 1)\nh₁₂ : ∏ i ∈ Finset.Icc 1 n, c (m + i) = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1)\nh₁₃ : ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k\nh₁₅ : ∏ i ∈ Finset.Icc 1 n, i * (i + 1) ∣ ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1)\n⊢ ∏ i ∈ Finset.Icc 1 n, i * (i + 1) ∣ ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 83
+        },
+        "endPos": {
+          "line": 53,
+          "column": 42
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ : ∀ (s : ℕ), c s = s * (s + 1)\nh₆ : 0 < k\nh₇ : 0 < m\nh₈ : 0 < n\nh₉ : n + 1 < k + m + 1\nh₁₀ : n < k + m\nh₁₁ : ∏ i ∈ Finset.Icc 1 n, c i = ∏ i ∈ Finset.Icc 1 n, i * (i + 1)\nh₁₂ : ∏ i ∈ Finset.Icc 1 n, c (m + i) = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1)\nh₁₃ : ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k = ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k\nh₁₄ : ∏ i ∈ Finset.Icc 1 n, i * (i + 1) ∣ ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k\n⊢ ∏ i ∈ Finset.Icc 1 n, i * (i + 1) ∣ ∏ i ∈ Finset.Icc 1 n, (m + i) * (m + i + 1) - c k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 73
+        },
+        "endPos": {
+          "line": 53,
+          "column": 42
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₄ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k\n⊢ ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k"
+      }
+    ],
+    "error_step": 39,
+    "error_line": 48,
+    "audit": null
+  },
+  "source": "98ad8b8532f82225c02b0acb68150ba1f4e84141c1773467dab4fcb4f9e9002c",
+  "timeout": 45
+}

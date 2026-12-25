@@ -1,0 +1,96 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the fact that for any integer n, n^3 + 2n is divisible by 3.\n  have h : 3 ∣ n ^ 3 + 2 * n := by\n    -- Use the property that if a number is divisible by 3, then its remainder when divided by 3 is 0.\n    have h₁ : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega\n    rcases h₁ with (h₁ | h₁ | h₁)\n    · -- Case 1: n ≡ 0 mod 3\n      -- If n ≡ 0 mod 3, then n^3 + 2n ≡ 0 + 0 ≡ 0 mod 3.\n      have h₂ : 3 ∣ n ^ 3 + 2 * n := by\n        have h₃ : 3 ∣ n := by\n          omega\n        have h₄ : 3 ∣ n ^ 3 := by\n          exact dvd_pow h₃ (by norm_num)\n        have h₅ : 3 ∣ 2 * n := by\n          exact dvd_mul_of_dvd_right h₃ 2\n        exact dvd_add h₄ h₅\n      exact h₂\n    · -- Case 2: n ≡ 1 mod 3\n      -- If n ≡ 1 mod 3, then n^3 + 2n ≡ 1 + 2 ≡ 0 mod 3.\n      have h₂ : 3 ∣ n ^ 3 + 2 * n := by\n        have h₃ : n % 3 = 1 := h₁\n        have h₄ : (n ^ 3 + 2 * n) % 3 = 0 := by\n          have h₅ : n % 3 = 1 := h₃\n          have h₆ : (n ^ 3 + 2 * n) % 3 = 0 := by\n            simp [h₅, Nat.add_mod, Nat.mul_mod, Nat.pow_mod, Nat.mod_mod]\n            <;> norm_num <;> omega\n          exact h₆\n        omega\n      exact h₂\n    · -- Case 3: n ≡ 2 mod 3\n      -- If n ≡ 2 mod 3, then n^3 + 2n ≡ 8 + 4 ≡ 12 ≡ 0 mod 3.\n      have h₂ : 3 ∣ n ^ 3 + 2 * n := by\n        have h₃ : n % 3 = 2 := h₁\n        have h₄ : (n ^ 3 + 2 * n) % 3 = 0 := by\n          have h₅ : n % 3 = 2 := h₃\n          have h₆ : (n ^ 3 + 2 * n) % 3 = 0 := by\n            simp [h₅, Nat.add_mod, Nat.mul_mod, Nat.pow_mod, Nat.mod_mod]\n            <;> norm_num <;> omega\n          exact h₆\n        omega\n      exact h₂\n  exact h\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 40,
+      "text": "  -- Plan: Use the fact that for any integer n, n^3 + 2n is divisible by 3.\n  have h : 3 ∣ n ^ 3 + 2 * n := by\n    -- Use the property that if a number is divisible by 3, then its remainder when divided by 3 is 0.\n    have h₁ : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega\n    rcases h₁ with (h₁ | h₁ | h₁)\n    · -- Case 1: n ≡ 0 mod 3\n      -- If n ≡ 0 mod 3, then n^3 + 2n ≡ 0 + 0 ≡ 0 mod 3.\n      have h₂ : 3 ∣ n ^ 3 + 2 * n := by\n        have h₃ : 3 ∣ n := by\n          omega\n        have h₄ : 3 ∣ n ^ 3 := by\n          exact dvd_pow h₃ (by norm_num)\n        have h₅ : 3 ∣ 2 * n := by\n          exact dvd_mul_of_dvd_right h₃ 2\n        exact dvd_add h₄ h₅\n      exact h₂\n    · -- Case 2: n ≡ 1 mod 3\n      -- If n ≡ 1 mod 3, then n^3 + 2n ≡ 1 + 2 ≡ 0 mod 3.\n      have h₂ : 3 ∣ n ^ 3 + 2 * n := by\n        have h₃ : n % 3 = 1 := h₁\n        have h₄ : (n ^ 3 + 2 * n) % 3 = 0 := by\n          have h₅ : n % 3 = 1 := h₃\n          have h₆ : (n ^ 3 + 2 * n) % 3 = 0 := by\n            simp [h₅, Nat.add_mod, Nat.mul_mod, Nat.pow_mod, Nat.mod_mod]\n            <;> norm_num <;> omega\n          exact h₆\n        omega\n      exact h₂\n    · -- Case 3: n ≡ 2 mod 3\n      -- If n ≡ 2 mod 3, then n^3 + 2n ≡ 8 + 4 ≡ 12 ≡ 0 mod 3.\n      have h₂ : 3 ∣ n ^ 3 + 2 * n := by\n        have h₃ : n % 3 = 2 := h₁\n        have h₄ : (n ^ 3 + 2 * n) % 3 = 0 := by\n          have h₅ : n % 3 = 2 := h₃\n          have h₆ : (n ^ 3 + 2 * n) % 3 = 0 := by\n            simp [h₅, Nat.add_mod, Nat.mul_mod, Nat.pow_mod, Nat.mod_mod]\n            <;> norm_num <;> omega\n          exact h₆\n        omega\n      exact h₂\n"
+    },
+    {
+      "start": 41,
+      "end": 42,
+      "text": "  exact h\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 16
+        },
+        "endPos": {
+          "line": 28,
+          "column": 24
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 29
+        },
+        "endPos": {
+          "line": 28,
+          "column": 34
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 40,
+          "column": 16
+        },
+        "endPos": {
+          "line": 40,
+          "column": 24
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 40,
+          "column": 29
+        },
+        "endPos": {
+          "line": 40,
+          "column": 34
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'induction_divisibility_3divnto3m2n' depends on axioms: [propext, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 0.34930146485567093,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "59e39f724ba57250a7ea20d8b26078f14b4cdcbf444766cfc2d369e6f4200cc8",
+  "offset": 3,
+  "pid": "induction_divisibility_3divnto3m2n",
+  "arm": "b",
+  "end": 709,
+  "source": "c8015dc574c7252c0b3842bb657e68eba18dae1934c0ed8a45982e2dfe6e5ee5"
+}

@@ -1,0 +1,63 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will determine the cardinality of the set S by analyzing the conditions on n.\n  -- Step 1: Understand the condition 5 ∣ n ∧ Nat.lcm 5! n = 5 * Nat.gcd 10! n.\n  -- Step 2: Simplify the conditions to find all n that satisfy them.\n  -- Step 3: Compute the cardinality of S based on the simplified conditions.\n\n  -- Step 1: Simplify the condition Nat.lcm 5! n = 5 * Nat.gcd 10! n.\n  have h₁ : S = Finset.filter (fun n => 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n) (Finset.range (3628800 + 1)) := by\n    apply Finset.ext\n    intro n\n    simp only [Finset.mem_filter, Finset.mem_range, h₀]\n    <;>\n    (try decide) <;>\n    (try\n      {\n        constructor <;> intro h <;>\n        (try simp_all [Nat.factorial_succ, Nat.mul_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_comm]) <;>\n        (try norm_num at * <;> omega) <;>\n        (try\n          {\n            have h₂ : n < 3628800 + 1 := by\n              by_contra h₂\n              have h₃ : n ≥ 3628800 + 1 := by omega\n              have h₄ : Nat.lcm 120 n = 5 * Nat.gcd 3628800 n := by omega\n              have h₅ : n ≥ 3628801 := by omega\n              have h₆ : Nat.lcm 120 n ≥ n := by\n                apply Nat.le_of_dvd\n                · apply Nat.lcm_pos\n                  <;> norm_num\n                  <;> omega\n                · exact Nat.dvd_lcm_right _ _\n              have h₇ : Nat.gcd 3628800 n ≤ 3628800 := Nat.le_of_dvd (by norm_num) (Nat.gcd_dvd_left _ _)\n              have h₈ : Nat.gcd 3628800 n ≤ n := Nat.le_of_dvd (by omega) (Nat.gcd_dvd_right _ _)\n              have h₉ : 5 * Nat.gcd 3628800 n ≤ 5 * n := by\n                nlinarith\n              have h₁₀ : Nat.lcm 120 n ≥ n := by omega\n              have h₁₁ : Nat.lcm 120 n = 5 * Nat.gcd 3628800 n := by omega\n              nlinarith\n            omega\n          })\n      }) <;>\n    (try omega) <;>\n    (try\n      {\n        simp_all [Nat.factorial_succ, Nat.mul_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_comm]\n        <;> norm_num at * <;> omega\n      }) <;>\n    (try\n      {\n        norm_num at * <;> omega\n      })\n    <;>\n    (try\n      {\n        omega\n      })\n    <;>\n    (try\n      {\n        simp_all [Nat.factorial_succ, Nat.mul_assoc, Nat.g",
+  "steps": [
+    {
+      "start": 1,
+      "end": 59,
+      "text": "  -- Plan: We will determine the cardinality of the set S by analyzing the conditions on n.\n  -- Step 1: Understand the condition 5 ∣ n ∧ Nat.lcm 5! n = 5 * Nat.gcd 10! n.\n  -- Step 2: Simplify the conditions to find all n that satisfy them.\n  -- Step 3: Compute the cardinality of S based on the simplified conditions.\n\n  -- Step 1: Simplify the condition Nat.lcm 5! n = 5 * Nat.gcd 10! n.\n  have h₁ : S = Finset.filter (fun n => 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n) (Finset.range (3628800 + 1)) := by\n    apply Finset.ext\n    intro n\n    simp only [Finset.mem_filter, Finset.mem_range, h₀]\n    <;>\n    (try decide) <;>\n    (try\n      {\n        constructor <;> intro h <;>\n        (try simp_all [Nat.factorial_succ, Nat.mul_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_comm]) <;>\n        (try norm_num at * <;> omega) <;>\n        (try\n          {\n            have h₂ : n < 3628800 + 1 := by\n              by_contra h₂\n              have h₃ : n ≥ 3628800 + 1 := by omega\n              have h₄ : Nat.lcm 120 n = 5 * Nat.gcd 3628800 n := by omega\n              have h₅ : n ≥ 3628801 := by omega\n              have h₆ : Nat.lcm 120 n ≥ n := by\n                apply Nat.le_of_dvd\n                · apply Nat.lcm_pos\n                  <;> norm_num\n                  <;> omega\n                · exact Nat.dvd_lcm_right _ _\n              have h₇ : Nat.gcd 3628800 n ≤ 3628800 := Nat.le_of_dvd (by norm_num) (Nat.gcd_dvd_left _ _)\n              have h₈ : Nat.gcd 3628800 n ≤ n := Nat.le_of_dvd (by omega) (Nat.gcd_dvd_right _ _)\n              have h₉ : 5 * Nat.gcd 3628800 n ≤ 5 * n := by\n                nlinarith\n              have h₁₀ : Nat.lcm 120 n ≥ n := by omega\n              have h₁₁ : Nat.lcm 120 n = 5 * Nat.gcd 3628800 n := by omega\n              nlinarith\n            omega\n          })\n      }) <;>\n    (try omega) <;>\n    (try\n      {\n        simp_all [Nat.factorial_succ, Nat.mul_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_comm]\n        <;> norm_num at * <;> omega\n      }) <;>\n    (try\n      {\n        norm_num at * <;> omega\n      })\n    <;>\n    (try\n      {\n        omega\n      })\n    <;>\n    (try\n      {\n        simp_all [Nat.factorial_succ, Nat.mul_assoc, Nat.g"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 63,
+          "column": 58
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 11,
+          "column": 119
+        },
+        "endPos": {
+          "line": 63,
+          "column": 58
+        },
+        "data": "unsolved goals\ncase a\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ 5 ∣ n ∧ 5!.lcm n = 5 * 10!.gcd n\nn : ℕ\n⊢ 5 ∣ n ∧ 5!.lcm n = 5 * 10!.gcd n ↔ n < 3628800 + 1 ∧ 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 84
+        },
+        "endPos": {
+          "line": 63,
+          "column": 58
+        },
+        "data": "unsolved goals\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ 5 ∣ n ∧ 5!.lcm n = 5 * 10!.gcd n\nh₁ : S = Finset.filter (fun n => 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n) (Finset.range (3628800 + 1))\n⊢ S.card = 48"
+      }
+    ],
+    "error_step": 53,
+    "error_line": 59,
+    "audit": null
+  },
+  "seconds": 0.49428510293364525,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "ec6c3753336817bb74767aafdfd18d8cdbc9cadef5d3aff9b418558fe33db84f",
+  "offset": 4,
+  "pid": "amc12a_2020_p21",
+  "arm": "new1",
+  "end": 768,
+  "source": "76500d53c549cb17b72d8f4f13e24326666dbceaef183526afcb4d33d3410f37"
+}

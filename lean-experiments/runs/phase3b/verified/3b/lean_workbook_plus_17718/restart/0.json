@@ -1,0 +1,143 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will show that if x^3 ≡ y^3 mod 10, then x ≡ y mod 10 by examining the possible values of x and y modulo 10.\n  have h₁ : x % 10 = 0 ∨ x % 10 = 1 ∨ x % 10 = 2 ∨ x % 10 = 3 ∨ x % 10 = 4 ∨ x % 10 = 5 ∨ x % 10 = 6 ∨ x % 10 = 7 ∨ x % 10 = 8 ∨ x % 10 = 9 := by\n    omega\n  have h₂ : y % 10 = 0 ∨ y % 10 = 1 ∨ y % 10 = 2 ∨ y % 10 = 3 ∨ y % 10 = 4 ∨ y % 10 = 5 ∨ y % 10 = 6 ∨ y % 10 = 7 ∨ y % 10 = 8 ∨ y % 10 = 9 := by\n    omega\n  -- We will now consider all possible combinations of x and y modulo 10 and check that x ≡ y mod 10.\n  rcases h₁ with (h₁ | h₁ | h₁ | h₁ | h₁ | h₁ | h₁ | h₁ | h₁ | h₁) <;>\n  rcases h₂ with (h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂) <;>\n  -- For each combination, we will compute x^3 mod 10 and y^3 mod 10 and check that x ≡ y mod 10.\n  simp [h₁, h₂, Nat.ModEq, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod] at h₀ ⊢ <;>\n  (try omega) <;>\n  (try\n    {\n      norm_num at h₀ ⊢ <;>\n      (try omega) <;>\n      (try\n        {\n          ring_nf at h₀ ⊢ <;>\n          omega\n        })\n    }) <;>\n  (try\n    {\n      ring_nf at h₀ ⊢ <;>\n      omega\n    }) <;>\n  (try\n    {\n      norm_num at h₀ ⊢ <;>\n      omega\n    }) <;>\n  (try\n    {\n      omega\n    })\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 3,
+      "text": "  -- Plan: We will show that if x^3 ≡ y^3 mod 10, then x ≡ y mod 10 by examining the possible values of x and y modulo 10.\n  have h₁ : x % 10 = 0 ∨ x % 10 = 1 ∨ x % 10 = 2 ∨ x % 10 = 3 ∨ x % 10 = 4 ∨ x % 10 = 5 ∨ x % 10 = 6 ∨ x % 10 = 7 ∨ x % 10 = 8 ∨ x % 10 = 9 := by\n    omega\n"
+    },
+    {
+      "start": 4,
+      "end": 5,
+      "text": "  have h₂ : y % 10 = 0 ∨ y % 10 = 1 ∨ y % 10 = 2 ∨ y % 10 = 3 ∨ y % 10 = 4 ∨ y % 10 = 5 ∨ y % 10 = 6 ∨ y % 10 = 7 ∨ y % 10 = 8 ∨ y % 10 = 9 := by\n    omega\n"
+    },
+    {
+      "start": 6,
+      "end": 7,
+      "text": "  -- We will now consider all possible combinations of x and y modulo 10 and check that x ≡ y mod 10.\n  rcases h₁ with (h₁ | h₁ | h₁ | h₁ | h₁ | h₁ | h₁ | h₁ | h₁ | h₁) <;>\n"
+    },
+    {
+      "start": 8,
+      "end": 8,
+      "text": "  rcases h₂ with (h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂) <;>\n"
+    },
+    {
+      "start": 9,
+      "end": 10,
+      "text": "  -- For each combination, we will compute x^3 mod 10 and y^3 mod 10 and check that x ≡ y mod 10.\n  simp [h₁, h₂, Nat.ModEq, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod] at h₀ ⊢ <;>\n"
+    },
+    {
+      "start": 11,
+      "end": 11,
+      "text": "  (try omega) <;>\n"
+    },
+    {
+      "start": 12,
+      "end": 21,
+      "text": "  (try\n    {\n      norm_num at h₀ ⊢ <;>\n      (try omega) <;>\n      (try\n        {\n          ring_nf at h₀ ⊢ <;>\n          omega\n        })\n    }) <;>\n"
+    },
+    {
+      "start": 22,
+      "end": 26,
+      "text": "  (try\n    {\n      ring_nf at h₀ ⊢ <;>\n      omega\n    }) <;>\n"
+    },
+    {
+      "start": 27,
+      "end": 31,
+      "text": "  (try\n    {\n      norm_num at h₀ ⊢ <;>\n      omega\n    }) <;>\n"
+    },
+    {
+      "start": 32,
+      "end": 36,
+      "text": "  (try\n    {\n      omega\n    })\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 16,
+          "column": 2
+        },
+        "endPos": {
+          "line": 16,
+          "column": 13
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 2
+        },
+        "endPos": {
+          "line": 26,
+          "column": 6
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 2
+        },
+        "endPos": {
+          "line": 31,
+          "column": 6
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 32,
+          "column": 2
+        },
+        "endPos": {
+          "line": 36,
+          "column": 6
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 37,
+          "column": 2
+        },
+        "endPos": {
+          "line": 40,
+          "column": 6
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_17718' depends on axioms: [propext, Quot.sound]"
+      }
+    ]
+  },
+  "source": "62fd8cc96cdce2cb8f9483c5bd396ca4adf6b349d7384d0e8254784f8f0b07db",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 2.656996252015233
+}

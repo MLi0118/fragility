@@ -1,0 +1,66 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Expand the right-hand side and compare terms to the left-hand side.\n  have h₁ : a ^ 3 + b ^ 3 + c ^ 3 < (a + b + c) * (a * b + b * c + c * a) := by\n    -- Expand the right-hand side: (a + b + c)(ab + bc + ca) = a²b + ab² + abc + b²c + bc² + abc + c²a + ca² + abc\n    -- Simplify: a²b + ab² + abc + b²c + bc² + abc + c²a + ca² + abc = a²b + ab² + b²c + bc² + c²a + ca² + 3abc\n    -- The inequality becomes: a³ + b³ + c³ < a²b + ab² + b²c + bc² + c²a + ca² + 3abc\n    -- Rearrange: a³ + b³ + c³ - a²b - ab² - b²c - bc² - c²a - ca² - 3abc < 0\n    -- Factorize: (a + b + c)(ab + bc + ca) - (a³ + b³ + c³) = a²b + ab² + abc + b²c + bc² + abc + c²a + ca² + abc - a³ - b³ - c³ = a²b + ab² + b²c + bc² + c²a + ca² + 3abc - a³ - b³ - c³\n    -- We need to show that a²b + ab² + b²c + bc² + c²a + ca² + 3abc - a³ - b³ - c³ > 0\n    -- This can be done by using the triangle inequalities and positivity of a, b, c.\n    have h₂ : 0 < a * b := mul_pos hx.1 hx.2.1\n    have h₃ : 0 < b * c := mul_pos hx.2.1 hx.2.2\n    have h₄ : 0 < c * a := mul_pos hx.2.2 hx.1\n    have h₅ : 0 < a * b * c := mul_pos (mul_pos hx.1 hx.2.1)",
+  "steps": [
+    {
+      "start": 1,
+      "end": 13,
+      "text": "  -- Plan: Expand the right-hand side and compare terms to the left-hand side.\n  have h₁ : a ^ 3 + b ^ 3 + c ^ 3 < (a + b + c) * (a * b + b * c + c * a) := by\n    -- Expand the right-hand side: (a + b + c)(ab + bc + ca) = a²b + ab² + abc + b²c + bc² + abc + c²a + ca² + abc\n    -- Simplify: a²b + ab² + abc + b²c + bc² + abc + c²a + ca² + abc = a²b + ab² + b²c + bc² + c²a + ca² + 3abc\n    -- The inequality becomes: a³ + b³ + c³ < a²b + ab² + b²c + bc² + c²a + ca² + 3abc\n    -- Rearrange: a³ + b³ + c³ - a²b - ab² - b²c - bc² - c²a - ca² - 3abc < 0\n    -- Factorize: (a + b + c)(ab + bc + ca) - (a³ + b³ + c³) = a²b + ab² + abc + b²c + bc² + abc + c²a + ca² + abc - a³ - b³ - c³ = a²b + ab² + b²c + bc² + c²a + ca² + 3abc - a³ - b³ - c³\n    -- We need to show that a²b + ab² + b²c + bc² + c²a + ca² + 3abc - a³ - b³ - c³ > 0\n    -- This can be done by using the triangle inequalities and positivity of a, b, c.\n    have h₂ : 0 < a * b := mul_pos hx.1 hx.2.1\n    have h₃ : 0 < b * c := mul_pos hx.2.1 hx.2.2\n    have h₄ : 0 < c * a := mul_pos hx.2.2 hx.1\n    have h₅ : 0 < a * b * c := mul_pos (mul_pos hx.1 hx.2.1)"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 31
+        },
+        "endPos": {
+          "line": 16,
+          "column": 60
+        },
+        "data": "type mismatch\n  mul_pos (mul_pos hx.left hx.right.left)\nhas type\n  0 < ?m.3201 → 0 < a * b * ?m.3201 : Prop\nbut is expected to have type\n  0 < a * b * c : Prop"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 77
+        },
+        "endPos": {
+          "line": 16,
+          "column": 60
+        },
+        "data": "unsolved goals\na b c : ℝ\nhx : a > 0 ∧ b > 0 ∧ c > 0\nhab : a + b > c\nhbc : b + c > a\nhca : a + c > b\nh₂ : 0 < a * b\nh₃ : 0 < b * c\nh₄ : 0 < c * a\nh₅ : 0 < a * b * c\n⊢ a ^ 3 + b ^ 3 + c ^ 3 < (a + b + c) * (a * b + b * c + c * a)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 188
+        },
+        "endPos": {
+          "line": 16,
+          "column": 60
+        },
+        "data": "unsolved goals\na b c : ℝ\nhx : a > 0 ∧ b > 0 ∧ c > 0\nhab : a + b > c\nhbc : b + c > a\nhca : a + c > b\nh₁ : a ^ 3 + b ^ 3 + c ^ 3 < (a + b + c) * (a * b + b * c + c * a)\n⊢ a ^ 3 + b ^ 3 + c ^ 3 < (a + b + c) * (a * b + b * c + c * a)"
+      }
+    ],
+    "error_step": 5,
+    "error_line": 13,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.11813251581043005,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "1c7b4fbfc442d0d2b2fa9c09b7a361d90e1b987294e35e203bcccada878e9bca",
+  "pid": "lean_workbook_plus_17443",
+  "arm": 0,
+  "end": 512,
+  "source": "692b7dc645031119a94227da590f8e4c58fcf1d958eb200ffca92dfd240f8824"
+}

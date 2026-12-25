@@ -1,0 +1,74 @@
+{
+  "status": "resource_failure",
+  "body": "  -- Plan: Expand both sides of the equation and simplify to find a relationship between x, p, q, and r.\n  -- Then, use the fact that x ≠ r to solve for x in terms of p, q, and r.\n  have h₂ : x ^ 2 - (p + q) * x + p * q = r ^ 2 - (p + q) * r + p * q := by\n    ring_nf at h₀ ⊢\n    rw [← sub_eq_zero]\n    ring_nf at h₀ ⊢\n    simp_all [Complex.ext_iff, pow_two, mul_comm, mul_assoc, mul_left_comm]\n    <;> ring_nf at * <;>\n    (try norm_num) <;>\n    (try constructor <;> nlinarith) <;>\n    (try simp_all [Complex.ext_iff, pow_two, mul_comm, mul_assoc, mul_left_comm]) <;>\n    (try ring_nf at * <;> nlinarith)\n  have h₃ : x ^ 2 - (p + q) * x = r ^ 2 - (p + q) * r := by\n    have h₄ : x ^ 2 - (p + q) * x + p * q = r ^ 2 - (p + q) * r + p * q := h₂\n    have h₅ : x ^ 2 - (p + q) * x = r ^ 2 - (p + q) * r := by\n      rw [add_comm] at h₄\n      ring_nf at h₄ ⊢\n      <;> simp_all [Complex.ext_iff, pow_two, mul_comm, mul_assoc, mul_left_comm]\n      <;> ring_nf at * <;>\n      (try norm_num) <;>\n      (try constructor <;> nlinarith) <;>\n      (try simp_all [Complex.ext_iff, pow_two, mul_comm, mul_assoc, mul_left_comm]) <;>\n      (try ring_nf at * <;> nlinarith)\n    exact h₅\n  have h₄ : x = p + q - r := by\n    have h₅ : x ^ 2 - (p + q) * x = r ^ 2 - (p + q) * r := h₃\n    have h₆ : x ≠ r := h₁\n    have h₇ : x - r ≠ 0 := by\n      intro h\n      apply h₆\n      rw [sub_eq_zero] at h\n      exact h\n    have h₈ : (x - r) * (x - r) = 0 := by\n      have h₉ : x ^ 2 - (p + q) * x = r ^ 2 - (p + q) * r := h₅\n      have h₁₀ : x ^ 2 - (p + q) * x - (r ^ 2 - (p + q) * r) = 0 := by\n        rw [← sub_eq_zero]\n        exact h₉\n      have h₁₁ : (x - r) * (x - r) = 0 := by\n        ring_nf at h₁₀ ⊢\n        simp_all [Complex.ext_iff, pow_two, mul_comm, mul_assoc, mul_left_comm]\n        <;> ring_nf at * <;>\n        (try norm_num) <;>\n        (try constructor <;> nlinarith) <;>\n        (try simp_all [Complex.ext_iff, pow_two, mul_comm, mul_assoc, mul_left_comm]) <;>\n        (try ring_nf at * <;> nlinarith)\n      exact h₁₁\n    have h₉ : x - r = 0 := by\n      have h₁₀ : (x - r) * (x - r) = 0 := h₈\n      have h₁₁ : x - r = 0 := by\n        apply mul_self_eq_zero.mp\n        exact h₁₀\n      exact h₁₁\n    have h₁₀ : x = r := by\n      have h₁₁ : x - r = 0 := h₉\n      have h₁₂ : x = r := by\n        rw [sub_eq_zero] at h₁₁\n        exact h₁₁\n      exact h₁₂\n    exfalso\n    apply h₆\n    exact h₁₀\n  exact h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 12,
+      "text": "  -- Plan: Expand both sides of the equation and simplify to find a relationship between x, p, q, and r.\n  -- Then, use the fact that x ≠ r to solve for x in terms of p, q, and r.\n  have h₂ : x ^ 2 - (p + q) * x + p * q = r ^ 2 - (p + q) * r + p * q := by\n    ring_nf at h₀ ⊢\n    rw [← sub_eq_zero]\n    ring_nf at h₀ ⊢\n    simp_all [Complex.ext_iff, pow_two, mul_comm, mul_assoc, mul_left_comm]\n    <;> ring_nf at * <;>\n    (try norm_num) <;>\n    (try constructor <;> nlinarith) <;>\n    (try simp_all [Complex.ext_iff, pow_two, mul_comm, mul_assoc, mul_left_comm]) <;>\n    (try ring_nf at * <;> nlinarith)\n"
+    },
+    {
+      "start": 13,
+      "end": 24,
+      "text": "  have h₃ : x ^ 2 - (p + q) * x = r ^ 2 - (p + q) * r := by\n    have h₄ : x ^ 2 - (p + q) * x + p * q = r ^ 2 - (p + q) * r + p * q := h₂\n    have h₅ : x ^ 2 - (p + q) * x = r ^ 2 - (p + q) * r := by\n      rw [add_comm] at h₄\n      ring_nf at h₄ ⊢\n      <;> simp_all [Complex.ext_iff, pow_two, mul_comm, mul_assoc, mul_left_comm]\n      <;> ring_nf at * <;>\n      (try norm_num) <;>\n      (try constructor <;> nlinarith) <;>\n      (try simp_all [Complex.ext_iff, pow_two, mul_comm, mul_assoc, mul_left_comm]) <;>\n      (try ring_nf at * <;> nlinarith)\n    exact h₅\n"
+    },
+    {
+      "start": 25,
+      "end": 61,
+      "text": "  have h₄ : x = p + q - r := by\n    have h₅ : x ^ 2 - (p + q) * x = r ^ 2 - (p + q) * r := h₃\n    have h₆ : x ≠ r := h₁\n    have h₇ : x - r ≠ 0 := by\n      intro h\n      apply h₆\n      rw [sub_eq_zero] at h\n      exact h\n    have h₈ : (x - r) * (x - r) = 0 := by\n      have h₉ : x ^ 2 - (p + q) * x = r ^ 2 - (p + q) * r := h₅\n      have h₁₀ : x ^ 2 - (p + q) * x - (r ^ 2 - (p + q) * r) = 0 := by\n        rw [← sub_eq_zero]\n        exact h₉\n      have h₁₁ : (x - r) * (x - r) = 0 := by\n        ring_nf at h₁₀ ⊢\n        simp_all [Complex.ext_iff, pow_two, mul_comm, mul_assoc, mul_left_comm]\n        <;> ring_nf at * <;>\n        (try norm_num) <;>\n        (try constructor <;> nlinarith) <;>\n        (try simp_all [Complex.ext_iff, pow_two, mul_comm, mul_assoc, mul_left_comm]) <;>\n        (try ring_nf at * <;> nlinarith)\n      exact h₁₁\n    have h₉ : x - r = 0 := by\n      have h₁₀ : (x - r) * (x - r) = 0 := h₈\n      have h₁₁ : x - r = 0 := by\n        apply mul_self_eq_zero.mp\n        exact h₁₀\n      exact h₁₁\n    have h₁₀ : x = r := by\n      have h₁₁ : x - r = 0 := h₉\n      have h₁₂ : x = r := by\n        rw [sub_eq_zero] at h₁₁\n        exact h₁₁\n      exact h₁₂\n    exfalso\n    apply h₆\n    exact h₁₀\n"
+    },
+    {
+      "start": 62,
+      "end": 63,
+      "text": "  exact h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 27
+        },
+        "endPos": {
+          "line": 25,
+          "column": 36
+        },
+        "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 28,
+          "column": 10
+        },
+        "endPos": {
+          "line": 28,
+          "column": 12
+        },
+        "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 2
+        },
+        "endPos": {
+          "line": 29,
+          "column": 6
+        },
+        "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      }
+    ],
+    "error_step": 19,
+    "error_line": 21,
+    "audit": null
+  },
+  "source": "2adde3281c9fdd3e5a9df8f533e36106a1e8ac5be22a5003cfa28217f181c88f",
+  "timeout": 45
+}

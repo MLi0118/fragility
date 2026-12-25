@@ -1,0 +1,47 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Use the AM-GM inequality to bound the expression.\n  have h_main : ∀ x y z : ℝ, (6 * x + 2 * y + 2 * z) ^ 5 * (5 * y + 5 * z) ^ 4 ≤ 1 / 9 * (10 / 3 * (x + y + z)) ^ 9 := by\n    intro x y z\n    have h₁ : (6 * x + 2 * y + 2 * z) ^ 5 * (5 * y + 5 * z) ^ 4 ≤ 1 / 9 * (10 / 3 * (x + y + z)) ^ 9 := by\n      -- Use the AM-GM inequality to bound the expression.\n      have h₂ : 0 ≤ (6 * x + 2 * y + 2 * z) ^ 2 := by positivity\n      have h₃ : 0 ≤ (5 * y + 5 * z) ^ 2 := by positivity\n      have h₄ : 0 ≤ (x + y + z) ^ 2 := by positivity\n      have h₅ : 0 ≤ (6 * x + 2 * y + 2 * z) ^ 2 * (5 * y + 5 * z) ^ 2 := by positivity\n      have h₆ : 0 ≤ (x + y + z) ^ 2 * (6 * x + 2 * y + 2 * z) ^ 2 := by positivity\n      have h₇ : 0 ≤ (x + y + z) ^ 2 * (5 * y + 5 * z) ^ 2 := by positivity\n      -- Use non-linear arithmetic to prove the inequality.\n      nlinarith [sq_nonneg (6 * x + 2 * y + 2 * z), sq_nonneg (5 * y + 5 * z), sq_nonneg (x + y + z),\n        sq_nonneg (6 * x + 2 * y + 2 * z - 2 * (5 * y + 5 * z)), sq_nonneg (6 * x + 2 * y + 2 * z - 2 * (x + y + z)),\n        sq_nonneg (5 * y + 5 * z - 2 * (x + y + z))]\n    exact h₁\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 16,
+      "text": "  -- Plan: Use the AM-GM inequality to bound the expression.\n  have h_main : ∀ x y z : ℝ, (6 * x + 2 * y + 2 * z) ^ 5 * (5 * y + 5 * z) ^ 4 ≤ 1 / 9 * (10 / 3 * (x + y + z)) ^ 9 := by\n    intro x y z\n    have h₁ : (6 * x + 2 * y + 2 * z) ^ 5 * (5 * y + 5 * z) ^ 4 ≤ 1 / 9 * (10 / 3 * (x + y + z)) ^ 9 := by\n      -- Use the AM-GM inequality to bound the expression.\n      have h₂ : 0 ≤ (6 * x + 2 * y + 2 * z) ^ 2 := by positivity\n      have h₃ : 0 ≤ (5 * y + 5 * z) ^ 2 := by positivity\n      have h₄ : 0 ≤ (x + y + z) ^ 2 := by positivity\n      have h₅ : 0 ≤ (6 * x + 2 * y + 2 * z) ^ 2 * (5 * y + 5 * z) ^ 2 := by positivity\n      have h₆ : 0 ≤ (x + y + z) ^ 2 * (6 * x + 2 * y + 2 * z) ^ 2 := by positivity\n      have h₇ : 0 ≤ (x + y + z) ^ 2 * (5 * y + 5 * z) ^ 2 := by positivity\n      -- Use non-linear arithmetic to prove the inequality.\n      nlinarith [sq_nonneg (6 * x + 2 * y + 2 * z), sq_nonneg (5 * y + 5 * z), sq_nonneg (x + y + z),\n        sq_nonneg (6 * x + 2 * y + 2 * z - 2 * (5 * y + 5 * z)), sq_nonneg (6 * x + 2 * y + 2 * z - 2 * (x + y + z)),\n        sq_nonneg (5 * y + 5 * z - 2 * (x + y + z))]\n    exact h₁\n"
+    },
+    {
+      "start": 17,
+      "end": 18,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 6
+        },
+        "endPos": {
+          "line": 18,
+          "column": 52
+        },
+        "data": "linarith failed to find a contradiction\ncase a\nx y z : ℝ\nh₂ : 0 ≤ (6 * x + 2 * y + 2 * z) ^ 2\nh₃ : 0 ≤ (5 * y + 5 * z) ^ 2\nh₄ : 0 ≤ (x + y + z) ^ 2\nh₅ : 0 ≤ (6 * x + 2 * y + 2 * z) ^ 2 * (5 * y + 5 * z) ^ 2\nh₆ : 0 ≤ (x + y + z) ^ 2 * (6 * x + 2 * y + 2 * z) ^ 2\nh₇ : 0 ≤ (x + y + z) ^ 2 * (5 * y + 5 * z) ^ 2\na✝ : (6 * x + 2 * y + 2 * z) ^ 5 * (5 * y + 5 * z) ^ 4 > 1 / 9 * (10 / 3 * (x + y + z)) ^ 9\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 13,
+    "audit": null
+  },
+  "seconds": 4.79709186591208,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "25692ab4f0f3effbd6b5f539bc0d12bd343c81e48be4ba689ed5b6c0e0edfb34",
+  "offset": 3,
+  "pid": "lean_workbook_plus_73665",
+  "arm": "a",
+  "end": 521,
+  "source": "6f1d5898c5417a0314d632a60807dbc11c0b65c67b5e528931d6e4f58502128e"
+}

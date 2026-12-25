@@ -1,0 +1,72 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_9810 : ∀ x y z : ℝ, x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 = -(x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) := by",
+ "body": "  -- Plan: Expand the right-hand side and simplify to match the left-hand side.\n  intro x y z\n  have h1 : (x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) = (x ^ 2 + y ^ 2 + z ^ 2) ^ 2 - 2 * (x ^ 2 * y ^ 2 + y ^ 2 * z ^ 2 + z ^ 2 * x ^ 2) := by\n    ring\n  have h2 : x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 = -(x ^ 2 + y ^ 2 + z ^ 2) ^ 2 + 2 * (x ^ 2 * y ^ 2 + y ^ 2 * z ^ 2 + z ^ 2 * x ^ 2) := by\n    ring\n  have h3 : x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 = -(x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) := by\n    rw [h1]\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 7,
+    "column": 4
+   },
+   "endPos": {
+    "line": 7,
+    "column": 8
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 153
+   },
+   "endPos": {
+    "line": 7,
+    "column": 8
+   },
+   "data": "unsolved goals\nx y z : ℝ\n⊢ x ^ 2 * y ^ 2 * 2 + (x ^ 2 * z ^ 2 * 2 - x ^ 4) + y ^ 2 * z ^ 2 * 2 + (-y ^ 4 - z ^ 4) = x ^ 4 + y ^ 4 + z ^ 4"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 9,
+    "column": 4
+   },
+   "endPos": {
+    "line": 9,
+    "column": 8
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 182
+   },
+   "endPos": {
+    "line": 9,
+    "column": 8
+   },
+   "data": "unsolved goals\nx y z : ℝ\nh1 :\n  (x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) =\n    (x ^ 2 + y ^ 2 + z ^ 2) ^ 2 - 2 * (x ^ 2 * y ^ 2 + y ^ 2 * z ^ 2 + z ^ 2 * x ^ 2)\n⊢ -(x ^ 2 * y ^ 2 * 2) - x ^ 2 * z ^ 2 * 2 + (x ^ 4 - y ^ 2 * z ^ 2 * 2) + y ^ 4 + z ^ 4 = -x ^ 4 + (-y ^ 4 - z ^ 4)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 8
+   },
+   "endPos": {
+    "line": 11,
+    "column": 10
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (x + y + z) * (y + z - x) * (z + x - y) * (x + y - z)\nx y z : ℝ\nh1 :\n  (x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) =\n    (x ^ 2 + y ^ 2 + z ^ 2) ^ 2 - 2 * (x ^ 2 * y ^ 2 + y ^ 2 * z ^ 2 + z ^ 2 * x ^ 2)\nh2 :\n  x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 =\n    -(x ^ 2 + y ^ 2 + z ^ 2) ^ 2 + 2 * (x ^ 2 * y ^ 2 + y ^ 2 * z ^ 2 + z ^ 2 * x ^ 2)\n⊢ x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 =\n    -(x + y + z) * (y + z - x) * (z + x - y) * (x + y - z)"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 0.5264161210507154,
+ "limit": 45
+}

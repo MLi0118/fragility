@@ -1,0 +1,87 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will use the Binomial Theorem to expand (1 + x)^n and compare it to 1 + n * x.\n  have h_main : (1 + x) ^ n ≥ 1 + n * x := by\n    -- Use the Binomial Theorem to expand (1 + x)^n and show that it is ≥ 1 + n * x.\n    have h₁ : (1 + x) ^ n ≥ 1 + n * x := by\n      -- Use the fact that (1 + x)^n ≥ 1 + n * x for x > -1 and n ∈ ℕ.\n      have h₂ : ∀ (n : ℕ), (1 + x) ^ n ≥ 1 + n * x := by\n        intro n\n        induction n with\n        | zero =>\n          -- Base case: when n = 0, (1 + x)^0 = 1 and 1 + 0 * x = 1.\n          norm_num\n        | succ n ih =>\n          -- Inductive step: assume the statement holds for n, prove for n + 1.\n          have h₃ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x) := by\n            ring_nf\n            <;> simp [pow_succ]\n            <;> ring_nf\n          rw [h₃]\n          have h₄ : (1 + x) ^ n ≥ 1 + n * x := ih\n          have h₅ : (1 + x) ^ n * (1 + x) ≥ (1 + n * x) * (1 + x) := by\n            -- Use the fact that (1 + x) ≥ 0 to preserve the inequality direction.\n            have h₅₁ : 1 + x ≥ 0 := by\n              linarith\n            nlinarith\n          have h₆ : (1 + n * x) * (1 + x) = 1 + n * x + (1 + n * x) * x := by\n            ring_nf\n            <;> nlinarith\n          have h₇ : 1 + n * x + (1 + n * x) * x = 1 + n * x + x + n * x * x := by\n            ring_nf\n            <;> nlinarith\n          have h₈ : (1 + n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 31,
+      "text": "  -- Plan: We will use the Binomial Theorem to expand (1 + x)^n and compare it to 1 + n * x.\n  have h_main : (1 + x) ^ n ≥ 1 + n * x := by\n    -- Use the Binomial Theorem to expand (1 + x)^n and show that it is ≥ 1 + n * x.\n    have h₁ : (1 + x) ^ n ≥ 1 + n * x := by\n      -- Use the fact that (1 + x)^n ≥ 1 + n * x for x > -1 and n ∈ ℕ.\n      have h₂ : ∀ (n : ℕ), (1 + x) ^ n ≥ 1 + n * x := by\n        intro n\n        induction n with\n        | zero =>\n          -- Base case: when n = 0, (1 + x)^0 = 1 and 1 + 0 * x = 1.\n          norm_num\n        | succ n ih =>\n          -- Inductive step: assume the statement holds for n, prove for n + 1.\n          have h₃ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x) := by\n            ring_nf\n            <;> simp [pow_succ]\n            <;> ring_nf\n          rw [h₃]\n          have h₄ : (1 + x) ^ n ≥ 1 + n * x := ih\n          have h₅ : (1 + x) ^ n * (1 + x) ≥ (1 + n * x) * (1 + x) := by\n            -- Use the fact that (1 + x) ≥ 0 to preserve the inequality direction.\n            have h₅₁ : 1 + x ≥ 0 := by\n              linarith\n            nlinarith\n          have h₆ : (1 + n * x) * (1 + x) = 1 + n * x + (1 + n * x) * x := by\n            ring_nf\n            <;> nlinarith\n          have h₇ : 1 + n * x + (1 + n * x) * x = 1 + n * x + x + n * x * x := by\n            ring_nf\n            <;> nlinarith\n          have h₈ : (1 + n"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 34,
+          "column": 26
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', ',' or ':'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 20
+        },
+        "endPos": {
+          "line": 34,
+          "column": 26
+        },
+        "data": "unsolved goals\ncase h₈\nn✝ : ℕ\nx : ℝ\nhx : x > -1\nn : ℕ\nih : (1 + x) ^ n ≥ 1 + ↑n * x\nh₃ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x)\nh₄ : (1 + x) ^ n ≥ 1 + ↑n * x\nh₅ : (1 + x) ^ n * (1 + x) ≥ (1 + ↑n * x) * (1 + x)\nh₆ : (1 + ↑n * x) * (1 + x) = 1 + ↑n * x + (1 + ↑n * x) * x\nh₇ : 1 + ↑n * x + (1 + ↑n * x) * x = 1 + ↑n * x + x + ↑n * x * x\n⊢ 1 + n\n\ncase succ\nn✝ : ℕ\nx : ℝ\nhx : x > -1\nn : ℕ\nih : (1 + x) ^ n ≥ 1 + ↑n * x\nh₃ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x)\nh₄ : (1 + x) ^ n ≥ 1 + ↑n * x\nh₅ : (1 + x) ^ n * (1 + x) ≥ (1 + ↑n * x) * (1 + x)\nh₆ : (1 + ↑n * x) * (1 + x) = 1 + ↑n * x + (1 + ↑n * x) * x\nh₇ : 1 + ↑n * x + (1 + ↑n * x) * x = 1 + ↑n * x + x + ↑n * x * x\nh₈ : 1 + n\n⊢ (1 + x) ^ n * (1 + x) ≥ 1 + ↑(n + 1) * x"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 41
+        },
+        "endPos": {
+          "line": 34,
+          "column": 26
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℝ\nhx : x > -1\nh₂ : ∀ (n : ℕ), (1 + x) ^ n ≥ 1 + ↑n * x\n⊢ (1 + x) ^ n ≥ 1 + ↑n * x"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 43
+        },
+        "endPos": {
+          "line": 34,
+          "column": 26
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℝ\nhx : x > -1\nh₁ : (1 + x) ^ n ≥ 1 + ↑n * x\n⊢ (1 + x) ^ n ≥ 1 + ↑n * x"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 92
+        },
+        "endPos": {
+          "line": 34,
+          "column": 26
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℝ\nhx : x > -1\nh_main : (1 + x) ^ n ≥ 1 + ↑n * x\n⊢ (1 + x) ^ n ≥ 1 + ↑n * x"
+      }
+    ],
+    "error_step": 25,
+    "error_line": 31,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.3450844418257475,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "4b62d668497ca134d91362dc945fe381f7f6a1b1034beda04f23293a8328a6d4",
+  "pid": "lean_workbook_plus_60873",
+  "arm": 1,
+  "end": 512,
+  "source": "9a3b1a1eebfef2bc3db7a2b2ea611092ae01720d7b5aa1e8a6281c66fd4f90ba"
+}

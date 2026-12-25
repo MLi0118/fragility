@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_32437 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a - b) ^ 4 / (a ^ 2 * b ^ 2) + (b - c) ^ 4 / (b ^ 2 * c ^ 2) + (c - a) ^ 4 / (c ^ 2 * a ^ 2) ≥ 1 / 2 * ((a - b) ^ 2 / (a * b) + (b - c) ^ 2 / (b * c) + (c - a) ^ 2 / (c * a)) ^ 2 := by",
+ "body": "  -- Plan: Use the fact that each term on the LHS is non-negative and the RHS is a square divided by 2.\n  -- The key observation is that each term on the LHS is greater than or equal to the corresponding term on the RHS.\n  -- This can be shown by considering the inequality (x^2)/(y^2) ≥ (x/y)^2 / 2 for each term.\n  -- Summing these inequalities will yield the desired result.\n  have h₁ : (a - b) ^ 4 / (a ^ 2 * b ^ 2) ≥ 1 / 2 * ((a - b) ^ 2 / (a * b)) ^ 2 := by\n    have h₁₁ : 0 < a * b := mul_pos ha hb\n    have h₁₂ : 0 < a ^ 2 * b ^ 2 := by positivity\n    have h₁₃ : (a - b) ^ 4 / (a ^ 2 * b ^ 2) = ((a - b) ^ 2 / (a * b)) ^ 2 := by\n      field_simp [h₁₁.ne', h₁₂.ne']\n      <;> ring_nf\n      <;> field_simp [h₁₁.ne', h₁₂.ne']\n      <;> ring_nf\n      <;> nlinarith\n    rw [h₁₃]\n    <;> nlinarith [sq_nonneg ((a - b) ^ 2 / (a * b))]\n  \n  have h₂ : (b - c) ^ 4 / (b ^ 2 * c ^ 2) ≥ 1 / 2 * ((b - c) ^ 2 / (b * c)) ^ 2 := by\n    have h₂₁ : 0 < b * c := mul_pos hb hc\n    have h₂₂ : 0 < b ^ 2 * c ^ 2 := by positivity\n    have h₂₃ : (b - c) ^ 4 / (b ^ 2 * c ^ 2) = ((b - c) ^ 2 / (b * c)) ^ 2 := by\n      field_simp [h₂₁.ne', h₂₂.ne']\n      <;> ring_nf\n      <;> field_simp [h₂₁.ne', h₂₂.ne']\n      <;> ring_nf\n      <;> nlinarith\n    rw [h₂₃]\n    <;> nlinarith [sq_nonneg ((b - c) ^ 2 / (b * c))]\n  \n  have h₃ : (c - a) ^ 4 / (c ^ 2 * a ^ 2) ≥ 1 / 2 * ((c - a) ^ 2 / (c * a)) ^ 2 := by\n    have h₃₁ : 0 < c * a := mul_pos hc ha\n    have h₃₂ : 0 < c ^ 2 * a ^ 2 := by positivity\n    have h₃₃ : (c - a) ^ 4 / (c ^ 2 * a ^ 2) = ((c - a) ^ 2 / (c * a)) ^ 2 := by\n      field_simp [h₃₁.ne', h₃₂.ne']\n      <;> ring_nf\n      <;> field_simp [h₃₁.ne', h₃₂.ne']\n      <;> ring_nf\n      <;> nlinarith\n    rw [h₃₃]\n    <;> nlinarith [sq_nonneg ((c - a) ^ 2 / (c * a))]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 43,
+    "column": 161
+   },
+   "endPos": {
+    "line": 43,
+    "column": 171
+   },
+   "data": "tactic 'simp' failed, nested error:\n(deterministic) timeout at `simp`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 269
+   },
+   "endPos": {
+    "line": 43,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nha : 0 < a\nhb : 0 < b\nhc : 0 < c\nh₁ : (a - b) ^ 4 / (a ^ 2 * b ^ 2) ≥ 1 / 2 * ((a - b) ^ 2 / (a * b)) ^ 2\nh₂ : (b - c) ^ 4 / (b ^ 2 * c ^ 2) ≥ 1 / 2 * ((b - c) ^ 2 / (b * c)) ^ 2\nh₃ : (c - a) ^ 4 / (c ^ 2 * a ^ 2) ≥ 1 / 2 * ((c - a) ^ 2 / (c * a)) ^ 2\n⊢ (a - b) ^ 4 / (a ^ 2 * b ^ 2) + (b - c) ^ 4 / (b ^ 2 * c ^ 2) + (c - a) ^ 4 / (c ^ 2 * a ^ 2) ≥\n    1 / 2 * ((a - b) ^ 2 / (a * b) + (b - c) ^ 2 / (b * c) + (c - a) ^ 2 / (c * a)) ^ 2"
+  }
+ ],
+ "error_step": 34,
+ "error_line": 40,
+ "audit": null,
+ "seconds": 9.805131047964096,
+ "limit": 45
+}

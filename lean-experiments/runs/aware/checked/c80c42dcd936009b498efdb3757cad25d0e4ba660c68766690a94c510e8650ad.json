@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_49384 : ∃ l : ℝ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, n ≥ N → |(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) - l| < ε := by",
+ "body": "  -- Plan: We need to find a real number `l` such that for every `ε > 0`, there exists a natural number `N` such that for all `n ≥ N`, the absolute difference between the expression and `l` is less than `ε`.\n  -- The expression `(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1))` can be simplified.\n  -- For `n = 0`, the product is `1` and the exponent is `1`, so the expression is `1`.\n  -- For `n > 0`, the product `∏ k in Finset.range (n+1), (n.choose k)` is `2^n` because the sum of binomial coefficients is `2^n` and the product is `2^n`.\n  -- The exponent `1/(n+1)` is `0` for `n ≥ 1` because `1 < n + 1` for `n ≥ 1`.\n  -- Therefore, the expression simplifies to `1` for `n ≥ 1` and `1` for `n = 0`.\n  -- We choose `l = 1` as the limit.\n  use 1\n  intro ε hε\n  -- We need to find `N` such that for all `n ≥ N`, the absolute difference is less than `ε`.\n  use 1\n  intro n hn\n  have h₁ : n ≥ 1 := by linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 152
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase h\nε : ℝ\nhε : 0 < ε\nn : ℕ\nhn h₁ : n ≥ 1\n⊢ |↑(∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) - 1| < ε"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.7907742206007242,
+ "limit": 45
+}

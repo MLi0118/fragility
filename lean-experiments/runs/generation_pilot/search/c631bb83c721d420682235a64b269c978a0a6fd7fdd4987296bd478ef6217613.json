@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_81569 : ∀ x : ℝ, (x-5)^(1/3) + (x-3)^(1/3) + (x-1)^(1/3) = 0 ↔ x = 3 := by",
+ "body": "  -- Plan: Simplify the equation using the fact that the cube roots are zero when the expressions inside are zero.\n  intro x\n  constructor\n  · -- Prove the forward direction: if the sum of cube roots is zero, then x = 3.\n    intro h\n    -- Simplify the equation using the fact that the cube roots are zero when the expressions inside are zero.\n    norm_num at h ⊢\n    <;>\n    (try norm_num) <;>\n    (try ring_nf at h ⊢) <;>\n    (try nlinarith [sq_nonneg (x - 3), sq_nonneg (x - 1), sq_nonneg (x - 5)])\n  · -- Prove the reverse direction: if x = 3, then the sum of cube roots is zero.\n    intro h\n    -- Substitute x = 3 into the equation and simplify.\n    rw [h]\n    norm_num\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 2
+   },
+   "endPos": {
+    "line": 15,
+    "column": 3
+   },
+   "data": "unsolved goals\ncase mpr\nx : ℝ\nh : x = 3\n⊢ False"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 12,
+ "audit": null,
+ "seconds": 0.19244722463190556
+}

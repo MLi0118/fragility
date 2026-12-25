@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_6676 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a * b / (a + b) + b * c / (b + c) + c * a / (c + a)) ≤ (a + b + c) / 2 := by",
+ "body": "  -- Plan: Use the inequality for each term of the form (x * y) / (x + y) ≤ (x + y) / 4, and then sum them up.\n  have h₁ : a * b / (a + b) ≤ (a + b) / 4 := by\n    -- Prove that (a * b) / (a + b) ≤ (a + b) / 4 using the AM-GM inequality.\n    have h₁₀ : 0 < a + b := by linarith\n    have h₁₁ : 0 < a * b := by positivity\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a - b + a + b),\n      sq_nonneg (a - b - (a + b))]\n  have h₂ : b * c / (b + c) ≤ (b + c) / 4 := by\n    -- Prove that (b * c) / (b + c) ≤ (b + c) / 4 using the AM-GM inequality.\n    have h₂₀ : 0 < b + c := by linarith\n    have h₂₁ : 0 < b * c := by positivity\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (b - c), sq_nonneg (b + c), sq_nonneg (b - c + b + c),\n      sq_nonneg (b - c - (b + c))]\n  have h₃ : c * a / (c + a) ≤ (c + a) / 4 := by\n    -- Prove that (c * a) / (c + a) ≤ (c + a) / 4 using the AM-GM inequality.\n    have h₃₀ : 0 < c + a := by linarith\n    have h₃₁ : 0 < c * a := by positivity\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (c - a), sq_nonneg (c + a), sq_nonneg (c - a + c + a),\n      sq_nonneg (c - a - (c + a))]",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 160
+   },
+   "endPos": {
+    "line": 25,
+    "column": 34
+   },
+   "data": "unsolved goals\na b c : ℝ\nha : 0 < a\nhb : 0 < b\nhc : 0 < c\nh₁ : a * b / (a + b) ≤ (a + b) / 4\nh₂ : b * c / (b + c) ≤ (b + c) / 4\nh₃ : c * a / (c + a) ≤ (c + a) / 4\n⊢ a * b / (a + b) + b * c / (b + c) + c * a / (c + a) ≤ (a + b + c) / 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.735342362895608,
+ "limit": 45
+}

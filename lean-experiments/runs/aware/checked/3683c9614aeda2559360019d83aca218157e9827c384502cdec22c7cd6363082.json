@@ -1,0 +1,85 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_422 (x : ℝ) (σ : Equiv ℝ ℝ) (h₀ : ∀ x, σ.1 x = 5 * x - 12)\n  (h₁ : σ.1 (x + 1) = σ.2 x) : x = 47 / 24 := by",
+ "body": "  -- Plan: 1. Compute σ.1 (x + 1) using h₀.\n  -- 2. Compute σ.2 x using the fact that σ is a bijection and the definition of the inverse function.\n  -- 3. Set the two expressions equal and solve for x.\n  have h₂ : σ.1 (x + 1) = 5 * (x + 1) - 12 := by rw [h₀]\n  have h₃ : σ.2 x = (x + 12) / 5 := by\n    have h₄ : σ.1 (σ.2 x) = x := by\n      apply Equiv.apply_symm_apply\n    have h₅ : σ.1 (σ.2 x) = 5 * (σ.2 x) - 12 := by rw [h₀]\n    rw [h₅] at h₄\n    have h₆ : 5 * (σ.2 x) - 12 = x := by linarith\n    have h₇ : σ.2 x = (x + 12) / 5 := by\n      linarith\n    exact h₇\n \n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 14,
+    "column": 9
+   },
+   "endPos": {
+    "line": 14,
+    "column": 11
+   },
+   "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 19,
+    "column": 90
+   },
+   "endPos": {
+    "line": 19,
+    "column": 99
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 19,
+    "column": 102
+   },
+   "endPos": {
+    "line": 19,
+    "column": 131
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 19,
+    "column": 134
+   },
+   "endPos": {
+    "line": 19,
+    "column": 157
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 19,
+    "column": 160
+   },
+   "endPos": {
+    "line": 19,
+    "column": 181
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'mathd_algebra_422' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "seconds": 0.5146091114729643,
+ "limit": 45
+}

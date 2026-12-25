@@ -1,0 +1,93 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the AM-GM inequality to prove the inequality.\n  -- First, we prove that (a + b) * (b + c) * (c + a) ≥ 8 * a * b * c.\n  -- We can use the AM-GM inequality on the terms (a + b), (b + c), and (c + a).\n  -- However, a more direct approach is to use the fact that the product of sums is greater than or equal to the product of the sums of the terms.\n  -- We will use the fact that (a + b) ≥ 2 * sqrt(a * b), (b + c) ≥ 2 * sqrt(b * c), and (c + a) ≥ 2 * sqrt(c * a).\n  -- Multiplying these inequalities together gives (a + b) * (b + c) * (c + a) ≥ 8 * a * b * c.\n  -- We will use the AM-GM inequality to prove each of these inequalities.\n  have h₁ : 0 < a * b := mul_pos ha hb\n  have h₂ : 0 < b * c := mul_pos hb hc\n  have h₃ : 0 < c * a := mul_pos hc ha\n  have h₄ : a + b ≥ 2 * Real.sqrt (a * b) := by\n    -- Prove that a + b ≥ 2 * sqrt(a * b)\n    have h₄₁ : 0 < a * b := mul_pos ha hb\n    have h₄₂ : Real.sqrt (a * b) ≤ (a + b) / 2 := by\n      -- Use the AM-GM inequality\n      nlinarith [Real.sq_sqrt (le_of_lt h₄₁), sq_nonneg (a - b)]\n    nlinarith [Real.sq_sqrt (le_of_lt h₄₁), sq_nonneg (a - b)]\n  have h₅ : b + c ≥ 2 * Real.sqrt (b * c) := by\n    -- Prove that b + c ≥ 2 * sqrt(b * c)\n    have h₅₁ : 0 < b * c := mul_pos hb hc\n    have h₅₂ : Real.sqrt (b * c) ≤ (b + c) / 2 := by\n      -- Use the AM-GM inequality\n      nlinarith [Real.sq_sqrt (le_of_lt h₅₁), sq_nonneg (b - c)]\n    nlinarith [Real.sq_sqrt (le_of_lt h₅₁), sq_nonneg (b - c)]\n  have h₆ : c + a ≥ 2 * Real.sqrt (c * a) := by\n    -- Prove that c + a ≥ 2 * sqrt(c * a)\n    have h₆₁ : 0 < c * a := mul_pos hc ha\n    have h₆₂ : Real.sqrt (c * a) ≤ (c + a) / 2 := by\n      -- Use the AM-GM inequality\n      nlinarith [Real.sq_sqrt (le_of_lt h₆₁), sq_nonneg (c - a)]\n    nlinarith [Real.sq_sqrt (le_of_lt h₆₁), sq_nonneg (c - a)]\n  have h₇ : (a + b) * (b + c) * (c + a) ≥ 8 * a * b * c := by\n    -- Multiply the inequalities to get the final result\n    calc\n      (a + b) * (b + c) * (c + a) ≥ (2 * Real.sqrt (a * b)) * (2 * Real.sqrt (b * c)) * (2 * Real.sqrt (c * a)) := by\n        gcongr <;> nlinarith\n      _ = 8 * (Real.sqrt (a * b) * Real.sqrt (b * c) * Real.sqrt (c * a)) := by ring\n      _ = 8 * (Real.sqrt ((a * b) * (b * c) * (c * a))) := by\n        rw [← Real.sqrt_mul, ← Real.sqrt_mul] <;>\n        (try positivity) <;>\n        (try ring_nf) <;>\n        (try nlinarith)\n        <;>\n        (try positivity)\n        <;>\n        (try ring_nf)\n        <;>\n        (try nlinarith)\n      _ = 8 * (Real.sqrt (a * b * b * c * c * a)) := by ring_nf\n      _ = 8 * (Real.sqrt ((a * b * c) * (a * b * c))) := by ring_nf\n      _ = 8 * (Real.sqrt ((a * b * c) ^ 2)) :=",
+  "steps": [
+    {
+      "start": 1,
+      "end": 8,
+      "text": "  -- Plan: Use the AM-GM inequality to prove the inequality.\n  -- First, we prove that (a + b) * (b + c) * (c + a) ≥ 8 * a * b * c.\n  -- We can use the AM-GM inequality on the terms (a + b), (b + c), and (c + a).\n  -- However, a more direct approach is to use the fact that the product of sums is greater than or equal to the product of the sums of the terms.\n  -- We will use the fact that (a + b) ≥ 2 * sqrt(a * b), (b + c) ≥ 2 * sqrt(b * c), and (c + a) ≥ 2 * sqrt(c * a).\n  -- Multiplying these inequalities together gives (a + b) * (b + c) * (c + a) ≥ 8 * a * b * c.\n  -- We will use the AM-GM inequality to prove each of these inequalities.\n  have h₁ : 0 < a * b := mul_pos ha hb\n"
+    },
+    {
+      "start": 9,
+      "end": 9,
+      "text": "  have h₂ : 0 < b * c := mul_pos hb hc\n"
+    },
+    {
+      "start": 10,
+      "end": 10,
+      "text": "  have h₃ : 0 < c * a := mul_pos hc ha\n"
+    },
+    {
+      "start": 11,
+      "end": 17,
+      "text": "  have h₄ : a + b ≥ 2 * Real.sqrt (a * b) := by\n    -- Prove that a + b ≥ 2 * sqrt(a * b)\n    have h₄₁ : 0 < a * b := mul_pos ha hb\n    have h₄₂ : Real.sqrt (a * b) ≤ (a + b) / 2 := by\n      -- Use the AM-GM inequality\n      nlinarith [Real.sq_sqrt (le_of_lt h₄₁), sq_nonneg (a - b)]\n    nlinarith [Real.sq_sqrt (le_of_lt h₄₁), sq_nonneg (a - b)]\n"
+    },
+    {
+      "start": 18,
+      "end": 24,
+      "text": "  have h₅ : b + c ≥ 2 * Real.sqrt (b * c) := by\n    -- Prove that b + c ≥ 2 * sqrt(b * c)\n    have h₅₁ : 0 < b * c := mul_pos hb hc\n    have h₅₂ : Real.sqrt (b * c) ≤ (b + c) / 2 := by\n      -- Use the AM-GM inequality\n      nlinarith [Real.sq_sqrt (le_of_lt h₅₁), sq_nonneg (b - c)]\n    nlinarith [Real.sq_sqrt (le_of_lt h₅₁), sq_nonneg (b - c)]\n"
+    },
+    {
+      "start": 25,
+      "end": 31,
+      "text": "  have h₆ : c + a ≥ 2 * Real.sqrt (c * a) := by\n    -- Prove that c + a ≥ 2 * sqrt(c * a)\n    have h₆₁ : 0 < c * a := mul_pos hc ha\n    have h₆₂ : Real.sqrt (c * a) ≤ (c + a) / 2 := by\n      -- Use the AM-GM inequality\n      nlinarith [Real.sq_sqrt (le_of_lt h₆₁), sq_nonneg (c - a)]\n    nlinarith [Real.sq_sqrt (le_of_lt h₆₁), sq_nonneg (c - a)]\n"
+    },
+    {
+      "start": 32,
+      "end": 51,
+      "text": "  have h₇ : (a + b) * (b + c) * (c + a) ≥ 8 * a * b * c := by\n    -- Multiply the inequalities to get the final result\n    calc\n      (a + b) * (b + c) * (c + a) ≥ (2 * Real.sqrt (a * b)) * (2 * Real.sqrt (b * c)) * (2 * Real.sqrt (c * a)) := by\n        gcongr <;> nlinarith\n      _ = 8 * (Real.sqrt (a * b) * Real.sqrt (b * c) * Real.sqrt (c * a)) := by ring\n      _ = 8 * (Real.sqrt ((a * b) * (b * c) * (c * a))) := by\n        rw [← Real.sqrt_mul, ← Real.sqrt_mul] <;>\n        (try positivity) <;>\n        (try ring_nf) <;>\n        (try nlinarith)\n        <;>\n        (try positivity)\n        <;>\n        (try ring_nf)\n        <;>\n        (try nlinarith)\n      _ = 8 * (Real.sqrt (a * b * b * c * c * a)) := by ring_nf\n      _ = 8 * (Real.sqrt ((a * b * c) * (a * b * c))) := by ring_nf\n      _ = 8 * (Real.sqrt ((a * b * c) ^ 2)) :="
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 7,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 54,
+          "column": 46
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 35,
+          "column": 59
+        },
+        "endPos": {
+          "line": 54,
+          "column": 46
+        },
+        "data": "unsolved goals\ncase calc.step\na b c : ℝ\nha : 0 < a\nhb : 0 < b\nhc : 0 < c\nh₁ : 0 < a * b\nh₂ : 0 < b * c\nh₃ : 0 < c * a\nh₄ : a + b ≥ 2 * √(a * b)\nh₅ : b + c ≥ 2 * √(b * c)\nh₆ : c + a ≥ 2 * √(c * a)\n⊢ 8 * √((a * b * c) ^ 2) ≥ 8 * a * b * c"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 133
+        },
+        "endPos": {
+          "line": 54,
+          "column": 46
+        },
+        "data": "unsolved goals\na b c : ℝ\nha : 0 < a\nhb : 0 < b\nhc : 0 < c\nh₁ : 0 < a * b\nh₂ : 0 < b * c\nh₃ : 0 < c * a\nh₄ : a + b ≥ 2 * √(a * b)\nh₅ : b + c ≥ 2 * √(b * c)\nh₆ : c + a ≥ 2 * √(c * a)\nh₇ : (a + b) * (b + c) * (c + a) ≥ 8 * a * b * c\n⊢ (a + b) * (b + c) * (c + a) ≥ 8 * a * b * c"
+      }
+    ],
+    "error_step": 37,
+    "error_line": 51,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 2.339714279398322,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "e66ebc49a05ec7135011e622ecd0e2c8409043f5f04a8bbdffce4b63b00aa468",
+  "pid": "lean_workbook_plus_42060",
+  "arm": 0,
+  "end": 1024,
+  "source": "93a6b7822824fe6c4883d9f81c280b884777c5ff3e06f24c1c82116f632f2226"
+}

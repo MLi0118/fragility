@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_35818 (n : ℕ) : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by",
+ "body": "  try\n    have h_main : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n      intro n\n      have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n        intro k hk\n        have h₂ : 1 ≤ k := by\n          simp [Finset.mem_Icc] at hk\n          linarith\n        have h₃ : k ≤ n := by\n          simp [Finset.mem_Icc] at hk\n          linarith\n        have h₄ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n          have h₅ : k ≥ 1 := h₂\n          have h₆ : k ≤ n := h₃\n          have h₇ : (3 + k) < (k * (k + 1) * (k + 3)) := by\n            cases k with\n            | zero => contradiction\n            | succ k' =>\n              cases k' with\n              | zero => norm_num\n              | succ k'' =>\n                simp [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.mul_zero, Nat.add_assoc] at h₅ h₆ ⊢\n                <;> ring_nf at h₅ h₆ ⊢ <;>\n                  (try omega) <;>\n                  (try\n                    {\n                      nlinarith [Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1))),\n                        Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1))),\n                        Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1)))]\n                    }) <;>\n                  (try\n                    {\n                      nlinarith [Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1))),\n                        Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1))),\n                        Nat.mul_le_mul_left (k'' + 1) (Nat.succ_le_succ (Nat.zero_le (k'' + 1)))]\n                    })\n          have h₈ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n            apply Nat.div_eq_of_lt\n            <;> nlinarith\n          exact h₈\n        exact h₄\n      have h₂ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = ∑ k in Finset.Icc 1 n, 0 := by\n        apply Finset.sum_congr rfl\n        intro k hk\n        rw [h₁ k hk]\n      have h₃ : ∑ k in Finset.Icc 1 n, 0 = 0 := by\n        simp\n      have h₄ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n        have h₅ : n ≥ 0 := by linarith\n        have h₆ : 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0 := by\n          have h₇ : n ≥ 0 := by linarith\n          have h₈ : 4 / (n + 1) = 0 := by\n            have h₉ : n + 1 ≥ 1 := by linarith\n            have h₁₀ : 4 / (n + 1) = 0 := by\n              apply Nat.div_eq_of_lt\n              <;> omega\n            exact h₁₀\n          have h₉ : 1 / (n + 2) = 0 := by\n            have h₁₀ : n + 2 ≥ 2 := by linarith\n            have h₁₁ : 1 / (n + 2) = 0 := by\n              apply Nat.div_eq_of_lt\n              <;> omega\n            exact h₁₁\n          have h₁₀ : 1 / (n + 3) = 0 := by\n            have h₁₁ : n + 3 ≥ 3 := by linarith\n            have h₁₂ : 1 / (n + 3) = 0 := by\n              apply Nat.div_eq_of_lt\n              <;> omega\n            exact h₁₂\n          have h₁₁ : 29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3) = 0 := by\n            simp [h₈, h₉, h₁₀]\n            <;> omega\n          exact h₁₁\n        simp [h₆]\n        <;> omega\n      rw [h₂, h₃, h₄]\n      <;> simp\n  try\n    exact h_main n\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 83,
+    "column": 161
+   },
+   "endPos": {
+    "line": 83,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 164
+   },
+   "endPos": {
+    "line": 83,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\n⊢ ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3))"
+  }
+ ],
+ "error_step": 80,
+ "error_line": 80,
+ "audit": null,
+ "seconds": 4.666885828599334
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_58808 (x r y s : ℤ) (q : ℕ) (h₁ : x ≡ r [ZMOD q]) (h₂ : y ≡ s [ZMOD q]) :\n  x * y ≡ r * s [ZMOD q] := by",
+ "body": "  -- Plan: Use the property of modular arithmetic that if a ≡ b (mod m) and c ≡ d (mod m), then a * c ≡ b * d (mod m).\n  simp only [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] at h₁ h₂ ⊢\n  -- Simplify the given congruences and the goal using the property of modular arithmetic.\n  have h₃ : (x - r : ℤ) % q = 0 := by simpa using h₁\n  have h₄ : (y - s : ℤ) % q = 0 := by simpa using h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 28
+   },
+   "endPos": {
+    "line": 10,
+    "column": 182
+   },
+   "data": "unsolved goals\nx r y s : ℤ\nq : ℕ\nh₁ : (x - r) % ↑q = 0\nh₂ : (y - s) % ↑q = 0\nh₃ : (x - r) % ↑q = 0\nh₄ : (y - s) % ↑q = 0\n⊢ (x * y - r * s) % ↑q = 0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.851803039200604,
+ "limit": 45
+}

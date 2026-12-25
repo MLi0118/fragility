@@ -1,0 +1,87 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will show that there exists a natural number `k` such that either `2^k` is in `S` or there exist distinct natural numbers `x` and `y` such that `2^k = x + y`.\n  -- We will use the fact that `S` has at least `(n / 2) + 1` elements and that the number of powers of 2 up to `2^(n - 1)` is `n`.\n  have h₁ : ∃ k : ℕ, (2 ^ k ∈ S) ∨ (∃ x y : ℕ, x ≠ y ∧ 2 ^ k = x + y) := by\n    by_contra! h\n    -- Assume for contradiction that no such `k` exists.\n    have h₂ : ∀ k : ℕ, 2 ^ k ∉ S := by\n      intro k\n      have h₃ := h k\n      by_cases h₄ : 2 ^ k ∈ S\n      · exfalso\n        aesop\n      · aesop\n    -- We have shown that `2^k` is not in `S` for any `k`.\n    have h₃ : S ⊆ Finset.image (fun k => 2 ^ k) (Finset.range n) := by\n      intro x hx\n      have h₄ : x ∉ S := by\n        intro h₅\n        have h₆ := h₂ 0\n        have h₇ := h₂ 1\n        have h₈ := h₂ 2\n        have h₉ := h₂ 3\n        simp_all [Finset.mem_image, Finset.mem_range]\n        <;> aesop\n      -- We need to show that `x` is in the image of the function `k ↦ 2^k` restricted to `range n`.\n      have h₅ : x ∈ Finset.image (fun k => 2 ^ k) (Finset.range n) := by\n        -- We will show that `x` is a power of 2 and is less than `2^n`.\n        have h₆ := h₂ 0\n        have h₇ := h₂ 1\n        have h₈ := h₂ 2\n        have h₉ := h₂ 3\n        simp_all [Finset.mem_image, Finset.mem_range]\n        <;>\n        (try",
+  "steps": [
+    {
+      "start": 1,
+      "end": 33,
+      "text": "  -- Plan: We will show that there exists a natural number `k` such that either `2^k` is in `S` or there exist distinct natural numbers `x` and `y` such that `2^k = x + y`.\n  -- We will use the fact that `S` has at least `(n / 2) + 1` elements and that the number of powers of 2 up to `2^(n - 1)` is `n`.\n  have h₁ : ∃ k : ℕ, (2 ^ k ∈ S) ∨ (∃ x y : ℕ, x ≠ y ∧ 2 ^ k = x + y) := by\n    by_contra! h\n    -- Assume for contradiction that no such `k` exists.\n    have h₂ : ∀ k : ℕ, 2 ^ k ∉ S := by\n      intro k\n      have h₃ := h k\n      by_cases h₄ : 2 ^ k ∈ S\n      · exfalso\n        aesop\n      · aesop\n    -- We have shown that `2^k` is not in `S` for any `k`.\n    have h₃ : S ⊆ Finset.image (fun k => 2 ^ k) (Finset.range n) := by\n      intro x hx\n      have h₄ : x ∉ S := by\n        intro h₅\n        have h₆ := h₂ 0\n        have h₇ := h₂ 1\n        have h₈ := h₂ 2\n        have h₉ := h₂ 3\n        simp_all [Finset.mem_image, Finset.mem_range]\n        <;> aesop\n      -- We need to show that `x` is in the image of the function `k ↦ 2^k` restricted to `range n`.\n      have h₅ : x ∈ Finset.image (fun k => 2 ^ k) (Finset.range n) := by\n        -- We will show that `x` is a power of 2 and is less than `2^n`.\n        have h₆ := h₂ 0\n        have h₇ := h₂ 1\n        have h₈ := h₂ 2\n        have h₉ := h₂ 3\n        simp_all [Finset.mem_image, Finset.mem_range]\n        <;>\n        (try"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 12
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '{'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 25
+        },
+        "endPos": {
+          "line": 26,
+          "column": 17
+        },
+        "data": "unsolved goals\nn : ℕ\nhn : 1 ≤ n\nS : Finset ℕ\nhS : n / 2 + 1 ≤ S.card\nx : ℕ\nh : ∀ (k x y : ℕ), ¬x = y → ¬2 ^ k = x + y\nh₂ : ∀ (k : ℕ), 2 ^ k ∉ S\nh₅ : x ∈ S\nh₆ : 1 ∉ S\nh₇ : 2 ∉ S\nh₈ : 4 ∉ S\nh₉ : 8 ∉ S\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 68
+        },
+        "endPos": {
+          "line": 36,
+          "column": 12
+        },
+        "data": "unsolved goals\nn : ℕ\nhn : 1 ≤ n\nS : Finset ℕ\nhS : n / 2 + 1 ≤ S.card\nh : ∀ (k : ℕ), 2 ^ k ∉ S ∧ ∀ (x y : ℕ), x ≠ y → 2 ^ k ≠ x + y\nh₂ : ∀ (k : ℕ), 2 ^ k ∉ S\nx : ℕ\nhx : x ∈ S\nh₄ : x ∉ S\nh₅ : x ∈ Finset.image (fun k => 2 ^ k) (Finset.range n)\n⊢ x ∈ Finset.image (fun k => 2 ^ k) (Finset.range n)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 73
+        },
+        "endPos": {
+          "line": 36,
+          "column": 12
+        },
+        "data": "unsolved goals\nn : ℕ\nhn : 1 ≤ n\nS : Finset ℕ\nhS : n / 2 + 1 ≤ S.card\nh : ∀ (k : ℕ), 2 ^ k ∉ S ∧ ∀ (x y : ℕ), x ≠ y → 2 ^ k ≠ x + y\nh₂ : ∀ (k : ℕ), 2 ^ k ∉ S\nh₃ : S ⊆ Finset.image (fun k => 2 ^ k) (Finset.range n)\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 164
+        },
+        "endPos": {
+          "line": 36,
+          "column": 12
+        },
+        "data": "unsolved goals\nn : ℕ\nhn : 1 ≤ n\nS : Finset ℕ\nhS : n / 2 + 1 ≤ S.card\nh₁ : ∃ k, 2 ^ k ∈ S ∨ ∃ x y, x ≠ y ∧ 2 ^ k = x + y\n⊢ ∃ k, 2 ^ k ∈ S ∨ ∃ x y, x ≠ y ∧ 2 ^ k = x + y"
+      }
+    ],
+    "error_step": 27,
+    "error_line": 33,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 4.2726912293583155,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "cc7b281a9b36cf07c537f0f7bd8f26fc66e1bfc4f53183f510100e71e9eb9149",
+  "pid": "lean_workbook_plus_77624",
+  "arm": 1,
+  "end": 512,
+  "source": "7b5c8fa1c50e4f001c9d1d2242fe57749beee920dd6f163850e3cfb7c3722aab"
+}

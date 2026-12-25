@@ -1,0 +1,100 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the given functional equation to derive the value of f(1/4) + f(3/4)\n  have h1 : f (f (1 / 4)) = 1 - (1 / 4 : ℝ) := by\n    apply hf\n  have h2 : f (f (3 / 4)) = 1 - (3 / 4 : ℝ) := by\n    apply hf\n  have h3 : f (1 / 4) + f (3 / 4) = 1 := by\n    have h4 : f (f (1 / 4)) = 3 / 4 := by\n      norm_num at h1 ⊢\n      <;> linarith\n    have h5 : f (f (3 / 4)) = 1 / 4 := by\n      norm_num at h2 ⊢\n      <;> linarith\n    have h6 : f (1 / 4) = 3 / 4 ∨ f (1 / 4) = 1 / 4 := by\n      have h7 : f (f (1 / 4)) = 3 / 4 := by linarith\n      have h8 : f (f (1 / 4)) = 1 - (1 / 4 : ℝ) := by apply hf\n      have h9 : f (1 / 4) = 3 / 4 ∨ f (1 / 4) = 1 / 4 := by\n        apply or_iff_not_imp_left.mpr\n        intro h10\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h10)\n        nlinarith\n      exact h9\n    have h7 : f (3 / 4) = 1 / 4 ∨ f (3 / 4) = 3 / 4 := by\n      have h8 : f (f (3 / 4)) = 1 / 4 := by linarith\n      have h9 : f (f (3 / 4)) = 1 - (3 / 4 : ℝ) := by apply hf\n      have h10 : f (3 / 4) = 1 / 4 ∨ f (3 / 4) = 3 / 4 := by\n        apply or_iff_not_imp_left.mpr\n        intro h11\n        apply mul_left",
+  "steps": [
+    {
+      "start": 1,
+      "end": 3,
+      "text": "  -- Plan: Use the given functional equation to derive the value of f(1/4) + f(3/4)\n  have h1 : f (f (1 / 4)) = 1 - (1 / 4 : ℝ) := by\n    apply hf\n"
+    },
+    {
+      "start": 4,
+      "end": 5,
+      "text": "  have h2 : f (f (3 / 4)) = 1 - (3 / 4 : ℝ) := by\n    apply hf\n"
+    },
+    {
+      "start": 6,
+      "end": 28,
+      "text": "  have h3 : f (1 / 4) + f (3 / 4) = 1 := by\n    have h4 : f (f (1 / 4)) = 3 / 4 := by\n      norm_num at h1 ⊢\n      <;> linarith\n    have h5 : f (f (3 / 4)) = 1 / 4 := by\n      norm_num at h2 ⊢\n      <;> linarith\n    have h6 : f (1 / 4) = 3 / 4 ∨ f (1 / 4) = 1 / 4 := by\n      have h7 : f (f (1 / 4)) = 3 / 4 := by linarith\n      have h8 : f (f (1 / 4)) = 1 - (1 / 4 : ℝ) := by apply hf\n      have h9 : f (1 / 4) = 3 / 4 ∨ f (1 / 4) = 1 / 4 := by\n        apply or_iff_not_imp_left.mpr\n        intro h10\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h10)\n        nlinarith\n      exact h9\n    have h7 : f (3 / 4) = 1 / 4 ∨ f (3 / 4) = 3 / 4 := by\n      have h8 : f (f (3 / 4)) = 1 / 4 := by linarith\n      have h9 : f (f (3 / 4)) = 1 - (3 / 4 : ℝ) := by apply hf\n      have h10 : f (3 / 4) = 1 / 4 ∨ f (3 / 4) = 3 / 4 := by\n        apply or_iff_not_imp_left.mpr\n        intro h11\n        apply mul_left"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 23,
+          "column": 8
+        },
+        "endPos": {
+          "line": 23,
+          "column": 17
+        },
+        "data": "linarith failed to find a contradiction\ncase h1.h\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), f (f x) = 1 - x\nh1 : f (f (1 / 4)) = 1 - 1 / 4\nh2 : f (f (3 / 4)) = 1 - 3 / 4\nh4 : f (f (1 / 4)) = 3 / 4\nh5 : f (f (3 / 4)) = 1 / 4\nh7 : f (f (1 / 4)) = 3 / 4\nh8 : f (f (1 / 4)) = 1 - 1 / 4\nh10 : ¬f (1 / 4) = 3 / 4\na✝ : (f (1 / 4) - 3 / 4) * f (1 / 4) < (f (1 / 4) - 3 / 4) * (1 / 4)\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 14
+        },
+        "endPos": {
+          "line": 31,
+          "column": 22
+        },
+        "data": "unknown identifier 'mul_left'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 55
+        },
+        "endPos": {
+          "line": 31,
+          "column": 22
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), f (f x) = 1 - x\nh1 : f (f (1 / 4)) = 1 - 1 / 4\nh2 : f (f (3 / 4)) = 1 - 3 / 4\nh4 : f (f (1 / 4)) = 3 / 4\nh5 : f (f (3 / 4)) = 1 / 4\nh6 : f (1 / 4) = 3 / 4 ∨ f (1 / 4) = 1 / 4\nh8 : f (f (3 / 4)) = 1 / 4\nh9 : f (f (3 / 4)) = 1 - 3 / 4\nh10 : f (3 / 4) = 1 / 4 ∨ f (3 / 4) = 3 / 4\n⊢ f (3 / 4) = 1 / 4 ∨ f (3 / 4) = 3 / 4"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 9,
+          "column": 41
+        },
+        "endPos": {
+          "line": 31,
+          "column": 22
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), f (f x) = 1 - x\nh1 : f (f (1 / 4)) = 1 - 1 / 4\nh2 : f (f (3 / 4)) = 1 - 3 / 4\nh4 : f (f (1 / 4)) = 3 / 4\nh5 : f (f (3 / 4)) = 1 / 4\nh6 : f (1 / 4) = 3 / 4 ∨ f (1 / 4) = 1 / 4\nh7 : f (3 / 4) = 1 / 4 ∨ f (3 / 4) = 3 / 4\n⊢ f (1 / 4) + f (3 / 4) = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 103
+        },
+        "endPos": {
+          "line": 31,
+          "column": 22
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), f (f x) = 1 - x\nh1 : f (f (1 / 4)) = 1 - 1 / 4\nh2 : f (f (3 / 4)) = 1 - 3 / 4\nh3 : f (1 / 4) + f (3 / 4) = 1\n⊢ f (1 / 4) + f (3 / 4) = 1"
+      }
+    ],
+    "error_step": 19,
+    "error_line": 20,
+    "audit": null
+  },
+  "seconds": 0.6649659341201186,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "8f3e5e401150c7ad45e67c12ac6afcae1293f3e443f64c5c41549a48071ae208",
+  "offset": 3,
+  "pid": "lean_workbook_plus_3415",
+  "arm": "b",
+  "end": 512,
+  "source": "40e99ca3fc1bad9e7672d1101b9c780c59ed5e4ac8855f005194c45d198a8a6f"
+}

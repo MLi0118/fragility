@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_7776 : ¬ ∃ x : ℝ, x^6 + x^5 + x^4 - x^3 - x^2 + 1 = 0 := by",
+ "body": "  -- Plan: We will show that the polynomial \\( P(x) = x^6 + x^5 + x^4 - x^3 - x^2 + 1 \\) is always positive for all real \\( x \\), and hence it has no real roots.\n  intro h\n  rcases h with ⟨x, hx⟩\n  -- Use `nlinarith` to prove that the polynomial is always positive.\n  have h₁ : x^6 + x^5 + x^4 - x^3 - x^2 + 1 > 0 := by\n    nlinarith [sq_nonneg (x^3 + x^2), sq_nonneg (x^2 + x), sq_nonneg (x + 1), sq_nonneg (x^3 - x), sq_nonneg (x^2 - 1), sq_nonneg (x - 1), sq_nonneg (x^3 + x), sq_nonneg (x^2 + 1), sq_nonneg (x + 2), sq_nonneg (x - 2), sq_nonneg (x^3 - 1), sq_nonneg (x^2 - 2), sq_nonneg (x - 3), sq_nonneg (x^3 + 2), sq_nonneg (x^2 + 2), sq_nonneg (x + 3), sq_nonneg (x - 4), sq_nonneg (x^3 + 3), sq_nonneg (x^2 + 3), sq_nonneg (x + 4), sq_nonneg (x - 5), sq_nonneg (x^3 + 4), sq_nonneg (x^2 + 4), sq_nonneg (x + 5), sq_nonneg (x - 6), sq_nonneg (x^3 + 5), sq_nonneg (x^2 + 5), sq_nonneg (x + 6), sq_nonneg (x - 7), sq_nonneg (x^3 + 6), sq_nonneg (x^2 + 6), sq_nonneg (x + 7), sq_nonneg (x - 8), sq_nonneg (x^3 + 7), sq_nonneg (x^2 + 7), sq_nonneg (x + 8), sq_nonneg (x - 9), sq_nonneg (x^3 + 8), sq_nonneg (x^2 + 8), sq_nonneg (x + 9), sq_nonneg (x - 10), sq_nonneg (x^3 + 9), sq_nonneg (x^2 + 9), sq_nonneg (x + 10)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 4
+   },
+   "endPos": {
+    "line": 9,
+    "column": 902
+   },
+   "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 84
+   },
+   "endPos": {
+    "line": 10,
+    "column": 182
+   },
+   "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  }
+ ],
+ "error_step": 4,
+ "error_line": 6,
+ "audit": null,
+ "seconds": 6.15443307813257,
+ "limit": 45
+}

@@ -1,0 +1,59 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to solve for `rows` given the two equations.\n  -- Step 1: Expand the second equation to relate it to the first equation.\n  -- Step 2: Substitute `rows * seats = 450` into the expanded form.\n  -- Step 3: Simplify and solve for `rows`.\n  have h₂ : rows ≤ 450 := by\n    by_contra h\n    -- If rows > 450, then rows * seats > 450, which contradicts h₀.\n    have h₃ : rows ≥ 451 := by omega\n    have h₄ : rows * seats ≥ 451 * seats := by\n      nlinarith\n    have h₅ : seats ≥ 1 := by\n      by_contra h₅\n      have h₆ : seats = 0 := by omega\n      simp [h₆] at h₀ h₁\n      <;> omega\n    have h₆ : rows * seats > 450 := by\n      nlinarith\n    omega\n  \n  have h₃ : seats ≤ 450 := by\n    by_contra h\n    -- If seats > 450, then rows * seats > 450, which contradicts h₀.\n    have h₄ : seats ≥ 451 := by omega\n    have h₅ : rows * seats ≥ rows * 451 := by\n      nlinarith\n    have h₆ : rows ≥ 1 := by\n      by_contra h₆\n      have h₇ : rows = 0 := by omega\n      simp [h₇] at h₀ h₁\n      <;> omega\n    have h₇ : rows * seats > 450 := by\n      nlinarith\n    omega\n  \n  -- We now have bounds on `rows` and `seats`. We can use these to solve the problem.\n  have h₄ : rows ≤ 450 := h₂\n  have h₅ : seats ≤ 450 := h₃\n  interval_cases seats <;> norm_num at h₀ h₁ ⊢ <;>\n    (try omega) <;>\n    (try\n      {\n        have h₆ : rows ≤ 450 := by omega\n        interval_cases rows <;> norm",
+  "steps": [
+    {
+      "start": 1,
+      "end": 18,
+      "text": "  -- Plan: We need to solve for `rows` given the two equations.\n  -- Step 1: Expand the second equation to relate it to the first equation.\n  -- Step 2: Substitute `rows * seats = 450` into the expanded form.\n  -- Step 3: Simplify and solve for `rows`.\n  have h₂ : rows ≤ 450 := by\n    by_contra h\n    -- If rows > 450, then rows * seats > 450, which contradicts h₀.\n    have h₃ : rows ≥ 451 := by omega\n    have h₄ : rows * seats ≥ 451 * seats := by\n      nlinarith\n    have h₅ : seats ≥ 1 := by\n      by_contra h₅\n      have h₆ : seats = 0 := by omega\n      simp [h₆] at h₀ h₁\n      <;> omega\n    have h₆ : rows * seats > 450 := by\n      nlinarith\n    omega\n"
+    },
+    {
+      "start": 19,
+      "end": 33,
+      "text": "  \n  have h₃ : seats ≤ 450 := by\n    by_contra h\n    -- If seats > 450, then rows * seats > 450, which contradicts h₀.\n    have h₄ : seats ≥ 451 := by omega\n    have h₅ : rows * seats ≥ rows * 451 := by\n      nlinarith\n    have h₆ : rows ≥ 1 := by\n      by_contra h₆\n      have h₇ : rows = 0 := by omega\n      simp [h₇] at h₀ h₁\n      <;> omega\n    have h₇ : rows * seats > 450 := by\n      nlinarith\n    omega\n"
+    },
+    {
+      "start": 34,
+      "end": 36,
+      "text": "  \n  -- We now have bounds on `rows` and `seats`. We can use these to solve the problem.\n  have h₄ : rows ≤ 450 := h₂\n"
+    },
+    {
+      "start": 37,
+      "end": 37,
+      "text": "  have h₅ : seats ≤ 450 := h₃\n"
+    },
+    {
+      "start": 38,
+      "end": 43,
+      "text": "  interval_cases seats <;> norm_num at h₀ h₁ ⊢ <;>\n    (try omega) <;>\n    (try\n      {\n        have h₆ : rows ≤ 450 := by omega\n        interval_cases rows <;> norm"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 5,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 47,
+          "column": 33
+        },
+        "endPos": null,
+        "data": "unknown tactic"
+      }
+    ],
+    "error_step": 34,
+    "error_line": 43,
+    "audit": null
+  },
+  "seconds": 8.016030667349696,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "9a6672eabf0acde1988627dd80a0ca98b33a1d487c75ad65b8274f6067c2e026",
+  "offset": 4,
+  "pid": "mathd_algebra_69",
+  "arm": "a",
+  "end": 512,
+  "source": "c935d380b0b5746d331092a2689fa805391150a7057e1802b56a1a589063b99b"
+}

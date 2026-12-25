@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1979_p1 (p q : ℕ) (h₀ : 0 < q)\n  (h₁ : (∑ k ∈ Finset.Icc (1 : ℕ) 1319, (-1) ^ (k + 1) * ((1 : ℝ) / k)) = p / q) : 1979 ∣ p := by",
+ "body": "  -- Plan: Use the given sum to find a relationship involving p and q, then show that 1979 divides p.\n  norm_num [Finset.sum_Icc_succ_top] at h₁\n  ring_nf at h₁\n  field_simp [h₀.ne'] at h₁\n  norm_cast at h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 2
+   },
+   "endPos": {
+    "line": 6,
+    "column": 42
+   },
+   "data": "tactic 'simp' failed, nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 2,
+ "audit": null,
+ "seconds": 3.3363852687180042,
+ "limit": 45
+}

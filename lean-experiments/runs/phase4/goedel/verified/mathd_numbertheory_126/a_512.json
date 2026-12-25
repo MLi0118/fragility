@@ -1,0 +1,63 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will show that a = 8 by eliminating all other possibilities.\n  have h₄ : x ≤ 11 := by\n    by_contra h\n    -- Assume x > 11, then x ≥ 12.\n    have h₅ : x ≥ 12 := by omega\n    have h₆ : Nat.gcd a 40 = x + 3 := h₁\n    have h₇ : Nat.lcm a 40 = x * (x + 3) := h₂\n    have h₈ : a > 0 := by linarith\n    have h₉ : x + 3 > 15 := by omega\n    have h₁₀ : Nat.gcd a 40 ∣ 40 := Nat.gcd_dvd_right a 40\n    have h₁₁ : x + 3 ∣ 40 := by\n      rw [h₆] at h₁₀\n      exact h₁₀\n    have h₁₂ : x + 3 ≤ 40 := Nat.le_of_dvd (by norm_num) h₁₁\n    have h₁₃ : x ≤ 37 := by omega\n    interval_cases x <;> norm_num at h₆ h₇ h₁₁ h₁₂ h₁₃ ⊢ <;>\n      (try omega) <;>\n      (try\n        {\n          have h₁₄ : a ≤ 40 := by\n            have h₁₅ : a ∣ x * (x + 3) := by\n              have h₁₅₁ : Nat.lcm a 40 = x * (x + 3) := h₂\n              have h₁₅₂ : a ∣ Nat.lcm a 40 := Nat.dvd_lcm_left a 40\n              rw [h₁₅₁] at h₁₅₂\n              exact h₁₅₂\n            have h₁₆ : a ∣ x * (x + 3) := h₁₅\n            have h₁₇ : a ≤ x * (x + 3) := Nat.le_of_dvd (by\n              {\n                have h₁₇₁ : 0 < x := by linarith\n                have h₁₇₂ : 0 < x + 3 := by linarith\n                have h",
+  "steps": [
+    {
+      "start": 1,
+      "end": 31,
+      "text": "  -- Plan: We will show that a = 8 by eliminating all other possibilities.\n  have h₄ : x ≤ 11 := by\n    by_contra h\n    -- Assume x > 11, then x ≥ 12.\n    have h₅ : x ≥ 12 := by omega\n    have h₆ : Nat.gcd a 40 = x + 3 := h₁\n    have h₇ : Nat.lcm a 40 = x * (x + 3) := h₂\n    have h₈ : a > 0 := by linarith\n    have h₉ : x + 3 > 15 := by omega\n    have h₁₀ : Nat.gcd a 40 ∣ 40 := Nat.gcd_dvd_right a 40\n    have h₁₁ : x + 3 ∣ 40 := by\n      rw [h₆] at h₁₀\n      exact h₁₀\n    have h₁₂ : x + 3 ≤ 40 := Nat.le_of_dvd (by norm_num) h₁₁\n    have h₁₃ : x ≤ 37 := by omega\n    interval_cases x <;> norm_num at h₆ h₇ h₁₁ h₁₂ h₁₃ ⊢ <;>\n      (try omega) <;>\n      (try\n        {\n          have h₁₄ : a ≤ 40 := by\n            have h₁₅ : a ∣ x * (x + 3) := by\n              have h₁₅₁ : Nat.lcm a 40 = x * (x + 3) := h₂\n              have h₁₅₂ : a ∣ Nat.lcm a 40 := Nat.dvd_lcm_left a 40\n              rw [h₁₅₁] at h₁₅₂\n              exact h₁₅₂\n            have h₁₆ : a ∣ x * (x + 3) := h₁₅\n            have h₁₇ : a ≤ x * (x + 3) := Nat.le_of_dvd (by\n              {\n                have h₁₇₁ : 0 < x := by linarith\n                have h₁₇₂ : 0 < x + 3 := by linarith\n                have h"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 22
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '}'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 22
+        },
+        "endPos": {
+          "line": 36,
+          "column": 22
+        },
+        "data": "unsolved goals\ncase «17»\nx a : ℕ\nh₈ : a > 0\nh₁₀ : a.gcd 40 ∣ 40\nh₀ : 0 < 17 ∧ 0 < a\nh₁ : a.gcd 40 = 17 + 3\nh₂ : a.lcm 40 = 17 * (17 + 3)\nh₃ : ∀ (b : ℕ), 0 < b → b.gcd 40 = 17 + 3 ∧ b.lcm 40 = 17 * (17 + 3) → a ≤ b\nh : ¬17 ≤ 11\nh₅ : 17 ≥ 12\nh₉ : 17 + 3 > 15\nh₆ : a.gcd 40 = 20\nh₇ : a.lcm 40 = 340\nh₁₁ h₁₂ h₁₃ : True\n⊢ False\n\ncase «37»\nx a : ℕ\nh₈ : a > 0\nh₁₀ : a.gcd 40 ∣ 40\nh₀ : 0 < 37 ∧ 0 < a\nh₁ : a.gcd 40 = 37 + 3\nh₂ : a.lcm 40 = 37 * (37 + 3)\nh₃ : ∀ (b : ℕ), 0 < b → b.gcd 40 = 37 + 3 ∧ b.lcm 40 = 37 * (37 + 3) → a ≤ b\nh : ¬37 ≤ 11\nh₅ : 37 ≥ 12\nh₉ : 37 + 3 > 15\nh₆ : a.gcd 40 = 40\nh₇ : a.lcm 40 = 1480\nh₁₁ h₁₂ h₁₃ : True\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 95
+        },
+        "endPos": {
+          "line": 36,
+          "column": 22
+        },
+        "data": "unsolved goals\nx a : ℕ\nh₀ : 0 < x ∧ 0 < a\nh₁ : a.gcd 40 = x + 3\nh₂ : a.lcm 40 = x * (x + 3)\nh₃ : ∀ (b : ℕ), 0 < b → b.gcd 40 = x + 3 ∧ b.lcm 40 = x * (x + 3) → a ≤ b\nh₄ : x ≤ 11\n⊢ a = 8"
+      }
+    ],
+    "error_step": 29,
+    "error_line": 31,
+    "audit": null
+  },
+  "seconds": 0.4314603069797158,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "65aa316d5c6c00e5474ddecb7826dacdc2bd93c38b5bbd7da44f169a605665b1",
+  "offset": 5,
+  "pid": "mathd_numbertheory_126",
+  "arm": "a",
+  "end": 512,
+  "source": "12eed1d531219619ba58471c71c99662c488be52668d09b1ec5d5cb6c5a8179f"
+}

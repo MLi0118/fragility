@@ -1,0 +1,123 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove the inequality for all natural numbers n\n  intro n\n  have h₁ : (∑ i in Finset.range n, i) / n > (∏ i in Finset.range n, i) ^ (1 / n) := by\n    have h₂ : n = 0 ∨ n = 1 ∨ n ≥ 2 := by\n      by_cases h : n = 0\n      · exact Or.inl h\n      · by_cases h' : n = 1\n        · exact Or.inr (Or.inl h')\n        · have h'' : n ≥ 2 := by\n            have h''' : n ≥ 2 := by\n              by_contra h'''\n              interval_cases n <;> simp_all (config := {decide := true})\n            exact h'''\n          exact Or.inr (Or.inr h'')\n    rcases h₂ with (rfl | rfl | h₂)\n    · -- Case n = 0\n      simp\n    · -- Case n = 1\n      simp\n    · -- Case n ≥ 2\n      have h₃ : (∑ i in Finset.range n, i) / n ≥ 0 := by positivity\n      have h₄ : (∏ i in Finset.range n, i) ^ (1 / n) = 0 := by\n        have h₅ : n ≥ 2 := h₂\n        have h₆ : (∏ i in Finset.range n, i) = 0 := by\n          have h₇ : 0 ∈ Finset.range n := by\n            have h₈ : n ≥ 2 := h₂\n            have h₉ : 0 < n := by linarith\n            exact Finset.mem_range.mpr (by omega)\n          have h₈ : (∏ i in Finset.range n, i) = 0 := by\n            rw [Finset.prod_eq_zero h₇]\n            <;> simp\n          exact h₈\n        rw [h₆]\n        have h₇ : (0 : ℕ) ^ (1 / n) = 0 := by\n          have h₈ : n ≥ 2 := h₂\n          have h₉ : 1 / n = 0 := by\n            have h₁₀ : n ≥ 2 := h₂\n            have h₁₁ : 1 / n = 0 := by\n              apply Nat.div_eq_of_lt\n              <;> omega\n            exact h₁₁\n          rw [h₉]\n          <;> simp\n        exact h₇\n      rw [h₄]\n      have h₅ : (∑ i in Finset.range n, i) / n > 0 := by\n        have h₆ : n ≥ 2 := h₂\n        have h₇ : (∑ i in Finset.range n, i) ≥ n := by\n          have h₈ : (∑ i in Finset.range n, i) = n * (n - 1) / 2 := by\n            have h₉ : (∑ i in Finset.range n, i) = n * (n - 1) / 2 := by\n              rw [Finset.sum_range_id]\n              <;> simp [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.mul_one, Nat.mul_add, Nat.mul_comm]\n              <;> ring_nf at *\n              <;> omega\n            exact h₉\n          rw [h₈]\n          have h₉ : n * (n -",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove the inequality for all natural numbers n\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 57,
+      "text": "  have h₁ : (∑ i in Finset.range n, i) / n > (∏ i in Finset.range n, i) ^ (1 / n) := by\n    have h₂ : n = 0 ∨ n = 1 ∨ n ≥ 2 := by\n      by_cases h : n = 0\n      · exact Or.inl h\n      · by_cases h' : n = 1\n        · exact Or.inr (Or.inl h')\n        · have h'' : n ≥ 2 := by\n            have h''' : n ≥ 2 := by\n              by_contra h'''\n              interval_cases n <;> simp_all (config := {decide := true})\n            exact h'''\n          exact Or.inr (Or.inr h'')\n    rcases h₂ with (rfl | rfl | h₂)\n    · -- Case n = 0\n      simp\n    · -- Case n = 1\n      simp\n    · -- Case n ≥ 2\n      have h₃ : (∑ i in Finset.range n, i) / n ≥ 0 := by positivity\n      have h₄ : (∏ i in Finset.range n, i) ^ (1 / n) = 0 := by\n        have h₅ : n ≥ 2 := h₂\n        have h₆ : (∏ i in Finset.range n, i) = 0 := by\n          have h₇ : 0 ∈ Finset.range n := by\n            have h₈ : n ≥ 2 := h₂\n            have h₉ : 0 < n := by linarith\n            exact Finset.mem_range.mpr (by omega)\n          have h₈ : (∏ i in Finset.range n, i) = 0 := by\n            rw [Finset.prod_eq_zero h₇]\n            <;> simp\n          exact h₈\n        rw [h₆]\n        have h₇ : (0 : ℕ) ^ (1 / n) = 0 := by\n          have h₈ : n ≥ 2 := h₂\n          have h₉ : 1 / n = 0 := by\n            have h₁₀ : n ≥ 2 := h₂\n            have h₁₁ : 1 / n = 0 := by\n              apply Nat.div_eq_of_lt\n              <;> omega\n            exact h₁₁\n          rw [h₉]\n          <;> simp\n        exact h₇\n      rw [h₄]\n      have h₅ : (∑ i in Finset.range n, i) / n > 0 := by\n        have h₆ : n ≥ 2 := h₂\n        have h₇ : (∑ i in Finset.range n, i) ≥ n := by\n          have h₈ : (∑ i in Finset.range n, i) = n * (n - 1) / 2 := by\n            have h₉ : (∑ i in Finset.range n, i) = n * (n - 1) / 2 := by\n              rw [Finset.sum_range_id]\n              <;> simp [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.mul_one, Nat.mul_add, Nat.mul_comm]\n              <;> ring_nf at *\n              <;> omega\n            exact h₉\n          rw [h₈]\n          have h₉ : n * (n -"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 60,
+          "column": 28
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 4
+        },
+        "endPos": {
+          "line": 19,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase inl\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 21,
+          "column": 4
+        },
+        "endPos": {
+          "line": 21,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase inr.inl\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 37,
+          "column": 43
+        },
+        "endPos": {
+          "line": 46,
+          "column": 18
+        },
+        "data": "unsolved goals\nn : ℕ\nh₂ : n ≥ 2\nh₃ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₅ : n ≥ 2\nh₆ : ∏ i ∈ Finset.range n, i = 0\nh₈ : n ≥ 2\nh₉ : 1 / n = 0\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 51,
+          "column": 52
+        },
+        "endPos": {
+          "line": 60,
+          "column": 28
+        },
+        "data": "unsolved goals\ncase h₉\nn : ℕ\nh₂ : n ≥ 2\nh₃ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₄ : (∏ i ∈ Finset.range n, i) ^ (1 / n) = 0\nh₆ : n ≥ 2\nh₈ : ∑ i ∈ Finset.range n, i = n * (n - 1) / 2\n⊢ n * (n - sorryAx ℕ true)\n\nn : ℕ\nh₂ : n ≥ 2\nh₃ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₄ : (∏ i ∈ Finset.range n, i) ^ (1 / n) = 0\nh₆ : n ≥ 2\nh₈ : ∑ i ∈ Finset.range n, i = n * (n - 1) / 2\nh₉ : n * (n - sorryAx ℕ true)\n⊢ n * (n - 1) / 2 ≥ n"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 49,
+          "column": 54
+        },
+        "endPos": {
+          "line": 60,
+          "column": 28
+        },
+        "data": "unsolved goals\nn : ℕ\nh₂ : n ≥ 2\nh₃ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₄ : (∏ i ∈ Finset.range n, i) ^ (1 / n) = 0\nh₆ : n ≥ 2\nh₇ : ∑ i ∈ Finset.range n, i ≥ n\n⊢ (∑ i ∈ Finset.range n, i) / n > 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 23,
+          "column": 4
+        },
+        "endPos": {
+          "line": 23,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase inr.inr\nn : ℕ\nh₂ : n ≥ 2\nh₃ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₄ : (∏ i ∈ Finset.range n, i) ^ (1 / n) = 0\nh₅ : (∑ i ∈ Finset.range n, i) / n > 0\n⊢ (∑ i ∈ Finset.range n, i) / n > 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 117
+        },
+        "endPos": {
+          "line": 60,
+          "column": 28
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : (∑ i ∈ Finset.range n, i) / n > (∏ i ∈ Finset.range n, i) ^ (1 / n)\n⊢ (∑ i ∈ Finset.range n, i) / n > (∏ i ∈ Finset.range n, i) ^ (1 / n)"
+      }
+    ],
+    "error_step": 56,
+    "error_line": 57,
+    "audit": null
+  },
+  "source": "d3f49c7ebcad0139bed3e469dc9e0cf6263fcd51a9ec464e36233487efb4da7c",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 0.2836154019460082
+}

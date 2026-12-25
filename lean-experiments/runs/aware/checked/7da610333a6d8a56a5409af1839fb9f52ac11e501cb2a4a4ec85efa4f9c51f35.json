@@ -1,0 +1,97 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_21953 (a : ℝ)\n  (h₀ : 0 < a)\n  (h₁ : Real.sqrt (a * (a + 8)) = 15 / 2) :\n  (a + (a + 8)) / 2 = 17 / 2 := by",
+ "body": "  -- Plan: We will use the given equation to solve for `a` and then verify the goal.\n  have h₂ : a * (a + 8) = (15 / 2) ^ 2 := by\n    have h₂₁ : Real.sqrt (a * (a + 8)) = 15 / 2 := h₁\n    have h₂₂ : 0 ≤ a * (a + 8) := by\n      by_contra h\n      have h₂₃ : a * (a + 8) < 0 := by linarith\n      have h₂₄ : Real.sqrt (a * (a + 8)) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      rw [h₂₄] at h₂₁\n      norm_num at h₂₁ ⊢ <;> linarith\n    have h₂₃ : Real.sqrt (a * (a + 8)) ^ 2 = a * (a + 8) := by\n      rw [Real.sq_sqrt] <;> nlinarith\n    nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 16,
+    "column": 28
+   },
+   "endPos": {
+    "line": 16,
+    "column": 36
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 20,
+    "column": 102
+   },
+   "endPos": {
+    "line": 20,
+    "column": 131
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 20,
+    "column": 134
+   },
+   "endPos": {
+    "line": 20,
+    "column": 157
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 20,
+    "column": 160
+   },
+   "endPos": {
+    "line": 20,
+    "column": 181
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 14,
+    "column": 41
+   },
+   "endPos": {
+    "line": 14,
+    "column": 44
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 18,
+    "column": 24
+   },
+   "endPos": {
+    "line": 18,
+    "column": 27
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'lean_workbook_plus_21953' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "seconds": 1.4342987220734358,
+ "limit": 45
+}

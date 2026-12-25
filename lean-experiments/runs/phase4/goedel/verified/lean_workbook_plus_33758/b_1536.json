@@ -1,0 +1,303 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove that the expression is non-negative by considering two cases: n = 0 and n > 0.\n  have h_main : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n    -- Case 1: n = 0\n    have h₁ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n      -- Use the fact that the square of the sum is greater than or equal to the sum of squares with coefficients (2i - 1)\n      have h₂ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n        -- Use the fact that the square of the sum is greater than or equal to the sum of squares with coefficients (2i - 1)\n        have h₃ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ (∑ j in Finset.range n, x j) * x i := by\n          intro i hi\n          have h₄ : i < n := Finset.mem_range.mp hi\n          have h₅ : (2 * i - 1) * x i ^ 2 ≤ (∑ j in Finset.range n, x j) * x i := by\n            -- Use the fact that (2i - 1) * x_i^2 ≤ (sum x_j) * x_i\n            have h₆ : (2 * i - 1) * x i ^ 2 ≤ (∑ j in Finset.range n, x j) * x i := by\n              -- Use the fact that (2i - 1) * x_i^2 ≤ (sum x_j) * x_i\n              have h₇ : (2 * i - 1) * x i ≤ ∑ j in Finset.range n, x j := by\n                -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                have h₈ : (2 * i - 1) * x i ≤ ∑ j in Finset.range n, x j := by\n                  -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                  have h₉ : (2 * i - 1) * x i ≤ ∑ j in Finset.range n, x j := by\n                    -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                    have h₁₀ : i < n := Finset.mem_range.mp hi\n                    have h₁₁ : (2 * i - 1) * x i ≤ ∑ j in Finset.range n, x j := by\n                      -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                      calc\n                        (2 * i - 1) * x i ≤ (2 * i - 1) * x i := by rfl\n                        _ ≤ ∑ j in Finset.range n, x j := by\n                          -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                          have h₁₂ : i < n := Finset.mem_range.mp hi\n                          have h₁₃ : (2 * i - 1) * x i ≤ ∑ j in Finset.range n, x j := by\n                            -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                            have h₁₄ : (2 * i - 1) * x i ≤ ∑ j in Finset.range n, x j := by\n                              -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                              calc\n                                (2 * i - 1) * x i ≤ (2 * i) * x i := by\n                                  -- Use the fact that (2i - 1) * x_i ≤ (2i) * x_i\n                                  have h₁₅ : 2 * i - 1 ≤ 2 * i := by\n                                    omega\n                                  have h₁₆ : x i ≥ 0 := by\n                                    exact Nat.zero_le (x i)\n                                  nlinarith\n                                _ ≤ ∑ j in Finset.range n, x j := by\n                                  -- Use the fact that (2i) * x_i ≤ sum x_j\n                                  have h₁₅ : (2 * i) * x i ≤ ∑ j in Finset.range n, x j := by\n                                    -- Use the fact that (2i) * x_i ≤ sum x_j\n                                    have h₁₆ : (2 * i) * x i ≤ ∑ j in Finset.range n, x j := by\n                                      -- Use the fact that (2i) * x_i ≤ sum x_j\n                                      calc\n                                        (2 * i) * x i = ∑ j in Finset.range n, (2 * i) * x i := by\n                                          simp [Finset.sum_const, Finset.card_range]\n                                        _ ≤ ∑ j in Finset.range n, x j := by\n                                          -- Use the fact that (2i) * x_i ≤ x_j for all j\n                                          apply Finset.sum_le_sum\n                                          intro j hj\n                                          have h₁₇ : j < n := Finset.mem_range.mp hj\n                                          have h₁₈ : (2 * i) * x i ≤ x j := by\n                                            -- Use the fact that (2i) * x_i ≤ x_j for all j\n                                            have h₁₉ : i < n := Finset.mem_range.mp hi\n                                            have h₂₀ : j < n := Finset.mem_range.mp hj\n                                            have h₂₁ : (2 * i) * x i ≤ x j := by\n                                              -- Use the fact that (2i) * x_i ≤ x_j for all j\n                                              have h₂₂ : i < n := Finset.mem_range.mp hi\n                                              have h₂₃ : j < n := Finset.mem_range.mp hj\n                                              have h₂₄ : (2 * i) * x i ≤ x j := by\n                                                -- Use the fact that (2i) * x_i ≤ x_j for all j\n                                                cases' le_or_lt i j with h₂₅ h₂₅\n                                                · -- Case i ≤ j\n                                                  have h₂₆ : (2 * i) * x i ≤ x j := by\n                                                    -- Use the fact that (2i) * x_i ≤ x_j for all j\n                                                    have h₂₇ : i < n := Finset.mem_range.mp hi\n                                                    have h₂₈ : j < n := Finset.mem_range.mp hj\n                                                    have h₂₉ : (2 * i) * x i ≤ x j := by\n                                                      -- Use the fact that (2i) * x_i",
+  "steps": [
+    {
+      "start": 1,
+      "end": 72,
+      "text": "  -- Plan: We will prove that the expression is non-negative by considering two cases: n = 0 and n > 0.\n  have h_main : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n    -- Case 1: n = 0\n    have h₁ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n      -- Use the fact that the square of the sum is greater than or equal to the sum of squares with coefficients (2i - 1)\n      have h₂ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n        -- Use the fact that the square of the sum is greater than or equal to the sum of squares with coefficients (2i - 1)\n        have h₃ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ (∑ j in Finset.range n, x j) * x i := by\n          intro i hi\n          have h₄ : i < n := Finset.mem_range.mp hi\n          have h₅ : (2 * i - 1) * x i ^ 2 ≤ (∑ j in Finset.range n, x j) * x i := by\n            -- Use the fact that (2i - 1) * x_i^2 ≤ (sum x_j) * x_i\n            have h₆ : (2 * i - 1) * x i ^ 2 ≤ (∑ j in Finset.range n, x j) * x i := by\n              -- Use the fact that (2i - 1) * x_i^2 ≤ (sum x_j) * x_i\n              have h₇ : (2 * i - 1) * x i ≤ ∑ j in Finset.range n, x j := by\n                -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                have h₈ : (2 * i - 1) * x i ≤ ∑ j in Finset.range n, x j := by\n                  -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                  have h₉ : (2 * i - 1) * x i ≤ ∑ j in Finset.range n, x j := by\n                    -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                    have h₁₀ : i < n := Finset.mem_range.mp hi\n                    have h₁₁ : (2 * i - 1) * x i ≤ ∑ j in Finset.range n, x j := by\n                      -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                      calc\n                        (2 * i - 1) * x i ≤ (2 * i - 1) * x i := by rfl\n                        _ ≤ ∑ j in Finset.range n, x j := by\n                          -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                          have h₁₂ : i < n := Finset.mem_range.mp hi\n                          have h₁₃ : (2 * i - 1) * x i ≤ ∑ j in Finset.range n, x j := by\n                            -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                            have h₁₄ : (2 * i - 1) * x i ≤ ∑ j in Finset.range n, x j := by\n                              -- Use the fact that (2i - 1) * x_i ≤ sum x_j\n                              calc\n                                (2 * i - 1) * x i ≤ (2 * i) * x i := by\n                                  -- Use the fact that (2i - 1) * x_i ≤ (2i) * x_i\n                                  have h₁₅ : 2 * i - 1 ≤ 2 * i := by\n                                    omega\n                                  have h₁₆ : x i ≥ 0 := by\n                                    exact Nat.zero_le (x i)\n                                  nlinarith\n                                _ ≤ ∑ j in Finset.range n, x j := by\n                                  -- Use the fact that (2i) * x_i ≤ sum x_j\n                                  have h₁₅ : (2 * i) * x i ≤ ∑ j in Finset.range n, x j := by\n                                    -- Use the fact that (2i) * x_i ≤ sum x_j\n                                    have h₁₆ : (2 * i) * x i ≤ ∑ j in Finset.range n, x j := by\n                                      -- Use the fact that (2i) * x_i ≤ sum x_j\n                                      calc\n                                        (2 * i) * x i = ∑ j in Finset.range n, (2 * i) * x i := by\n                                          simp [Finset.sum_const, Finset.card_range]\n                                        _ ≤ ∑ j in Finset.range n, x j := by\n                                          -- Use the fact that (2i) * x_i ≤ x_j for all j\n                                          apply Finset.sum_le_sum\n                                          intro j hj\n                                          have h₁₇ : j < n := Finset.mem_range.mp hj\n                                          have h₁₈ : (2 * i) * x i ≤ x j := by\n                                            -- Use the fact that (2i) * x_i ≤ x_j for all j\n                                            have h₁₉ : i < n := Finset.mem_range.mp hi\n                                            have h₂₀ : j < n := Finset.mem_range.mp hj\n                                            have h₂₁ : (2 * i) * x i ≤ x j := by\n                                              -- Use the fact that (2i) * x_i ≤ x_j for all j\n                                              have h₂₂ : i < n := Finset.mem_range.mp hi\n                                              have h₂₃ : j < n := Finset.mem_range.mp hj\n                                              have h₂₄ : (2 * i) * x i ≤ x j := by\n                                                -- Use the fact that (2i) * x_i ≤ x_j for all j\n                                                cases' le_or_lt i j with h₂₅ h₂₅\n                                                · -- Case i ≤ j\n                                                  have h₂₆ : (2 * i) * x i ≤ x j := by\n                                                    -- Use the fact that (2i) * x_i ≤ x_j for all j\n                                                    have h₂₇ : i < n := Finset.mem_range.mp hi\n                                                    have h₂₈ : j < n := Finset.mem_range.mp hj\n                                                    have h₂₉ : (2 * i) * x i ≤ x j := by\n                                                      -- Use the fact that (2i) * x_i"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 75,
+          "column": 85
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '{'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 51,
+          "column": 96
+        },
+        "endPos": {
+          "line": 52,
+          "column": 84
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ h₁₂ : i < n\n⊢ 2 * i * x i = n * (2 * i * x i)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 74,
+          "column": 86
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ h₁₂ : i < n\nj : ℕ\nhj : j ∈ Finset.range n\nh₁₇ : j < n\nh₁₉ : i < n\nh₂₀ : j < n\nh₂₂ : i < n\nh₂₃ : j < n\nh₂₅ : i ≤ j\nh₂₇ : i < n\nh₂₈ : j < n\n⊢ 2 * i * x i ≤ x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 70,
+          "column": 84
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ h₁₂ : i < n\nj : ℕ\nhj : j ∈ Finset.range n\nh₁₇ : j < n\nh₁₉ : i < n\nh₂₀ : j < n\nh₂₂ : i < n\nh₂₃ : j < n\nh₂₅ : i ≤ j\nh₂₇ : i < n\nh₂₈ : j < n\nh₂₉ : 2 * i * x i ≤ x j\n⊢ 2 * i * x i ≤ x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 69,
+          "column": 48
+        },
+        "endPos": {
+          "line": 69,
+          "column": 49
+        },
+        "data": "unsolved goals\ncase inl\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ h₁₂ : i < n\nj : ℕ\nhj : j ∈ Finset.range n\nh₁₇ : j < n\nh₁₉ : i < n\nh₂₀ : j < n\nh₂₂ : i < n\nh₂₃ : j < n\nh₂₅ : i ≤ j\nh₂₆ : 2 * i * x i ≤ x j\n⊢ 2 * i * x i ≤ x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 66,
+          "column": 80
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\ncase inr\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ h₁₂ : i < n\nj : ℕ\nhj : j ∈ Finset.range n\nh₁₇ : j < n\nh₁₉ : i < n\nh₂₀ : j < n\nh₂₂ : i < n\nh₂₃ : j < n\nh₂₅ : j < i\n⊢ 2 * i * x i ≤ x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 62,
+          "column": 78
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ h₁₂ : i < n\nj : ℕ\nhj : j ∈ Finset.range n\nh₁₇ : j < n\nh₁₉ : i < n\nh₂₀ : j < n\nh₂₂ : i < n\nh₂₃ : j < n\nh₂₄ : 2 * i * x i ≤ x j\n⊢ 2 * i * x i ≤ x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 58,
+          "column": 76
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ h₁₂ : i < n\nj : ℕ\nhj : j ∈ Finset.range n\nh₁₇ : j < n\nh₁₉ : i < n\nh₂₀ : j < n\nh₂₁ : 2 * i * x i ≤ x j\n⊢ 2 * i * x i ≤ x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 53,
+          "column": 74
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\ncase h\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ h₁₂ : i < n\nj : ℕ\nhj : j ∈ Finset.range n\nh₁₇ : j < n\nh₁₈ : 2 * i * x i ≤ x j\n⊢ 2 * i * x i ≤ x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 91
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ h₁₂ : i < n\nh₁₆ : 2 * i * x i ≤ ∑ j ∈ Finset.range n, x j\n⊢ 2 * i * x i ≤ ∑ j ∈ Finset.range n, x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 44,
+          "column": 66
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ h₁₂ : i < n\nh₁₅ : 2 * i * x i ≤ ∑ j ∈ Finset.range n, x j\n⊢ 2 * i * x i ≤ ∑ j ∈ Finset.range n, x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 87
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ h₁₂ : i < n\nh₁₄ : (2 * i - 1) * x i ≤ ∑ j ∈ Finset.range n, x j\n⊢ (2 * i - 1) * x i ≤ ∑ j ∈ Finset.range n, x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 58
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ h₁₂ : i < n\nh₁₃ : (2 * i - 1) * x i ≤ ∑ j ∈ Finset.range n, x j\n⊢ (2 * i - 1) * x i ≤ ∑ j ∈ Finset.range n, x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 78
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ h₁₀ : i < n\nh₁₁ : (2 * i - 1) * x i ≤ ∑ j ∈ Finset.range n, x j\n⊢ (2 * i - 1) * x i ≤ ∑ j ∈ Finset.range n, x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 76
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ : i < n\nh₉ : (2 * i - 1) * x i ≤ ∑ j ∈ Finset.range n, x j\n⊢ (2 * i - 1) * x i ≤ ∑ j ∈ Finset.range n, x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 18,
+          "column": 74
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ : i < n\nh₈ : (2 * i - 1) * x i ≤ ∑ j ∈ Finset.range n, x j\n⊢ (2 * i - 1) * x i ≤ ∑ j ∈ Finset.range n, x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 84
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ : i < n\nh₇ : (2 * i - 1) * x i ≤ ∑ j ∈ Finset.range n, x j\n⊢ (2 * i - 1) * x i ^ 2 ≤ (∑ j ∈ Finset.range n, x j) * x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 14,
+          "column": 82
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ : i < n\nh₆ : (2 * i - 1) * x i ^ 2 ≤ (∑ j ∈ Finset.range n, x j) * x i\n⊢ (2 * i - 1) * x i ^ 2 ≤ (∑ j ∈ Finset.range n, x j) * x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 11,
+          "column": 102
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ : i < n\nh₅ : (2 * i - 1) * x i ^ 2 ≤ (∑ j ∈ Finset.range n, x j) * x i\n⊢ (2 * i - 1) * x i ^ 2 ≤ (∑ j ∈ Finset.range n, x j) * x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 9,
+          "column": 97
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₃ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ (∑ j ∈ Finset.range n, x j) * x i\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 95
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 97
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₁ : (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 140
+        },
+        "endPos": {
+          "line": 74,
+          "column": 88
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh_main : (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 - ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0"
+      }
+    ],
+    "error_step": null,
+    "error_line": 72,
+    "audit": null
+  },
+  "seconds": 0.650075376033783,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "b2f0d4e73fdfd387ab72c1a0733724d370c96583906000faaa86d24664978778",
+  "offset": 3,
+  "pid": "lean_workbook_plus_33758",
+  "arm": "b",
+  "end": 1536,
+  "source": "7255f47e27e4da48e2902d1974d3092ccacee3a9226f4a094d4a2b84a50f852e"
+}

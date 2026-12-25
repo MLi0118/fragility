@@ -1,0 +1,130 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove that x + y + z + 6 divides x^3 + y^3 + z^3 using the given condition.\n  have h₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    ring\n    <;>\n    (try omega) <;>\n    (try nlinarith)\n    <;>\n    (try ring_nf at h₀ ⊢) <;>\n    (try nlinarith)\n    <;>\n    (try omega)\n  \n  have h₂ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    rw [h₁]\n  \n  have h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    rw [h₁]\n  \n  have h₄ : x + y + z + 6 ∣ x ^ 3 + y ^ 3 + z ^ 3 := by\n    rw [h₁]\n    have h₅ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n      have h₅₁ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by rfl\n      rw [h₅₁]\n      -- Use the given condition to show divisibility\n      have h₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z := h₀\n      have h₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 := by linarith\n      -- Use the fact that x + y + z + 6 divides the expression\n      have h₅₄ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n        -- Use the fact that x + y + z + 6 divides the expression\n        have h₅₅ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by rfl\n        rw [h₅₅]\n        -- Use the fact that x + y + z + 6 divides the expression\n        have h₅₆ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n          -- Use the fact that x + y + z + 6 divides the expression\n          have h₅₇ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) = (x + y + z + 6) * ((x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) - (x * y * z) / 3) + (x * y * z - 6 * ((x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) - (x * y * z) / 3)) := by\n            have h₅₈ : (x * y * z) % 3 = 0 := by\n              have h₅₉ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z := h₀\n              have h₆₀ : (x * y * z) % 3 = 0 := by\n                have h₆₁ : (x * y * z) % 3 = ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3 := by\n                  omega\n                have h₆₂ : ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3 = 0 := by\n                  have h₆₃ : (x - y) ^ 2 % 3 = 0 ∨ (x - y) ^ 2 % 3 = 1 := by\n                    have h₆₄ : (x - y) % 3 = 0 ∨ (x - y) % 3 = 1 ∨ (x - y) % 3 = 2 := by\n                      omega\n                    rcases h₆₄ with (h₆₄ | h₆₄ | h₆₄) <;>\n                    (try omega) <;>\n                    (try {\n                      simp [h₆₄, pow_two, Int.mul_emod, Int.add_emod]\n                      <;>\n                      omega\n                    })\n                  have h₆₅ : (y - z) ^ 2 % 3 = 0 ∨ (y - z) ^ 2 % 3 = 1 := by\n                    have h₆₆ : (y - z) % 3 = 0 ∨ (y - z) % 3 = 1 ∨ (y - z) % 3 = 2 := by\n                      omega\n                    rcases h₆₆ with (h₆₆ | h₆₆ | h₆₆) <;>\n                    (try omega) <;>\n                    (try {\n                      simp [h₆₆, pow_two, Int.mul_emod, Int.add_emod]\n                      <;>\n                      omega\n                    })\n                  have h₆₇ : (z - x) ^ 2 % 3 = 0 ∨ (z - x) ^ 2 % 3 = 1 := by\n                    have h₆₈ : (z - x) % 3 = 0 ∨ (z - x) % 3 = 1 ∨ (z - x) % 3 = 2 := by\n                      omega\n                    rcases h₆₈ with (h₆₈ | h₆₈ | h₆₈) <;>\n                    (try omega) <;>\n                    (try {\n                      simp [h₆₈, pow_two, Int.mul_emod, Int.add_emod]\n                      <;>\n                      omega\n                    })\n                  rcases h₆₃ with (h₆₃ | h₆₃) <;>\n                  rcases h₆₅ with (h₆₅ | h₆₅) <;>\n                  rcases h₆₇ with (h₆₇ | h₆₇) <;>\n                  (try omega) <;>\n                  (try {\n                    simp [h₆₃, h₆₅, h₆₇, Int.add_emod, Int.mul_emod] at h₆₁ ⊢ <;>\n                    omega\n                  })\n                omega\n              omega\n            have h₆₀ : (x * y * z) % 3 = 0 := by\n              omega\n            have h₆₁ : (x * y * z) % 3 = 0 := by\n              omega\n            -- Use the fact that x + y + z + 6 divides the expression\n            have h₆₂ : (x + y + z + 6) * ((x ^ 2 + y ^ 2 + z ^ 2 - x * y - y *",
+  "steps": [
+    {
+      "start": 1,
+      "end": 11,
+      "text": "  -- Plan: Prove that x + y + z + 6 divides x^3 + y^3 + z^3 using the given condition.\n  have h₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    ring\n    <;>\n    (try omega) <;>\n    (try nlinarith)\n    <;>\n    (try ring_nf at h₀ ⊢) <;>\n    (try nlinarith)\n    <;>\n    (try omega)\n"
+    },
+    {
+      "start": 12,
+      "end": 14,
+      "text": "  \n  have h₂ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    rw [h₁]\n"
+    },
+    {
+      "start": 15,
+      "end": 17,
+      "text": "  \n  have h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    rw [h₁]\n"
+    },
+    {
+      "start": 18,
+      "end": 87,
+      "text": "  \n  have h₄ : x + y + z + 6 ∣ x ^ 3 + y ^ 3 + z ^ 3 := by\n    rw [h₁]\n    have h₅ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n      have h₅₁ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by rfl\n      rw [h₅₁]\n      -- Use the given condition to show divisibility\n      have h₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z := h₀\n      have h₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 := by linarith\n      -- Use the fact that x + y + z + 6 divides the expression\n      have h₅₄ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n        -- Use the fact that x + y + z + 6 divides the expression\n        have h₅₅ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by rfl\n        rw [h₅₅]\n        -- Use the fact that x + y + z + 6 divides the expression\n        have h₅₆ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n          -- Use the fact that x + y + z + 6 divides the expression\n          have h₅₇ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) = (x + y + z + 6) * ((x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) - (x * y * z) / 3) + (x * y * z - 6 * ((x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) - (x * y * z) / 3)) := by\n            have h₅₈ : (x * y * z) % 3 = 0 := by\n              have h₅₉ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z := h₀\n              have h₆₀ : (x * y * z) % 3 = 0 := by\n                have h₆₁ : (x * y * z) % 3 = ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3 := by\n                  omega\n                have h₆₂ : ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3 = 0 := by\n                  have h₆₃ : (x - y) ^ 2 % 3 = 0 ∨ (x - y) ^ 2 % 3 = 1 := by\n                    have h₆₄ : (x - y) % 3 = 0 ∨ (x - y) % 3 = 1 ∨ (x - y) % 3 = 2 := by\n                      omega\n                    rcases h₆₄ with (h₆₄ | h₆₄ | h₆₄) <;>\n                    (try omega) <;>\n                    (try {\n                      simp [h₆₄, pow_two, Int.mul_emod, Int.add_emod]\n                      <;>\n                      omega\n                    })\n                  have h₆₅ : (y - z) ^ 2 % 3 = 0 ∨ (y - z) ^ 2 % 3 = 1 := by\n                    have h₆₆ : (y - z) % 3 = 0 ∨ (y - z) % 3 = 1 ∨ (y - z) % 3 = 2 := by\n                      omega\n                    rcases h₆₆ with (h₆₆ | h₆₆ | h₆₆) <;>\n                    (try omega) <;>\n                    (try {\n                      simp [h₆₆, pow_two, Int.mul_emod, Int.add_emod]\n                      <;>\n                      omega\n                    })\n                  have h₆₇ : (z - x) ^ 2 % 3 = 0 ∨ (z - x) ^ 2 % 3 = 1 := by\n                    have h₆₈ : (z - x) % 3 = 0 ∨ (z - x) % 3 = 1 ∨ (z - x) % 3 = 2 := by\n                      omega\n                    rcases h₆₈ with (h₆₈ | h₆₈ | h₆₈) <;>\n                    (try omega) <;>\n                    (try {\n                      simp [h₆₈, pow_two, Int.mul_emod, Int.add_emod]\n                      <;>\n                      omega\n                    })\n                  rcases h₆₃ with (h₆₃ | h₆₃) <;>\n                  rcases h₆₅ with (h₆₅ | h₆₅) <;>\n                  rcases h₆₇ with (h₆₇ | h₆₇) <;>\n                  (try omega) <;>\n                  (try {\n                    simp [h₆₃, h₆₅, h₆₇, Int.add_emod, Int.mul_emod] at h₆₁ ⊢ <;>\n                    omega\n                  })\n                omega\n              omega\n            have h₆₀ : (x * y * z) % 3 = 0 := by\n              omega\n            have h₆₁ : (x * y * z) % 3 = 0 := by\n              omega\n            -- Use the fact that x + y + z + 6 divides the expression\n            have h₆₂ : (x + y + z + 6) * ((x ^ 2 + y ^ 2 + z ^ 2 - x * y - y *"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 92,
+          "column": 78
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 80
+        },
+        "endPos": {
+          "line": 84,
+          "column": 20
+        },
+        "data": "unsolved goals\ncase inl.inl.inr\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₁ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₅₅ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₉ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₆₁ : x * y * z % 3 = ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3\nh₆₃ : (x - y) ^ 2 % 3 = 0\nh₆₅ : (y - z) ^ 2 % 3 = 0\nh₆₇ : (z - x) ^ 2 % 3 = 1\n⊢ ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3 = 0\n\ncase inl.inr.inl\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₁ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₅₅ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₉ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₆₁ : x * y * z % 3 = ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3\nh₆₃ : (x - y) ^ 2 % 3 = 0\nh₆₅ : (y - z) ^ 2 % 3 = 1\nh₆₇ : (z - x) ^ 2 % 3 = 0\n⊢ ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3 = 0\n\ncase inl.inr.inr\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₁ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₅₅ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₉ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₆₁ : x * y * z % 3 = ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3\nh₆₃ : (x - y) ^ 2 % 3 = 0\nh₆₅ : (y - z) ^ 2 % 3 = 1\nh₆₇ : (z - x) ^ 2 % 3 = 1\n⊢ ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3 = 0\n\ncase inr.inl.inl\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₁ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₅₅ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₉ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₆₁ : x * y * z % 3 = ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3\nh₆₃ : (x - y) ^ 2 % 3 = 1\nh₆₅ : (y - z) ^ 2 % 3 = 0\nh₆₇ : (z - x) ^ 2 % 3 = 0\n⊢ ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3 = 0\n\ncase inr.inl.inr\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₁ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₅₅ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₉ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₆₁ : x * y * z % 3 = ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3\nh₆₃ : (x - y) ^ 2 % 3 = 1\nh₆₅ : (y - z) ^ 2 % 3 = 0\nh₆₇ : (z - x) ^ 2 % 3 = 1\n⊢ ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3 = 0\n\ncase inr.inr.inl\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₁ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₅₅ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₉ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₆₁ : x * y * z % 3 = ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3\nh₆₃ : (x - y) ^ 2 % 3 = 1\nh₆₅ : (y - z) ^ 2 % 3 = 1\nh₆₇ : (z - x) ^ 2 % 3 = 0\n⊢ ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) % 3 = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 40,
+          "column": 280
+        },
+        "endPos": {
+          "line": 92,
+          "column": 78
+        },
+        "data": "unsolved goals\ncase h₆₂\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₁ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₅₅ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₈ h₆₀ h₆₁ : x * y * z % 3 = 0\n⊢ (x + y + z + 6) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * sorryAx ℤ true)\n\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₁ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₅₅ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₈ h₆₀ h₆₁ : x * y * z % 3 = 0\nh₆₂ : (x + y + z + 6) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * sorryAx ℤ true)\n⊢ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z + 6) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x - x * y * z / 3) +\n      (x * y * z - 6 * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x - x * y * z / 3))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 118
+        },
+        "endPos": {
+          "line": 92,
+          "column": 78
+        },
+        "data": "unsolved goals\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₁ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₅₅ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₇ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z + 6) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x - x * y * z / 3) +\n      (x * y * z - 6 * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x - x * y * z / 3))\n⊢ x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 33,
+          "column": 116
+        },
+        "endPos": {
+          "line": 92,
+          "column": 78
+        },
+        "data": "unsolved goals\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₁ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₅₅ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₆ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\n⊢ x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 26,
+          "column": 113
+        },
+        "endPos": {
+          "line": 92,
+          "column": 78
+        },
+        "data": "unsolved goals\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₁ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅₂ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅₃ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₅₄ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\n⊢ x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 53
+        },
+        "endPos": {
+          "line": 92,
+          "column": 78
+        },
+        "data": "unsolved goals\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₅ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\n⊢ x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 43
+        },
+        "endPos": {
+          "line": 92,
+          "column": 78
+        },
+        "data": "unsolved goals\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ h₂ h₃ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z)\nh₄ : x + y + z + 6 ∣ x ^ 3 + y ^ 3 + z ^ 3\n⊢ x + y + z + 6 ∣ x ^ 3 + y ^ 3 + z ^ 3"
+      }
+    ],
+    "error_step": 77,
+    "error_line": 87,
+    "audit": null
+  },
+  "source": "bc93c29b75229ea7434f558b912e83fe1b906a4dd89b69b89540a14e431a6e3b"
+}

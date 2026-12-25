@@ -1,0 +1,92 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: For each x in the interval, prove that sin² x + cos x - 5/4 ≤ 0.\n  intro x hx\n  have h₁ : -Real.pi / 2 ≤ x := by exact hx.1\n  have h₂ : x ≤ Real.pi / 2 := by exact hx.2\n  have h₃ : Real.cos x ≥ 0 := by\n    -- Prove that cos x ≥ 0 for x in [-π/2, π/2]\n    apply Real.cos_nonneg_of_mem_Icc\n    constructor <;> linarith [Real.pi_pos]\n  have h₄ : (Real.sin x)^2 + Real.cos x - 5 / 4 ≤ 0 := by\n    -- Prove that sin² x + cos x - 5/4 ≤ 0 using the Pythagorean identity and bounds on cos x\n    have h₅ : (Real.sin x)^2 = 1 - (Real.cos x)^2 := by\n      rw [Real.sin_sq]\n      <;> ring\n    rw [h₅]\n    nlinarith [Real.cos_le_one x, Real.sin_le_one x, sq_nonneg (Real.cos x - 1 / 2),\n      sq_nonneg (Real.cos x + 1 / 2), Real.cos_le_one x, Real.sin_le_one x,\n      sq_nonneg (Real.sin x - Real.cos x), sq_nonneg (Real.sin x + Real.cos x)]\n  exact h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: For each x in the interval, prove that sin² x + cos x - 5/4 ≤ 0.\n  intro x hx\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₁ : -Real.pi / 2 ≤ x := by exact hx.1\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₂ : x ≤ Real.pi / 2 := by exact hx.2\n"
+    },
+    {
+      "start": 5,
+      "end": 8,
+      "text": "  have h₃ : Real.cos x ≥ 0 := by\n    -- Prove that cos x ≥ 0 for x in [-π/2, π/2]\n    apply Real.cos_nonneg_of_mem_Icc\n    constructor <;> linarith [Real.pi_pos]\n"
+    },
+    {
+      "start": 9,
+      "end": 17,
+      "text": "  have h₄ : (Real.sin x)^2 + Real.cos x - 5 / 4 ≤ 0 := by\n    -- Prove that sin² x + cos x - 5/4 ≤ 0 using the Pythagorean identity and bounds on cos x\n    have h₅ : (Real.sin x)^2 = 1 - (Real.cos x)^2 := by\n      rw [Real.sin_sq]\n      <;> ring\n    rw [h₅]\n    nlinarith [Real.cos_le_one x, Real.sin_le_one x, sq_nonneg (Real.cos x - 1 / 2),\n      sq_nonneg (Real.cos x + 1 / 2), Real.cos_le_one x, Real.sin_le_one x,\n      sq_nonneg (Real.sin x - Real.cos x), sq_nonneg (Real.sin x + Real.cos x)]\n"
+    },
+    {
+      "start": 18,
+      "end": 19,
+      "text": "  exact h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 9,
+          "column": 7
+        },
+        "endPos": {
+          "line": 9,
+          "column": 9
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 10
+        },
+        "endPos": {
+          "line": 17,
+          "column": 14
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_52484' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 4,
+  "seconds": 1.1498270956799388,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "b50e4ebf3dddf436a5edf95c4da05ec92b75f2dea45a1b188a7ca0fa7c5ac3b0",
+  "pid": "lean_workbook_plus_52484",
+  "arm": 1,
+  "end": 323,
+  "source": "4f8b345e9112732680d208113207125ca7677b224e9ff83683c947d8aabb6fcc"
+}

@@ -1,0 +1,72 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_12946 (n : ℕ) : (∏ i in Finset.range n, (10:ℝ)^(i/11)) > 100000 → n >= 11 := by",
+ "body": "  -- Plan: We will prove the contrapositive. Assume n < 11 and show that the product is ≤ 100000.\n  have h_main : ∀ (n : ℕ), (∏ i in Finset.range n, (10:ℝ)^(i/11)) ≤ 100000 → n ≤ 10 := by\n    intro n h\n    by_contra h₁\n    -- If n > 10, then n ≥ 11.\n    have h₂ : n ≥ 11 := by\n      omega\n    -- For n ≥ 11, the product is > 100000.\n    have h₃ : (∏ i in Finset.range n, (10:ℝ)^(i/11)) > 100000 := by\n      -- We will show that the product is > 100000 for n ≥ 11.\n      have h₄ : n ≥ 11 := h₂\n      have h₅ : (∏ i in Finset.range n, (10:ℝ)^(i/11)) ≥ (∏ i in Finset.range 11, (10:ℝ)^(i/11)) := by\n        -- The product for n ≥ 11 is at least the product for n = 11.\n        apply Finset.prod_le_prod_of_subset_of_one_le'\n        · -- Show that Finset.range 11 is a subset of Finset.range n.\n          apply Finset.range_subset.2\n          omega\n        · -- Show that each term in the product is ≥ 1.\n          intro i _ _\n          have h₆ : (i : ℕ) < n := by\n            simp_all [Finset.mem_range]\n            <;> omega\n          have h₇ : (i : ℕ) < 11 ∨ (i : ℕ) ≥ 11 := by omega\n          cases h₇ with\n          | inl h₇ =>\n            -- For i < 11, the term is (10:ℝ)^(i/11).\n            have h₈ : i < 11 := by omega\n            have h₉ : (i : ℕ) / 11 = 0 := by\n              omega\n            have h₁₀ : (10 : ℝ) ^ ((i : ℕ) / 11) = 1 := by\n              rw [h₉]\n              norm_num\n            rw [h₁₀]\n            <;> norm_num\n          | inr h₇ =>\n            -- For i ≥ 11, the term is (10:ℝ)^(i/11) ≥ 1.\n            have h₈ : (i : ℕ) / 11 ≥ 1 := by\n              omega\n            have h₉ : (10 : ℝ) ^ ((i : ℕ) / 11) ≥ 1 := by\n              have h₁₀ : (i : ℕ) / 11 ≥ 1 := by omega\n              have h₁₁ : (10 : ℝ) ^ ((i : ℕ) / 11) ≥ (10 : ℝ) ^ 1 := by\n                apply pow_le_pow_right\n                · norm_num\n                · omega\n              have h₁₂ : (10 : ℝ) ^ 1 = 10 := by norm_num\n              have h₁₃ : (10 : ℝ) ^ ((i : ℕ) / 11) ≥ 10 := by\n                linarith\n              linarith\n            linarith\n      -- Calculate the product for n = 11.\n      have h₆ : (∏ i in Finset.range 11, (10:ℝ)^(i/11)) > 100000 := by\n        norm_num [Finset.prod_range_succ, Finset.prod_range_zero]\n        <;>\n        ring_nf at *\n        <;>\n        norm_num\n        <;>\n        linarith\n      linarith\n    -- Contradiction arises as the product cannot be both > 100000 and ≤ 100000.\n    linarith\n  -- Apply the main result to the original statement.\n  intro h\n  by_contra h₁\n  have h₂ : n ≤ 10 := by\n    omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 8
+   },
+   "endPos": {
+    "line": 17,
+    "column": 54
+   },
+   "data": "tactic 'apply' failed, failed to unify\n  ∏ i ∈ ?s, ?f i ≤ ∏ i ∈ ?t, ?f i\nwith\n  ∏ i ∈ Finset.range n, 10 ^ (i / 11) ≥ ∏ i ∈ Finset.range 11, 10 ^ (i / 11)\nn✝ n : ℕ\nh : ∏ i ∈ Finset.range n, 10 ^ (i / 11) ≤ 100000\nh₁ : ¬n ≤ 10\nh₂ h₄ : n ≥ 11\n⊢ ∏ i ∈ Finset.range n, 10 ^ (i / 11) ≥ ∏ i ∈ Finset.range 11, 10 ^ (i / 11)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 61,
+    "column": 8
+   },
+   "endPos": {
+    "line": 61,
+    "column": 16
+   },
+   "data": "linarith failed to find a contradiction\nn✝ n : ℕ\nh₁ : ¬n ≤ 10\nh₂ h₄ : n ≥ 11\nh₅ : ∏ x ∈ Finset.range n, 10 ^ (x / 11) ≥ 1\nh : ∏ x ∈ Finset.range n, 10 ^ (x / 11) ≤ 100000\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 54,
+    "column": 68
+   },
+   "endPos": {
+    "line": 61,
+    "column": 16
+   },
+   "data": "unsolved goals\nn✝ n : ℕ\nh₁ : ¬n ≤ 10\nh₂ h₄ : n ≥ 11\nh₅ : ∏ x ∈ Finset.range n, 10 ^ (x / 11) ≥ 1\nh : ∏ x ∈ Finset.range n, 10 ^ (x / 11) ≤ 100000\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 70,
+    "column": 161
+   },
+   "endPos": {
+    "line": 70,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 104
+   },
+   "endPos": {
+    "line": 70,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nh_main : ∀ (n : ℕ), ∏ i ∈ Finset.range n, 10 ^ (i / 11) ≤ 100000 → n ≤ 10\nh : ∏ i ∈ Finset.range n, 10 ^ (i / 11) > 100000\nh₁ : ¬n ≥ 11\nh₂ : n ≤ 10\n⊢ False"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 0.9005384966731071,
+ "limit": 45
+}

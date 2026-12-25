@@ -1,0 +1,68 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will analyze the denominators and numerators to bound the fractions.\n  intro a b c\n  have h₁ : (b * c) / (b ^ 5 + c ^ 5 + b * c) ≤ 1 / 3 := by\n    -- Prove that each fraction is at most 1/3.\n    by_cases h : b ^ 5 + c ^ 5 + b * c = 0\n    · -- If the denominator is zero, the fraction is zero.\n      simp [h]\n      <;> norm_num\n    · -- If the denominator is not zero, use the fact that the denominator is positive.\n      have h₂ : 0 < b ^ 5 + c ^ 5 + b * c ∨ b ^ 5 + c ^ 5 + b * c < 0 := by\n        by_cases h₃ : 0 < b ^ 5 + c ^ 5 + b * c\n        · exact Or.inl h₃\n        · have h₄ : b ^ 5 + c ^ 5 + b * c < 0 := by\n            by_contra h₄\n            have h₅ : b ^ 5 + c ^ 5 + b * c ≥ 0 := by linarith\n            have h₆ : b ^ 5 + c ^ 5 + b * c = 0 := by\n              by_contra h₆\n              have h₇ : b ^ 5 + c ^ 5 + b * c > 0 := by\n                by_cases h₇ : b ^ 5 + c ^ 5 + b * c > 0\n                · exact h₇\n                · exfalso\n                  have h₈ : b ^ 5 + c ^ 5 + b * c ≤ 0 := by linarith\n                  have h₉ : b ^ 5 + c ^ 5 + b * c ≠ 0 := by intro h₉; apply h; linarith\n                  have h₁₀ : b ^ 5 + c ^ 5 + b * c < 0 := by\n                    cases' lt_or_gt_of_ne h₉ with h₁₀ h₁₀\n                    · linarith\n                    · exfalso\n                      linarith\n                  linarith\n              linarith\n            contradiction\n          exact Or.inr h₄\n      cases' h₂ with h₂ h₂\n      · -- Case: denominator > 0\n        have h₃ : (b * c) / (b ^ 5 + c ^ 5 + b * c) ≤ 1 / 3 := by\n          rw [div_le_iff h₂]\n          -- Use nlinarith to prove the inequality.\n          nlinarith [sq_nonneg (b ^ 2 - c ^ 2), sq_nonneg (b ^ 2 + c ^ 2), sq_nonneg (b - c), sq_nonneg (b + c),\n            sq_nonneg (b ^ 2 - b * c), sq_nonneg (c ^ 2 - b * c), sq_nonneg (b ^ 2 + b * c), sq_nonneg (c ^ 2 + b * c),\n            sq_nonneg (b ^ 3 - c ^ 3), sq_nonneg (b ^ 3 + c ^ 3), sq_nonneg (b ^ 2 * c - b * c ^ 2),\n            sq_nonneg (b ^ 2 * c + b * c ^ 2)]\n        exact h₃\n      · -- Case: denominator <",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will analyze the denominators and numerators to bound the fractions.\n  intro a b c\n"
+    },
+    {
+      "start": 3,
+      "end": 43,
+      "text": "  have h₁ : (b * c) / (b ^ 5 + c ^ 5 + b * c) ≤ 1 / 3 := by\n    -- Prove that each fraction is at most 1/3.\n    by_cases h : b ^ 5 + c ^ 5 + b * c = 0\n    · -- If the denominator is zero, the fraction is zero.\n      simp [h]\n      <;> norm_num\n    · -- If the denominator is not zero, use the fact that the denominator is positive.\n      have h₂ : 0 < b ^ 5 + c ^ 5 + b * c ∨ b ^ 5 + c ^ 5 + b * c < 0 := by\n        by_cases h₃ : 0 < b ^ 5 + c ^ 5 + b * c\n        · exact Or.inl h₃\n        · have h₄ : b ^ 5 + c ^ 5 + b * c < 0 := by\n            by_contra h₄\n            have h₅ : b ^ 5 + c ^ 5 + b * c ≥ 0 := by linarith\n            have h₆ : b ^ 5 + c ^ 5 + b * c = 0 := by\n              by_contra h₆\n              have h₇ : b ^ 5 + c ^ 5 + b * c > 0 := by\n                by_cases h₇ : b ^ 5 + c ^ 5 + b * c > 0\n                · exact h₇\n                · exfalso\n                  have h₈ : b ^ 5 + c ^ 5 + b * c ≤ 0 := by linarith\n                  have h₉ : b ^ 5 + c ^ 5 + b * c ≠ 0 := by intro h₉; apply h; linarith\n                  have h₁₀ : b ^ 5 + c ^ 5 + b * c < 0 := by\n                    cases' lt_or_gt_of_ne h₉ with h₁₀ h₁₀\n                    · linarith\n                    · exfalso\n                      linarith\n                  linarith\n              linarith\n            contradiction\n          exact Or.inr h₄\n      cases' h₂ with h₂ h₂\n      · -- Case: denominator > 0\n        have h₃ : (b * c) / (b ^ 5 + c ^ 5 + b * c) ≤ 1 / 3 := by\n          rw [div_le_iff h₂]\n          -- Use nlinarith to prove the inequality.\n          nlinarith [sq_nonneg (b ^ 2 - c ^ 2), sq_nonneg (b ^ 2 + c ^ 2), sq_nonneg (b - c), sq_nonneg (b + c),\n            sq_nonneg (b ^ 2 - b * c), sq_nonneg (c ^ 2 - b * c), sq_nonneg (b ^ 2 + b * c), sq_nonneg (c ^ 2 + b * c),\n            sq_nonneg (b ^ 3 - c ^ 3), sq_nonneg (b ^ 3 + c ^ 3), sq_nonneg (b ^ 2 * c - b * c ^ 2),\n            sq_nonneg (b ^ 2 * c + b * c ^ 2)]\n        exact h₃\n      · -- Case: denominator <"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 30
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '{'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 6
+        },
+        "endPos": {
+          "line": 46,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase neg.inr\na b c : ℝ\nh : ¬b ^ 5 + c ^ 5 + b * c = 0\nh₂ : b ^ 5 + c ^ 5 + b * c < 0\n⊢ b * c / (b ^ 5 + c ^ 5 + b * c) ≤ 1 / 3"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 161
+        },
+        "endPos": {
+          "line": 46,
+          "column": 7
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ : b * c / (b ^ 5 + c ^ 5 + b * c) ≤ 1 / 3\n⊢ b * c / (b ^ 5 + c ^ 5 + b * c) + c * a / (c ^ 5 + a ^ 5 + c * a) + a * b / (a ^ 5 + b ^ 5 + a * b) ≤ 1"
+      }
+    ],
+    "error_step": 40,
+    "error_line": 43,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 2.289201187901199,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "bc502f9b24cdbcbd2d58b12e7bfea31667182751dcab63600158f7094eb3c489",
+  "pid": "lean_workbook_plus_21624",
+  "arm": 1,
+  "end": 768,
+  "source": "946af6835abdb3e24c07085c1be421dc6ba8a88f3087a3f6ea8b0a81aed01880"
+}

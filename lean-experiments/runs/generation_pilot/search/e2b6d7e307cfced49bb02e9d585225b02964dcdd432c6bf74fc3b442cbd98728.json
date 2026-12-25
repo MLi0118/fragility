@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2008_p8 (x y : ℝ) (h₀ : 0 < x ∧ 0 < y) (h₁ : y ^ 3 = 1)\n  (h₂ : 6 * x ^ 2 = 2 * (6 * y ^ 2)) : x ^ 3 = 2 * Real.sqrt 2 := by",
+ "body": "  -- Plan: \n  1. Simplify the given equations to find relationships between x and y.\n  2. Use the simplified relationships to find the value of x³.\n  3. Show that x³ = 2 * sqrt(2).\n\n  have h₃ : y = 1 := by\n    have h₄ : y ^ 3 = 1 := h₁\n    have h₅ : y > 0 := by linarith\n    have h₆ : y = 1 := by\n      nlinarith [sq_nonneg (y - 1), sq_nonneg (y + 1), sq_nonneg (y ^ 2 - 1), sq_nonneg (y ^ 2 + 1)]\n    exact h₆\n  \n  have h₄ : x ^ 3 = 2 * Real.sqrt 2 := by\n    have h₅ : 6 * x ^ 2 = 2 * (6 * y ^ 2) := h₂\n    have h₆ : y = 1 := h₃\n    rw [h₆] at h₅\n    have h₇ : 6 * x ^ 2 = 2 * (6 * (1 : ℝ) ^ 2) := by simpa using h₅\n    have h₈ : 6 * x ^ 2 = 12 := by\n      norm_num at h₇ ⊢\n      <;> linarith\n    have h₉ : x ^ 2 = 2 := by\n      nlinarith\n    have h₁₀ : x > 0 := by linarith\n    have h₁₁ : x ^ 3 = 2 * Real.sqrt 2 := by\n      have h₁₂ : x ^ 3 = x * x ^ 2 := by ring\n      rw [h₁₂]\n      have h₁₃ : x ^ 2 = 2 := h₉\n      rw [h₁₃]\n      have h₁₄ : x = Real.sqrt 2 := by\n        have h₁₅ : x > 0 := h₁₀\n        have h₁₆ : x ^ 2 = 2 := h₉\n        have h₁₇ : x = Real.sqrt 2 := by\n          apply Eq.symm\n          rw [Real.sqrt_eq_iff_sq_eq] <;> nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n        exact h₁₇\n      rw [h₁₄]\n      <;> ring_nf <;>\n      nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n    exact h₁₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 68
+   },
+   "endPos": {
+    "line": 6,
+    "column": 4
+   },
+   "data": "unexpected token; expected '{' or tactic"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 66
+   },
+   "endPos": {
+    "line": 4,
+    "column": 68
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₀ : 0 < x ∧ 0 < y\nh₁ : y ^ 3 = 1\nh₂ : 6 * x ^ 2 = 2 * (6 * y ^ 2)\n⊢ x ^ 3 = 2 * √2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.11674263421446085
+}

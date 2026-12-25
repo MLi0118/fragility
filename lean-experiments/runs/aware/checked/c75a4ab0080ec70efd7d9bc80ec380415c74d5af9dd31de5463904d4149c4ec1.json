@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_10124 (f : ℝ → ℝ) (hf: f 0 = 1/2) (h: ∃ a:ℝ, ∀ x y:ℝ, f (a - y) * f x + f (a - x) * f y = f (x + y)) : ∃ k:ℝ, ∀ x:ℝ, f x = k * x := by",
+ "body": "  -- Plan:\n  -- 1. Extract the constant `a` from the given condition.\n  obtain ⟨a, ha⟩ := h\n  -- 2. Use the value of `f(0)` to find a relationship involving `f(a)`.\n  use 0\n  intro x\n  have h₁ := ha 0 0\n  have h₂ := ha x 0\n  have h₃ := ha 0 x\n  have h₄ := ha x x\n  have h₅ := ha (-x) 0\n  have h₆ := ha 0 (-x)\n  have h₇ := ha x (-x)\n  have h₈ := ha (-x) x\n  simp [hf] at h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈\n  ring_nf at h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 159
+   },
+   "endPos": {
+    "line": 20,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase h\nf : ℝ → ℝ\nhf : f 0 = 1 / 2\na : ℝ\nha : ∀ (x y : ℝ), f (a - y) * f x + f (a - x) * f y = f (x + y)\nx : ℝ\nh₁ : f a = 1 / 2\nh₂ h₃ : f a * f x + f (a - x) * (1 / 2) = f x\nh₄ : f x * f (a - x) * 2 = f (x * 2)\nh₅ h₆ : f a * f (-x) + f (a + x) * (1 / 2) = f (-x)\nh₇ h₈ : f x * f (a + x) + f (a - x) * f (-x) = 1 / 2\n⊢ f x = 0 * x"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 2.2061277562752366,
+ "limit": 45
+}

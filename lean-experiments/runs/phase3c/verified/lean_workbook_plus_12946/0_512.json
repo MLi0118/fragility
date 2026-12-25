@@ -1,0 +1,78 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove the contrapositive. Assume n < 11 and show that the product is ≤ 100000.\n  have h_main : ∀ (n : ℕ), (∏ i in Finset.range n, (10:ℝ)^(i/11)) ≤ 100000 → n ≤ 10 := by\n    intro n h\n    by_contra h₁\n    -- If n > 10, then n ≥ 11.\n    have h₂ : n ≥ 11 := by\n      omega\n    -- For n ≥ 11, the product is > 100000.\n    have h₃ : (∏ i in Finset.range n, (10:ℝ)^(i/11)) > 100000 := by\n      -- We will show that the product is > 100000 for n ≥ 11.\n      have h₄ : n ≥ 11 := h₂\n      have h₅ : (∏ i in Finset.range n, (10:ℝ)^(i/11)) ≥ (∏ i in Finset.range 11, (10:ℝ)^(i/11)) := by\n        -- The product for n ≥ 11 is at least the product for n = 11.\n        apply Finset.prod_le_prod_of_subset_of_one_le'\n        · -- Show that Finset.range 11 is a subset of Finset.range n.\n          apply Finset.range_subset.2\n          omega\n        · -- Show that each term in the product is ≥ 1.\n          intro i _ _\n          have h₆ : (i : ℕ) < n := by\n            simp_all [Finset.mem_range]\n            <;> omega\n          have h₇ : (i : ℕ) < 11 ∨ (i : ℕ) ≥ 11 := by omega\n          cases h₇ with\n          | inl h₇ =>\n            -- For i < 11, the term is (10:ℝ)^(i/11).\n            have h₈ : i < 11 := by omega\n            have h₉ : (i : ℕ) / 11 = 0 := by\n              omega\n            have h₁₀ : (10 : ℝ)",
+  "steps": [
+    {
+      "start": 1,
+      "end": 30,
+      "text": "  -- Plan: We will prove the contrapositive. Assume n < 11 and show that the product is ≤ 100000.\n  have h_main : ∀ (n : ℕ), (∏ i in Finset.range n, (10:ℝ)^(i/11)) ≤ 100000 → n ≤ 10 := by\n    intro n h\n    by_contra h₁\n    -- If n > 10, then n ≥ 11.\n    have h₂ : n ≥ 11 := by\n      omega\n    -- For n ≥ 11, the product is > 100000.\n    have h₃ : (∏ i in Finset.range n, (10:ℝ)^(i/11)) > 100000 := by\n      -- We will show that the product is > 100000 for n ≥ 11.\n      have h₄ : n ≥ 11 := h₂\n      have h₅ : (∏ i in Finset.range n, (10:ℝ)^(i/11)) ≥ (∏ i in Finset.range 11, (10:ℝ)^(i/11)) := by\n        -- The product for n ≥ 11 is at least the product for n = 11.\n        apply Finset.prod_le_prod_of_subset_of_one_le'\n        · -- Show that Finset.range 11 is a subset of Finset.range n.\n          apply Finset.range_subset.2\n          omega\n        · -- Show that each term in the product is ≥ 1.\n          intro i _ _\n          have h₆ : (i : ℕ) < n := by\n            simp_all [Finset.mem_range]\n            <;> omega\n          have h₇ : (i : ℕ) < 11 ∨ (i : ℕ) ≥ 11 := by omega\n          cases h₇ with\n          | inl h₇ =>\n            -- For i < 11, the term is (10:ℝ)^(i/11).\n            have h₈ : i < 11 := by omega\n            have h₉ : (i : ℕ) / 11 = 0 := by\n              omega\n            have h₁₀ : (10 : ℝ)"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 8
+        },
+        "endPos": {
+          "line": 17,
+          "column": 54
+        },
+        "data": "tactic 'apply' failed, failed to unify\n  ∏ i ∈ ?s, ?f i ≤ ∏ i ∈ ?t, ?f i\nwith\n  ∏ i ∈ Finset.range n, 10 ^ (i / 11) ≥ ∏ i ∈ Finset.range 11, 10 ^ (i / 11)\nn✝ n : ℕ\nh : ∏ i ∈ Finset.range n, 10 ^ (i / 11) ≤ 100000\nh₁ : ¬n ≤ 10\nh₂ h₄ : n ≥ 11\n⊢ ∏ i ∈ Finset.range n, 10 ^ (i / 11) ≥ ∏ i ∈ Finset.range 11, 10 ^ (i / 11)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 12,
+          "column": 65
+        },
+        "endPos": {
+          "line": 33,
+          "column": 31
+        },
+        "data": "unsolved goals\nn✝ n : ℕ\nh : ∏ i ∈ Finset.range n, 10 ^ (i / 11) ≤ 100000\nh₁ : ¬n ≤ 10\nh₂ h₄ : n ≥ 11\nh₅ : ∏ i ∈ Finset.range n, 10 ^ (i / 11) ≥ ∏ i ∈ Finset.range 11, 10 ^ (i / 11)\n⊢ ∏ i ∈ Finset.range n, 10 ^ (i / 11) > 100000"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 87
+        },
+        "endPos": {
+          "line": 33,
+          "column": 31
+        },
+        "data": "unsolved goals\nn✝ n : ℕ\nh : ∏ i ∈ Finset.range n, 10 ^ (i / 11) ≤ 100000\nh₁ : ¬n ≤ 10\nh₂ : n ≥ 11\nh₃ : ∏ i ∈ Finset.range n, 10 ^ (i / 11) > 100000\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 104
+        },
+        "endPos": {
+          "line": 33,
+          "column": 31
+        },
+        "data": "unsolved goals\nn : ℕ\nh_main : ∀ (n : ℕ), ∏ i ∈ Finset.range n, 10 ^ (i / 11) ≤ 100000 → n ≤ 10\n⊢ ∏ i ∈ Finset.range n, 10 ^ (i / 11) > 100000 → n ≥ 11"
+      }
+    ],
+    "error_step": 9,
+    "error_line": 14,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.13141058199107647,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "f28fc64da80fd7fe05b4e66966edda5673ba971cb0be782456c39798e1c71f14",
+  "pid": "lean_workbook_plus_12946",
+  "arm": 0,
+  "end": 512,
+  "source": "3c9a8206937e3bfc6d23654ccde5c8673c8a9c065c51ca43672f9ddad7265eca"
+}

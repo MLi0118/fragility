@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_5040 : ∀ x ≥ 0, 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by",
+ "body": "  -- Plan: We will prove the inequality by considering different cases for the value of x.\n  have h₁ : ∀ x ≥ 0, 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n    intro x hx\n    have h₁ : 0 ≤ Real.sqrt (2 - x ^ 2) := Real.sqrt_nonneg _\n    cases' le_total 0 (x ^ 4 - 9 * x ^ 2) with h h <;>\n      simp_all [abs_of_nonneg, abs_of_nonpos, le_refl] <;>\n      nlinarith [sq_nonneg (x ^ 2 - 3), sq_nonneg (x ^ 2 + 3), sq_nonneg (x ^ 2 - 1),\n        sq_nonneg (x ^ 2 + 1), Real.sqrt_nonneg (2 - x ^ 2), Real.mul_self_sqrt (show 0 ≤ 2 by norm_num),\n        sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 + 2)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 6
+   },
+   "endPos": {
+    "line": 12,
+    "column": 53
+   },
+   "data": "linarith failed to find a contradiction\ncase inl.a\nx : ℝ\nhx : 0 ≤ x\nh₁ : 0 ≤ √(2 - x ^ 2)\nh : 9 * x ^ 2 ≤ x ^ 4\na✝ : x ^ 4 > 14 + √(2 - x ^ 2) + 9 * x ^ 2\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 6
+   },
+   "endPos": {
+    "line": 12,
+    "column": 53
+   },
+   "data": "linarith failed to find a contradiction\ncase inr.a\nx : ℝ\nhx : 0 ≤ x\nh₁ : 0 ≤ √(2 - x ^ 2)\nh : x ^ 4 ≤ 9 * x ^ 2\na✝ : 9 * x ^ 2 > 14 + √(2 - x ^ 2) + x ^ 4\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 73
+   },
+   "endPos": {
+    "line": 12,
+    "column": 53
+   },
+   "data": "unsolved goals\ncase inl\nx : ℝ\nhx : 0 ≤ x\nh₁ : 0 ≤ √(2 - x ^ 2)\nh : 9 * x ^ 2 ≤ x ^ 4\n⊢ x ^ 4 ≤ 14 + √(2 - x ^ 2) + 9 * x ^ 2\n\ncase inr\nx : ℝ\nhx : 0 ≤ x\nh₁ : 0 ≤ √(2 - x ^ 2)\nh : x ^ 4 ≤ 9 * x ^ 2\n⊢ 9 * x ^ 2 ≤ 14 + √(2 - x ^ 2) + x ^ 4"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 2.158873651176691,
+ "limit": 45
+}

@@ -1,0 +1,88 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the definition of absolute value to consider two cases: x - 2 ≥ 0 and x - 2 < 0\n  have h₂ : x - p = 2 - 2 * p := by\n    -- Case 1: x - 2 ≥ 0\n    have h₃ : x - 2 ≥ 0 → x - p = 2 - 2 * p := by\n      intro h₄\n      -- If x - 2 ≥ 0, then |x - 2| = x - 2\n      have h₅ : abs (x - 2) = x - 2 := by\n        rw [abs_of_nonneg h₄]\n      -- Substitute |x - 2| = x - 2 into the original equation\n      have h₆ : x - 2 = p := by linarith\n      -- Simplify the goal using the new equation\n      have h₇ : x - p = 2 - 2 * p := by linarith\n      exact h₇\n    -- Case 2: x - 2 < 0\n    have h₄ : x - 2 < 0 → x - p = 2 - 2 * p := by\n      intro h₅\n      -- If x - 2 < 0, then |x - 2| = -(x - 2) = 2 - x\n      have h₆ : abs (x - 2) = -(x - 2) := by\n        rw [abs_of_neg h₅]\n        <;> linarith\n      -- Substitute |x - 2| = -(x - 2) into the original equation\n      have h₇ : -(x - 2) = p := by linarith\n      -- Simplify the goal using the new equation\n      have h₈ : x - p = 2 - 2 * p := by linarith\n      exact h₈\n    -- Combine the two cases to complete the proof\n    by_cases h₅ : x - 2 ≥ 0\n    · exact h₃ h₅\n    · have h₆ : x - 2 < 0 := by linarith\n      exact h₄ h₆\n  exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 30,
+      "text": "  -- Plan: Use the definition of absolute value to consider two cases: x - 2 ≥ 0 and x - 2 < 0\n  have h₂ : x - p = 2 - 2 * p := by\n    -- Case 1: x - 2 ≥ 0\n    have h₃ : x - 2 ≥ 0 → x - p = 2 - 2 * p := by\n      intro h₄\n      -- If x - 2 ≥ 0, then |x - 2| = x - 2\n      have h₅ : abs (x - 2) = x - 2 := by\n        rw [abs_of_nonneg h₄]\n      -- Substitute |x - 2| = x - 2 into the original equation\n      have h₆ : x - 2 = p := by linarith\n      -- Simplify the goal using the new equation\n      have h₇ : x - p = 2 - 2 * p := by linarith\n      exact h₇\n    -- Case 2: x - 2 < 0\n    have h₄ : x - 2 < 0 → x - p = 2 - 2 * p := by\n      intro h₅\n      -- If x - 2 < 0, then |x - 2| = -(x - 2) = 2 - x\n      have h₆ : abs (x - 2) = -(x - 2) := by\n        rw [abs_of_neg h₅]\n        <;> linarith\n      -- Substitute |x - 2| = -(x - 2) into the original equation\n      have h₇ : -(x - 2) = p := by linarith\n      -- Simplify the goal using the new equation\n      have h₈ : x - p = 2 - 2 * p := by linarith\n      exact h₈\n    -- Combine the two cases to complete the proof\n    by_cases h₅ : x - 2 ≥ 0\n    · exact h₃ h₅\n    · have h₆ : x - 2 < 0 := by linarith\n      exact h₄ h₆\n"
+    },
+    {
+      "start": 31,
+      "end": 32,
+      "text": "  exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 11
+        },
+        "endPos": {
+          "line": 10,
+          "column": 13
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 11
+        },
+        "endPos": {
+          "line": 13,
+          "column": 13
+        },
+        "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 11
+        },
+        "endPos": {
+          "line": 25,
+          "column": 13
+        },
+        "data": "unused variable `h₇`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 12
+        },
+        "endPos": {
+          "line": 23,
+          "column": 20
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'amc12_2000_p5' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "source": "25b7dd7525abda42333508c7ba2af83cee3a8375d9e03c93b5091a67adc24218"
+}

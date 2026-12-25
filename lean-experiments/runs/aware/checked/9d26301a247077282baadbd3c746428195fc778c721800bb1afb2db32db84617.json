@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_45385 (k : ℕ) : ∑ n in Finset.range (k+1), choose (k + n) (2 * n) = ∑ n in Finset.range (k+1), choose (k + n) (k - n) := by",
+ "body": "  -- Plan: We need to prove that the sum of binomial coefficients (k + n choose 2n) over n from 0 to k is equal to the sum of binomial coefficients (k + n choose k - n) over the same range. \n\n  have h_main : ∀ n, n ∈ Finset.range (k + 1) → choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n    intro n hn\n    have h₁ : n < k + 1 := Finset.mem_range.mp hn\n    have h₂ : 2 * n ≤ k + n := by\n      omega\n    have h₃ : k - n ≤ k + n := by\n      omega\n    have h₄ : choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n      have h₅ : choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n        rw [← choose_symm_of_eq_add]\n        <;>\n        (try omega) <;>\n        (try\n          {\n            have h₆ : 2 * n + (k - n) = k + n := by\n              have h₇ : n ≤ k := by omega\n              have h₈ : 2 * n + (k - n) = k + n := by\n                omega\n              exact h₈\n            omega\n          }) <;>\n        (try\n          {\n            have h₆ : 2 * n ≤ k + n := by omega\n            have h₇ : k - n ≤ k + n := by omega\n            omega\n          })\n        <;>\n        (try\n          {\n            have h₆ : 2 * n + (k - n) = k + n := by\n              have h₇ : n ≤ k := by omega\n              have h₈ : 2 * n + (k - n) = k + n := by\n                omega\n              exact h₈\n            omega\n          })\n      exact h₅\n    exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 45,
+    "column": 161
+   },
+   "endPos": {
+    "line": 45,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 148
+   },
+   "endPos": {
+    "line": 45,
+    "column": 182
+   },
+   "data": "unsolved goals\nk : ℕ\nh_main : ∀ n ∈ Finset.range (k + 1), (k + n).choose (2 * n) = (k + n).choose (k - n)\n⊢ ∑ n ∈ Finset.range (k + 1), (k + n).choose (2 * n) = ∑ n ∈ Finset.range (k + 1), (k + n).choose (k - n)"
+  }
+ ],
+ "error_step": 40,
+ "error_line": 42,
+ "audit": null,
+ "seconds": 0.821005872450769,
+ "limit": 45
+}

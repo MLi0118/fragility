@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem algebra_amgm_sqrtxymulxmyeqxpy_xpygeq4 (x y : ℝ) (h₀ : 0 < x ∧ 0 < y) (h₁ : y ≤ x)\n  (h₂ : Real.sqrt (x * y) * (x - y) = x + y) : x + y ≥ 4 := by",
+ "body": "  -- Plan: We will use the given conditions and inequalities to derive the desired result.\n  have h₃ : 0 < x := by linarith\n  have h₄ : 0 < y := by linarith\n  have h₅ : 0 < x * y := by positivity\n  have h₆ : 0 < Real.sqrt (x * y) := Real.sqrt_pos.mpr h₅\n  have h₇ : 0 ≤ x - y := by linarith\n  have h₈ : (Real.sqrt (x * y)) ^ 2 = x * y := by rw [Real.sq_sqrt (le_of_lt h₅)]\n  have h₉ : Real.sqrt (x * y) * (x - y) = x + y := h₂\n  have h₁₀ : (Real.sqrt (x * y)) ^ 2 * (x - y) ^ 2 = (x + y) ^ 2 := by\n    calc\n      (Real.sqrt (x * y)) ^ 2 * (x - y) ^ 2 = (Real.sqrt (x * y) * (x - y)) ^ 2 := by ring\n      _ = (x + y) ^ 2 := by rw [h₉]\n  have h₁₁ : (x * y) * (x - y) ^ 2 = (x + y) ^ 2 := by\n    nlinarith\n  have h₁₂ : x + y ≥ 4 := by\n    nlinarith [sq_nonneg (x - y - 2), sq_nonneg (x + y - 4),\n      sq_nonneg (x - y - (x + y)), mul_nonneg (sub_nonneg.mpr h₁) (sub_nonneg.mpr h₇),\n      mul_nonneg (sub_nonneg.mpr h₁) h₆.le, mul_nonneg (sub_nonneg.mpr h₇) h₆.le]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 4
+   },
+   "endPos": {
+    "line": 22,
+    "column": 81
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nx y : ℝ\nh₀ : 0 < x ∧ 0 < y\nh₁ : y ≤ x\nh₂ : √(x * y) * (x - y) = x + y\nh₃ : 0 < x\nh₄ : 0 < y\nh₅ : 0 < x * y\nh₆ : 0 < √(x * y)\nh₇ : 0 ≤ x - y\nh₈ : √(x * y) ^ 2 = x * y\nh₉ : √(x * y) * (x - y) = x + y\nh₁₀ : √(x * y) ^ 2 * (x - y) ^ 2 = (x + y) ^ 2\nh₁₁ : x * y * (x - y) ^ 2 = (x + y) ^ 2\na✝ : 4 > x + y\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 15,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 6.784617634490132,
+ "limit": 45
+}

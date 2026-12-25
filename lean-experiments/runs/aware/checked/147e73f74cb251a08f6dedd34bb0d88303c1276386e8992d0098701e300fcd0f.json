@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_62089 {n : ℕ} (hn : 3 < n) (h : n ∣ (n-2)!): ¬ Nat.Prime n := by",
+ "body": "  -- Plan: Prove that if n > 3 and n divides (n-2)!, then n is not prime.\n  -- We will use the fact that for a prime p > 3, p cannot divide (p-2)! because (p-2)! is a product of numbers less than p.\n  -- For composite numbers, we can find divisors of n in (n-2)! to show that n cannot divide (n-2)! unless n is composite.\n  -- Here, we use the fact that if n is composite and not the square of a prime, then n can be written as a product of two numbers less than n, and hence n divides (n-2)!.\n  -- If n is the square of a prime, say n = p^2, then p < p^2 - 2 for p ≥ 3, and p^2 divides (p^2 - 2)! because p and 2p are in (p^2 - 2)!.\n  have h₁ : n ∣ (n - 2)! := h\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 161
+   },
+   "endPos": {
+    "line": 10,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 89
+   },
+   "endPos": {
+    "line": 10,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nhn : 3 < n\nh h₁ : n ∣ (n - 2)!\n⊢ ¬n.Prime"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 0.33136120438575745,
+ "limit": 45
+}

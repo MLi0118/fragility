@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1987_p4 (f : ℕ → ℕ) : ∃ n, f (f n) ≠ n + 1987 := by",
+ "body": "  -- Plan: We will prove that there exists some n such that f(f(n)) ≠ n + 1987.\n  -- The proof will use the fact that if no such n exists, then f is bijective, which leads to a contradiction.\n  by_contra! h\n  have h₁ : ∀ n, f (f n) = n + 1987 := by simpa using h\n  have h₂ : Function.Bijective f := by\n    constructor\n    · -- Prove injectivity\n      intro a b hfab\n      have h₃ := h₁ a\n      have h₄ := h₁ b\n      have h₅ := h₁ (f a)\n      have h₆ := h₁ (f b)\n      simp [hfab] at h₃ h₄ h₅ h₆ ⊢\n      <;> omega\n    · -- Prove surjectivity\n      intro b\n      have h₃ := h₁ (f (b - 1987))\n      have h₄ := h₁ (f (b - 1987 + 1987))\n      have h₅ := h₁ (f (b - 1987 + 1987 - 1987))\n      simp at h₃ h₄ h₅\n      <;>\n      (try omega) <;>\n      (try\n        {\n          cases b with\n          | zero => omega\n          | succ b =>\n            simp [Nat.succ_eq_add_one, Nat.add_assoc] at h₃ h₄ h₅ ⊢\n            <;> omega\n        })\n      <;>\n      (try\n        {\n          use b - 1987\n          <;> omega\n        })\n      <;>\n      omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 41,
+    "column": 6
+   },
+   "endPos": {
+    "line": 41,
+    "column": 11
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  a ≥ 0\nwhere\n a := ↑(f (b - 1987))\n c := ↑(f (b - 1987 + 1987))"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 4
+   },
+   "endPos": {
+    "line": 18,
+    "column": 5
+   },
+   "data": "unsolved goals\ncase right\nf : ℕ → ℕ\nh h₁ : ∀ (n : ℕ), f (f n) = n + 1987\nb : ℕ\nh₃ : f (f (f (b - 1987))) = f (b - 1987) + 1987\nh₄ : f (f (f (b - 1987 + 1987))) = f (b - 1987 + 1987) + 1987\nh₅ : f (f (f (b - 1987))) = f (b - 1987) + 1987\n⊢ ∃ a, f a = b"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 42,
+    "column": 161
+   },
+   "endPos": {
+    "line": 42,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 61
+   },
+   "endPos": {
+    "line": 42,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℕ → ℕ\nh h₁ : ∀ (n : ℕ), f (f n) = n + 1987\nh₂ : Function.Bijective f\n⊢ False"
+  }
+ ],
+ "error_step": 36,
+ "error_line": 38,
+ "audit": null,
+ "seconds": 0.3032980961725116,
+ "limit": 45
+}

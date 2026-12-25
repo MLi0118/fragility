@@ -1,0 +1,59 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_60535 : ∀ a b : ℝ, (a * b) ≥ 0 → a^3 + b^3 = (a + b) * (a^2 - a * b + b^2) ∧ a^3 + b^3 ≤ 64^3 := by",
+ "body": "  -- Plan: Prove the two parts of the conjunction separately.\n  intro a b h\n  have h₁ : a^3 + b^3 = (a + b) * (a^2 - a * b + b^2) := by\n    -- Prove the algebraic identity: a^3 + b^3 = (a + b)(a^2 - ab + b^2)\n    ring\n  have h₂ : a^3 + b^3 ≤ 64^3 := by\n    -- Prove that a^3 + b^3 ≤ 64^3\n    have h₃ : a * b ≥ 0 := h\n    have h₄ : a ^ 3 + b ^ 3 ≤ 64 ^ 3 := by\n      -- Use the fact that a * b ≥ 0 to bound a and b\n      (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n        sq_nonneg (a - b - 8), sq_nonneg (a - b + 8), sq_nonneg (a + b - 16), sq_nonneg (a + b + 16),\n        sq_nonneg (a - b - 16), sq_nonneg (a - b + 16)]\n    exact h₄\n  exact ⟨h₁, h₂⟩\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 155
+   },
+   "endPos": {
+    "line": 14,
+    "column": 165
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 32
+   },
+   "endPos": {
+    "line": 14,
+    "column": 176
+   },
+   "data": "unsolved goals\na b : ℝ\nh : a * b ≥ 0\nh₁ : a ^ 3 + b ^ 3 = (a + b) * (a ^ 2 - a * b + b ^ 2)\nh₃ : a * b ≥ 0\nh₄ : a ^ 3 + b ^ 3 ≤ 64 ^ 3\n⊢ a ^ 3 + b ^ 3 ≤ 64 ^ 3"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 124
+   },
+   "endPos": {
+    "line": 14,
+    "column": 176
+   },
+   "data": "unsolved goals\na b : ℝ\nh : a * b ≥ 0\nh₁ : a ^ 3 + b ^ 3 = (a + b) * (a ^ 2 - a * b + b ^ 2)\nh₂ : a ^ 3 + b ^ 3 ≤ 64 ^ 3\n⊢ a ^ 3 + b ^ 3 = (a + b) * (a ^ 2 - a * b + b ^ 2) ∧ a ^ 3 + b ^ 3 ≤ 64 ^ 3"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 8
+   },
+   "endPos": {
+    "line": 15,
+    "column": 17
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 0.5767694264650345
+}

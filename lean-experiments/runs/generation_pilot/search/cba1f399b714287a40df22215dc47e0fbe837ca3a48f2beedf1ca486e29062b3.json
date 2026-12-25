@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_52216 : ∀ a b : ℝ, cos a + cos b = 2 * cos (a + b) / 2 * cos (a - b) / 2 := by",
+ "body": "  -- Plan: Use the cosine addition and subtraction formulas to simplify the right-hand side.\n  intro a b\n  have h1 : cos a + cos b = 2 * cos ((a + b) / 2) * cos ((a - b) / 2) := by\n    have h1 : cos a = cos (((a + b) / 2) + ((a - b) / 2)) := by\n      ring_nf\n      <;> field_simp\n      <;> ring_nf\n    have h2 : cos b = cos (((a + b) / 2) - ((a - b) / 2)) := by\n      ring_nf\n      <;> field_simp\n      <;> ring_nf\n    rw [h1, h2]\n    have h3 : cos (((a + b) / 2) + ((a - b) / 2)) = cos ((a + b) / 2) * cos ((a - b) / 2) - sin ((a + b) / 2) * sin ((a - b) / 2) := by\n      rw [cos_add]\n    have h4 : cos (((a + b) / 2) - ((a - b) / 2)) = cos ((a + b) / 2) * cos ((a - b) / 2) + sin ((a + b) / 2) * sin ((a - b) / 2) := by\n      rw [cos_sub]\n    rw [h3, h4]\n    ring_nf\n    <;> simp [sin_add, cos_add, sin_sub, cos_sub]\n    <;> ring_nf\n    <;> linarith [sin_le_one ((a + b) / 2), sin_le_one ((a - b) / 2), cos_le_one ((a + b) / 2), cos_le_one ((a - b) / 2)]\n  have h2 : 2 * cos (a + b) / 2 * cos (a - b) / 2 = cos (a + b) / 2 * cos (a - b) := by\n    ring\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 103
+   },
+   "endPos": {
+    "line": 27,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nh1 : a.cos + b.cos = 2 * ((a + b) / 2).cos * ((a - b) / 2).cos\nh2 : 2 * (a + b).cos / 2 * (a - b).cos / 2 = (a + b).cos / 2 * (a - b).cos\n⊢ a.cos + b.cos = 2 * (a + b).cos / 2 * (a - b).cos / 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.6465409649536014
+}

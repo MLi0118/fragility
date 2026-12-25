@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_62 : ∀ a b c : ℝ, 3 * (a ^ 2 * b + b ^ 2 * c + c ^ 2 * a) ≤ (a * b + b * c + c * a) ^ 2 ∧ (a * b + b * c + c * a) ^ 2 ≤ 9 := by",
+ "body": "  -- Plan: Use the method of Lagrange multipliers to find the maximum of (ab + bc + ca)^2 under the constraint a + b + c = 3.\n  intro a b c\n  have h₁ : 3 * (a ^ 2 * b + b ^ 2 * c + c ^ 2 * a) ≤ (a * b + b * c + c * a) ^ 2 := by\n    -- Use nlinarith to prove the inequality\n    nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n      sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b),\n      sq_nonneg (a + b + c), sq_nonneg (a - b + c), sq_nonneg (a + b - c),\n      sq_nonneg (a - b - c), sq_nonneg (a * b + b * c + c * a),\n      sq_nonneg (a * b - b * c + c * a), sq_nonneg (a * b + b * c - c * a),\n      sq_nonneg (a * b - b * c - c * a)]\n  have h₂ : (a * b + b * c + c * a) ^ 2 ≤ 9 := by\n    -- Use nlinarith to prove the inequality\n    nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n      sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b),\n      sq_nonneg (a + b + c), sq_nonneg (a - b + c), sq_nonneg (a + b - c),\n      sq_nonneg (a - b - c), sq_nonneg (a * b + b * c + c * a),\n      sq_nonneg (a * b - b * c + c * a), sq_nonneg (a * b + b * c - c * a),\n      sq_nonneg (a * b - b * c - c * a)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 4
+   },
+   "endPos": {
+    "line": 13,
+    "column": 40
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\na✝ : 3 * (a ^ 2 * b + b ^ 2 * c + c ^ 2 * a) > (a * b + b * c + c * a) ^ 2\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 4
+   },
+   "endPos": {
+    "line": 21,
+    "column": 40
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh₁ : 3 * (a ^ 2 * b + b ^ 2 * c + c ^ 2 * a) ≤ (a * b + b * c + c * a) ^ 2\na✝ : (a * b + b * c + c * a) ^ 2 > 9\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 5,
+ "audit": null,
+ "seconds": 11.260706413537264,
+ "limit": 45
+}

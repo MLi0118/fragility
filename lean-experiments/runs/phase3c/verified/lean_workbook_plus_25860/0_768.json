@@ -1,0 +1,66 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will use the fact that for each i, x i > 0 and 1 / x i > 0. We can apply the AM-GM inequality to each pair (x i, 1 / x i), but since we don't have the AM-GM inequality directly, we will instead use the fact that x i + 1 / x i ≥ 2 for each i, and sum this inequality over all i in the range n.\n  have h_main : (∑ i in Finset.range n, x i + ∑ i in Finset.range n, (1 / x i)) ≥ 2 * n → (∑ i in Finset.range n, x i) ≥ n ∨ (∑ i in Finset.range n, (1 / x i)) ≥ n := by\n    intro h\n    by_cases h₁ : (∑ i in Finset.range n, x i) ≥ n\n    · -- If the first sum is ≥ n, we are done.\n      exact Or.inl h₁\n    · -- Otherwise, the first sum is < n.\n      have h₂ : (∑ i in Finset.range n, (1 / x i)) ≥ n := by\n        -- Use the fact that x i + 1 / x i ≥ 2 for each i, and sum this inequality over all i in the range n.\n        have h₃ : ∀ i ∈ Finset.range n, x i + 1 / x i ≥ 2 := by\n          intro i hi\n          have h₄ : x i > 0 := hx i\n          have h₅ : x i + 1 / x i ≥ 2 := by\n            -- Use the fact that x i > 0 to prove x i + 1 / x i ≥ 2.\n            have h₆ : x i + 1 / x i - 2 = (x i - 1) ^ 2 / x i := by\n              field_simp [h₄.ne']\n              <;> ring_nf\n              <;> field_simp [h₄.ne']\n              <;> ring_nf\n            have h₇ : (x i - 1) ^ 2 / x i ≥ 0 := by\n              apply div_nonneg\n              · -- Prove (x i - 1) ^ 2 ≥ 0.\n                nlinarith\n              · -- Prove x i > 0.\n                exact le_of_lt h₄\n            linarith\n          exact h₅\n        -- Sum the inequalities over all i in the range n.\n        have h₈ : ∑ i in Finset.range n, (x i + 1 / x i) ≥ ∑ i in Finset.range n, 2 := by\n          apply Finset.sum_le_sum\n          intro i hi\n          exact h₃ i hi\n        -- Simplify the sums.\n        have h₉ : ∑ i in Finset.range n, (x i + 1 / x i) = ∑ i in Finset.range n, x i + ∑ i in Finset.range n, (1 / x i) := by\n          rw [Finset.sum_add_distrib]\n        have h₁₀ : ∑ i in Finset.range n, (2 : ℝ) = (n : ℝ) * 2 := by\n          simp [Finset.sum_const, nsmul_eq_mul]\n          <;> ring_nf\n          <;> field_simp\n          <;> ring_nf\n        rw [h₉] at h₈\n        rw [h₁₀]",
+  "steps": [
+    {
+      "start": 1,
+      "end": 42,
+      "text": "  -- Plan: We will use the fact that for each i, x i > 0 and 1 / x i > 0. We can apply the AM-GM inequality to each pair (x i, 1 / x i), but since we don't have the AM-GM inequality directly, we will instead use the fact that x i + 1 / x i ≥ 2 for each i, and sum this inequality over all i in the range n.\n  have h_main : (∑ i in Finset.range n, x i + ∑ i in Finset.range n, (1 / x i)) ≥ 2 * n → (∑ i in Finset.range n, x i) ≥ n ∨ (∑ i in Finset.range n, (1 / x i)) ≥ n := by\n    intro h\n    by_cases h₁ : (∑ i in Finset.range n, x i) ≥ n\n    · -- If the first sum is ≥ n, we are done.\n      exact Or.inl h₁\n    · -- Otherwise, the first sum is < n.\n      have h₂ : (∑ i in Finset.range n, (1 / x i)) ≥ n := by\n        -- Use the fact that x i + 1 / x i ≥ 2 for each i, and sum this inequality over all i in the range n.\n        have h₃ : ∀ i ∈ Finset.range n, x i + 1 / x i ≥ 2 := by\n          intro i hi\n          have h₄ : x i > 0 := hx i\n          have h₅ : x i + 1 / x i ≥ 2 := by\n            -- Use the fact that x i > 0 to prove x i + 1 / x i ≥ 2.\n            have h₆ : x i + 1 / x i - 2 = (x i - 1) ^ 2 / x i := by\n              field_simp [h₄.ne']\n              <;> ring_nf\n              <;> field_simp [h₄.ne']\n              <;> ring_nf\n            have h₇ : (x i - 1) ^ 2 / x i ≥ 0 := by\n              apply div_nonneg\n              · -- Prove (x i - 1) ^ 2 ≥ 0.\n                nlinarith\n              · -- Prove x i > 0.\n                exact le_of_lt h₄\n            linarith\n          exact h₅\n        -- Sum the inequalities over all i in the range n.\n        have h₈ : ∑ i in Finset.range n, (x i + 1 / x i) ≥ ∑ i in Finset.range n, 2 := by\n          apply Finset.sum_le_sum\n          intro i hi\n          exact h₃ i hi\n        -- Simplify the sums.\n        have h₉ : ∑ i in Finset.range n, (x i + 1 / x i) = ∑ i in Finset.range n, x i + ∑ i in Finset.range n, (1 / x i) := by\n          rw [Finset.sum_add_distrib]\n        have h₁₀ : ∑ i in Finset.range n, (2 : ℝ) = (n : ℝ) * 2 := by\n          simp [Finset.sum_const, nsmul_eq_mul]\n          <;> ring_nf\n          <;> field_simp\n          <;> ring_nf\n        rw [h₉] at h₈\n        rw [h₁₀]"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 45,
+          "column": 12
+        },
+        "endPos": {
+          "line": 45,
+          "column": 15
+        },
+        "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ∑ i ∈ Finset.range n, 2\nn : ℕ\nx : ℕ → ℝ\nhx : ∀ (i : ℕ), x i > 0\nh : ∑ i ∈ Finset.range n, x i + ∑ i ∈ Finset.range n, 1 / x i ≥ 2 * ↑n\nh₁ : ¬∑ i ∈ Finset.range n, x i ≥ ↑n\nh₃ : ∀ i ∈ Finset.range n, x i + 1 / x i ≥ 2\nh₈ : ∑ i ∈ Finset.range n, x i + ∑ i ∈ Finset.range n, 1 / x i ≥ ∑ i ∈ Finset.range n, 2\nh₉ : ∑ i ∈ Finset.range n, (x i + 1 / x i) = ∑ i ∈ Finset.range n, x i + ∑ i ∈ Finset.range n, 1 / x i\nh₁₀ : ∑ i ∈ Finset.range n, 2 = ↑n * 2\n⊢ ∑ i ∈ Finset.range n, 1 / x i ≥ ↑n"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 10,
+          "column": 4
+        },
+        "endPos": {
+          "line": 10,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase neg\nn : ℕ\nx : ℕ → ℝ\nhx : ∀ (i : ℕ), x i > 0\nh : ∑ i ∈ Finset.range n, x i + ∑ i ∈ Finset.range n, 1 / x i ≥ 2 * ↑n\nh₁ : ¬∑ i ∈ Finset.range n, x i ≥ ↑n\nh₂ : ∑ i ∈ Finset.range n, 1 / x i ≥ ↑n\n⊢ ∑ i ∈ Finset.range n, x i ≥ ↑n ∨ ∑ i ∈ Finset.range n, 1 / x i ≥ ↑n"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 226
+        },
+        "endPos": {
+          "line": 45,
+          "column": 16
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℝ\nhx : ∀ (i : ℕ), x i > 0\nh_main :\n  ∑ i ∈ Finset.range n, x i + ∑ i ∈ Finset.range n, 1 / x i ≥ 2 * ↑n →\n    ∑ i ∈ Finset.range n, x i ≥ ↑n ∨ ∑ i ∈ Finset.range n, 1 / x i ≥ ↑n\n⊢ ∑ i ∈ Finset.range n, x i + ∑ i ∈ Finset.range n, 1 / x i ≥ 2 * ↑n →\n    ∑ i ∈ Finset.range n, x i ≥ ↑n ∨ ∑ i ∈ Finset.range n, 1 / x i ≥ ↑n"
+      }
+    ],
+    "error_step": 37,
+    "error_line": 42,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.45974260941147804,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "279539d4eb4854b7b011d5ec6f9efa644a7890eddef670d0e4234f216f315a77",
+  "pid": "lean_workbook_plus_25860",
+  "arm": 0,
+  "end": 768,
+  "source": "6d6fa776546030764c6e1f4e102db9cbd71a6d48a43333a0c2781ba20b88dd77"
+}

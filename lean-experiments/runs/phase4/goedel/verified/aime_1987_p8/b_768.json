@@ -1,0 +1,114 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to show that 112 is the greatest element in the set of positive integers n for which there exists a unique k such that 8/15 < n/(n + k) < 7/13.\n  -- Step 1: Show that 112 is in the set by finding a unique k.\n  -- Step 2: Show that no n > 112 is in the set by proving that no such n can satisfy the conditions with any k.\n  -- Step 3: Prove that 112 is the greatest element in the set.\n\n  have h_main : IsGreatest { n : ℕ | 0 < n ∧ ∃! k : ℕ, (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13 } 112 := by\n    constructor\n    · -- Show that 112 is in the set\n      constructor\n      · -- Prove that 0 < 112\n        norm_num\n      · -- Find a unique k such that 8/15 < 112/(112 + k) < 7/13\n        use 24\n        constructor\n        · -- Prove that 8/15 < 112/(112 + 24) < 7/13\n          constructor\n          · -- Prove 8/15 < 112/(112 + 24)\n            norm_num\n          · -- Prove 112/(112 + 24) < 7/13\n            norm_num\n        · -- Prove the uniqueness of k = 24\n          intro k hk\n          have h₁ : (8 : ℝ) / 15 < (112 : ℝ) / (112 + k) ∧ (112 : ℝ) / (112 + k) < 7 / 13 := by\n            simpa using hk\n          have h₂ : k = 24 := by\n            have h₃ : (8 : ℝ) / 15 < (112 : ℝ) / (112 + k) := h₁.1\n            have h₄ : (112 : ℝ) / (112 + k) < 7 / 13 := h₁.2\n            have h₅ : 0 < (112 + k : ℝ) := by\n              by_contra h\n              have h₆ : (112 + k : ℝ) ≤ 0 := by linarith\n              have h₇ : (112 : ℝ) / (112 + k) ≤ 0 := by\n                apply div_nonpos_of_nonneg_of_nonpos\n                · norm_num\n                · linarith\n              have h₈ : (8 : ℝ) / 15 < (112 : ℝ) / (112 + k) := h₃\n              linarith\n            have h₆ : (k : ℝ) ≥ 0 := by\n              by_contra h\n              have h₇ : (k : ℝ) < 0 := by linarith\n              have h₈ : (112 + k : ℝ) > 0 := by\n                by_contra h₉\n                have h₁₀ : (112 + k : ℝ) ≤ 0 := by linarith\n                have h₁₁",
+  "steps": [
+    {
+      "start": 1,
+      "end": 43,
+      "text": "  -- Plan: We need to show that 112 is the greatest element in the set of positive integers n for which there exists a unique k such that 8/15 < n/(n + k) < 7/13.\n  -- Step 1: Show that 112 is in the set by finding a unique k.\n  -- Step 2: Show that no n > 112 is in the set by proving that no such n can satisfy the conditions with any k.\n  -- Step 3: Prove that 112 is the greatest element in the set.\n\n  have h_main : IsGreatest { n : ℕ | 0 < n ∧ ∃! k : ℕ, (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13 } 112 := by\n    constructor\n    · -- Show that 112 is in the set\n      constructor\n      · -- Prove that 0 < 112\n        norm_num\n      · -- Find a unique k such that 8/15 < 112/(112 + k) < 7/13\n        use 24\n        constructor\n        · -- Prove that 8/15 < 112/(112 + 24) < 7/13\n          constructor\n          · -- Prove 8/15 < 112/(112 + 24)\n            norm_num\n          · -- Prove 112/(112 + 24) < 7/13\n            norm_num\n        · -- Prove the uniqueness of k = 24\n          intro k hk\n          have h₁ : (8 : ℝ) / 15 < (112 : ℝ) / (112 + k) ∧ (112 : ℝ) / (112 + k) < 7 / 13 := by\n            simpa using hk\n          have h₂ : k = 24 := by\n            have h₃ : (8 : ℝ) / 15 < (112 : ℝ) / (112 + k) := h₁.1\n            have h₄ : (112 : ℝ) / (112 + k) < 7 / 13 := h₁.2\n            have h₅ : 0 < (112 + k : ℝ) := by\n              by_contra h\n              have h₆ : (112 + k : ℝ) ≤ 0 := by linarith\n              have h₇ : (112 : ℝ) / (112 + k) ≤ 0 := by\n                apply div_nonpos_of_nonneg_of_nonpos\n                · norm_num\n                · linarith\n              have h₈ : (8 : ℝ) / 15 < (112 : ℝ) / (112 + k) := h₃\n              linarith\n            have h₆ : (k : ℝ) ≥ 0 := by\n              by_contra h\n              have h₇ : (k : ℝ) < 0 := by linarith\n              have h₈ : (112 + k : ℝ) > 0 := by\n                by_contra h₉\n                have h₁₀ : (112 + k : ℝ) ≤ 0 := by linarith\n                have h₁₁"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 23,
+          "column": 10
+        },
+        "endPos": {
+          "line": 23,
+          "column": 11
+        },
+        "data": "unsolved goals\ncase h.left.right\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 44,
+          "column": 45
+        },
+        "endPos": {
+          "line": 47,
+          "column": 24
+        },
+        "data": "unsolved goals\ncase h₁₁\nk : ℕ\nhk : 8 / 15 < ↑112 / (↑112 + ↑k) ∧ ↑112 / (↑112 + ↑k) < 7 / 13\nh₁ : 8 / 15 < 112 / (112 + ↑k) ∧ 112 / (112 + ↑k) < 7 / 13\nh₃ : 8 / 15 < 112 / (112 + ↑k)\nh₄ : 112 / (112 + ↑k) < 7 / 13\nh₅ : 0 < 112 + ↑k\nh : ¬↑k ≥ 0\nh₇ : ↑k < 0\nh₉ : ¬112 + ↑k > 0\nh₁₀ : 112 + ↑k ≤ 0\n⊢ ?m.17343\n\nk : ℕ\nhk : 8 / 15 < ↑112 / (↑112 + ↑k) ∧ ↑112 / (↑112 + ↑k) < 7 / 13\nh₁ : 8 / 15 < 112 / (112 + ↑k) ∧ 112 / (112 + ↑k) < 7 / 13\nh₃ : 8 / 15 < 112 / (112 + ↑k)\nh₄ : 112 / (112 + ↑k) < 7 / 13\nh₅ : 0 < 112 + ↑k\nh : ¬↑k ≥ 0\nh₇ : ↑k < 0\nh₉ : ¬112 + ↑k > 0\nh₁₀ : 112 + ↑k ≤ 0\nh₁₁ : ?m.17343\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 37
+        },
+        "endPos": {
+          "line": 47,
+          "column": 24
+        },
+        "data": "unsolved goals\nk : ℕ\nhk : 8 / 15 < ↑112 / (↑112 + ↑k) ∧ ↑112 / (↑112 + ↑k) < 7 / 13\nh₁ : 8 / 15 < 112 / (112 + ↑k) ∧ 112 / (112 + ↑k) < 7 / 13\nh₃ : 8 / 15 < 112 / (112 + ↑k)\nh₄ : 112 / (112 + ↑k) < 7 / 13\nh₅ : 0 < 112 + ↑k\nh : ¬↑k ≥ 0\nh₇ : ↑k < 0\nh₈ : 112 + ↑k > 0\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 30
+        },
+        "endPos": {
+          "line": 47,
+          "column": 24
+        },
+        "data": "unsolved goals\nk : ℕ\nhk : 8 / 15 < ↑112 / (↑112 + ↑k) ∧ ↑112 / (↑112 + ↑k) < 7 / 13\nh₁ : 8 / 15 < 112 / (112 + ↑k) ∧ 112 / (112 + ↑k) < 7 / 13\nh₃ : 8 / 15 < 112 / (112 + ↑k)\nh₄ : 112 / (112 + ↑k) < 7 / 13\nh₅ : 0 < 112 + ↑k\nh₆ : ↑k ≥ 0\n⊢ k = 24"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 8
+        },
+        "endPos": {
+          "line": 25,
+          "column": 9
+        },
+        "data": "unsolved goals\ncase h.right\nk : ℕ\nhk : 8 / 15 < ↑112 / (↑112 + ↑k) ∧ ↑112 / (↑112 + ↑k) < 7 / 13\nh₁ : 8 / 15 < 112 / (112 + ↑k) ∧ 112 / (112 + ↑k) < 7 / 13\nh₂ : k = 24\n⊢ k = 24"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 10,
+          "column": 120
+        },
+        "endPos": {
+          "line": 47,
+          "column": 24
+        },
+        "data": "unsolved goals\ncase right\n⊢ 112 ∈ upperBounds {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13}"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 106
+        },
+        "endPos": {
+          "line": 47,
+          "column": 24
+        },
+        "data": "unsolved goals\nh_main : IsGreatest {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13} 112\n⊢ IsGreatest {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13} 112"
+      }
+    ],
+    "error_step": 14,
+    "error_line": 19,
+    "audit": null
+  },
+  "seconds": 0.905249304138124,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "44b69c4375ba9c2aff7b5384fe3b5ed0a1ab80fecb5d212eb015f6240080b1c8",
+  "offset": 4,
+  "pid": "aime_1987_p8",
+  "arm": "b",
+  "end": 768,
+  "source": "85ce29ed24097cf9200314c784731be4b7d57bdd59677cf969751875c795a318"
+}

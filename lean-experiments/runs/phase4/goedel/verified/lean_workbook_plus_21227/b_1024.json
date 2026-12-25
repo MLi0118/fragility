@@ -1,0 +1,108 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use trigonometric identities and inequalities to bound the product of sines\n  intro A B C h\n  have h₁ : Real.pi / 2 < A := h.1\n  have h₂ : Real.pi / 2 < B := h.2.1\n  have h₃ : Real.pi / 2 < C := h.2.2.1\n  have h₄ : A + B + C = Real.pi := h.2.2.2\n  have h₅ : A = Real.pi - (B + C) := by linarith\n  have h₆ : Real.sin (A / 2) = Real.sin (Real.pi / 2 - (B + C) / 2) := by\n    rw [h₅]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n  have h₇ : Real.sin (A / 2) = Real.cos ((B + C) / 2) := by\n    rw [h₆]\n    rw [Real.sin_sub, Real.sin_pi_div_two, Real.cos_pi_div_two]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n  have h₈ : Real.sin (B / 2) * Real.sin (C / 2) ≤ (1 / 4) := by\n    have h₈₁ : Real.sin (B / 2) * Real.sin (C / 2) = (Real.cos ((B - C) / 2) - Real.cos ((B + C) / 2)) / 2 := by\n      have h₈₂ : Real.cos ((B - C) / 2) = Real.cos (B / 2 - C / 2) := by ring\n      have h₈₃ : Real.cos ((B + C) / 2) = Real.cos (B / 2 + C / 2) := by ring\n      rw [h₈₂, h₈₃]\n      have h₈₄ : Real.cos (B / 2 - C / 2) - Real.cos (B / 2 + C / 2) = 2 * Real.sin (B / 2) * Real.sin (C / 2) := by\n        have h₈₅ : Real.cos (B / 2 - C / 2) = Real.cos (B / 2) * Real.cos (C / 2) + Real.sin (B / 2) * Real.sin (C / 2) := by\n          rw [Real.cos_sub]\n        have h₈₆ : Real.cos (B / 2 + C / 2) = Real.cos (B / 2) * Real.cos (C / 2) - Real.sin (B / 2) * Real.sin (C / 2) := by\n          rw [Real.cos_add]\n        rw [h₈₅, h₈₆]\n        ring_nf\n        <;>\n        linarith [Real.sin_le_one (B / 2), Real.sin_le_one (C / 2), Real.cos_le_one (B / 2), Real.cos_le_one (C / 2)]\n      linarith\n    rw [h₈₁]\n    have h₈₇ : Real.cos ((B + C) / 2) ≥ 0 := by\n      apply Real.cos_nonneg_of_mem_Icc\n      constructor <;> linarith [Real.pi_pos, Real.pi_div_two_pos]\n    have h₈₈ : Real.cos ((B - C) / 2) ≤ 1 := Real.cos_le_one _\n    nlinarith [Real.cos_le_one ((B - C) / 2), Real.cos_le_one ((B + C) / 2)]\n  have h₉ : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) ≤ (1 / 8) * (Real.cos ((B - C) / 2)) ^ 2 := by\n    have h₉₁ : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) = Real.sin (A / 2) * (Real.sin (B / 2) * Real.sin (C / 2)) := by ring\n    rw [h₉₁]\n    have h₉₂ : Real.sin (A / 2) = Real.cos ((B + C) / 2) := by rw [h₇]\n    rw [h₉₂]\n    have h₉₃ : Real.sin (B / 2) * Real.sin (C / 2",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use trigonometric identities and inequalities to bound the product of sines\n  intro A B C h\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₁ : Real.pi / 2 < A := h.1\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₂ : Real.pi / 2 < B := h.2.1\n"
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "text": "  have h₃ : Real.pi / 2 < C := h.2.2.1\n"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "text": "  have h₄ : A + B + C = Real.pi := h.2.2.2\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  have h₅ : A = Real.pi - (B + C) := by linarith\n"
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "text": "  have h₆ : Real.sin (A / 2) = Real.sin (Real.pi / 2 - (B + C) / 2) := by\n    rw [h₅]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n"
+    },
+    {
+      "start": 13,
+      "end": 18,
+      "text": "  have h₇ : Real.sin (A / 2) = Real.cos ((B + C) / 2) := by\n    rw [h₆]\n    rw [Real.sin_sub, Real.sin_pi_div_two, Real.cos_pi_div_two]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n"
+    },
+    {
+      "start": 19,
+      "end": 39,
+      "text": "  have h₈ : Real.sin (B / 2) * Real.sin (C / 2) ≤ (1 / 4) := by\n    have h₈₁ : Real.sin (B / 2) * Real.sin (C / 2) = (Real.cos ((B - C) / 2) - Real.cos ((B + C) / 2)) / 2 := by\n      have h₈₂ : Real.cos ((B - C) / 2) = Real.cos (B / 2 - C / 2) := by ring\n      have h₈₃ : Real.cos ((B + C) / 2) = Real.cos (B / 2 + C / 2) := by ring\n      rw [h₈₂, h₈₃]\n      have h₈₄ : Real.cos (B / 2 - C / 2) - Real.cos (B / 2 + C / 2) = 2 * Real.sin (B / 2) * Real.sin (C / 2) := by\n        have h₈₅ : Real.cos (B / 2 - C / 2) = Real.cos (B / 2) * Real.cos (C / 2) + Real.sin (B / 2) * Real.sin (C / 2) := by\n          rw [Real.cos_sub]\n        have h₈₆ : Real.cos (B / 2 + C / 2) = Real.cos (B / 2) * Real.cos (C / 2) - Real.sin (B / 2) * Real.sin (C / 2) := by\n          rw [Real.cos_add]\n        rw [h₈₅, h₈₆]\n        ring_nf\n        <;>\n        linarith [Real.sin_le_one (B / 2), Real.sin_le_one (C / 2), Real.cos_le_one (B / 2), Real.cos_le_one (C / 2)]\n      linarith\n    rw [h₈₁]\n    have h₈₇ : Real.cos ((B + C) / 2) ≥ 0 := by\n      apply Real.cos_nonneg_of_mem_Icc\n      constructor <;> linarith [Real.pi_pos, Real.pi_div_two_pos]\n    have h₈₈ : Real.cos ((B - C) / 2) ≤ 1 := Real.cos_le_one _\n    nlinarith [Real.cos_le_one ((B - C) / 2), Real.cos_le_one ((B + C) / 2)]\n"
+    },
+    {
+      "start": 40,
+      "end": 45,
+      "text": "  have h₉ : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) ≤ (1 / 8) * (Real.cos ((B - C) / 2)) ^ 2 := by\n    have h₉₁ : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) = Real.sin (A / 2) * (Real.sin (B / 2) * Real.sin (C / 2)) := by ring\n    rw [h₉₁]\n    have h₉₂ : Real.sin (A / 2) = Real.cos ((B + C) / 2) := by rw [h₇]\n    rw [h₉₂]\n    have h₉₃ : Real.sin (B / 2) * Real.sin (C / 2"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 10,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 50,
+          "column": 49
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', ',' or ':'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 45,
+          "column": 111
+        },
+        "endPos": {
+          "line": 50,
+          "column": 49
+        },
+        "data": "unsolved goals\ncase h₉₃\nA B C : ℝ\nh : π / 2 < A ∧ π / 2 < B ∧ π / 2 < C ∧ A + B + C = π\nh₁ : π / 2 < A\nh₂ : π / 2 < B\nh₃ : π / 2 < C\nh₄ : A + B + C = π\nh₅ : A = π - (B + C)\nh₆ : (A / 2).sin = (π / 2 - (B + C) / 2).sin\nh₇ : (A / 2).sin = ((B + C) / 2).cos\nh₈ : (B / 2).sin * (C / 2).sin ≤ 1 / 4\nh₉₁ : (A / 2).sin * (B / 2).sin * (C / 2).sin = (A / 2).sin * ((B / 2).sin * (C / 2).sin)\nh₉₂ : (A / 2).sin = ((B + C) / 2).cos\n⊢ sorryAx (Sort ?u.29401) true\n\nA B C : ℝ\nh : π / 2 < A ∧ π / 2 < B ∧ π / 2 < C ∧ A + B + C = π\nh₁ : π / 2 < A\nh₂ : π / 2 < B\nh₃ : π / 2 < C\nh₄ : A + B + C = π\nh₅ : A = π - (B + C)\nh₆ : (A / 2).sin = (π / 2 - (B + C) / 2).sin\nh₇ : (A / 2).sin = ((B + C) / 2).cos\nh₈ : (B / 2).sin * (C / 2).sin ≤ 1 / 4\nh₉₁ : (A / 2).sin * (B / 2).sin * (C / 2).sin = (A / 2).sin * ((B / 2).sin * (C / 2).sin)\nh₉₂ : (A / 2).sin = ((B + C) / 2).cos\nh₉₃ : sorryAx (Sort ?u.29401) true\n⊢ ((B + C) / 2).cos * ((B / 2).sin * (C / 2).sin) ≤ 1 / 8 * ((B - C) / 2).cos ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 101
+        },
+        "endPos": {
+          "line": 50,
+          "column": 49
+        },
+        "data": "unsolved goals\nA B C : ℝ\nh : π / 2 < A ∧ π / 2 < B ∧ π / 2 < C ∧ A + B + C = π\nh₁ : π / 2 < A\nh₂ : π / 2 < B\nh₃ : π / 2 < C\nh₄ : A + B + C = π\nh₅ : A = π - (B + C)\nh₆ : (A / 2).sin = (π / 2 - (B + C) / 2).sin\nh₇ : (A / 2).sin = ((B + C) / 2).cos\nh₈ : (B / 2).sin * (C / 2).sin ≤ 1 / 4\nh₉ : (A / 2).sin * (B / 2).sin * (C / 2).sin ≤ 1 / 8 * ((B - C) / 2).cos ^ 2\n⊢ (A / 2).sin * (B / 2).sin * (C / 2).sin ≤ 1 / 8 * ((B - C) / 2).cos ^ 2"
+      }
+    ],
+    "error_step": 44,
+    "error_line": 45,
+    "audit": null
+  },
+  "seconds": 1.724667962640524,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "2ec75f504ed6dd57c0e0ae07b492ed7037a809010b4e61b166f874b1a2125319",
+  "offset": 5,
+  "pid": "lean_workbook_plus_21227",
+  "arm": "b",
+  "end": 1024,
+  "source": "a71062812d4c7c02c3e6dec9fae9770e2285728fc3318858bbd4af40fccff2fc"
+}

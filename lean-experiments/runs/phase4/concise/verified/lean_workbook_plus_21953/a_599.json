@@ -1,0 +1,64 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: 1. Square both sides of the equation to eliminate the square root.\n  -- 2. Simplify the resulting equation to find a quadratic equation.\n  -- 3. Solve the quadratic equation to find the value of `a`.\n  -- 4. Verify the solution by substituting back into the original equation.\n  have h₂ : a * (a + 8) = (15 / 2) ^ 2 := by\n    have h₂₁ : Real.sqrt (a * (a + 8)) = 15 / 2 := h₁\n    have h₂₂ : 0 ≤ a * (a + 8) := by\n      by_contra h\n      have h₂₃ : a * (a + 8) < 0 := by linarith\n      have h₂₄ : Real.sqrt (a * (a + 8)) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      nlinarith\n    have h₂₃ : (Real.sqrt (a * (a + 8))) ^ 2 = (15 / 2) ^ 2 := by rw [h₂₁]\n    have h₂₄ : (Real.sqrt (a * (a + 8))) ^ 2 = a * (a + 8) := by\n      rw [Real.sq_sqrt] <;> nlinarith\n    nlinarith\n  -- Simplify the quadratic equation to find `a`.\n  have h₃ : a = 17 / 2 ∨ a = -23 / 2 := by\n    have h₃₁ : a ^ 2 + 8 * a = 225 / 4 := by\n      nlinarith\n    have h₃₂ : a = 17 / 2 ∨ a = -23 / 2 := by\n      have h₃₃ : a = 17 / 2 ∨ a = -23 / 2 := by\n        apply or_iff_not_imp_left.mpr\n        intro h₃₄\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₃₄)\n        nlinarith\n      exact h₃₃\n    exact h₃₂\n  -- Check which solution is valid and verify the final result.\n  cases h₃ with\n  | inl h₃ =>\n    rw [h₃]\n    <;> norm_num\n  | inr h₃ =>\n    have h₄ : a > 0 := h₀\n    have h₅ : a = -23 / 2 := h₃\n    have h₆ : a > 0 := h₀\n    nlinarith\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 16,
+      "text": "  -- Plan: 1. Square both sides of the equation to eliminate the square root.\n  -- 2. Simplify the resulting equation to find a quadratic equation.\n  -- 3. Solve the quadratic equation to find the value of `a`.\n  -- 4. Verify the solution by substituting back into the original equation.\n  have h₂ : a * (a + 8) = (15 / 2) ^ 2 := by\n    have h₂₁ : Real.sqrt (a * (a + 8)) = 15 / 2 := h₁\n    have h₂₂ : 0 ≤ a * (a + 8) := by\n      by_contra h\n      have h₂₃ : a * (a + 8) < 0 := by linarith\n      have h₂₄ : Real.sqrt (a * (a + 8)) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      nlinarith\n    have h₂₃ : (Real.sqrt (a * (a + 8))) ^ 2 = (15 / 2) ^ 2 := by rw [h₂₁]\n    have h₂₄ : (Real.sqrt (a * (a + 8))) ^ 2 = a * (a + 8) := by\n      rw [Real.sq_sqrt] <;> nlinarith\n    nlinarith\n"
+    },
+    {
+      "start": 17,
+      "end": 28,
+      "text": "  -- Simplify the quadratic equation to find `a`.\n  have h₃ : a = 17 / 2 ∨ a = -23 / 2 := by\n    have h₃₁ : a ^ 2 + 8 * a = 225 / 4 := by\n      nlinarith\n    have h₃₂ : a = 17 / 2 ∨ a = -23 / 2 := by\n      have h₃₃ : a = 17 / 2 ∨ a = -23 / 2 := by\n        apply or_iff_not_imp_left.mpr\n        intro h₃₄\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₃₄)\n        nlinarith\n      exact h₃₃\n    exact h₃₂\n"
+    },
+    {
+      "start": 29,
+      "end": 39,
+      "text": "  -- Check which solution is valid and verify the final result.\n  cases h₃ with\n  | inl h₃ =>\n    rw [h₃]\n    <;> norm_num\n  | inr h₃ =>\n    have h₄ : a > 0 := h₀\n    have h₅ : a = -23 / 2 := h₃\n    have h₆ : a > 0 := h₀\n    nlinarith\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 8
+        },
+        "endPos": {
+          "line": 32,
+          "column": 17
+        },
+        "data": "linarith failed to find a contradiction\ncase h1.h\na : ℝ\nh₀ : 0 < a\nh₁ : √(a * (a + 8)) = 15 / 2\nh₂ : a * (a + 8) = (15 / 2) ^ 2\nh₃₁ : a ^ 2 + 8 * a = 225 / 4\nh₃₄ : ¬a = 17 / 2\na✝ : (a - 17 / 2) * a < (a - 17 / 2) * (-23 / 2)\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 37,
+          "column": 11
+        },
+        "endPos": {
+          "line": 39,
+          "column": 16
+        },
+        "data": "unsolved goals\ncase inl\na : ℝ\nh₀ : 0 < a\nh₁ : √(a * (a + 8)) = 15 / 2\nh₂ : a * (a + 8) = (15 / 2) ^ 2\nh₃ : a = 17 / 2\n⊢ False"
+      }
+    ],
+    "error_step": 21,
+    "error_line": 26,
+    "audit": null
+  },
+  "seconds": 1.3099060114473104,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "d5b64809bbafdb8185c576f1165d55864dd907a9f4c19e983ba0fd86aa62f777",
+  "offset": 6,
+  "pid": "lean_workbook_plus_21953",
+  "arm": "a",
+  "end": 599,
+  "source": "007a2ee8e66265a3c022f7dc8c70782f49332515f61a9f10adb9c558ddd2baf4"
+}

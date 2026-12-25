@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aimeI_2000_p7 (x y z : ℝ) (m : ℚ) (h₀ : 0 < x ∧ 0 < y ∧ 0 < z) (h₁ : x * y * z = 1)\n  (h₂ : x + 1 / z = 5) (h₃ : y + 1 / x = 29) (h₄ : z + 1 / y = m) (h₅ : 0 < m) :\n  ↑m.den + m.num = 5 := by",
+ "body": "  -- Plan: Use the given equations to derive relationships between x, y, z, and m.\n  have h₆ : x > 0 := by linarith\n  have h₇ : y > 0 := by linarith\n  have h₈ : z > 0 := by linarith\n  have h₉ : m = z + 1 / y := by\n    have h₉₁ : (z + 1 / y : ℝ) = m := by exact_mod_cast h₄\n    have h₉₂ : (m : ℝ) = z + 1 / y := by linarith\n    exact_mod_cast h₉₂\n  have h₁₀ : (m : ℝ) = z + 1 / y := by exact_mod_cast h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 39
+   },
+   "endPos": {
+    "line": 14,
+    "column": 56
+   },
+   "data": "mod_cast has type\n  z + 1 / y = ↑m : Prop\nbut is expected to have type\n  ↑m = z + 1 / y : Prop"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 161
+   },
+   "endPos": {
+    "line": 15,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 24
+   },
+   "endPos": {
+    "line": 15,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y z : ℝ\nm : ℚ\nh₀ : 0 < x ∧ 0 < y ∧ 0 < z\nh₁ : x * y * z = 1\nh₂ : x + 1 / z = 5\nh₃ : y + 1 / x = 29\nh₄ : z + 1 / y = ↑m\nh₅ : 0 < m\nh₆ : x > 0\nh₇ : y > 0\nh₈ : z > 0\nh₉ h₁₀ : ↑m = z + 1 / y\n⊢ ↑m.den + m.num = 5"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 1.0506426878273487,
+ "limit": 45
+}

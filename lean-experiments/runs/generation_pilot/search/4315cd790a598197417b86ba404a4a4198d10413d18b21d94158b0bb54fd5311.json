@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_10124 (f : ℝ → ℝ) (hf: f 0 = 1/2) (h: ∃ a:ℝ, ∀ x y:ℝ, f (a - y) * f x + f (a - x) * f y = f (x + y)) : ∃ k:ℝ, ∀ x:ℝ, f x = k * x := by",
+ "body": "  -- Plan: We need to find a constant `k` such that `f(x) = k * x` for all `x`.\n  -- Step 1: Use the given condition to derive properties of `f`.\n  -- Step 2: Assume `a` is the point in the condition and derive a functional equation.\n  -- Step 3: Plug in specific values to find `k`.\n  -- Step 4: Show that `f(x) = k * x` for all `x`.\n\n  obtain ⟨a, ha⟩ := h\n  have h1 := ha 0 0\n  have h2 := ha a 0\n  have h3 := ha 0 a\n  have h4 := ha a a\n  have h5 := ha (a / 2) (a / 2)\n  have h6 := ha (-a) 0\n  have h7 := ha 0 (-a)\n  have h8 := ha (-a) (-a)\n  have h9 := ha a (-a)\n  have h10 := ha (-a) a\n  have h11 := ha (a / 2) 0\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 22,
+    "column": 161
+   },
+   "endPos": {
+    "line": 22,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 159
+   },
+   "endPos": {
+    "line": 22,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase intro\nf : ℝ → ℝ\nhf : f 0 = 1 / 2\na : ℝ\nha : ∀ (x y : ℝ), f (a - y) * f x + f (a - x) * f y = f (x + y)\nh1 : f (a - 0) * f 0 + f (a - 0) * f 0 = f (0 + 0)\nh2 : f (a - 0) * f a + f (a - a) * f 0 = f (a + 0)\nh3 : f (a - a) * f 0 + f (a - 0) * f a = f (0 + a)\nh4 : f (a - a) * f a + f (a - a) * f a = f (a + a)\nh5 : f (a - a / 2) * f (a / 2) + f (a - a / 2) * f (a / 2) = f (a / 2 + a / 2)\nh6 : f (a - 0) * f (-a) + f (a - -a) * f 0 = f (-a + 0)\nh7 : f (a - -a) * f 0 + f (a - 0) * f (-a) = f (0 + -a)\nh8 : f (a - -a) * f (-a) + f (a - -a) * f (-a) = f (-a + -a)\nh9 : f (a - -a) * f a + f (a - a) * f (-a) = f (a + -a)\nh10 : f (a - a) * f (-a) + f (a - -a) * f a = f (-a + a)\nh11 : f (a - 0) * f (a / 2) + f (a - a / 2) * f 0 = f (a / 2 + 0)\n⊢ ∃ k, ∀ (x : ℝ), f x = k * x"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 19,
+ "audit": null,
+ "seconds": 3.2411823319271207
+}

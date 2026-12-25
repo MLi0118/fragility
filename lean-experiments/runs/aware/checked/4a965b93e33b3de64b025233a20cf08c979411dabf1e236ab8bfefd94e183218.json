@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_52536 :  ∀ a b c : ℝ, a^2 * b^2 * c^2 ≥ |(a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2)| → a^4 * b^4 * c^4 ≥ (a^2 - b^2)^2 * (b^2 - c^2)^2 * (c^2 - a^2)^2 := by",
+ "body": "  -- Plan: Use the given inequality to prove the desired inequality.\n  -- Step 1: Use the fact that a^2 * b^2 * c^2 ≥ |(a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2)| to prove the inequality.\n  intro a b c h\n  have h₁ : (a^2 * b^2 * c^2)^2 ≥ ((a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2))^2 := by\n    have h₂ : a^2 * b^2 * c^2 ≥ |(a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2)| := h\n    have h₃ : a^2 * b^2 * c^2 ≥ 0 := by positivity\n    have h₄ : |(a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2)| ≥ 0 := by positivity\n    have h₅ : (a^2 * b^2 * c^2)^2 ≥ ((a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2))^2 := by\n      -- Use the fact that the square of the left side is greater than or equal to the square of the right side.\n      have h₅₁ : (a^2 * b^2 * c^2)^2 ≥ ((a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2))^2 := by\n        -- Use the fact that the square of the left side is greater than or equal to the square of the right side.\n        calc\n          (a^2 * b^2 * c^2)^2 = (a^2 * b^2 * c^2) * (a^2 * b^2 * c^2) := by ring\n          _ ≥ |(a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2)| * |(a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2)| := by\n            gcongr <;> nlinarith [abs_nonneg ((a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2)),\n              abs_mul_abs_self ((a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2))]\n          _ = ((a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2))^2 := by\n            rw [sq_abs]\n            <;> ring_nf\n            <;> simp [abs_mul, abs_of_nonneg, abs_of_nonpos, mul_assoc]\n            <;> nlinarith [sq_nonneg (a^2 - b^2), sq_nonneg (b^2 - c^2), sq_nonneg (c^2 - a^2)]\n      exact h₅₁\n    exact h₅\n  -- Step 2: Use the fact that (a^2 * b^2 * c^2)^2 ≥ ((a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2))^2 to prove the desired inequality.\n  have h₂ : a^4 * b^4 * c^4 ≥ (a^2 - b^2)^2 * (b^2 - c^2)^2 * (c^2 - a^2)^2 := by\n    calc\n      a^4 * b^4 * c^4 = (a^2 * b^2 * c^2)^2 := by ring\n      _ ≥ ((a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2))^2 := by exact h₁\n      _ = (a^2 - b^2)^2 * (b^2 - c^2)^2 * (c^2 - a^2)^2 := by ring\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 16
+   },
+   "endPos": {
+    "line": 21,
+    "column": 22
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  |?a| ^ 2\na b c : ℝ\nh h₂ : a ^ 2 * b ^ 2 * c ^ 2 ≥ |(a ^ 2 - b ^ 2) * (b ^ 2 - c ^ 2) * (c ^ 2 - a ^ 2)|\nh₃ : a ^ 2 * b ^ 2 * c ^ 2 ≥ 0\nh₄ : |(a ^ 2 - b ^ 2) * (b ^ 2 - c ^ 2) * (c ^ 2 - a ^ 2)| ≥ 0\n⊢ |(a ^ 2 - b ^ 2) * (b ^ 2 - c ^ 2) * (c ^ 2 - a ^ 2)| * |(a ^ 2 - b ^ 2) * (b ^ 2 - c ^ 2) * (c ^ 2 - a ^ 2)| =\n    ((a ^ 2 - b ^ 2) * (b ^ 2 - c ^ 2) * (c ^ 2 - a ^ 2)) ^ 2"
+  }
+ ],
+ "error_step": 14,
+ "error_line": 18,
+ "audit": null,
+ "seconds": 0.863175829872489,
+ "limit": 45
+}

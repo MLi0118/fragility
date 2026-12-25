@@ -1,0 +1,78 @@
+{
+  "status": "resource_failure",
+  "body": "  -- Plan:\n  -- 1. Verify that 112 satisfies the condition.\n  -- 2. Show that no larger number satisfies the condition.\n  refine' ⟨⟨by norm_num, _⟩, fun n hn => _⟩\n  -- Verify that 112 satisfies the condition.\n  · use 97\n    constructor\n    · norm_num\n      <;> norm_num [div_lt_div_iff, mul_comm]\n      <;> ring_nf\n      <;> norm_num\n    · intro k hk\n      have h₁ := hk.1\n      have h₂ := hk.2\n      have h₃ : k = 97 := by\n        norm_num at h₁ h₂\n        field_simp at h₁ h₂\n        rw [← sub_pos] at h₁ h₂\n        field_simp at h₁ h₂\n        ring_nf at h₁ h₂\n        norm_cast at h₁ h₂\n        omega\n      simp_all\n  -- Show that no larger number satisfies the condition.\n  · have h₁ := hn.1\n    have h₂ := hn.2\n    have h₃ : n ≤ 112 := by\n      by_contra! h\n      have h₄ := h₂\n      obtain ⟨k, hk, hk'⟩ := h₂\n      have h₅ := hk'\n      have h₆ := hk\n      have h₇ : (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13 := by simpa using hk\n      have h₈ : n > 112 := by linarith\n      have h₉ : (n : ℝ) > 112 := by exact_mod_cast h₈\n      have h₁₀ : (n : ℝ) / (n + k) < 7 / 13 := h₇.2\n      have h₁₁ : (8 : ℝ) / 15 < n / (n + k) := h₇.1\n      have h₁₂ : (n : ℝ) / (n + k) < 7 / 13 := by linarith\n      have h₁₃ : (8 : ℝ) / 15 < n / (n + k) := by linarith\n      field_simp at h₁₀ h₁₁ h₁₃\n      rw [div_lt_div_iff (by positivity) (by positivity)] at h₁₀ h₁₁ h₁₃\n      ring_nf at h₁₀ h₁₁ h₁₃\n      norm_cast at h₁₀ h₁₁ h₁₃\n      ring_nf at h₁₀ h₁₁ h₁₃\n      omega\n    exact by\n      norm_num at h₁ h₂\n      interval_cases n <;> norm_num [Set.mem_setOf_eq] at h₁ h₂ ⊢ <;>\n        (try omega) <;>\n        (try\n          {\n            rcases h₂ with ⟨k, hk, hk'⟩\n            have h₃ := hk' 0\n            have h₄ := hk' 1\n            norm_num at h₃ h₄\n            <;>\n            simp_all [div_eq_mul_inv] <;>\n            norm_num <;>\n            nlinarith\n          }) <;>\n        (try\n          {\n            rcases h₂ with ⟨k, hk, hk'⟩\n            have h₃ := hk' 0\n            have h₄ := hk' 1\n            norm_num at h₃ h₄\n            <;>\n            simp_all [div_eq_mul_inv] <;>\n            norm_num <;>\n            nlinarith\n          }) <;>\n        (try\n          {\n            rcases h₂ with ⟨k, hk, hk'⟩\n            have h₃ := hk' 0\n            have h₄ := hk' 1\n            norm_num at h₃ h₄\n            <;>\n            simp_all [div_eq_mul_inv] <;>\n            norm_num <;>\n            nlinarith\n          })\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 83,
+      "text": "  -- Plan:\n  -- 1. Verify that 112 satisfies the condition.\n  -- 2. Show that no larger number satisfies the condition.\n  refine' ⟨⟨by norm_num, _⟩, fun n hn => _⟩\n  -- Verify that 112 satisfies the condition.\n  · use 97\n    constructor\n    · norm_num\n      <;> norm_num [div_lt_div_iff, mul_comm]\n      <;> ring_nf\n      <;> norm_num\n    · intro k hk\n      have h₁ := hk.1\n      have h₂ := hk.2\n      have h₃ : k = 97 := by\n        norm_num at h₁ h₂\n        field_simp at h₁ h₂\n        rw [← sub_pos] at h₁ h₂\n        field_simp at h₁ h₂\n        ring_nf at h₁ h₂\n        norm_cast at h₁ h₂\n        omega\n      simp_all\n  -- Show that no larger number satisfies the condition.\n  · have h₁ := hn.1\n    have h₂ := hn.2\n    have h₃ : n ≤ 112 := by\n      by_contra! h\n      have h₄ := h₂\n      obtain ⟨k, hk, hk'⟩ := h₂\n      have h₅ := hk'\n      have h₆ := hk\n      have h₇ : (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13 := by simpa using hk\n      have h₈ : n > 112 := by linarith\n      have h₉ : (n : ℝ) > 112 := by exact_mod_cast h₈\n      have h₁₀ : (n : ℝ) / (n + k) < 7 / 13 := h₇.2\n      have h₁₁ : (8 : ℝ) / 15 < n / (n + k) := h₇.1\n      have h₁₂ : (n : ℝ) / (n + k) < 7 / 13 := by linarith\n      have h₁₃ : (8 : ℝ) / 15 < n / (n + k) := by linarith\n      field_simp at h₁₀ h₁₁ h₁₃\n      rw [div_lt_div_iff (by positivity) (by positivity)] at h₁₀ h₁₁ h₁₃\n      ring_nf at h₁₀ h₁₁ h₁₃\n      norm_cast at h₁₀ h₁₁ h₁₃\n      ring_nf at h₁₀ h₁₁ h₁₃\n      omega\n    exact by\n      norm_num at h₁ h₂\n      interval_cases n <;> norm_num [Set.mem_setOf_eq] at h₁ h₂ ⊢ <;>\n        (try omega) <;>\n        (try\n          {\n            rcases h₂ with ⟨k, hk, hk'⟩\n            have h₃ := hk' 0\n            have h₄ := hk' 1\n            norm_num at h₃ h₄\n            <;>\n            simp_all [div_eq_mul_inv] <;>\n            norm_num <;>\n            nlinarith\n          }) <;>\n        (try\n          {\n            rcases h₂ with ⟨k, hk, hk'⟩\n            have h₃ := hk' 0\n            have h₄ := hk' 1\n            norm_num at h₃ h₄\n            <;>\n            simp_all [div_eq_mul_inv] <;>\n            norm_num <;>\n            nlinarith\n          }) <;>\n        (try\n          {\n            rcases h₂ with ⟨k, hk, hk'⟩\n            have h₃ := hk' 0\n            have h₄ := hk' 1\n            norm_num at h₃ h₄\n            <;>\n            simp_all [div_eq_mul_inv] <;>\n            norm_num <;>\n            nlinarith\n          })\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 21,
+          "column": 8
+        },
+        "endPos": {
+          "line": 21,
+          "column": 27
+        },
+        "data": "simp made no progress"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 49,
+          "column": 6
+        },
+        "endPos": {
+          "line": 49,
+          "column": 11
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  6*a - 7*b ≤ -1\n  7*a - 8*b ≥ 1\n  b ≥ 0\n  a ≥ 113\nwhere\n a := ↑n\n b := ↑k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 52,
+          "column": 27
+        },
+        "endPos": {
+          "line": 52,
+          "column": 65
+        },
+        "data": "tactic 'simp' failed, nested error:\n(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 50,
+          "column": 10
+        },
+        "endPos": {
+          "line": 86,
+          "column": 12
+        },
+        "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      }
+    ],
+    "error_step": 13,
+    "error_line": 17,
+    "audit": null
+  },
+  "seconds": 7.866693327203393,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "2ad5f5ee8a7d1c34b16741834d21c504c21312f98616cc92957ed914623cf51e",
+  "offset": 4,
+  "pid": "aime_1987_p8",
+  "arm": "a",
+  "end": 1077,
+  "source": "643c0d5e015c47b9cd8144acdb38bf96468ab7e0d8255d6b2fc36f4c7b11283c"
+}

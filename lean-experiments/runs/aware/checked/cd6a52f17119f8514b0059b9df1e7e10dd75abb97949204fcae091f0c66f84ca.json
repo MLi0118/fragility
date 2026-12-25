@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1984_p2 (a b : ℤ) (h₀ : 0 < a ∧ 0 < b) (h₁ : ¬7 ∣ a) (h₂ : ¬7 ∣ b) (h₃ : ¬7 ∣ a + b)\n  (h₄ : 7 ^ 7 ∣ (a + b) ^ 7 - a ^ 7 - b ^ 7) : 19 ≤ a + b := by",
+ "body": "  -- Plan: Use contradiction and modular arithmetic to show that a + b ≥ 19.\n  -- Step 1: Assume for contradiction that a + b ≤ 18.\n  have h₅ : 19 ≤ a + b := by\n    by_contra h\n    -- Step 2: Since a and b are positive integers, a + b ≤ 18 implies a, b ≤ 18.\n    have h₆ : a + b ≤ 18 := by linarith\n    have h₇ : 0 < a := by linarith\n    have h₈ : 0 < b := by linarith\n    -- Step 3: Check all possible values of a and b modulo 7.\n    have h₉ : a % 7 = 1 ∨ a % 7 = 2 ∨ a % 7 = 3 ∨ a % 7 = 4 ∨ a % 7 = 5 ∨ a % 7 = 6 := by\n      omega\n    have h₁₀ : b % 7 = 1 ∨ b % 7 = 2 ∨ b % 7 = 3 ∨ b % 7 = 4\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 26
+   },
+   "endPos": {
+    "line": 16,
+    "column": 60
+   },
+   "data": "unsolved goals\ncase h₁₀\na b : ℤ\nh₀ : 0 < a ∧ 0 < b\nh₁ : ¬7 ∣ a\nh₂ : ¬7 ∣ b\nh₃ : ¬7 ∣ a + b\nh₄ : 7 ^ 7 ∣ (a + b) ^ 7 - a ^ 7 - b ^ 7\nh : ¬19 ≤ a + b\nh₆ : a + b ≤ 18\nh₇ : 0 < a\nh₈ : 0 < b\nh₉ : a % 7 = 1 ∨ a % 7 = 2 ∨ a % 7 = 3 ∨ a % 7 = 4 ∨ a % 7 = 5 ∨ a % 7 = 6\n⊢ b % 7 = 1 ∨ b % 7 = 2 ∨ b % 7 = 3 ∨ b % 7 = 4\n\na b : ℤ\nh₀ : 0 < a ∧ 0 < b\nh₁ : ¬7 ∣ a\nh₂ : ¬7 ∣ b\nh₃ : ¬7 ∣ a + b\nh₄ : 7 ^ 7 ∣ (a + b) ^ 7 - a ^ 7 - b ^ 7\nh : ¬19 ≤ a + b\nh₆ : a + b ≤ 18\nh₇ : 0 < a\nh₈ : 0 < b\nh₉ : a % 7 = 1 ∨ a % 7 = 2 ∨ a % 7 = 3 ∨ a % 7 = 4 ∨ a % 7 = 5 ∨ a % 7 = 6\nh₁₀ : b % 7 = 1 ∨ b % 7 = 2 ∨ b % 7 = 3 ∨ b % 7 = 4\n⊢ False"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 0.203956700861454,
+ "limit": 45
+}

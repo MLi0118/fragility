@@ -1,0 +1,194 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the recurrence relation to compute t(a), t(b), t(c) modulo 7, then sum them up modulo 7.\n  have h₆ : t 2 = t 0 + t 1 := by\n    have h₆₁ := h₂ 2 (by norm_num)\n    norm_num at h₆₁ ⊢\n    <;> linarith\n  \n  have h₇ : t 3 = t 1 + t 2 := by\n    have h₇₁ := h₂ 3 (by norm_num)\n    norm_num at h₇₁ ⊢\n    <;> linarith\n  \n  have h₈ : t 4 = t 2 + t 3 := by\n    have h₈₁ := h₂ 4 (by norm_num)\n    norm_num at h₈₁ ⊢\n    <;> linarith\n  \n  have h₉ : t 5 = t 3 + t 4 := by\n    have h₉₁ := h₂ 5 (by norm_num)\n    norm_num at h₉₁ ⊢\n    <;> linarith\n  \n  have h₁₀ : t 6 = t 4 + t 5 := by\n    have h₁₀₁ := h₂ 6 (by norm_num)\n    norm_num at h₁₀₁ ⊢\n    <;> linarith\n  \n  have h₁₁ : t 7 = t 5 + t 6 := by\n    have h₁₁₁ := h₂ 7 (by norm_num)\n    norm_num at h₁₁₁ ⊢\n    <;> linarith\n  \n  have h₁₂ : t 8 = t 6 + t 7 := by\n    have h₁₂₁ := h₂ 8 (by norm_num)\n    norm_num at h₁₂₁ ⊢\n    <;> linarith\n  \n  have h₁₃ : t 9 = t 7 + t 8 := by\n    have h₁₃₁ := h₂ 9 (by norm_num)\n    norm_num at h₁₃₁ ⊢\n    <;> linarith\n  \n  have h₁₄ : t 10 = t 8 + t 9 := by\n    have h₁₄₁ := h₂ 10 (by norm_num)\n    norm_num at h₁₄₁ ⊢\n    <;> linarith\n  \n  have h₁₅ : t 11 = t 9 + t 10 := by\n    have h₁₅₁ := h₂ 11 (by norm_num)\n    norm_num at h₁₅₁ ⊢\n    <;> linarith\n  \n  have h₁₆ : t 12 = t 10 + t 11 := by\n    have h₁₆₁ := h₂ 12 (by norm_num)\n    norm_num at h₁₆₁ ⊢\n    <;> linarith\n  \n  have h₁₇ : t 13 = t 11 + t 12 := by\n    have h₁₇₁ := h₂ 13 (by norm_num)\n    norm_num at h₁₇₁ ⊢\n    <;> linarith\n  \n  have h₁₈ : t 14 = t 12 + t 13 := by\n    have h₁₈₁ := h₂ 14 (by norm_num)\n    norm_num at h₁₈₁ ⊢\n    <;> linarith\n  \n  have h₁₉ : t 15 = t 13 + t 14 := by\n    have h₁₉₁ := h₂ 15 (by norm_num)\n    norm_num at h₁₉₁ ⊢\n    <;> linarith\n  \n  have h₂₀ : t 16 = t 14 + t 15 := by\n    have h₂₀₁ := h₂ 16 (by norm_num)\n    norm_num at h₂₀₁ ⊢\n    <;> linarith\n  \n  have h₂₁ : a % 16 = 5 := by\n    rw [Nat.ModEq] at h₃\n    omega\n  \n  have h₂₂ : b % 16 = 10 := by\n    rw [Nat.ModEq] at h₄\n    omega\n  \n  have h₂₃ : c % 16 = 15 := by\n    rw [Nat.ModEq] at h₅\n    omega\n  \n  have h₂₄ : t a % 7 = 5 := by\n    have h₂₄₁ : a % 16 = 5 := h₂₁\n    have h₂₄₂ : a = 16 * (a / 16) + 5 := by omega\n    rw [h₂₄₂]\n    have h₂₄₃ : t (16 * (a / 16) + 5) % 7 = 5 := by\n      have h₂₄₄ : ∀ n : ℕ, t (16 * n + 5) % 7 = 5 := by\n        intro n\n        induction n with\n        | zero =>\n          simp [h₀, h₁, h₆, h₇, h₈, h₉, h₁₀, h₁₁, h₁₂, h₁₃, h₁₄, h₁₅, h₁₆, h₁₇, h₁₈, h₁₉, h₂₀]\n          <;> norm_num\n          <;> rfl\n        | succ n ih =>\n          simp [h₀, h₁, h₆, h₇, h₈, h₉, h₁₀, h₁₁, h₁₂, h₁₃, h₁₄, h₁₅, h₁₆, h₁₇, h₁₈, h₁₉, h₂₀, Nat.mul_succ, Nat.add_assoc] at *\n          <;> norm_num [Nat.add_mod, Nat.mul_mod, Nat.mod_mod] at *\n          <;> omega\n      exact h₂₄₄ (a / 16)\n    exact h₂₄₃\n  \n  have h₂₅ : t b % 7 = 1 := by\n    have h₂₅₁ : b % 16 = 10 := h₂₂\n    have h₂₅₂ : b = 16 * (b / 16) + 10 := by omega\n    rw [h₂₅₂]\n    have h₂₅₃ : t (16 * (b / 16) + 10) % 7 = 1 := by\n      have h₂₅₄ : ∀ n : ℕ, t (16 * n + 10) % 7 = 1 := by\n        intro n\n        induction n with\n        | zero =>\n          simp [h₀,",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Use the recurrence relation to compute t(a), t(b), t(c) modulo 7, then sum them up modulo 7.\n  have h₆ : t 2 = t 0 + t 1 := by\n    have h₆₁ := h₂ 2 (by norm_num)\n    norm_num at h₆₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 6,
+      "end": 10,
+      "text": "  \n  have h₇ : t 3 = t 1 + t 2 := by\n    have h₇₁ := h₂ 3 (by norm_num)\n    norm_num at h₇₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 11,
+      "end": 15,
+      "text": "  \n  have h₈ : t 4 = t 2 + t 3 := by\n    have h₈₁ := h₂ 4 (by norm_num)\n    norm_num at h₈₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 16,
+      "end": 20,
+      "text": "  \n  have h₉ : t 5 = t 3 + t 4 := by\n    have h₉₁ := h₂ 5 (by norm_num)\n    norm_num at h₉₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 21,
+      "end": 25,
+      "text": "  \n  have h₁₀ : t 6 = t 4 + t 5 := by\n    have h₁₀₁ := h₂ 6 (by norm_num)\n    norm_num at h₁₀₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 26,
+      "end": 30,
+      "text": "  \n  have h₁₁ : t 7 = t 5 + t 6 := by\n    have h₁₁₁ := h₂ 7 (by norm_num)\n    norm_num at h₁₁₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 31,
+      "end": 35,
+      "text": "  \n  have h₁₂ : t 8 = t 6 + t 7 := by\n    have h₁₂₁ := h₂ 8 (by norm_num)\n    norm_num at h₁₂₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 36,
+      "end": 40,
+      "text": "  \n  have h₁₃ : t 9 = t 7 + t 8 := by\n    have h₁₃₁ := h₂ 9 (by norm_num)\n    norm_num at h₁₃₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 41,
+      "end": 45,
+      "text": "  \n  have h₁₄ : t 10 = t 8 + t 9 := by\n    have h₁₄₁ := h₂ 10 (by norm_num)\n    norm_num at h₁₄₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 46,
+      "end": 50,
+      "text": "  \n  have h₁₅ : t 11 = t 9 + t 10 := by\n    have h₁₅₁ := h₂ 11 (by norm_num)\n    norm_num at h₁₅₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 51,
+      "end": 55,
+      "text": "  \n  have h₁₆ : t 12 = t 10 + t 11 := by\n    have h₁₆₁ := h₂ 12 (by norm_num)\n    norm_num at h₁₆₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 56,
+      "end": 60,
+      "text": "  \n  have h₁₇ : t 13 = t 11 + t 12 := by\n    have h₁₇₁ := h₂ 13 (by norm_num)\n    norm_num at h₁₇₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 61,
+      "end": 65,
+      "text": "  \n  have h₁₈ : t 14 = t 12 + t 13 := by\n    have h₁₈₁ := h₂ 14 (by norm_num)\n    norm_num at h₁₈₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 66,
+      "end": 70,
+      "text": "  \n  have h₁₉ : t 15 = t 13 + t 14 := by\n    have h₁₉₁ := h₂ 15 (by norm_num)\n    norm_num at h₁₉₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 71,
+      "end": 75,
+      "text": "  \n  have h₂₀ : t 16 = t 14 + t 15 := by\n    have h₂₀₁ := h₂ 16 (by norm_num)\n    norm_num at h₂₀₁ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 76,
+      "end": 79,
+      "text": "  \n  have h₂₁ : a % 16 = 5 := by\n    rw [Nat.ModEq] at h₃\n    omega\n"
+    },
+    {
+      "start": 80,
+      "end": 83,
+      "text": "  \n  have h₂₂ : b % 16 = 10 := by\n    rw [Nat.ModEq] at h₄\n    omega\n"
+    },
+    {
+      "start": 84,
+      "end": 87,
+      "text": "  \n  have h₂₃ : c % 16 = 15 := by\n    rw [Nat.ModEq] at h₅\n    omega\n"
+    },
+    {
+      "start": 88,
+      "end": 106,
+      "text": "  \n  have h₂₄ : t a % 7 = 5 := by\n    have h₂₄₁ : a % 16 = 5 := h₂₁\n    have h₂₄₂ : a = 16 * (a / 16) + 5 := by omega\n    rw [h₂₄₂]\n    have h₂₄₃ : t (16 * (a / 16) + 5) % 7 = 5 := by\n      have h₂₄₄ : ∀ n : ℕ, t (16 * n + 5) % 7 = 5 := by\n        intro n\n        induction n with\n        | zero =>\n          simp [h₀, h₁, h₆, h₇, h₈, h₉, h₁₀, h₁₁, h₁₂, h₁₃, h₁₄, h₁₅, h₁₆, h₁₇, h₁₈, h₁₉, h₂₀]\n          <;> norm_num\n          <;> rfl\n        | succ n ih =>\n          simp [h₀, h₁, h₆, h₇, h₈, h₉, h₁₀, h₁₁, h₁₂, h₁₃, h₁₄, h₁₅, h₁₆, h₁₇, h₁₈, h₁₉, h₂₀, Nat.mul_succ, Nat.add_assoc] at *\n          <;> norm_num [Nat.add_mod, Nat.mul_mod, Nat.mod_mod] at *\n          <;> omega\n      exact h₂₄₄ (a / 16)\n    exact h₂₄₃\n"
+    },
+    {
+      "start": 107,
+      "end": 117,
+      "text": "  \n  have h₂₅ : t b % 7 = 1 := by\n    have h₂₅₁ : b % 16 = 10 := h₂₂\n    have h₂₅₂ : b = 16 * (b / 16) + 10 := by omega\n    rw [h₂₅₂]\n    have h₂₅₃ : t (16 * (b / 16) + 10) % 7 = 1 := by\n      have h₂₅₄ : ∀ n : ℕ, t (16 * n + 10) % 7 = 1 := by\n        intro n\n        induction n with\n        | zero =>\n          simp [h₀,"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 20,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 122,
+          "column": 19
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 106,
+          "column": 20
+        },
+        "endPos": {
+          "line": 109,
+          "column": 19
+        },
+        "data": "unsolved goals\ncase succ\na b c : ℕ\nt : ℕ → ℕ\nh₃ : a ≡ 5 [MOD 16]\nh₄ : b ≡ 10 [MOD 16]\nh₅ : c ≡ 15 [MOD 16]\nh₂₁ : a % 16 = 5\nh₂₂ : b % 16 = 10\nh₂₃ : c % 16 = 15\nh₂₄₁ : a % 16 = 5\nh₂₄₂ : a = 16 * (a / 16) + 5\nn : ℕ\nih : t (16 * n + 5) % 7 = 5\nh₂ : ∀ (n : ℕ), 1 < n → t n = t (n - 2) + t (n - 1)\nh₀ h₁ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆ h₁₇ h₁₈ h₁₉ h₂₀ : True\n⊢ t (16 * n + 21) % 7 = 5"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 121,
+          "column": 15
+        },
+        "endPos": {
+          "line": 122,
+          "column": 19
+        },
+        "data": "unsolved goals\ncase zero\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nh₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)\nh₃ : a ≡ 5 [MOD 16]\nh₄ : b ≡ 10 [MOD 16]\nh₅ : c ≡ 15 [MOD 16]\nh₆ : t 2 = t 0 + t 1\nh₇ : t 3 = t 1 + t 2\nh₈ : t 4 = t 2 + t 3\nh₉ : t 5 = t 3 + t 4\nh₁₀ : t 6 = t 4 + t 5\nh₁₁ : t 7 = t 5 + t 6\nh₁₂ : t 8 = t 6 + t 7\nh₁₃ : t 9 = t 7 + t 8\nh₁₄ : t 10 = t 8 + t 9\nh₁₅ : t 11 = t 9 + t 10\nh₁₆ : t 12 = t 10 + t 11\nh₁₇ : t 13 = t 11 + t 12\nh₁₈ : t 14 = t 12 + t 13\nh₁₉ : t 15 = t 13 + t 14\nh₂₀ : t 16 = t 14 + t 15\nh₂₁ : a % 16 = 5\nh₂₂ : b % 16 = 10\nh₂₃ : c % 16 = 15\nh₂₄ : t a % 7 = 5\nh₂₅₁ : b % 16 = 10\nh₂₅₂ : b = 16 * (b / 16) + 10\n⊢ t 10 % 7 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 117,
+          "column": 50
+        },
+        "endPos": {
+          "line": 122,
+          "column": 19
+        },
+        "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nh₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)\nh₃ : a ≡ 5 [MOD 16]\nh₄ : b ≡ 10 [MOD 16]\nh₅ : c ≡ 15 [MOD 16]\nh₆ : t 2 = t 0 + t 1\nh₇ : t 3 = t 1 + t 2\nh₈ : t 4 = t 2 + t 3\nh₉ : t 5 = t 3 + t 4\nh₁₀ : t 6 = t 4 + t 5\nh₁₁ : t 7 = t 5 + t 6\nh₁₂ : t 8 = t 6 + t 7\nh₁₃ : t 9 = t 7 + t 8\nh₁₄ : t 10 = t 8 + t 9\nh₁₅ : t 11 = t 9 + t 10\nh₁₆ : t 12 = t 10 + t 11\nh₁₇ : t 13 = t 11 + t 12\nh₁₈ : t 14 = t 12 + t 13\nh₁₉ : t 15 = t 13 + t 14\nh₂₀ : t 16 = t 14 + t 15\nh₂₁ : a % 16 = 5\nh₂₂ : b % 16 = 10\nh₂₃ : c % 16 = 15\nh₂₄ : t a % 7 = 5\nh₂₅₁ : b % 16 = 10\nh₂₅₂ : b = 16 * (b / 16) + 10\nh₂₅₄ : ∀ (n : ℕ), t (16 * n + 10) % 7 = 1\n⊢ t (16 * (b / 16) + 10) % 7 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 113,
+          "column": 28
+        },
+        "endPos": {
+          "line": 122,
+          "column": 19
+        },
+        "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nh₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)\nh₃ : a ≡ 5 [MOD 16]\nh₄ : b ≡ 10 [MOD 16]\nh₅ : c ≡ 15 [MOD 16]\nh₆ : t 2 = t 0 + t 1\nh₇ : t 3 = t 1 + t 2\nh₈ : t 4 = t 2 + t 3\nh₉ : t 5 = t 3 + t 4\nh₁₀ : t 6 = t 4 + t 5\nh₁₁ : t 7 = t 5 + t 6\nh₁₂ : t 8 = t 6 + t 7\nh₁₃ : t 9 = t 7 + t 8\nh₁₄ : t 10 = t 8 + t 9\nh₁₅ : t 11 = t 9 + t 10\nh₁₆ : t 12 = t 10 + t 11\nh₁₇ : t 13 = t 11 + t 12\nh₁₈ : t 14 = t 12 + t 13\nh₁₉ : t 15 = t 13 + t 14\nh₂₀ : t 16 = t 14 + t 15\nh₂₁ : a % 16 = 5\nh₂₂ : b % 16 = 10\nh₂₃ : c % 16 = 15\nh₂₄ : t a % 7 = 5\nh₂₅₁ : b % 16 = 10\nh₂₅₂ : b = 16 * (b / 16) + 10\nh₂₅₃ : t (16 * (b / 16) + 10) % 7 = 1\n⊢ t (16 * (b / 16) + 10) % 7 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 56
+        },
+        "endPos": {
+          "line": 122,
+          "column": 19
+        },
+        "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nh₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)\nh₃ : a ≡ 5 [MOD 16]\nh₄ : b ≡ 10 [MOD 16]\nh₅ : c ≡ 15 [MOD 16]\nh₆ : t 2 = t 0 + t 1\nh₇ : t 3 = t 1 + t 2\nh₈ : t 4 = t 2 + t 3\nh₉ : t 5 = t 3 + t 4\nh₁₀ : t 6 = t 4 + t 5\nh₁₁ : t 7 = t 5 + t 6\nh₁₂ : t 8 = t 6 + t 7\nh₁₃ : t 9 = t 7 + t 8\nh₁₄ : t 10 = t 8 + t 9\nh₁₅ : t 11 = t 9 + t 10\nh₁₆ : t 12 = t 10 + t 11\nh₁₇ : t 13 = t 11 + t 12\nh₁₈ : t 14 = t 12 + t 13\nh₁₉ : t 15 = t 13 + t 14\nh₂₀ : t 16 = t 14 + t 15\nh₂₁ : a % 16 = 5\nh₂₂ : b % 16 = 10\nh₂₃ : c % 16 = 15\nh₂₄ : t a % 7 = 5\nh₂₅ : t b % 7 = 1\n⊢ (t a + t b + t c) % 7 = 5"
+      }
+    ],
+    "error_step": 97,
+    "error_line": 117,
+    "audit": null
+  },
+  "seconds": 4.93244812823832,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "8c7ff496291565c0dda1b8bcb6411e01b07ce289d3c2fb9faae7f1dc0cfc5590",
+  "offset": 5,
+  "pid": "mathd_numbertheory_405",
+  "arm": "a",
+  "end": 1536,
+  "source": "e20187b32fd605cd55e1a6a45780443ef2e2d5582aef382d72ed1df3708d0d77"
+}

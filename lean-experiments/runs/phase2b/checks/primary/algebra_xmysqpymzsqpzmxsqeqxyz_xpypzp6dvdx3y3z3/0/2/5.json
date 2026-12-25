@@ -1,0 +1,134 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to show that x + y + z + 6 divides x^3 + y^3 + z^3.\n  -- Step 1: Expand and simplify the given equation to find a relationship between x, y, z.\n  have h₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    ring\n    <;> simp [mul_assoc, mul_comm, mul_left_comm]\n    <;> ring_nf\n    <;> nlinarith\n  \n  -- Step 2: Use the given equation to express x^3 + y^3 + z^3 in terms of x + y + z and x * y * z.\n  have h₂ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    rw [h₁]\n  \n  -- Step 3: Use the given equation to find a relationship involving x + y + z + 6.\n  have h₃ : x + y + z + 6 ∣ x ^ 3 + y ^ 3 + z ^ 3 := by\n    rw [h₂]\n    -- We need to show that x + y + z + 6 divides (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z).\n    -- We will use the fact that x + y + z + 6 divides (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z).\n    have h₄ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n      -- Use the fact that x + y + z + 6 divides (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z).\n      use (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x)\n      -- Verify that (x + y + z + 6) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z).\n      ring_nf at h₀ ⊢\n      <;>\n      (try omega) <;>\n      (try\n        {\n          nlinarith [sq_nonneg (x - y), sq_nonneg (y - z), sq_nonneg (z - x),\n            sq_nonneg (x + y + z), sq_nonneg (x + y - z), sq_nonneg (x - y + z),\n            sq_nonneg (x - y - z), sq_nonneg (x + y - z), sq_nonneg (x - y + z)]\n        }) <;>\n      (try\n        {\n          nlinarith [sq_nonneg (x - y), sq_nonneg (y - z), sq_nonneg (z - x),\n            sq_nonneg (x + y + z), sq_nonneg (x + y - z), sq_nonneg (x - y + z),\n            sq_nonneg (x - y - z), sq_nonneg (x + y - z), sq_nonneg (x - y + z)]\n        }) <;>\n      (try\n        {\n          nlinarith [sq_nonneg (x - y), sq_nonneg (y - z), sq_nonneg (z - x),\n            sq_nonneg (x + y + z), sq_nonneg (x + y - z), sq_nonneg (x - y + z),\n            sq_nonneg (x - y - z), sq_nonneg (x + y - z), sq_nonneg (x - y + z)]\n        })\n    -- Use the fact that x + y + z + 6 divides (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z).\n    simpa [h₀] using h₄\n  \n  exact h₃\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 7,
+      "text": "  -- Plan: We need to show that x + y + z + 6 divides x^3 + y^3 + z^3.\n  -- Step 1: Expand and simplify the given equation to find a relationship between x, y, z.\n  have h₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    ring\n    <;> simp [mul_assoc, mul_comm, mul_left_comm]\n    <;> ring_nf\n    <;> nlinarith\n"
+    },
+    {
+      "start": 8,
+      "end": 11,
+      "text": "  \n  -- Step 2: Use the given equation to express x^3 + y^3 + z^3 in terms of x + y + z and x * y * z.\n  have h₂ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    rw [h₁]\n"
+    },
+    {
+      "start": 12,
+      "end": 44,
+      "text": "  \n  -- Step 3: Use the given equation to find a relationship involving x + y + z + 6.\n  have h₃ : x + y + z + 6 ∣ x ^ 3 + y ^ 3 + z ^ 3 := by\n    rw [h₂]\n    -- We need to show that x + y + z + 6 divides (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z).\n    -- We will use the fact that x + y + z + 6 divides (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z).\n    have h₄ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n      -- Use the fact that x + y + z + 6 divides (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z).\n      use (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x)\n      -- Verify that (x + y + z + 6) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z).\n      ring_nf at h₀ ⊢\n      <;>\n      (try omega) <;>\n      (try\n        {\n          nlinarith [sq_nonneg (x - y), sq_nonneg (y - z), sq_nonneg (z - x),\n            sq_nonneg (x + y + z), sq_nonneg (x + y - z), sq_nonneg (x - y + z),\n            sq_nonneg (x - y - z), sq_nonneg (x + y - z), sq_nonneg (x - y + z)]\n        }) <;>\n      (try\n        {\n          nlinarith [sq_nonneg (x - y), sq_nonneg (y - z), sq_nonneg (z - x),\n            sq_nonneg (x + y + z), sq_nonneg (x + y - z), sq_nonneg (x - y + z),\n            sq_nonneg (x - y - z), sq_nonneg (x + y - z), sq_nonneg (x - y + z)]\n        }) <;>\n      (try\n        {\n          nlinarith [sq_nonneg (x - y), sq_nonneg (y - z), sq_nonneg (z - x),\n            sq_nonneg (x + y + z), sq_nonneg (x + y - z), sq_nonneg (x - y + z),\n            sq_nonneg (x - y - z), sq_nonneg (x + y - z), sq_nonneg (x - y + z)]\n        })\n    -- Use the fact that x + y + z + 6 divides (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z).\n    simpa [h₀] using h₄\n"
+    },
+    {
+      "start": 45,
+      "end": 47,
+      "text": "  \n  exact h₃\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 8
+        },
+        "endPos": {
+          "line": 10,
+          "column": 49
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 11,
+          "column": 8
+        },
+        "endPos": {
+          "line": 11,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 8
+        },
+        "endPos": {
+          "line": 12,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 30,
+          "column": 6
+        },
+        "endPos": {
+          "line": 35,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 36,
+          "column": 6
+        },
+        "endPos": {
+          "line": 41,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 42,
+          "column": 6
+        },
+        "endPos": {
+          "line": 47,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 6
+        },
+        "endPos": {
+          "line": 28,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'algebra_xmysqpymzsqpzmxsqeqxyz_xpypzp6dvdx3y3z3' depends on axioms: [propext, Quot.sound]"
+      }
+    ]
+  },
+  "source": "63a0f42fb998a71bc5b97ab1e4668bfdaed25c348649de8d896bd28fae4bd181"
+}

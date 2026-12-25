@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_15647 (a b c d : ℝ) (h1: a ≤ b ∧ b ≤ c ∧ c ≤ d) (h2: b + c = a + d) : b * c ≥ a * d := by",
+ "body": "  -- Plan: We need to prove that b * c ≥ a * d under the given conditions.\n  -- First, we use the given conditions to derive useful inequalities and equations.\n  have h3 : a ≤ d := by\n    -- Prove that a ≤ d using the given inequalities.\n    linarith\n  have h4 : b - a = d - c := by\n    -- Rearrange the equation b + c = a + d to get b - a = d - c.\n    linarith\n  have h5 : b * c ≥ a * d := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  exact h5\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 13,
+    "column": 167
+   },
+   "endPos": {
+    "line": 13,
+    "column": 171
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 4
+   },
+   "endPos": {
+    "line": 13,
+    "column": 172
+   },
+   "data": "unsolved goals\na b c d : ℝ\nh1 : a ≤ b ∧ b ≤ c ∧ c ≤ d\nh2 : b + c = a + d\nh3 : a ≤ d\nh4 : b - a = d - c\n⊢ a * d ≤ b * c"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 0.5284251905977726
+}

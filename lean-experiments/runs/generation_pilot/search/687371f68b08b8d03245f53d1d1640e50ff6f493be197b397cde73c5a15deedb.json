@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1990_p2 :\n  (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by",
+ "body": "  try\n    have h₁ : 0 < Real.sqrt 43 := by positivity\n  try\n    have h₂ : 0 < 52 + 6 * Real.sqrt 43 := by positivity\n  try\n    have h₃ : 0 < 52 - 6 * Real.sqrt 43 := by\n      nlinarith [Real.sq_sqrt (show 0 ≤ 43 from by positivity)]\n  try\n    have h₄ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by\n      rw [show (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (1 + (1 : ℝ) / 2) by ring]\n      rw [show (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (1 + (1 : ℝ) / 2) by ring]\n      simp_all [Real.rpow_add, Real.rpow_sub, Real.rpow_one, Real.sqrt_eq_iff_sq_eq]\n      nlinarith [Real.sq_sqrt (show 0 ≤ 43 from by positivity),\n        Real.sqrt_nonneg 43,\n        sq_nonneg (52 + 6 * Real.sqrt 43),\n        sq_nonneg (52 - 6 * Real.sqrt 43),\n        mul_self_nonneg (52 + 6 * Real.sqrt 43 + (52 - 6 * Real.sqrt 43)),\n        mul_self_nonneg (52 + 6 * Real.sqrt 43 - (52 - 6 * Real.sqrt 43))]\n  try\n    exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 161
+   },
+   "endPos": {
+    "line": 25,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 93
+   },
+   "endPos": {
+    "line": 25,
+    "column": 182
+   },
+   "data": "unsolved goals\nh₁ : 0 < √43\nh₂ : 0 < 52 + 6 * √43\nh₃ : 0 < 52 - 6 * √43\n⊢ (52 + 6 * √43) ^ (3 / 2) - (52 - 6 * √43) ^ (3 / 2) = 828"
+  }
+ ],
+ "error_step": 21,
+ "error_line": 21,
+ "audit": null,
+ "seconds": 1.7283867532387376
+}

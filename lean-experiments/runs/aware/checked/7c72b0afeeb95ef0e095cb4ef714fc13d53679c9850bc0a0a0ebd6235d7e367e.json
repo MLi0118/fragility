@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_405 (a b c : ℕ) (t : ℕ → ℕ) (h₀ : t 0 = 0) (h₁ : t 1 = 1)\n  (h₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)) (h₃ : a ≡ 5 [MOD 16]) (h₄ : b ≡ 10 [MOD 16])\n  (h₅ : c ≡ 15 [MOD 16]) : (t a + t b + t c) % 7 = 5 := by",
+ "body": "  -- Plan: Use the recurrence relation to compute t(a), t(b), t(c) modulo 7, then sum them up modulo 7.\n  have h₆ : t 2 = t 0 + t 1 := by\n    have h₆₁ := h₂ 2 (by norm_num)\n    norm_num at h₆₁ ⊢\n    <;> linarith\n  \n  have h₇ : t 3 = t 1 + t 2 := by\n    have h₇₁ := h₂ 3 (by norm_num)\n    norm_num at h₇₁ ⊢\n    <;> linarith\n  \n  have h₈ : t 4 = t 2 + t 3 := by\n    have h₈₁ := h₂ 4 (by norm_num)\n    norm_num at h₈₁ ⊢\n    <;> linarith\n  \n  have h₉ : t 5 = t 3 + t 4 := by\n    have h₉₁ := h₂ 5 (by norm_num)\n    norm_num at h₉₁ ⊢\n    <;> linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 26,
+    "column": 161
+   },
+   "endPos": {
+    "line": 26,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 56
+   },
+   "endPos": {
+    "line": 26,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nh₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)\nh₃ : a ≡ 5 [MOD 16]\nh₄ : b ≡ 10 [MOD 16]\nh₅ : c ≡ 15 [MOD 16]\nh₆ : t 2 = t 0 + t 1\nh₇ : t 3 = t 1 + t 2\nh₈ : t 4 = t 2 + t 3\nh₉ : t 5 = t 3 + t 4\n⊢ (t a + t b + t c) % 7 = 5"
+  }
+ ],
+ "error_step": 17,
+ "error_line": 21,
+ "audit": null,
+ "seconds": 2.6886913515627384,
+ "limit": 45
+}

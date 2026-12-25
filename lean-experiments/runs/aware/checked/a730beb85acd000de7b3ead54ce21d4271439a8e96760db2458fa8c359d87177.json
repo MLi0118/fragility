@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_62680 (x : ℝ)\n  (a b : ℝ)\n  (h₀ : x = a * b)\n  (h₁ : a + b = 2) :\n  x * (3 - 2 * x) ≤ 9 / 8 := by",
+ "body": "  -- Plan: We will use the given conditions to find the maximum value of x * (3 - 2 * x).\n  -- First, express x in terms of a and b: x = a * b.\n  -- Use the constraint a + b = 2 to find bounds on x.\n  -- The expression x * (3 - 2 * x) is a quadratic in x. We can find its maximum by completing the square or using calculus.\n  -- The maximum value of x * (3 - 2 * x) is 9 / 8, achieved when x = 3 / 4.\n  have h₂ : x * (3 - 2 * x) ≤ 9 / 8 := by\n    -- Use the fact that (a - b)^2 ≥ 0 to find bounds on x.\n    have h₃ : (a - b) ^ 2 ≥ 0 := by nlinarith\n    have h₄ : x = a * b := h₀\n    have h₅ : a + b = 2 := h₁\n    have h₆ : x ≤ 1 := by\n      nlinarith [sq_nonneg (a - 1), sq_nonneg (b - 1)]\n    have h₇ : x ≥ 0 := by\n      nlinarith [sq_nonneg (a - 1), sq_nonneg (b - 1)]\n    -- Use the bounds to find the maximum of x * (3 - 2 * x).\n    nlinarith [sq_nonneg (x - 3 / 4), sq_nonneg (x + 1 / 4)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 6
+   },
+   "endPos": {
+    "line": 21,
+    "column": 54
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nx a b : ℝ\nh₀ : x = a * b\nh₁ : a + b = 2\nh₃ : (a - b) ^ 2 ≥ 0\nh₄ : x = a * b\nh₅ : a + b = 2\nh₆ : x ≤ 1\na✝ : 0 > x\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 0.979216555133462,
+ "limit": 45
+}

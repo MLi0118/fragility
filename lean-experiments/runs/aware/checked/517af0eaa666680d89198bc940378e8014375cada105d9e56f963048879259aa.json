@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2002_p21 (u : ℕ → ℕ) (h₀ : u 0 = 4) (h₁ : u 1 = 7)\n    (h₂ : ∀ n ≥ 2, u (n + 2) = (u n + u (n + 1)) % 10) :\n    ∀ n, (∑ k ∈ Finset.range n, u k) > 10000 → 1999 ≤ n := by",
+ "body": "  -- Plan: We will prove this by contradiction. Assume n < 1999 and show that the sum cannot exceed 10000.\n  intro n hn\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 161
+   },
+   "endPos": {
+    "line": 8,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 59
+   },
+   "endPos": {
+    "line": 8,
+    "column": 182
+   },
+   "data": "unsolved goals\nu : ℕ → ℕ\nh₀ : u 0 = 4\nh₁ : u 1 = 7\nh₂ : ∀ n ≥ 2, u (n + 2) = (u n + u (n + 1)) % 10\nn : ℕ\nhn : ∑ k ∈ Finset.range n, u k > 10000\n⊢ 1999 ≤ n"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 0.4740186808630824,
+ "limit": 45
+}

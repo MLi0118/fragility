@@ -1,0 +1,128 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the fact that the product of sines is maximized when the angles are equal\n  rintro A B C ⟨hA, hB, hC, h⟩\n  have h1 : 0 < Real.pi := by linarith [Real.pi_pos]\n  have h2 : 0 < Real.pi / 2 := by linarith\n  have h3 : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) ≤ 1 / 8 := by\n    -- Use the fact that the product of sines is maximized when the angles are equal\n    have h4 : 0 < 2 := by norm_num\n    have h5 : 0 < 3 := by norm_num\n    have h6 : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) ≤ 1 / 8 := by\n      -- Use the fact that the product of sines is maximized when the angles are equal\n      rw [show A / 2 = Real.pi / 2 - B / 2 - C / 2 by linarith]\n      simp [Real.sin_sub, Real.cos_sub, Real.sin_add, Real.cos_add]\n      nlinarith [Real.sin_sq_add_cos_sq (B / 2), Real.sin_sq_add_cos_sq (C / 2),\n        mul_self_nonneg (Real.sin (B / 2) - Real.sin (C / 2)),\n        mul_self_nonneg (Real.sin (B / 2) + Real.sin (C / 2)),\n        mul_self_nonneg (Real.cos (B / 2) - Real.cos (C / 2)),\n        mul_self_nonneg (Real.cos (B / 2) + Real.cos (C / 2)),\n        mul_self_nonneg (Real.sin (B / 2) * Real.sin (C / 2) - 1 / 4),\n        mul_self_nonneg (Real.sin (B / 2) * Real.sin (C / 2) + 1 / 4),\n        mul_self_nonneg (Real.cos (B / 2) * Real.cos (C / 2) - 1 / 4),\n        mul_self_nonneg (Real.cos (B / 2) * Real.cos (C / 2) + 1 / 4)]\n    exact h6\n  have h7 : (1 / 8) * (Real.cos ((B - C) / 2))^2 ≥ 1 / 8 := by\n    -- Since cos^2 x ≥ 0, the minimum value is 1/8\n    nlinarith [Real.cos_sq_le_one ((B - C) / 2)]\n  nlinarith\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use the fact that the product of sines is maximized when the angles are equal\n  rintro A B C ⟨hA, hB, hC, h⟩\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h1 : 0 < Real.pi := by linarith [Real.pi_pos]\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h2 : 0 < Real.pi / 2 := by linarith\n"
+    },
+    {
+      "start": 5,
+      "end": 22,
+      "text": "  have h3 : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) ≤ 1 / 8 := by\n    -- Use the fact that the product of sines is maximized when the angles are equal\n    have h4 : 0 < 2 := by norm_num\n    have h5 : 0 < 3 := by norm_num\n    have h6 : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) ≤ 1 / 8 := by\n      -- Use the fact that the product of sines is maximized when the angles are equal\n      rw [show A / 2 = Real.pi / 2 - B / 2 - C / 2 by linarith]\n      simp [Real.sin_sub, Real.cos_sub, Real.sin_add, Real.cos_add]\n      nlinarith [Real.sin_sq_add_cos_sq (B / 2), Real.sin_sq_add_cos_sq (C / 2),\n        mul_self_nonneg (Real.sin (B / 2) - Real.sin (C / 2)),\n        mul_self_nonneg (Real.sin (B / 2) + Real.sin (C / 2)),\n        mul_self_nonneg (Real.cos (B / 2) - Real.cos (C / 2)),\n        mul_self_nonneg (Real.cos (B / 2) + Real.cos (C / 2)),\n        mul_self_nonneg (Real.sin (B / 2) * Real.sin (C / 2) - 1 / 4),\n        mul_self_nonneg (Real.sin (B / 2) * Real.sin (C / 2) + 1 / 4),\n        mul_self_nonneg (Real.cos (B / 2) * Real.cos (C / 2) - 1 / 4),\n        mul_self_nonneg (Real.cos (B / 2) * Real.cos (C / 2) + 1 / 4)]\n    exact h6\n"
+    },
+    {
+      "start": 23,
+      "end": 25,
+      "text": "  have h7 : (1 / 8) * (Real.cos ((B - C) / 2))^2 ≥ 1 / 8 := by\n    -- Since cos^2 x ≥ 0, the minimum value is 1/8\n    nlinarith [Real.cos_sq_le_one ((B - C) / 2)]\n"
+    },
+    {
+      "start": 26,
+      "end": 27,
+      "text": "  nlinarith\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 9,
+          "column": 7
+        },
+        "endPos": {
+          "line": 9,
+          "column": 9
+        },
+        "data": "unused variable `h2`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 7
+        },
+        "endPos": {
+          "line": 10,
+          "column": 9
+        },
+        "data": "unused variable `h3`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 9
+        },
+        "endPos": {
+          "line": 12,
+          "column": 11
+        },
+        "data": "unused variable `h4`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 9
+        },
+        "endPos": {
+          "line": 13,
+          "column": 11
+        },
+        "data": "unused variable `h5`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 7
+        },
+        "endPos": {
+          "line": 28,
+          "column": 9
+        },
+        "data": "unused variable `h7`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_21227' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 3.5280459513887763,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "fa6b2fcc114573875c952460e5e1f55372fe1fb257ccfbe2d1e62083f419c686",
+  "offset": 5,
+  "pid": "lean_workbook_plus_21227",
+  "arm": "b",
+  "end": 688,
+  "source": "5212592ae72ed1d48858615d700efd52b07d182f92e6bb502670276339f975f9"
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_323 (σ : Equiv ℝ ℝ) (h : ∀ x, σ.1 x = x ^ 3 - 8) : σ.2 (σ.1 (σ.2 19)) = 3 := by",
+ "body": "  -- Plan: Calculate σ.2 (σ.1 (σ.2 19)) using the given definition of σ.1.\n  have h₁ : σ.1 19 = (19 : ℝ) ^ 3 - 8 := by\n    -- Calculate σ.1 19 using the given definition.\n    rw [h]\n    <;> norm_num\n  have h₂ : σ.1 (σ.2 19) = (σ.2 19) ^ 3 - 8 := by\n    -- Calculate σ.1 (σ.2 19) using the given definition.\n    rw [h]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 99
+   },
+   "endPos": {
+    "line": 12,
+    "column": 182
+   },
+   "data": "unsolved goals\nσ : ℝ ≃ ℝ\nh : ∀ (x : ℝ), σ.toFun x = x ^ 3 - 8\nh₁ : σ.toFun 19 = 19 ^ 3 - 8\nh₂ : σ.toFun (σ.invFun 19) = σ.invFun 19 ^ 3 - 8\n⊢ σ.invFun (σ.toFun (σ.invFun 19)) = 3"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.6345147863030434,
+ "limit": 45
+}

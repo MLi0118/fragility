@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2003_p9 (a b : ℝ) (f : ℝ → ℝ) (h₀ : ∀ x, f x = a * x + b) (h₁ : f 6 - f 2 = 12) :\n    f 12 - f 2 = 30 := by",
+ "body": "  try\n    have h₂ : a = 2 := by\n      have h₂₁ : f 6 - f 2 = 12 := h₁\n      have h₂₂ : f 6 = a * 6 + b := by rw [h₀]\n      have h₂₃ : f 2 = a * 2 + b := by rw [h₀]\n      rw [h₂₂, h₂₃] at h₂₁\n      ring_nf at h₂₁ ⊢\n      linarith\n  try\n    have h₃ : b = b := by rfl\n  try\n    have h₄ : f 12 - f 2 = 30 := by\n      have h₄₁ : f 12 = a * 12 + b := by rw [h₀]\n      have h₄₂ : f 2 = a * 2 + b := by rw [h₀]\n      rw [h₄₁, h₄₂]\n      rw [h₂]\n      <;> ring_nf\n      <;> linarith\n  try\n    exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 161
+   },
+   "endPos": {
+    "line": 25,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 23
+   },
+   "endPos": {
+    "line": 25,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = a * x + b\nh₁ : f 6 - f 2 = 12\nh₃ : b = b\n⊢ f 12 - f 2 = 30"
+  }
+ ],
+ "error_step": 21,
+ "error_line": 21,
+ "audit": null,
+ "seconds": 0.551184831187129
+}

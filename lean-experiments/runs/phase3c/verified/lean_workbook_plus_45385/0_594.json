@@ -1,0 +1,120 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove that the sum of binomial coefficients (k + n choose 2n) over n from 0 to k is equal to the sum of binomial coefficients (k + n choose k - n) over the same range. \n\n  have h_main : ∀ n, n ∈ Finset.range (k + 1) → choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n    intro n hn\n    have h₁ : n < k + 1 := Finset.mem_range.mp hn\n    have h₂ : 2 * n ≤ k + n := by\n      omega\n    have h₃ : k - n ≤ k + n := by\n      omega\n    have h₄ : choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n      have h₅ : choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n        rw [← choose_symm_of_eq_add]\n        <;>\n        (try omega) <;>\n        (try\n          {\n            have h₆ : 2 * n + (k - n) = k + n := by\n              have h₇ : n ≤ k := by omega\n              have h₈ : 2 * n + (k - n) = k + n := by\n                omega\n              exact h₈\n            omega\n          }) <;>\n        (try\n          {\n            have h₆ : 2 * n ≤ k + n := by omega\n            have h₇ : k - n ≤ k + n := by omega\n            omega\n          })\n        <;>\n        (try\n          {\n            have h₆ : 2 * n + (k - n) = k + n := by\n              have h₇ : n ≤ k := by omega\n              have h₈ : 2 * n + (k - n) = k + n := by\n                omega\n              exact h₈\n            omega\n          })\n      exact h₅\n    exact h₄\n  \n  -- Using the main lemma, we can directly prove the theorem.\n  calc\n    ∑ n in Finset.range (k + 1), choose (k + n) (2 * n) = ∑ n in Finset.range (k + 1), choose (k + n) (k - n) := by\n      apply Finset.sum_congr rfl\n      intro n hn\n      rw [h_main n hn]\n    _ = ∑ n in Finset.range (k + 1), choose (k + n) (k - n) := by rfl\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 41,
+      "text": "  -- Plan: We need to prove that the sum of binomial coefficients (k + n choose 2n) over n from 0 to k is equal to the sum of binomial coefficients (k + n choose k - n) over the same range. \n\n  have h_main : ∀ n, n ∈ Finset.range (k + 1) → choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n    intro n hn\n    have h₁ : n < k + 1 := Finset.mem_range.mp hn\n    have h₂ : 2 * n ≤ k + n := by\n      omega\n    have h₃ : k - n ≤ k + n := by\n      omega\n    have h₄ : choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n      have h₅ : choose (k + n) (2 * n) = choose (k + n) (k - n) := by\n        rw [← choose_symm_of_eq_add]\n        <;>\n        (try omega) <;>\n        (try\n          {\n            have h₆ : 2 * n + (k - n) = k + n := by\n              have h₇ : n ≤ k := by omega\n              have h₈ : 2 * n + (k - n) = k + n := by\n                omega\n              exact h₈\n            omega\n          }) <;>\n        (try\n          {\n            have h₆ : 2 * n ≤ k + n := by omega\n            have h₇ : k - n ≤ k + n := by omega\n            omega\n          })\n        <;>\n        (try\n          {\n            have h₆ : 2 * n + (k - n) = k + n := by\n              have h₇ : n ≤ k := by omega\n              have h₈ : 2 * n + (k - n) = k + n := by\n                omega\n              exact h₈\n            omega\n          })\n      exact h₅\n    exact h₄\n"
+    },
+    {
+      "start": 42,
+      "end": 50,
+      "text": "  \n  -- Using the main lemma, we can directly prove the theorem.\n  calc\n    ∑ n in Finset.range (k + 1), choose (k + n) (2 * n) = ∑ n in Finset.range (k + 1), choose (k + n) (k - n) := by\n      apply Finset.sum_congr rfl\n      intro n hn\n      rw [h_main n hn]\n    _ = ∑ n in Finset.range (k + 1), choose (k + n) (k - n) := by rfl\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 9,
+          "column": 9
+        },
+        "endPos": {
+          "line": 9,
+          "column": 11
+        },
+        "data": "unused variable `h₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 11,
+          "column": 9
+        },
+        "endPos": {
+          "line": 11,
+          "column": 11
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 8
+        },
+        "endPos": {
+          "line": 26,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 8
+        },
+        "endPos": {
+          "line": 32,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 34,
+          "column": 8
+        },
+        "endPos": {
+          "line": 42,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 16,
+          "column": 8
+        },
+        "endPos": {
+          "line": 16,
+          "column": 11
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_45385' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 0.22821805626153946,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "1751f2f234602cb7a7b534813ac504e5b89c6abb97e06f0644c0e2a7b62b2dde",
+  "pid": "lean_workbook_plus_45385",
+  "arm": 0,
+  "end": 594,
+  "source": "0f31ff8de027391762bca53e0b88384a43523c3a224f7f3f05266bfeb27f9730"
+}

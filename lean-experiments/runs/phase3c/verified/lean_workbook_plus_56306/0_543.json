@@ -1,0 +1,96 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Expand and simplify both sides to show they are equal.\n  have h₀ : (a + b) * (b + c) * (c + a) / a / b / c - 24 * (a ^ 2 + b ^ 2 + c ^ 2) / (a + b + c) ^ 2 = (a + b - 3 * c) ^ 2 * (a - b) ^ 2 / (a * b * (a + b + c) ^ 2) + (b + c - 3 * a) ^ 2 * (b - c) ^ 2 / (b * c * (a + b + c) ^ 2) + (c + a - 3 * b) ^ 2 * (c - a) ^ 2 / (c * a * (a + b + c) ^ 2) := by\n    have h₁ : 0 < a * b := by positivity\n    have h₂ : 0 < b * c := by positivity\n    have h₃ : 0 < c * a := by positivity\n    have h₄ : 0 < a * b * c := by positivity\n    have h₅ : 0 < a * b * (a + b + c) ^ 2 := by positivity\n    have h₆ : 0 < b * c * (a + b + c) ^ 2 := by positivity\n    have h₇ : 0 < c * a * (a + b + c) ^ 2 := by positivity\n    have h₈ : 0 < a * b * c * (a + b + c) ^ 2 := by positivity\n    -- Simplify the left-hand side and right-hand side to show they are equal.\n    field_simp [h₁.ne', h₂.ne', h₃.ne', h₄.ne', h₅.ne', h₆.ne', h₇.ne', h₈.ne']\n    ring\n    <;>\n    nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n      mul_pos ha hb, mul_pos hb hc, mul_pos hc ha,\n      mul_pos (sub_pos.mpr hab) (sub_pos.mpr hbc),\n      mul_pos (sub_pos.mpr hbc) (sub_pos.mpr hca),\n      mul_pos (sub_pos.mpr hca) (sub_pos.mpr hab)]\n  exact h₀\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 19,
+      "text": "  -- Plan: Expand and simplify both sides to show they are equal.\n  have h₀ : (a + b) * (b + c) * (c + a) / a / b / c - 24 * (a ^ 2 + b ^ 2 + c ^ 2) / (a + b + c) ^ 2 = (a + b - 3 * c) ^ 2 * (a - b) ^ 2 / (a * b * (a + b + c) ^ 2) + (b + c - 3 * a) ^ 2 * (b - c) ^ 2 / (b * c * (a + b + c) ^ 2) + (c + a - 3 * b) ^ 2 * (c - a) ^ 2 / (c * a * (a + b + c) ^ 2) := by\n    have h₁ : 0 < a * b := by positivity\n    have h₂ : 0 < b * c := by positivity\n    have h₃ : 0 < c * a := by positivity\n    have h₄ : 0 < a * b * c := by positivity\n    have h₅ : 0 < a * b * (a + b + c) ^ 2 := by positivity\n    have h₆ : 0 < b * c * (a + b + c) ^ 2 := by positivity\n    have h₇ : 0 < c * a * (a + b + c) ^ 2 := by positivity\n    have h₈ : 0 < a * b * c * (a + b + c) ^ 2 := by positivity\n    -- Simplify the left-hand side and right-hand side to show they are equal.\n    field_simp [h₁.ne', h₂.ne', h₃.ne', h₄.ne', h₅.ne', h₆.ne', h₇.ne', h₈.ne']\n    ring\n    <;>\n    nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n      mul_pos ha hb, mul_pos hb hc, mul_pos hc ha,\n      mul_pos (sub_pos.mpr hab) (sub_pos.mpr hbc),\n      mul_pos (sub_pos.mpr hbc) (sub_pos.mpr hca),\n      mul_pos (sub_pos.mpr hca) (sub_pos.mpr hab)]\n"
+    },
+    {
+      "start": 20,
+      "end": 21,
+      "text": "  exact h₀\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 85
+        },
+        "endPos": {
+          "line": 3,
+          "column": 88
+        },
+        "data": "unused variable `hab`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 103
+        },
+        "endPos": {
+          "line": 3,
+          "column": 106
+        },
+        "data": "unused variable `hbc`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 121
+        },
+        "endPos": {
+          "line": 3,
+          "column": 124
+        },
+        "data": "unused variable `hca`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 4
+        },
+        "endPos": {
+          "line": 22,
+          "column": 50
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_56306' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 12.40748371835798,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "8b40ebaa814534a63527f57f576e4594cbc8867a3afb16db93fb8735d3087b95",
+  "pid": "lean_workbook_plus_56306",
+  "arm": 0,
+  "end": 543,
+  "source": "566e54393b280b0a9c2fd8c45e703656712de4add1d6bc42f94bbee216cc9f16"
+}

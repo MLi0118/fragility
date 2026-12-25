@@ -1,0 +1,72 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_303 (S : Finset ℕ)\n  (h₀ : ∀ n : ℕ, n ∈ S ↔ 2 ≤ n ∧ 171 ≡ 80 [MOD n] ∧ 468 ≡ 13 [MOD n]) : (∑ k ∈ S, k) = 111 := by",
+ "body": "  -- Plan: 1. Find all natural numbers `n` such that `2 ≤ n` and `171 ≡ 80 mod n` and `468 ≡ 13 mod n`.\n  -- 2. Check that the only solution is `n = 9`.\n  -- 3. Compute the sum of elements in `S` (which is just `9`).\n  have h₁ : S = {9} := by\n    apply Finset.ext\n    intro n\n    simp only [Finset.mem_singleton, h₀]\n    constructor\n    · -- Prove the forward direction: if `n` satisfies the conditions, then `n = 9`.\n      intro h\n      have h₂ : 2 ≤ n := h.1\n      have h₃ : 171 ≡ 80 [MOD n] := h.2.1\n      have h₄ : 468 ≡ 13 [MOD n] := h.2.2\n      have h₅ : n ∣ 91 := by\n        -- Prove that `n` divides `91`.\n        rw [Nat.ModEq] at h₃ h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 26
+   },
+   "endPos": {
+    "line": 20,
+    "column": 31
+   },
+   "data": "unsolved goals\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ 2 ≤ n ∧ 171 ≡ 80 [MOD n] ∧ 468 ≡ 13 [MOD n]\nn : ℕ\nh : 2 ≤ n ∧ 171 ≡ 80 [MOD n] ∧ 468 ≡ 13 [MOD n]\nh₂ : 2 ≤ n\nh₃ : 171 % n = 80 % n\nh₄ : 468 % n = 13 % n\n⊢ n ∣ 91"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 4
+   },
+   "endPos": {
+    "line": 13,
+    "column": 5
+   },
+   "data": "unsolved goals\ncase a.mp\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ 2 ≤ n ∧ 171 ≡ 80 [MOD n] ∧ 468 ≡ 13 [MOD n]\nn : ℕ\nh : 2 ≤ n ∧ 171 ≡ 80 [MOD n] ∧ 468 ≡ 13 [MOD n]\nh₂ : 2 ≤ n\nh₃ : 171 ≡ 80 [MOD n]\nh₄ : 468 ≡ 13 [MOD n]\nh₅ : n ∣ 91\n⊢ n = 9"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 23
+   },
+   "endPos": {
+    "line": 20,
+    "column": 31
+   },
+   "data": "unsolved goals\ncase a.mpr\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ 2 ≤ n ∧ 171 ≡ 80 [MOD n] ∧ 468 ≡ 13 [MOD n]\nn : ℕ\n⊢ n = 9 → 2 ≤ n ∧ 171 ≡ 80 [MOD n] ∧ 468 ≡ 13 [MOD n]"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 161
+   },
+   "endPos": {
+    "line": 21,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 94
+   },
+   "endPos": {
+    "line": 21,
+    "column": 182
+   },
+   "data": "unsolved goals\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ 2 ≤ n ∧ 171 ≡ 80 [MOD n] ∧ 468 ≡ 13 [MOD n]\nh₁ : S = {9}\n⊢ ∑ k ∈ S, k = 111"
+  }
+ ],
+ "error_step": 11,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 0.25320097524672747,
+ "limit": 45
+}

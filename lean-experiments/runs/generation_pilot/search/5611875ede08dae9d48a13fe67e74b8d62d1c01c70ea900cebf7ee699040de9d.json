@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1991_p1 (x y : ℕ) (h₀ : 0 < x ∧ 0 < y) (h₁ : x * y + (x + y) = 71)\n  (h₂ : x ^ 2 * y + x * y ^ 2 = 880) : x ^ 2 + y ^ 2 = 146 := by",
+ "body": "  -- Plan: We will first find all possible pairs (x, y) that satisfy the given conditions and then verify that x² + y² = 146.\n  have h₃ : x ≤ 71 := by\n    by_contra h\n    have h₄ : x ≥ 72 := by linarith\n    have h₅ : x * y + (x + y) ≥ 72 * y + (72 + y) := by\n      have h₅₁ : x * y ≥ 72 * y := by nlinarith\n      nlinarith\n    have h₆ : 72 * y + (72 + y) > 71 := by nlinarith\n    nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 62
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℕ\nh₀ : 0 < x ∧ 0 < y\nh₁ : x * y + (x + y) = 71\nh₂ : x ^ 2 * y + x * y ^ 2 = 880\nh₃ : x ≤ 71\n⊢ x ^ 2 + y ^ 2 = 146"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 2.2983548138290644
+}

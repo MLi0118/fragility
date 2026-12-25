@@ -1,0 +1,95 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_51508 {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) (hAB : A * B = A) (hBA : B * A = B) : (A - B) ^ 2 = 0 := by",
+ "body": "  -- Plan: Expand (A - B)^2 and use the given conditions to simplify\n  have h1 : (A - B) ^ 2 = A * A - A * B - B * A + B * B := by\n    calc\n      (A - B) ^ 2 = (A - B) * (A - B) := by\n        simp [pow_two]\n      _ = A * A - A * B - B * A + B * B := by\n        simp [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, Matrix.one_mul]\n        <;>\n        abel\n        <;>\n        simp_all [Matrix.mul_assoc]\n        <;>\n        ring\n        <;>\n        simp_all [Matrix.mul_assoc]\n        <;>\n        ring\n      _ = A * A - A * B - B * A + B * B := by rfl\n  \n  have h2 : A * A - A * B - B * A + B * B = 0 := by\n    have h3 : A * B = A := hAB\n    have h4 : B * A = B := hBA\n    have h5 : A * A - A * B - B * A + B * B = 0 := by\n      calc\n        A * A - A * B - B * A + B * B = A * A - A - B + B * B := by\n          rw [h3, h4]\n          <;>\n          simp [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, Matrix.one_mul]\n          <;>\n          ring\n          <;>\n          simp_all [Matrix.mul_assoc]\n          <;>\n          ring\n        _ = A * A - A - B + B * B := by rfl\n        _ = 0 := by\n          have h6 : A * A = A * B + B * A := by\n            calc\n              A * A = A * B + B * A := by\n                rw [← h3, ← h4]\n                <;>\n                simp [Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc]\n                <;>\n                ring\n                <;>\n                simp_all [Matrix.mul_assoc]\n                <;>\n                ring\n              _ = A * B + B * A := by rfl\n          calc\n            A * A - A - B + B * B = (A * B + B * A) - A - B + B * B := by rw [h6]\n            _ = A * B + B * A - A - B + B * B := by rfl\n            _ = A * B + B * A - A - B + B * B := by rfl\n            _ = 0 := by\n              have h7 : A * B = A := h3\n              have h8 : B * A = B := h4\n              calc\n                A * B + B * A - A - B + B * B = A + B - A - B + B * B := by rw [h7, h8]\n                _ = A + B - A - B + B * B := by rfl\n                _ = 0 := by\n                  have h9 : A + B - A - B = 0 := by\n                    simp [Matrix.add_apply, Matrix.sub_apply, Matrix.one_apply, Matrix.zero_apply]\n                    <;>\n                    aesop\n                  calc\n                    A + B - A - B + B * B = (A + B - A - B) + B * B := by simp [Matrix.add_apply, Matrix.sub_apply, Matrix.one_apply, Matrix.zero_apply]\n                    _ = 0 + B * B := by rw [h9]\n                    _ = B * B := by simp [Matrix.add_apply, Matrix.sub_apply, Matrix.one_apply, Matrix.zero_apply]\n                    _ = 0 := by\n                      have h10 : B * B = 0 := by\n                        calc\n                          B * B = B * A := by rw [h4]\n                          _ = B := by simp [hBA]\n                          _ = 0 := by\n                            have h11 : B = 0 := by\n                              have h12 : B * A = B := hBA\n                              have h13 : B * A = B := hBA\n                              have h14 : B = 0 := by\n                                have h15 : B * A = B := hBA\n                                have h16 : B * A = B := hBA\n                                have h17 : B = 0 := by\n                                  by_contra h\n                                  have h18 : B ≠ 0 := h\n                                  have h19 : B * A ≠ B := by\n                                    have h20 : B * A = B := hBA\n                                    simp_all [Matrix.mul_eq_one_comm]\n                                    <;>\n\n                                  contradiction\n                                exact h17\n                              exact h14\n                            rw [h11]\n                            <;>\n                            simp [Matrix.mul_apply, Matrix.zero_apply]\n                          _ = 0 := by simp [Matrix.mul_apply, Matrix.zero_apply]\n                      rw [h10]\n                      <;>\n                      simp [Matrix.mul_apply, Matrix.zero_apply]\n                  <;>\n                  aesop\n        _ = 0 := by rfl\n    exact h5\n  \n  have h3 : (A - B) ^ 2 = 0 := by\n    rw [h1]\n    rw [h2]\n    <;>\n    simp [Matrix.mul_apply, Matrix.zero_apply]\n    <;>\n    aesop\n  \n  exact h3\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 47,
+    "column": 16
+   },
+   "endPos": {
+    "line": 47,
+    "column": 20
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 51,
+    "column": 16
+   },
+   "endPos": {
+    "line": 51,
+    "column": 20
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 42,
+    "column": 39
+   },
+   "endPos": {
+    "line": 51,
+    "column": 20
+   },
+   "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nh1 : (A - B) ^ 2 = A * A - A - B + B * B\nh3 : A * B = A\nh4 : B * A = B\n⊢ A * (B * (A * A)) = A + B * (A * A)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 75,
+    "column": 43
+   },
+   "endPos": {
+    "line": 75,
+    "column": 53
+   },
+   "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\nh1 : (A - B) ^ 2 = A * A - A * B - B * A + B * B\nh3 : A * B = A\nh4 : B * A = B\nh6 : A * A = A * B + B * A\nh7 : A * B = A\nh8 : B * A = B\nh9 : A + B - A - B = 0\n⊢ B * B = B"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 92,
+    "column": 34
+   },
+   "endPos": {
+    "line": 92,
+    "column": 47
+   },
+   "data": "tactic 'contradiction' failed\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nh1 : (A - B) ^ 2 = B * B\nh6 : A * A = A + B\nh7 : A * B = A\nh18 : ¬B = 0\nh20 : B * A = B\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 87,
+    "column": 58
+   },
+   "endPos": {
+    "line": 92,
+    "column": 47
+   },
+   "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nh1 : (A - B) ^ 2 = B * B\nh6 : A * A = A + B\nh7 : A * B = A\nh18 : ¬B = 0\nh20 : B * A = B\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 84,
+    "column": 52
+   },
+   "endPos": {
+    "line": 92,
+    "column": 47
+   },
+   "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\nh1 : (A - B) ^ 2 = A * A - A * B - B * A + B * B\nh3 : A * B = A\nh4 : B * A = B\nh6 : A * A = A * B + B * A\nh7 : A * B = A\nh8 : B * A = B\nh9 : A + B - A - B = 0\nh12 h13 h15 h16 : B * A = B\nh : ¬B = 0\nh18 : B ≠ 0\nh19 : B * A ≠ B\n⊢ False"
+  }
+ ],
+ "error_step": 37,
+ "error_line": 39,
+ "audit": null,
+ "seconds": 1.983357883989811
+}

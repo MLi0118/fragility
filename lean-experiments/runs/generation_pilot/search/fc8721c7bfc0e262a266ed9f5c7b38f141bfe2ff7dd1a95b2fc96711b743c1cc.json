@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_78689 (n : ℕ) (h : n % 2 = 1) : ¬ 3 ∣ (2^n - 1) := by",
+ "body": "  try\n    have h₁ : 2 ^ n % 3 = 2 := by\n      have h₂ : n % 2 = 1 := h\n      have h₃ : n % 2 = 1 := h₂\n      have h₄ : ∃ k, n = 2 * k + 1 := by\n        use n / 2\n        have h₅ : n % 2 = 1 := h₃\n        omega\n      rcases h₄ with ⟨k, rfl⟩\n      have h₅ : (2 : ℕ) ^ (2 * k + 1) % 3 = 2 := by\n        have h₆ : (2 : ℕ) ^ 2 % 3 = 1 := by norm_num\n        have h₇ : (2 : ℕ) ^ (2 * k + 1) % 3 = 2 := by\n          rw [pow_add, pow_mul]\n          simp [h₆, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n          <;> induction k <;> simp [*, pow_add, pow_mul, Nat.mul_mod, Nat.pow_mod, Nat.add_mod] at * <;> omega\n        exact h₇\n      exact h₅\n  try\n    have h₂ : ¬ 3 ∣ (2 ^ n - 1) := by\n      intro h₃\n      have h₄ : 3 ∣ (2 ^ n - 1) := h₃\n      have h₅ : 2 ^ n % 3 = 2 := h₁\n      have h₆ : (2 ^ n - 1) % 3 = 1 := by\n        have h₇ : 2 ^ n % 3 = 2 := h₅\n        have h₈ : (2 ^ n - 1) % 3 = 1 := by\n          have h₉ : 2 ^ n % 3 = 2 := h₇\n          have h₁₀ : (2 ^ n - 1) % 3 = 1 := by\n            omega\n          exact h₁₀\n        exact h₈\n      have h₇ : 3 ∣ (2 ^ n - 1) := h₄\n      have h₈ : (2 ^ n - 1) % 3 = 0 := by\n        omega\n      omega\n  try\n    exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 40,
+    "column": 161
+   },
+   "endPos": {
+    "line": 40,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 78
+   },
+   "endPos": {
+    "line": 40,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nh : n % 2 = 1\nh₁ : 2 ^ n % 3 = 2\n⊢ ¬3 ∣ 2 ^ n - 1"
+  }
+ ],
+ "error_step": 37,
+ "error_line": 37,
+ "audit": null,
+ "seconds": 0.5980875315144658
+}

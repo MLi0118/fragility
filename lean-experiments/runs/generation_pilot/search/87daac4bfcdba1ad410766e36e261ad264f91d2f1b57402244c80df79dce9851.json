@@ -1,0 +1,252 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_590 (x y z k : ℤ) (h₁ : 0 < x ∧ 0 < y ∧ 0 < z) (h₂ : x < y) (h₃ : x + y = k) (h₄ : x^3 + y^3 = k * z^3) : z^3 = k^2 - 3 * k * x + 3 * x^2 := by",
+ "body": "  try\n    have h₅ : y = k - x := by\n      linarith\n  try\n    have h₆ : x^3 + y^3 = k * z^3 := h₄\n  try\n    have h₇ : x^3 + (k - x)^3 = k * z^3 := by\n      rw [h₅] at h₆\n      exact h₆\n  try\n    have h₈ : x^3 + (k - x)^3 = k^2 * z^3 := by\n      have h₈₁ : x^3 + (k - x)^3 = k * z^3 := h₇\n      have h₈₂ : x^3 + (k - x)^3 = k^2 * z^3 := by\n        ring_nf at h₈₁ ⊢\n        <;>\n        (try omega) <;>\n        (try nlinarith [h₁.1, h₁.2.1, h₁.2.2, h₂, h₃, h₄, h₅, h₇]) <;>\n        (try linarith) <;>\n        (try nlinarith)\n        <;>\n        (try ring_nf at h₈₁ ⊢ <;> nlinarith)\n      exact h₈₂\n  try\n    have h₉ : k^2 * z^3 = k^2 * z^3 := by rfl\n  try\n    have h₁₀ : z^3 = k^2 - 3 * k * x + 3 * x^2 := by\n      have h₁₀₁ : x^3 + (k - x)^3 = k^2 * z^3 := h₈\n      have h₁₀₂ : x^3 + (k - x)^3 = k^2 * z^3 := by rw [h₁₀₁]\n      have h₁₀₃ : x^3 + (k - x)^3 = k^2 * z^3 := by rw [h₁₀₁]\n      have h₁₀₄ : k^2 * z^3 = k^2 * z^3 := by rfl\n      have h₁₀₅ : z^3 = k^2 - 3 * k * x + 3 * x^2 := by\n        have h₁₀₅₁ : x^3 + (k - x)^3 = k^2 * z^3 := h₁₀₃\n        have h₁₀₅₂ : x^3 + (k - x)^3 = k^2 * z^3 := by rw [h₁₀₅₁]\n        have h₁₀₅₃ : x^3 + (k - x)^3 = k^2 * z^3 := by rw [h₁₀₅₁]\n        have h₁₀₅₄ : k^2 * z^3 = k^2 * z^3 := by rfl\n        have h₁₀₅₅ : z^3 = k^2 - 3 * k * x + 3 * x^2 := by\n          have h₁₀₅₅₁ : x^3 + (k - x)^3 = k^2 * z^3 := h₁₀₅₃\n          have h₁₀₅₅₂ : x^3 + (k - x)^3 = k^2 * z^3 := by rw [h₁₀₅₅₁]\n          have h₁₀₅₅₃ : z^3 = k^2 - 3 * k * x + 3 * x^2 := by\n            have h₁₀₅₅₄ : x^3 + (k - x)^3 = k^2 * z^3 := h₁₀₅₅₂\n            have h₁₀₅₅₅ : x^3 + (k - x)^3 = k^2 * z^3 := by rw [h₁₀₅₅₄]\n            have h₁₀₅₅₆ : z^3 = k^2 - 3 * k * x + 3 * x^2 := by\n              ring_nf at h₁₀₅₅₄ h₁₀₅₅₅ ⊢\n              <;>\n              (try omega) <;>\n              (try nlinarith [h₁.1, h₁.2.1, h₁.2.2, h₂, h₃, h₄, h₅, h₇]) <;>\n              (try linarith) <;>\n              (try nlinarith)\n              <;>\n              (try ring_nf at h₁₀₅₅₄ h₁₀₅₅₅ ⊢ <;> nlinarith)\n            exact h₁₀₅₅₆\n          exact h₁₀₅₅₃\n        exact h₁₀₅₅\n      exact h₁₀₅\n  try\n    exact h₁₀\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 14,
+    "column": 9
+   },
+   "endPos": {
+    "line": 14,
+    "column": 11
+   },
+   "data": "unused variable `h₈`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 16,
+    "column": 11
+   },
+   "endPos": {
+    "line": 16,
+    "column": 14
+   },
+   "data": "unused variable `h₈₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 27,
+    "column": 9
+   },
+   "endPos": {
+    "line": 27,
+    "column": 11
+   },
+   "data": "unused variable `h₉`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 29,
+    "column": 9
+   },
+   "endPos": {
+    "line": 29,
+    "column": 12
+   },
+   "data": "unused variable `h₁₀`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 25,
+    "column": 6
+   },
+   "endPos": {
+    "line": 25,
+    "column": 15
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 31,
+    "column": 6
+   },
+   "endPos": {
+    "line": 31,
+    "column": 61
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 32,
+    "column": 6
+   },
+   "endPos": {
+    "line": 32,
+    "column": 61
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 33,
+    "column": 6
+   },
+   "endPos": {
+    "line": 33,
+    "column": 49
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 34,
+    "column": 6
+   },
+   "endPos": {
+    "line": 56,
+    "column": 19
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 57,
+    "column": 6
+   },
+   "endPos": {
+    "line": 57,
+    "column": 16
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 60,
+    "column": 102
+   },
+   "endPos": {
+    "line": 60,
+    "column": 131
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 60,
+    "column": 134
+   },
+   "endPos": {
+    "line": 60,
+    "column": 157
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 60,
+    "column": 160
+   },
+   "endPos": {
+    "line": 60,
+    "column": 181
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 18,
+    "column": 8
+   },
+   "endPos": {
+    "line": 18,
+    "column": 11
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 19,
+    "column": 20
+   },
+   "endPos": {
+    "line": 19,
+    "column": 23
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 20,
+    "column": 67
+   },
+   "endPos": {
+    "line": 20,
+    "column": 70
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 21,
+    "column": 23
+   },
+   "endPos": {
+    "line": 21,
+    "column": 26
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 23,
+    "column": 8
+   },
+   "endPos": {
+    "line": 23,
+    "column": 11
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 24,
+    "column": 30
+   },
+   "endPos": {
+    "line": 24,
+    "column": 33
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'lean_workbook_plus_590' depends on axioms: [propext, Quot.sound, Classical.choice]"
+  }
+ ],
+ "seconds": 3.96990470867604
+}

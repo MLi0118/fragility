@@ -1,0 +1,108 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the formula for the sum of an infinite geometric series.\n  have h : ∑' i : ℕ, (1 / 2 : ℕ) ^ i = 1 := by\n    -- Recognize that this is a geometric series with ratio 1/2.\n    -- The sum of an infinite geometric series ∑' i : ℕ, r ^ i is 1 / (1 - r) when |r| < 1.\n    -- Here, r = 1/2, so the sum is 1 / (1 - 1/2) = 2.\n    -- However, Lean's `tsum_geometric_of_lt_one` requires r to be a real number, but we are working with natural numbers.\n    -- We need to adjust the approach to use the fact that the series is eventually 0.\n    -- Specifically, for i ≥ 1, (1 / 2 : ℕ) ^ i = 0 because 1 / 2 = 0 in ℕ.\n    -- Therefore, the sum is simply the first term (i = 0) which is 1.\n    rw [tsum_eq_single 0]\n    · -- For i = 0, the term is 1.\n      simp\n    · -- For i ≠ 0, the term is 0.\n      intro i hi\n      cases i with\n      | zero => contradiction -- i cannot be 0 since hi : i ≠ 0\n      | succ i =>\n        -- For i = k + 1, (1 / 2 : ℕ) ^ (k + 1) = 0.\n        induction i with\n        | zero => simp -- Base case: i = 1\n        | succ i ih =>\n          simp_all [Nat.div_eq_of_lt, Nat.pow_succ, Nat.mul_zero]\n          <;> norm_num\n          <;> simp_all [Nat.div_eq_of_lt, Nat.pow_succ, Nat.mul_zero]\n          <;> norm_num\n          <;> omega\n  -- The result follows from the above calculation.\n  exact h\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 26,
+      "text": "  -- Plan: Use the formula for the sum of an infinite geometric series.\n  have h : ∑' i : ℕ, (1 / 2 : ℕ) ^ i = 1 := by\n    -- Recognize that this is a geometric series with ratio 1/2.\n    -- The sum of an infinite geometric series ∑' i : ℕ, r ^ i is 1 / (1 - r) when |r| < 1.\n    -- Here, r = 1/2, so the sum is 1 / (1 - 1/2) = 2.\n    -- However, Lean's `tsum_geometric_of_lt_one` requires r to be a real number, but we are working with natural numbers.\n    -- We need to adjust the approach to use the fact that the series is eventually 0.\n    -- Specifically, for i ≥ 1, (1 / 2 : ℕ) ^ i = 0 because 1 / 2 = 0 in ℕ.\n    -- Therefore, the sum is simply the first term (i = 0) which is 1.\n    rw [tsum_eq_single 0]\n    · -- For i = 0, the term is 1.\n      simp\n    · -- For i ≠ 0, the term is 0.\n      intro i hi\n      cases i with\n      | zero => contradiction -- i cannot be 0 since hi : i ≠ 0\n      | succ i =>\n        -- For i = k + 1, (1 / 2 : ℕ) ^ (k + 1) = 0.\n        induction i with\n        | zero => simp -- Base case: i = 1\n        | succ i ih =>\n          simp_all [Nat.div_eq_of_lt, Nat.pow_succ, Nat.mul_zero]\n          <;> norm_num\n          <;> simp_all [Nat.div_eq_of_lt, Nat.pow_succ, Nat.mul_zero]\n          <;> norm_num\n          <;> omega\n"
+    },
+    {
+      "start": 27,
+      "end": 29,
+      "text": "  -- The result follows from the above calculation.\n  exact h\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 24,
+          "column": 17
+        },
+        "endPos": {
+          "line": 24,
+          "column": 19
+        },
+        "data": "unused variable `ih`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 14
+        },
+        "endPos": {
+          "line": 26,
+          "column": 22
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 14
+        },
+        "endPos": {
+          "line": 27,
+          "column": 69
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 14
+        },
+        "endPos": {
+          "line": 28,
+          "column": 22
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 29,
+          "column": 14
+        },
+        "endPos": {
+          "line": 29,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_64935' depends on axioms: [Quot.sound, propext, Classical.choice]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 0.2797139408066869,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "246cc55528dfef94e012c4f8425c7a870d994c494d43d21426501b63240ac747",
+  "pid": "lean_workbook_plus_64935",
+  "arm": 1,
+  "end": 436,
+  "source": "1af963b8da8feffe8c8c45a0bc58ee3f52bf24357d5d6ebe5f45e08be7246966"
+}

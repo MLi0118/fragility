@@ -1,0 +1,138 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to evaluate the expression (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) and show that it equals 828.\n  -- Step 1: Understand the expression (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2).\n  -- Step 2: Notice that (52 + 6 * Real.sqrt 43) and (52 - 6 * Real.sqrt 43) are roots of a quadratic equation.\n  -- Step 3: Compute (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) and (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) using the quadratic relationship.\n  -- Step 4: Simplify the expression to find that the difference is 828.\n\n  have h₁ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by\n    have h₂ : Real.sqrt 43 ≥ 0 := Real.sqrt_nonneg _\n    have h₃ : (52 + 6 * Real.sqrt 43) > 0 := by positivity\n    have h₄ : (52 - 6 * Real.sqrt 43) > 0 := by\n      nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43]\n    have h₅ : (52 + 6 * Real.sqrt 43) * (52 - 6 * Real.sqrt 43) = 2500 := by\n      nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43]\n    have h₆ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) * Real.sqrt (52 + 6 * Real.sqrt 43) := by\n      have h₆₁ : (52 + 6 * Real.sqrt 43 : ℝ) > 0 := by positivity\n      have h₆₂ : (52 + 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) * Real.sqrt (52 + 6 * Real.sqrt 43) := by\n        -- Use the property of exponents and square roots to simplify the expression.\n        have h₆₃ : (52 + 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (1 + (1 : ℝ) / 2) := by\n          ring_nf\n          <;> field_simp\n          <;> ring_nf\n        rw [h₆₃]\n        have h₆₄ : (52 + 6 * Real.sqrt 43 : ℝ) ^ (1 + (1 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (1 : ℝ) * (52 + 6 * Real.sqrt 43) ^ ((1 : ℝ) / 2) := by\n          rw [Real.rpow_add] <;> norm_num <;> positivity\n        rw [h₆₄]\n        have h₆₅ : (52 + 6 * Real.sqrt 43 : ℝ) ^ ((1 : ℝ) / 2) = Real.sqrt (52 + 6 * Real.sqrt 43) := by\n          rw [Real.sqrt_eq_rpow]\n          <;> norm_num\n        rw [h₆₅]\n        have h₆₆ : (52 + 6 * Real.sqrt 43 : ℝ) ^ (1 : ℝ) = (52 + 6 * Real.sqrt 43) := by\n          simp\n        rw [h₆₆]\n        <;> ring_nf\n        <;> field_simp\n        <;> ring_nf\n      rw [h₆₂]\n    have h₇ : (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) * Real.sqrt (52 - 6 * Real.sqrt 43) := by\n      have h₇₁ : (52 - 6 * Real.sqrt 43 : ℝ) > 0 := by\n        nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43]\n      have h₇₂ : (52 - 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) * Real.sqrt (52 - 6 * Real.sqrt 43) := by\n        -- Use the property of exponents and square roots to simplify the expression.\n        have h₇₃ : (52 - 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (1 + (1 : ℝ) / 2) := by\n          ring_nf\n          <;> field_simp\n          <;> ring_nf\n        rw [h₇₃]\n        have h₇₄ : (52 - 6 * Real.sqrt 43 : ℝ) ^ (1 + (1 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (1 : ℝ) * (52 - 6 * Real.sqrt 43) ^ ((1 : ℝ) / 2) := by\n          rw [Real.rpow_add] <;> norm_num <;> positivity\n        rw [h₇₄]\n        have h₇₅ : (52 - 6 * Real.sqrt 43 : ℝ) ^ ((1 : ℝ) / 2) = Real.sqrt (52 - 6 * Real.sqrt 43) := by\n          rw [Real.sqrt_eq_rpow]\n          <;> norm_num\n        rw [h₇₅]\n        have h₇₆ : (52 - 6 * Real.sqrt 43 : ℝ) ^ (1 : ℝ) = (52 - 6 * Real.sqrt 43) := by\n          simp\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 56,
+      "text": "  -- Plan: We need to evaluate the expression (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) and show that it equals 828.\n  -- Step 1: Understand the expression (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2).\n  -- Step 2: Notice that (52 + 6 * Real.sqrt 43) and (52 - 6 * Real.sqrt 43) are roots of a quadratic equation.\n  -- Step 3: Compute (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) and (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) using the quadratic relationship.\n  -- Step 4: Simplify the expression to find that the difference is 828.\n\n  have h₁ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by\n    have h₂ : Real.sqrt 43 ≥ 0 := Real.sqrt_nonneg _\n    have h₃ : (52 + 6 * Real.sqrt 43) > 0 := by positivity\n    have h₄ : (52 - 6 * Real.sqrt 43) > 0 := by\n      nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43]\n    have h₅ : (52 + 6 * Real.sqrt 43) * (52 - 6 * Real.sqrt 43) = 2500 := by\n      nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43]\n    have h₆ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) * Real.sqrt (52 + 6 * Real.sqrt 43) := by\n      have h₆₁ : (52 + 6 * Real.sqrt 43 : ℝ) > 0 := by positivity\n      have h₆₂ : (52 + 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) * Real.sqrt (52 + 6 * Real.sqrt 43) := by\n        -- Use the property of exponents and square roots to simplify the expression.\n        have h₆₃ : (52 + 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (1 + (1 : ℝ) / 2) := by\n          ring_nf\n          <;> field_simp\n          <;> ring_nf\n        rw [h₆₃]\n        have h₆₄ : (52 + 6 * Real.sqrt 43 : ℝ) ^ (1 + (1 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (1 : ℝ) * (52 + 6 * Real.sqrt 43) ^ ((1 : ℝ) / 2) := by\n          rw [Real.rpow_add] <;> norm_num <;> positivity\n        rw [h₆₄]\n        have h₆₅ : (52 + 6 * Real.sqrt 43 : ℝ) ^ ((1 : ℝ) / 2) = Real.sqrt (52 + 6 * Real.sqrt 43) := by\n          rw [Real.sqrt_eq_rpow]\n          <;> norm_num\n        rw [h₆₅]\n        have h₆₆ : (52 + 6 * Real.sqrt 43 : ℝ) ^ (1 : ℝ) = (52 + 6 * Real.sqrt 43) := by\n          simp\n        rw [h₆₆]\n        <;> ring_nf\n        <;> field_simp\n        <;> ring_nf\n      rw [h₆₂]\n    have h₇ : (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) * Real.sqrt (52 - 6 * Real.sqrt 43) := by\n      have h₇₁ : (52 - 6 * Real.sqrt 43 : ℝ) > 0 := by\n        nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43]\n      have h₇₂ : (52 - 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) * Real.sqrt (52 - 6 * Real.sqrt 43) := by\n        -- Use the property of exponents and square roots to simplify the expression.\n        have h₇₃ : (52 - 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (1 + (1 : ℝ) / 2) := by\n          ring_nf\n          <;> field_simp\n          <;> ring_nf\n        rw [h₇₃]\n        have h₇₄ : (52 - 6 * Real.sqrt 43 : ℝ) ^ (1 + (1 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (1 : ℝ) * (52 - 6 * Real.sqrt 43) ^ ((1 : ℝ) / 2) := by\n          rw [Real.rpow_add] <;> norm_num <;> positivity\n        rw [h₇₄]\n        have h₇₅ : (52 - 6 * Real.sqrt 43 : ℝ) ^ ((1 : ℝ) / 2) = Real.sqrt (52 - 6 * Real.sqrt 43) := by\n          rw [Real.sqrt_eq_rpow]\n          <;> norm_num\n        rw [h₇₅]\n        have h₇₆ : (52 - 6 * Real.sqrt 43 : ℝ) ^ (1 : ℝ) = (52 - 6 * Real.sqrt 43) := by\n          simp\n"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 6
+        },
+        "endPos": {
+          "line": 17,
+          "column": 77
+        },
+        "data": "linarith failed to find a contradiction\ncase h1.h\nh₂ : √43 ≥ 0\nh₃ : 52 + 6 * √43 > 0\nh₄ : 52 - 6 * √43 > 0\na✝ : (52 + 6 * √43) * (52 - 6 * √43) < 2500\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 30,
+          "column": 102
+        },
+        "endPos": {
+          "line": 32,
+          "column": 22
+        },
+        "data": "unsolved goals\nh₂ : √43 ≥ 0\nh₃ : 52 + 6 * √43 > 0\nh₄ : 52 - 6 * √43 > 0\nh₅ : (52 + 6 * √43) * (52 - 6 * √43) = 2500\nh₆₁ : 52 + 6 * √43 > 0\nh₆₃ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) ^ (1 + 1 / 2)\nh₆₄ : (52 + 6 * √43) ^ (1 + 1 / 2) = (52 + 6 * √43) ^ 1 * (52 + 6 * √43) ^ (1 / 2)\n⊢ (52 + 6 * 43 ^ (1 / 2)) ^ (1 / 2) = √(52 + 6 * 43 ^ (1 / 2))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 52,
+          "column": 46
+        },
+        "endPos": {
+          "line": 52,
+          "column": 56
+        },
+        "data": "not a positivity goal"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 51,
+          "column": 148
+        },
+        "endPos": {
+          "line": 52,
+          "column": 56
+        },
+        "data": "unsolved goals\ncase hx\nh₂ : √43 ≥ 0\nh₃ : 52 + 6 * √43 > 0\nh₄ : 52 - 6 * √43 > 0\nh₅ : (52 + 6 * √43) * (52 - 6 * √43) = 2500\nh₆ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) * √(52 + 6 * √43)\nh₇₁ : 52 - 6 * √43 > 0\nh₇₃ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) ^ (1 + 1 / 2)\n⊢ 6 * √43 < 52"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 54,
+          "column": 102
+        },
+        "endPos": {
+          "line": 56,
+          "column": 22
+        },
+        "data": "unsolved goals\nh₂ : √43 ≥ 0\nh₃ : 52 + 6 * √43 > 0\nh₄ : 52 - 6 * √43 > 0\nh₅ : (52 + 6 * √43) * (52 - 6 * √43) = 2500\nh₆ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) * √(52 + 6 * √43)\nh₇₁ : 52 - 6 * √43 > 0\nh₇₃ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) ^ (1 + 1 / 2)\nh₇₄ : (52 - 6 * √43) ^ (1 + 1 / 2) = (52 - 6 * √43) ^ 1 * (52 - 6 * √43) ^ (1 / 2)\n⊢ (52 - 6 * 43 ^ (1 / 2)) ^ (1 / 2) = √(52 - 6 * 43 ^ (1 / 2))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 44,
+          "column": 126
+        },
+        "endPos": {
+          "line": 59,
+          "column": 14
+        },
+        "data": "unsolved goals\nh₂ : √43 ≥ 0\nh₃ : 52 + 6 * √43 > 0\nh₄ : 52 - 6 * √43 > 0\nh₅ : (52 + 6 * √43) * (52 - 6 * √43) = 2500\nh₆ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) * √(52 + 6 * √43)\nh₇₁ : 52 - 6 * √43 > 0\nh₇₃ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) ^ (1 + 1 / 2)\nh₇₄ : (52 - 6 * √43) ^ (1 + 1 / 2) = (52 - 6 * √43) ^ 1 * (52 - 6 * √43) ^ (1 / 2)\nh₇₅ : (52 - 6 * √43) ^ (1 / 2) = √(52 - 6 * √43)\nh₇₆ : (52 - 6 * √43) ^ 1 = 52 - 6 * √43\n⊢ (52 - 6 * √43) ^ 1 * √(52 - 6 * √43) = (52 - 6 * √43) * √(52 - 6 * √43)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 119
+        },
+        "endPos": {
+          "line": 59,
+          "column": 14
+        },
+        "data": "unsolved goals\nh₂ : √43 ≥ 0\nh₃ : 52 + 6 * √43 > 0\nh₄ : 52 - 6 * √43 > 0\nh₅ : (52 + 6 * √43) * (52 - 6 * √43) = 2500\nh₆ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) * √(52 + 6 * √43)\nh₇₁ : 52 - 6 * √43 > 0\nh₇₂ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) * √(52 - 6 * √43)\n⊢ (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) * √(52 - 6 * √43)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 11,
+          "column": 103
+        },
+        "endPos": {
+          "line": 59,
+          "column": 14
+        },
+        "data": "unsolved goals\nh₂ : √43 ≥ 0\nh₃ : 52 + 6 * √43 > 0\nh₄ : 52 - 6 * √43 > 0\nh₅ : (52 + 6 * √43) * (52 - 6 * √43) = 2500\nh₆ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) * √(52 + 6 * √43)\nh₇ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) * √(52 - 6 * √43)\n⊢ (52 + 6 * √43) ^ (3 / 2) - (52 - 6 * √43) ^ (3 / 2) = 828"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 93
+        },
+        "endPos": {
+          "line": 59,
+          "column": 14
+        },
+        "data": "unsolved goals\nh₁ : (52 + 6 * √43) ^ (3 / 2) - (52 - 6 * √43) ^ (3 / 2) = 828\n⊢ (52 + 6 * √43) ^ (3 / 2) - (52 - 6 * √43) ^ (3 / 2) = 828"
+      }
+    ],
+    "error_step": 7,
+    "error_line": 13,
+    "audit": null
+  },
+  "seconds": 0.8105967361479998,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "4e21ff406265b80067e1e0743d00bcefb76cf907ba8da9264e941f24c46e1fdd",
+  "offset": 4,
+  "pid": "aime_1990_p2",
+  "arm": "keep2",
+  "end": 768,
+  "source": "b91dfb1510895428dad07934598e0e30ec6d19259a430afefc690f9d9f1e49ac"
+}

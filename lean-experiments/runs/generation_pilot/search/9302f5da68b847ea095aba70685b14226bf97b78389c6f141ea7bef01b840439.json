@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_70252 : a + b = -c → a^2 + b^2 + 2*a*b = c^2 := by",
+ "body": "  try\n    have h_main : a + b = -c → a^2 + b^2 + 2*a*b = c^2 := by\n      intro h\n      have h₁ : a + b = -c := h\n      have h₂ : a ≥ 0 := by\n        by_contra h₃\n        have h₄ : a < 0 := by linarith\n        have h₅ : a + b ≥ 0 := by\n          omega\n        omega\n      have h₃ : b ≥ 0 := by\n        by_contra h₄\n        have h₅ : b < 0 := by linarith\n        have h₆ : a + b ≥ 0 := by\n          omega\n        omega\n      have h₄ : c ≥ 0 := by\n        by_contra h₅\n        have h₆ : c < 0 := by linarith\n        have h₇ : a + b ≥ 0 := by\n          omega\n        omega\n      have h₅ : a^2 + b^2 + 2*a*b = c^2 := by\n        have h₆ : a + b = -c := h₁\n        have h₇ : a + b ≥ 0 := by\n          omega\n        have h₈ : -c ≥ 0 := by\n          omega\n        have h₉ : c = 0 := by\n          omega\n        have h₁₀ : a + b = 0 := by\n          omega\n        have h₁₁ : a = 0 := by\n          omega\n        have h₁₂ : b = 0 := by\n          omega\n        simp [h₉, h₁₁, h₁₂]\n        <;> ring_nf at *\n        <;> nlinarith\n      exact h₅\n  try\n    exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 46,
+    "column": 161
+   },
+   "endPos": {
+    "line": 46,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 75
+   },
+   "endPos": {
+    "line": 46,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℤ\n⊢ a + b = -c → a ^ 2 + b ^ 2 + 2 * a * b = c ^ 2"
+  }
+ ],
+ "error_step": 43,
+ "error_line": 43,
+ "audit": null,
+ "seconds": 0.6994730783626437
+}

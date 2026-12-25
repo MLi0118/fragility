@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_72837 : ∀ x : ℝ, (sin 2*x*(1 + 2*cos x))^2 + (cos 2*x*(1 + 2*cos x))^2 = 1 := by",
+ "body": "  -- Plan: We will simplify the expression using trigonometric identities and algebraic manipulations.\n  have h₁ : ∀ x : ℝ, (sin (2 * x) * (1 + 2 * cos x))^2 + (cos (2 * x) * (1 + 2 * cos x))^2 = 1 := by\n    intro x\n    have h₂ : sin (2 * x) = 2 * sin x * cos x := by\n      rw [sin_two_mul]\n      <;> ring\n    have h₃ : cos (2 * x) = 2 * cos x ^ 2 - 1 := by\n      rw [cos_two_mul]\n      <;> ring\n    rw [h₂, h₃]\n    have h₄ : sin x ^ 2 + cos x ^ 2 = 1 := by\n      rw [sin_sq_add_cos_sq]\n    have h₅ : (2 * sin x * cos x * (1 + 2 * cos x)) ^ 2 + (2 * cos x ^ 2 - 1) ^ 2 * (1 + 2 * cos x) ^ 2 = 1 := by\n      nlinarith [sin_le_one x, cos_le_one x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x),\n        sq_nonneg (sin x - 2 * cos x), sq_nonneg (sin x + 2 * cos x), sq_nonneg (cos x - 2 * sin x),\n        sq_nonneg (cos x + 2 * sin x), sq_nonneg (sin x ^ 2 - cos x ^ 2), sq_nonneg (sin x ^ 2 + cos x ^ 2),\n        sq_nonneg (2 * sin x * cos x), sq_nonneg (2 * cos x ^ 2 - 1), sq_nonneg (1 + 2 * cos x),\n        sq_nonneg (sin x ^ 2 - 2 * sin x * cos x), sq_nonneg (cos x ^ 2 - 2 * sin x * cos x)]\n    nlinarith [sin_le_one x, cos_le_one x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x),\n      sq_nonneg (sin x - 2 * cos x), sq_nonneg (sin x + 2 * cos x), sq_nonneg (cos x - 2 * sin x),\n      sq_nonneg (cos x + 2 * sin x), sq_nonneg (sin x ^ 2 - cos x ^ 2), sq_nonneg (sin x ^ 2 + cos x ^ 2),\n      sq_nonneg (2 * sin x * cos x), sq_nonneg (2 * cos x ^ 2 - 1), sq_nonneg (1 + 2 * cos x),\n      sq_nonneg (sin x ^ 2 - 2 * sin x * cos x), sq_nonneg (cos x ^ 2 - 2 * sin x * cos x)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 6
+   },
+   "endPos": {
+    "line": 21,
+    "column": 93
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\nx : ℝ\nh₂ : (2 * x).sin = 2 * x.sin * x.cos\nh₃ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₄ : x.sin ^ 2 + x.cos ^ 2 = 1\na✝ : (2 * x.sin * x.cos * (1 + 2 * x.cos)) ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 * (1 + 2 * x.cos) ^ 2 < 1\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 27,
+    "column": 60
+   },
+   "endPos": {
+    "line": 27,
+    "column": 65
+   },
+   "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 95.50041076075286,
+ "limit": 180
+}

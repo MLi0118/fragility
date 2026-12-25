@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_53231 (z : ℂ) (h : z = (3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I) / ((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I)) : ‖z‖ = Real.sqrt 5 := by",
+ "body": "  try\n    have h₁ : z = (3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I) / ((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I) := h\n  try\n    have h₂ : ‖z‖ = Real.sqrt 5 := by\n      rw [h₁]\n      have h₃ : ‖(3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I) / ((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I)‖ = Real.sqrt 5 := by\n        have h₄ : ‖(3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I)‖ = 5 * Real.sqrt 2 := by\n          simp [Complex.norm_eq_abs, Complex.abs, Complex.normSq, Real.sqrt_eq_iff_sq_eq, mul_comm,\n            mul_assoc, mul_left_comm, sub_mul, add_mul, mul_sub, mul_add, mul_comm, mul_assoc, mul_left_comm]\n          <;> ring_nf\n          <;> norm_num\n          <;> field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n          <;> ring_nf\n          <;> norm_num\n          <;> rw [← mul_self_inj (by positivity) (by positivity)]\n          <;> ring_nf\n          <;> norm_num\n          <;> field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n          <;> ring_nf\n          <;> norm_num\n          <;> linarith [Real.sqrt_nonneg 2]\n        have h₅ : ‖((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I)‖ = Real.sqrt 10 := by\n          simp [Complex.norm_eq_abs, Complex.abs, Complex.normSq, Real.sqrt_eq_iff_sq_eq, mul_comm,\n            mul_assoc, mul_left_comm, sub_mul, add_mul, mul_sub, mul_add, mul_comm, mul_assoc, mul_left_comm]\n          <;> ring_nf\n          <;> norm_num\n          <;> field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n          <;> ring_nf\n          <;> norm_num\n          <;> rw [← mul_self_inj (by positivity) (by positivity)]\n          <;> ring_nf\n          <;> norm_num\n          <;> field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n          <;> ring_nf\n          <;> norm_num\n          <;> linarith [Real.sqrt_nonneg 3, Real.sqrt_nonneg 5, Real.sqrt_nonneg 10]\n        have h₆ : ‖(3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I) / ((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I)‖ = ‖(3 + 4 * Complex.I) * (Real.sqrt 2 - Real.sqrt 2 * Complex.I)‖ / ‖((Real.sqrt 3 - Complex.I) * Real.sqrt 5 * Complex.I)‖ := by\n          simp [Complex.norm_eq_abs, Complex.abs, Complex.normSq, div_eq_mul_inv]\n          <;> field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n          <;> ring_nf\n          <;> norm_num\n          <;> field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n          <;> ring_nf\n          <;> norm_num\n          <;> linarith [Real.sqrt_nonneg 2]\n        rw [h₆, h₄, h₅]\n        have h₇ : (5 * Real.sqrt 2 : ℝ) / Real.sqrt 10 = Real.sqrt 5 := by\n          have h₇₁ : Real.sqrt 10 = Real.sqrt 5 * Real.sqrt 2 := by\n            rw [← Real.sqrt_mul] <;> ring_nf <;> norm_num\n            <;> linarith [Real.sqrt_nonneg 5, Real.sqrt_nonneg 2]\n          rw [h₇₁]\n          field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n          <;> ring_nf\n          <;> norm_num\n          <;> field_simp [Real.sqrt_eq_iff_sq_eq, mul_comm, mul_assoc, mul_left_comm]\n          <;> ring_nf\n          <;> norm_num\n          <;> linarith [Real.sqrt_nonneg 5, Real.sqrt_nonneg 2]\n        rw [h₇]\n      rw [h₃]\n  try\n    exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 192
+   },
+   "endPos": {
+    "line": 66,
+    "column": 182
+   },
+   "data": "unsolved goals\nz : ℂ\nh h₁ : z = (3 + 4 * Complex.I) * (↑√2 - ↑√2 * Complex.I) / ((↑√3 - Complex.I) * ↑√5 * Complex.I)\n⊢ ‖z‖ = √5"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 2.080105478875339
+}

@@ -1,0 +1,81 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to find the cardinality of the set `s` which consists of all integers `x` such that `|x + 4| < 9`.\n  -- This is equivalent to finding all integers `x` such that `-9 < x + 4 < 9`, or `-13 < x < 5`.\n  -- The integers in this range are `-12, -11, ..., 4`, which are 17 numbers.\n  -- We will first find the set `s` explicitly and then compute its cardinality.\n\n  have h₂ : s = { -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4 } := by\n    apply Finset.ext\n    intro x\n    simp only [Finset.mem_insert, Finset.mem_singleton, h₁, h₀]\n    constructor\n    · -- Prove the forward direction: if `x` is in `s`, then `x` is one of the listed integers.\n      intro h\n      have h₃ : abs (x + 4) < 9 := by simpa using h\n      have h₄ : -9 < x + 4 := by\n        cases' abs_cases (x + 4) with h₅ h₅ <;> linarith\n      have h₅ : x + 4 < 9 := by\n        cases' abs_cases (x + 4) with h₅ h₅ <;> linarith\n      have h₆ : -13 < x := by linarith\n      have h₇ : x < 5 := by linarith\n      -- Now we know `-13 < x < 5`, so `x` must be one of the listed integers.\n      have h₈ : x = -12 ∨ x = -11 ∨ x = -10 ∨ x = -9 ∨ x = -8 ∨ x = -7 ∨ x = -6 ∨ x = -5 ∨ x = -4 ∨ x = -3 ∨ x = -2 ∨ x = -1 ∨ x = 0 ∨ x = 1 ∨ x = 2 ∨ x = 3 ∨ x = 4 := by\n        omega\n      rcases h₈ with (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) <;> simp_all (config := {decide := true})\n    · -- Prove the reverse direction: if `x` is one of the listed integers, then `x` is in `s`.\n      intro h\n      rcases h with (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) <;>\n        norm_num [abs_lt] <;>\n        (try decide) <;>\n        (try\n          {\n            simp_all [abs_lt]\n            <;> norm_num <;> omega\n          })\n      <;>\n      (try\n        {\n          simp_all [abs_lt]\n          <;> norm_num <;> omega\n        })\n  rw [h₂]\n  -- Now we need to compute the cardinality of the set `{ -12, -11, ..., 4 }`.\n  -- This set has 17 elements.\n  rfl\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 39,
+      "text": "  -- Plan: We need to find the cardinality of the set `s` which consists of all integers `x` such that `|x + 4| < 9`.\n  -- This is equivalent to finding all integers `x` such that `-9 < x + 4 < 9`, or `-13 < x < 5`.\n  -- The integers in this range are `-12, -11, ..., 4`, which are 17 numbers.\n  -- We will first find the set `s` explicitly and then compute its cardinality.\n\n  have h₂ : s = { -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4 } := by\n    apply Finset.ext\n    intro x\n    simp only [Finset.mem_insert, Finset.mem_singleton, h₁, h₀]\n    constructor\n    · -- Prove the forward direction: if `x` is in `s`, then `x` is one of the listed integers.\n      intro h\n      have h₃ : abs (x + 4) < 9 := by simpa using h\n      have h₄ : -9 < x + 4 := by\n        cases' abs_cases (x + 4) with h₅ h₅ <;> linarith\n      have h₅ : x + 4 < 9 := by\n        cases' abs_cases (x + 4) with h₅ h₅ <;> linarith\n      have h₆ : -13 < x := by linarith\n      have h₇ : x < 5 := by linarith\n      -- Now we know `-13 < x < 5`, so `x` must be one of the listed integers.\n      have h₈ : x = -12 ∨ x = -11 ∨ x = -10 ∨ x = -9 ∨ x = -8 ∨ x = -7 ∨ x = -6 ∨ x = -5 ∨ x = -4 ∨ x = -3 ∨ x = -2 ∨ x = -1 ∨ x = 0 ∨ x = 1 ∨ x = 2 ∨ x = 3 ∨ x = 4 := by\n        omega\n      rcases h₈ with (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) <;> simp_all (config := {decide := true})\n    · -- Prove the reverse direction: if `x` is one of the listed integers, then `x` is in `s`.\n      intro h\n      rcases h with (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) <;>\n        norm_num [abs_lt] <;>\n        (try decide) <;>\n        (try\n          {\n            simp_all [abs_lt]\n            <;> norm_num <;> omega\n          })\n      <;>\n      (try\n        {\n          simp_all [abs_lt]\n          <;> norm_num <;> omega\n        })\n"
+    },
+    {
+      "start": 40,
+      "end": 40,
+      "text": "  rw [h₂]\n"
+    },
+    {
+      "start": 41,
+      "end": 44,
+      "text": "  -- Now we need to compute the cardinality of the set `{ -12, -11, ..., 4 }`.\n  -- This set has 17 elements.\n  rfl\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 32,
+          "column": 8
+        },
+        "endPos": {
+          "line": 32,
+          "column": 20
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 33,
+          "column": 8
+        },
+        "endPos": {
+          "line": 37,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 39,
+          "column": 6
+        },
+        "endPos": {
+          "line": 43,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'mathd_algebra_185' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "source": "5e05a2c9abb52ec00609f4d2d8f392a45893953e2dd0163a7b3bb03917413884"
+}

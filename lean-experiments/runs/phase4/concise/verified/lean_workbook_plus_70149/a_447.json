@@ -1,0 +1,114 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Prove that each denominator is positive and each fraction is positive.\n  -- Then, use the AM-GM inequality to show that the sum is at least 1.\n  have h₁ : 0 < x^2 + x * y + y^2 := by nlinarith\n  have h₂ : 0 < y^2 + y * z + z^2 := by nlinarith\n  have h₃ : 0 < z^2 + z * x + x^2 := by nlinarith\n  have h₄ : 0 < x * y := by positivity\n  have h₅ : 0 < y * z := by positivity\n  have h₆ : 0 < z * x := by positivity\n  -- Use the fact that each fraction is positive and the sum of the denominators is greater than the sum of the numerators.\n  have h₇ : x^2 / (x^2 + x * y + y^2) + y^2 / (y^2 + y * z + z^2) + z^2 / (z^2 + z * x + x^2) ≥ 1 := by\n    field_simp [h₁, h₂, h₃]\n    rw [le_div_iff (by positivity), ← sub_nonneg]\n    ring_nf\n    nlinarith [sq_nonneg (x^2 * y - y^2 * z), sq_nonneg (y^2 * z - z^2 * x), sq_nonneg (z^2 * x - x^2 * y),\n      sq_nonneg (x * y - y * z), sq_nonneg (y * z - z * x), sq_nonneg (z * x - x * y),\n      mul_pos hx hy, mul_pos hy hz, mul_pos hz hx, mul_pos (mul_pos hx hy) (mul_pos hy hz),\n      mul_pos (mul_pos hy hz) (mul_pos hz hx), mul_pos (mul_pos hz hx) (mul_pos hx hy)]\n  exact h₇\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 3,
+      "text": "  -- Plan: Prove that each denominator is positive and each fraction is positive.\n  -- Then, use the AM-GM inequality to show that the sum is at least 1.\n  have h₁ : 0 < x^2 + x * y + y^2 := by nlinarith\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₂ : 0 < y^2 + y * z + z^2 := by nlinarith\n"
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "text": "  have h₃ : 0 < z^2 + z * x + x^2 := by nlinarith\n"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "text": "  have h₄ : 0 < x * y := by positivity\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  have h₅ : 0 < y * z := by positivity\n"
+    },
+    {
+      "start": 8,
+      "end": 8,
+      "text": "  have h₆ : 0 < z * x := by positivity\n"
+    },
+    {
+      "start": 9,
+      "end": 17,
+      "text": "  -- Use the fact that each fraction is positive and the sum of the denominators is greater than the sum of the numerators.\n  have h₇ : x^2 / (x^2 + x * y + y^2) + y^2 / (y^2 + y * z + z^2) + z^2 / (z^2 + z * x + x^2) ≥ 1 := by\n    field_simp [h₁, h₂, h₃]\n    rw [le_div_iff (by positivity), ← sub_nonneg]\n    ring_nf\n    nlinarith [sq_nonneg (x^2 * y - y^2 * z), sq_nonneg (y^2 * z - z^2 * x), sq_nonneg (z^2 * x - x^2 * y),\n      sq_nonneg (x * y - y * z), sq_nonneg (y * z - z * x), sq_nonneg (z * x - x * y),\n      mul_pos hx hy, mul_pos hy hz, mul_pos hz hx, mul_pos (mul_pos hx hy) (mul_pos hy hz),\n      mul_pos (mul_pos hy hz) (mul_pos hz hx), mul_pos (mul_pos hz hx) (mul_pos hx hy)]\n"
+    },
+    {
+      "start": 18,
+      "end": 19,
+      "text": "  exact h₇\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 9,
+          "column": 7
+        },
+        "endPos": {
+          "line": 9,
+          "column": 9
+        },
+        "data": "unused variable `h₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 7
+        },
+        "endPos": {
+          "line": 10,
+          "column": 9
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 11,
+          "column": 7
+        },
+        "endPos": {
+          "line": 11,
+          "column": 9
+        },
+        "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_70149' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 3.7291261795908213,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "1815caf03f0e4223d10b03d0137dd7f255229427deafb855dad739ae70f3d4ec",
+  "offset": 3,
+  "pid": "lean_workbook_plus_70149",
+  "arm": "a",
+  "end": 447,
+  "source": "365d88aa4ce337aee4cb230008f170ea70163a61d735630fb7774d6137e6e170"
+}

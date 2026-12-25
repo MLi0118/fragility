@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_18966 (f : ℝ → ℝ) (hf: f = fun x ↦ x) : ∀ x y, f (f x - x * f y) + x * y = 2 * f x := by",
+ "body": "  -- Plan: Use the given condition `hf` to substitute `f` with the identity function everywhere.\n  have h_main : ∀ x y, f (f x - x * f y) + x * y = 2 * f x := by\n    intro x y\n    rw [hf]\n    <;> simp [hf]\n    <;> ring\n    <;> norm_num\n    <;> linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 9,
+    "column": 8
+   },
+   "endPos": {
+    "line": 9,
+    "column": 12
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 8
+   },
+   "endPos": {
+    "line": 11,
+    "column": 16
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\nf : ℝ → ℝ\nhf : f = fun x => x\nx y : ℝ\na✝ : x < x * 2\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 62
+   },
+   "endPos": {
+    "line": 11,
+    "column": 16
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nhf : f = fun x => x\nx y : ℝ\n⊢ x = x * 2"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 8,
+ "audit": null,
+ "seconds": 0.20207512564957142,
+ "limit": 45
+}

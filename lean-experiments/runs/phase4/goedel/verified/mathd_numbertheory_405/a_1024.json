@@ -1,0 +1,263 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Compute t n mod 7 for small n and find a pattern.\n  -- Compute t 0, t 1, t 2, ..., t 8, t 9, t 10, t 11, t 12, t 13, t 14, t 15, t 16.\n  have h₆ : ∀ n, t n % 7 = (Fib (n + 1) - 1) % 7 := by\n    intro n\n    have h₆₁ : ∀ n, t n % 7 = (Fib (n + 1) - 1) % 7 := by\n      intro n\n      induction n using Nat.strong_induction_on with\n      | h n ih =>\n        match n with\n        | 0 =>\n          norm_num [h₀, Nat.fib_one, Nat.fib_two] at *\n          <;> simp_all [Nat.ModEq, Nat.mod_eq_of_lt]\n          <;> omega\n        | 1 =>\n          norm_num [h₀, h₁, Nat.fib_one, Nat.fib_two] at *\n          <;> simp_all [Nat.ModEq, Nat.mod_eq_of_lt]\n          <;> omega\n        | 2 =>\n          norm_num [h₀, h₁, h₂, Nat.fib_one, Nat.fib_two, Nat.fib_add_two] at *\n          <;> simp_all [Nat.ModEq, Nat.mod_eq_of_lt]\n          <;> omega\n        | n + 3 =>\n          have h₆₂ := h₂ (n + 3) (by omega)\n          have h₆₃ := ih (n + 1) (by omega)\n          have h₆₄ := ih (n + 2) (by omega)\n          simp [h₆₂, h₆₃, h₆₄, Nat.fib_add_two, Nat.add_assoc] at *\n          <;>\n          (try omega) <;>\n          (try ring_nf at *) <;>\n          (try omega) <;>\n          (try simp_all [Nat.ModEq, Nat.mod_eq_of_lt]) <;>\n          (try omega)\n          <;>\n          (try ring_nf at *) <;>\n          (try omega) <;>\n          (try simp_all [Nat.ModEq, Nat.mod_eq_of_lt]) <;>\n          (try omega)\n          <;>\n          (try omega)\n    exact h₆₁ n\n  have h₇ : (t a + t b + t c) % 7 = 5 := by\n    have h₇₁ : a % 16 = 5 := by\n      rw [Nat.ModEq] at h₃\n      exact h₃\n    have h₇₂ : b % 16 = 10 := by\n      rw [Nat.ModEq] at h₄\n      exact h₄\n    have h₇₃ : c % 16 = 15 := by\n      rw [Nat.ModEq] at h₅\n      exact h₅\n    have h₇₄ : (t a + t b + t c) % 7 = 5 := by\n      have h₇₅ : t a % 7 = (Fib (a + 1) - 1) % 7 := by\n        rw [h₆]\n      have h₇₆ : t b % 7 = (Fib (b + 1) - 1) % 7 := by\n        rw [h₆]\n      have h₇₇ : t c % 7 = (Fib (c + 1) - 1) % 7 := by\n        rw [h₆]\n      have h₇₈ : (t a + t b + t c) % 7 = ((Fib (a + 1) - 1) + (Fib (b + 1) - 1) + (Fib (c + 1) - 1)) % 7 := by\n        omega\n      have h₇₉ : a % 16 = 5 := h₇₁\n      have h₇₁₀ : b % 16 = 10 := h₇₂\n      have h₇₁₁ : c % 16 = 15 := h₇₃\n      have h₇₁₂ : (Fib (a + 1) - 1) % 7 = (Fib (5 + 1) - 1) % 7 := by\n        have h₇₁₃ : a % 16",
+  "steps": [
+    {
+      "start": 1,
+      "end": 40,
+      "text": "  -- Plan: Compute t n mod 7 for small n and find a pattern.\n  -- Compute t 0, t 1, t 2, ..., t 8, t 9, t 10, t 11, t 12, t 13, t 14, t 15, t 16.\n  have h₆ : ∀ n, t n % 7 = (Fib (n + 1) - 1) % 7 := by\n    intro n\n    have h₆₁ : ∀ n, t n % 7 = (Fib (n + 1) - 1) % 7 := by\n      intro n\n      induction n using Nat.strong_induction_on with\n      | h n ih =>\n        match n with\n        | 0 =>\n          norm_num [h₀, Nat.fib_one, Nat.fib_two] at *\n          <;> simp_all [Nat.ModEq, Nat.mod_eq_of_lt]\n          <;> omega\n        | 1 =>\n          norm_num [h₀, h₁, Nat.fib_one, Nat.fib_two] at *\n          <;> simp_all [Nat.ModEq, Nat.mod_eq_of_lt]\n          <;> omega\n        | 2 =>\n          norm_num [h₀, h₁, h₂, Nat.fib_one, Nat.fib_two, Nat.fib_add_two] at *\n          <;> simp_all [Nat.ModEq, Nat.mod_eq_of_lt]\n          <;> omega\n        | n + 3 =>\n          have h₆₂ := h₂ (n + 3) (by omega)\n          have h₆₃ := ih (n + 1) (by omega)\n          have h₆₄ := ih (n + 2) (by omega)\n          simp [h₆₂, h₆₃, h₆₄, Nat.fib_add_two, Nat.add_assoc] at *\n          <;>\n          (try omega) <;>\n          (try ring_nf at *) <;>\n          (try omega) <;>\n          (try simp_all [Nat.ModEq, Nat.mod_eq_of_lt]) <;>\n          (try omega)\n          <;>\n          (try ring_nf at *) <;>\n          (try omega) <;>\n          (try simp_all [Nat.ModEq, Nat.mod_eq_of_lt]) <;>\n          (try omega)\n          <;>\n          (try omega)\n    exact h₆₁ n\n"
+    },
+    {
+      "start": 41,
+      "end": 64,
+      "text": "  have h₇ : (t a + t b + t c) % 7 = 5 := by\n    have h₇₁ : a % 16 = 5 := by\n      rw [Nat.ModEq] at h₃\n      exact h₃\n    have h₇₂ : b % 16 = 10 := by\n      rw [Nat.ModEq] at h₄\n      exact h₄\n    have h₇₃ : c % 16 = 15 := by\n      rw [Nat.ModEq] at h₅\n      exact h₅\n    have h₇₄ : (t a + t b + t c) % 7 = 5 := by\n      have h₇₅ : t a % 7 = (Fib (a + 1) - 1) % 7 := by\n        rw [h₆]\n      have h₇₆ : t b % 7 = (Fib (b + 1) - 1) % 7 := by\n        rw [h₆]\n      have h₇₇ : t c % 7 = (Fib (c + 1) - 1) % 7 := by\n        rw [h₆]\n      have h₇₈ : (t a + t b + t c) % 7 = ((Fib (a + 1) - 1) + (Fib (b + 1) - 1) + (Fib (c + 1) - 1)) % 7 := by\n        omega\n      have h₇₉ : a % 16 = 5 := h₇₁\n      have h₇₁₀ : b % 16 = 10 := h₇₂\n      have h₇₁₁ : c % 16 = 15 := h₇₃\n      have h₇₁₂ : (Fib (a + 1) - 1) % 7 = (Fib (5 + 1) - 1) % 7 := by\n        have h₇₁₃ : a % 16"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 8,
+          "column": 28
+        },
+        "endPos": {
+          "line": 8,
+          "column": 31
+        },
+        "data": "unknown identifier 'Fib'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 10,
+          "column": 31
+        },
+        "endPos": {
+          "line": 10,
+          "column": 34
+        },
+        "data": "unknown identifier 'Fib'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 12
+        },
+        "endPos": {
+          "line": 44,
+          "column": 21
+        },
+        "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nh₁ : t 1 = 1\nn✝ n : ℕ\nh₃ : a % 16 = 5\nh₄ : b % 16 = 10\nh₅ : c % 16 = 15\nh₂ : ∀ (n : ℕ), 1 < n → t n = t (n - 2) + t (n - 1)\n⊢ 0 = (sorryAx ℕ true - 1) % 7"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 12
+        },
+        "endPos": {
+          "line": 44,
+          "column": 21
+        },
+        "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nn✝ n : ℕ\nh₃ : a % 16 = 5\nh₄ : b % 16 = 10\nh₅ : c % 16 = 15\nh₂ : ∀ (n : ℕ), 1 < n → t n = t (n - 2) + t (n - 1)\nih : 0 = (sorryAx ℕ true - 1) % 7\n⊢ 1 = (sorryAx ℕ true - 1) % 7"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 23,
+          "column": 12
+        },
+        "endPos": {
+          "line": 44,
+          "column": 21
+        },
+        "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nn✝ n : ℕ\nh₃ : a % 16 = 5\nh₄ : b % 16 = 10\nh₅ : c % 16 = 15\nih : ∀ m < 2, t m % 7 = (sorryAx ℕ true - 1) % 7\nh₂ : ∀ (n : ℕ), 1 < n → t n = t (n - 2) + t (n - 1)\n⊢ 1 = (sorryAx ℕ true - 1) % 7"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 27,
+          "column": 16
+        },
+        "endPos": {
+          "line": 44,
+          "column": 21
+        },
+        "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nn✝¹ n✝ n : ℕ\nh₃ : a % 16 = 5\nh₄ : b % 16 = 10\nh₅ : c % 16 = 15\nh₂ : ∀ (n : ℕ), 1 < n → t n = t (n - 2) + t (n - 1)\nih : ∀ m < 3 + n, t m % 7 = (sorryAx ℕ true - 1) % 7\n⊢ (t (1 + n) + t (2 + n)) % 7 = (sorryAx ℕ true - 1) % 7"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 57,
+          "column": 28
+        },
+        "endPos": {
+          "line": 57,
+          "column": 31
+        },
+        "data": "unknown identifier 'Fib'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 59,
+          "column": 28
+        },
+        "endPos": {
+          "line": 59,
+          "column": 31
+        },
+        "data": "unknown identifier 'Fib'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 61,
+          "column": 28
+        },
+        "endPos": {
+          "line": 61,
+          "column": 31
+        },
+        "data": "unknown identifier 'Fib'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 63,
+          "column": 43
+        },
+        "endPos": {
+          "line": 63,
+          "column": 46
+        },
+        "data": "unknown identifier 'Fib'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 63,
+          "column": 63
+        },
+        "endPos": {
+          "line": 63,
+          "column": 66
+        },
+        "data": "unknown identifier 'Fib'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 63,
+          "column": 83
+        },
+        "endPos": {
+          "line": 63,
+          "column": 86
+        },
+        "data": "unknown identifier 'Fib'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 68,
+          "column": 19
+        },
+        "endPos": {
+          "line": 68,
+          "column": 22
+        },
+        "data": "unknown identifier 'Fib'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 68,
+          "column": 43
+        },
+        "endPos": {
+          "line": 68,
+          "column": 46
+        },
+        "data": "unknown identifier 'Fib'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 69,
+          "column": 20
+        },
+        "endPos": {
+          "line": 69,
+          "column": 26
+        },
+        "data": "failed to synthesize\n  HMod ℕ ℕ (Sort ?u.520122)\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 68,
+          "column": 67
+        },
+        "endPos": {
+          "line": 69,
+          "column": 26
+        },
+        "data": "unsolved goals\ncase h₇₁₃\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nh₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)\nh₃ : a ≡ 5 [MOD 16]\nh₄ : b ≡ 10 [MOD 16]\nh₅ : c ≡ 15 [MOD 16]\nh₆ : ∀ (n : ℕ), t n % 7 = (sorryAx ℕ true - 1) % 7\nh₇₁ : a % 16 = 5\nh₇₂ : b % 16 = 10\nh₇₃ : c % 16 = 15\nh₇₅ : t a % 7 = (sorryAx ℕ true - 1) % 7\nh₇₆ : t b % 7 = (sorryAx ℕ true - 1) % 7\nh₇₇ : t c % 7 = (sorryAx ℕ true - 1) % 7\nh₇₈ : (t a + t b + t c) % 7 = (sorryAx ℕ true - 1 + (sorryAx ℕ true - 1) + (sorryAx ℕ true - 1)) % 7\nh₇₉ : a % 16 = 5\nh₇₁₀ : b % 16 = 10\nh₇₁₁ : c % 16 = 15\n⊢ a % 16\n\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nh₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)\nh₃ : a ≡ 5 [MOD 16]\nh₄ : b ≡ 10 [MOD 16]\nh₅ : c ≡ 15 [MOD 16]\nh₆ : ∀ (n : ℕ), t n % 7 = (sorryAx ℕ true - 1) % 7\nh₇₁ : a % 16 = 5\nh₇₂ : b % 16 = 10\nh₇₃ : c % 16 = 15\nh₇₅ : t a % 7 = (sorryAx ℕ true - 1) % 7\nh₇₆ : t b % 7 = (sorryAx ℕ true - 1) % 7\nh₇₇ : t c % 7 = (sorryAx ℕ true - 1) % 7\nh₇₈ : (t a + t b + t c) % 7 = (sorryAx ℕ true - 1 + (sorryAx ℕ true - 1) + (sorryAx ℕ true - 1)) % 7\nh₇₉ : a % 16 = 5\nh₇₁₀ : b % 16 = 10\nh₇₁₁ : c % 16 = 15\nh₇₁₃ : a % 16\n⊢ (sorryAx ℕ true - 1) % 7 = (sorryAx ℕ true - 1) % 7"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 56,
+          "column": 44
+        },
+        "endPos": {
+          "line": 69,
+          "column": 26
+        },
+        "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nh₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)\nh₃ : a ≡ 5 [MOD 16]\nh₄ : b ≡ 10 [MOD 16]\nh₅ : c ≡ 15 [MOD 16]\nh₆ : ∀ (n : ℕ), t n % 7 = (sorryAx ℕ true - 1) % 7\nh₇₁ : a % 16 = 5\nh₇₂ : b % 16 = 10\nh₇₃ : c % 16 = 15\nh₇₅ : t a % 7 = (sorryAx ℕ true - 1) % 7\nh₇₆ : t b % 7 = (sorryAx ℕ true - 1) % 7\nh₇₇ : t c % 7 = (sorryAx ℕ true - 1) % 7\nh₇₈ : (t a + t b + t c) % 7 = (sorryAx ℕ true - 1 + (sorryAx ℕ true - 1) + (sorryAx ℕ true - 1)) % 7\nh₇₉ : a % 16 = 5\nh₇₁₀ : b % 16 = 10\nh₇₁₁ : c % 16 = 15\nh₇₁₂ : (sorryAx ℕ true - 1) % 7 = (sorryAx ℕ true - 1) % 7\n⊢ (t a + t b + t c) % 7 = 5"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 41
+        },
+        "endPos": {
+          "line": 69,
+          "column": 26
+        },
+        "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nh₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)\nh₃ : a ≡ 5 [MOD 16]\nh₄ : b ≡ 10 [MOD 16]\nh₅ : c ≡ 15 [MOD 16]\nh₆ : ∀ (n : ℕ), t n % 7 = (sorryAx ℕ true - 1) % 7\nh₇₁ : a % 16 = 5\nh₇₂ : b % 16 = 10\nh₇₃ : c % 16 = 15\nh₇₄ : (t a + t b + t c) % 7 = 5\n⊢ (t a + t b + t c) % 7 = 5"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 56
+        },
+        "endPos": {
+          "line": 69,
+          "column": 26
+        },
+        "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nh₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)\nh₃ : a ≡ 5 [MOD 16]\nh₄ : b ≡ 10 [MOD 16]\nh₅ : c ≡ 15 [MOD 16]\nh₆ : ∀ (n : ℕ), t n % 7 = (sorryAx ℕ true - 1) % 7\nh₇ : (t a + t b + t c) % 7 = 5\n⊢ (t a + t b + t c) % 7 = 5"
+      }
+    ],
+    "error_step": 1,
+    "error_line": 3,
+    "audit": null
+  },
+  "seconds": 2.365402352064848,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "d6b0c7923af20a54c3603048a39cc23fc2ba7dab7abb6a6e967b65cb18a84107",
+  "offset": 5,
+  "pid": "mathd_numbertheory_405",
+  "arm": "a",
+  "end": 1024,
+  "source": "d3f752dc4e54f21f6363e6c7e7f6fecd2b59e66a2661acf838b53ec990c11598"
+}

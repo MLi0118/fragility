@@ -1,0 +1,71 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1991_p6 (r : ℝ) (h₀ : (∑ k ∈ Finset.Icc (19 : ℕ) 91, Int.floor (r + k / 100)) = 546) :\n  Int.floor (100 * r) = 743 := by",
+ "body": "  -- Plan:\n  -- 1. Understand the sum and the goal.\n  -- 2. Recognize the sum of floors and the need to find r.\n  -- 3. Use the properties of the floor function and the sum to find r.\n  -- 4. Verify that the floor of 100 * r is indeed 743.\n  norm_num at h₀ ⊢\n  have h₁ : ∑ k in Finset.Icc 19 91, Int.floor (r + k / 100) = 546 := h₀\n  have h₂ : Int.floor (r + 91 / 100) = Int.floor (r + 0.91) := by norm_num\n  have h₃ : Int.floor (r + 19 / 100) = Int.floor (r + 0.19) := by norm_num\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 19
+   },
+   "endPos": {
+    "line": 11,
+    "column": 35
+   },
+   "data": "failed to synthesize\n  LocallyFiniteOrder ℝ\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 70
+   },
+   "endPos": {
+    "line": 11,
+    "column": 72
+   },
+   "data": "type mismatch\n  h₀\nhas type\n  ∑ k ∈ Finset.Icc (@OfNat.ofNat ℕ 19 (instOfNatNat 19)) 91, ⌊r + ↑k / 100⌋ = 546 : Prop\nbut is expected to have type\n  ∑ k ∈ Finset.Icc (@OfNat.ofNat ℝ 19 instOfNatAtLeastTwo) 91, ⌊r + k / 100⌋ = 546 : Prop"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 31
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase refine_2\nr : ℝ\nh₀ : ∑ k ∈ Finset.Icc 19 91, ⌊r + ↑k / 100⌋ = 546\nh₁ : ∑ k ∈ Finset.Icc 19 91, ⌊r + k / 100⌋ = 546\nh₂ : ⌊r + 91 / 100⌋ = ⌊r + 0.91⌋\nh₃ : ⌊r + 19 / 100⌋ = ⌊r + 0.19⌋\n⊢ ⌊100 * r⌋ = 743\n\ncase refine_1\nr : ℝ\nh₀ : ∑ k ∈ Finset.Icc 19 91, ⌊r + ↑k / 100⌋ = 546\n⊢ LocallyFiniteOrder ℝ"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 0.4974196180701256
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_21227 :\n  ∀ (A B C : ℝ), (Real.pi / 2 < A ∧ Real.pi / 2 < B ∧ Real.pi / 2 < C ∧ A + B + C = Real.pi) →\n    Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) ≤ (1 / 8) * (Real.cos ((B - C) / 2))^2 := by",
+ "body": "  -- Plan: Use trigonometric identities and inequalities to bound the product of sines\n  intro A B C h\n  have h₁ : Real.pi / 2 < A := h.1\n  have h₂ : Real.pi / 2 < B := h.2.1\n  have h₃ : Real.pi / 2 < C := h.2.2.1\n  have h₄ : A + B + C = Real.pi := h.2.2.2\n  have h₅ : A = Real.pi - (B + C) := by linarith\n  have h₆ : Real.sin (A / 2) = Real.sin (Real.pi / 2 - (B + C) / 2) := by\n    rw [h₅]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n  have h₇ : Real.sin (A / 2) = Real.cos ((B + C) / 2) := by\n    rw [h₆]\n    rw [Real.sin_sub, Real.sin_pi_div_two, Real.cos_pi_div_two]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 101
+   },
+   "endPos": {
+    "line": 24,
+    "column": 182
+   },
+   "data": "unsolved goals\nA B C : ℝ\nh : π / 2 < A ∧ π / 2 < B ∧ π / 2 < C ∧ A + B + C = π\nh₁ : π / 2 < A\nh₂ : π / 2 < B\nh₃ : π / 2 < C\nh₄ : A + B + C = π\nh₅ : A = π - (B + C)\nh₆ : (A / 2).sin = (π / 2 - (B + C) / 2).sin\nh₇ : (A / 2).sin = ((B + C) / 2).cos\n⊢ (A / 2).sin * (B / 2).sin * (C / 2).sin ≤ 1 / 8 * ((B - C) / 2).cos ^ 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 2.2068781312555075,
+ "limit": 45
+}

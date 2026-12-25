@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2016_p2 (x : ℝ) (h₀ : (10 : ℝ) ^ x * 100 ^ (2 * x) = 1000 ^ 5) : x = 3 := by",
+ "body": "  -- Plan:\n  -- 1. Take the logarithm of both sides to simplify the equation.\n  have h₁ : (10 : ℝ) ^ x * 100 ^ (2 * x) = 1000 ^ 5 := h₀\n  have h₂ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log (1000 ^ 5) := by rw [h₁]\n  have h₃ : Real.log ((10 : ℝ) ^ x) + Real.log (100 ^ (2 * x)) = Real.log (1000 ^ 5) := by\n    rw [Real.log_mul (by positivity) (by positivity)] at h₂\n    exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 161
+   },
+   "endPos": {
+    "line": 11,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 89
+   },
+   "endPos": {
+    "line": 11,
+    "column": 182
+   },
+   "data": "unsolved goals\nx : ℝ\nh₀ h₁ : 10 ^ x * 100 ^ (2 * x) = 1000 ^ 5\nh₂ : (10 ^ x * 100 ^ (2 * x)).log = (1000 ^ 5).log\nh₃ : (10 ^ x).log + (100 ^ (2 * x)).log = (1000 ^ 5).log\n⊢ x = 3"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 8,
+ "audit": null,
+ "seconds": 0.3565987292677164
+}

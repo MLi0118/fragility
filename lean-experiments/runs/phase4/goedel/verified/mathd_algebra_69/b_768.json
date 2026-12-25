@@ -1,0 +1,64 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to prove that `rows = 25` given the constraints.\n  -- First, expand the second equation and use the first equation to simplify.\n  -- Then, solve for `rows` and `seats` to find that `rows = 25` is the only solution.\n  have h₂ : rows ≤ 450 := by\n    -- Prove that `rows ≤ 450` because `rows * seats = 450` and `seats ≥ 1`.\n    by_contra h\n    have h₃ : rows ≥ 451 := by\n      omega\n    have h₄ : seats = 0 := by\n      by_contra h₄\n      have h₅ : seats ≥ 1 := by\n        omega\n      have h₆ : rows * seats ≥ 451 * seats := by\n        nlinarith\n      have h₇ : 451 * seats > 450 := by\n        nlinarith\n      nlinarith\n    have h₅ : rows * seats = 0 := by\n      simp [h₄]\n    nlinarith\n  \n  have h₃ : seats ≤ 450 := by\n    -- Prove that `seats ≤ 450` because `rows * seats = 450` and `rows ≥ 1`.\n    by_contra h\n    have h₄ : seats ≥ 451 := by\n      omega\n    have h₅ : rows = 0 := by\n      by_contra h₅\n      have h₆ : rows ≥ 1 := by\n        omega\n      have h₇ : rows * seats ≥ rows * 451 := by\n        nlinarith\n      have h₈ : rows * 451 > 450 := by\n        nlinarith\n      nlinarith\n    have h₆ : rows * seats = 0 := by\n      simp [h₅]\n    nlinarith\n  \n  -- Use the constraints to find the unique solution `rows = 25` and `seats = 18`.\n  have h₄ : rows = 25 := by\n    -- Expand and simplify the equations to find the solution.\n    have h₅ : rows ≤ 450 := h₂\n    have h₆ : seats ≤ 450 := h₃\n    have h₇ : rows ≥ 1 := by\n      by_contra h₇\n      have h₈ : rows = 0 := by\n        omega\n      simp [h₈] at h₀ h₁\n      <;> omega\n    have h₈ : seats ≥ 1 := by\n      by_contra h₈\n      have h₉ : seats = 0 := by\n        omega\n      simp [h₉] at h₀ h₁\n      <;> omega\n    -- Use the constraints to find the unique solution.\n    have h₉ : rows = 25 := by\n      -- Use the fact that `rows` and `seats` are natural numbers to find the solution.\n      interval_cases rows <;> norm_num at h₀ h₁ ⊢ <;>\n        (try omega) <;>\n        (try {\n          have h₁₀ : seats ≤ 450 := by omega\n          have h₁₁ : seats ≥ 1 := by omega\n          interval_cases seats <;> norm_num at h₀ h₁ ⊢ <;> omega\n        }) <;",
+  "steps": [
+    {
+      "start": 1,
+      "end": 20,
+      "text": "  -- Plan: We need to prove that `rows = 25` given the constraints.\n  -- First, expand the second equation and use the first equation to simplify.\n  -- Then, solve for `rows` and `seats` to find that `rows = 25` is the only solution.\n  have h₂ : rows ≤ 450 := by\n    -- Prove that `rows ≤ 450` because `rows * seats = 450` and `seats ≥ 1`.\n    by_contra h\n    have h₃ : rows ≥ 451 := by\n      omega\n    have h₄ : seats = 0 := by\n      by_contra h₄\n      have h₅ : seats ≥ 1 := by\n        omega\n      have h₆ : rows * seats ≥ 451 * seats := by\n        nlinarith\n      have h₇ : 451 * seats > 450 := by\n        nlinarith\n      nlinarith\n    have h₅ : rows * seats = 0 := by\n      simp [h₄]\n    nlinarith\n"
+    },
+    {
+      "start": 21,
+      "end": 38,
+      "text": "  \n  have h₃ : seats ≤ 450 := by\n    -- Prove that `seats ≤ 450` because `rows * seats = 450` and `rows ≥ 1`.\n    by_contra h\n    have h₄ : seats ≥ 451 := by\n      omega\n    have h₅ : rows = 0 := by\n      by_contra h₅\n      have h₆ : rows ≥ 1 := by\n        omega\n      have h₇ : rows * seats ≥ rows * 451 := by\n        nlinarith\n      have h₈ : rows * 451 > 450 := by\n        nlinarith\n      nlinarith\n    have h₆ : rows * seats = 0 := by\n      simp [h₅]\n    nlinarith\n"
+    },
+    {
+      "start": 39,
+      "end": 66,
+      "text": "  \n  -- Use the constraints to find the unique solution `rows = 25` and `seats = 18`.\n  have h₄ : rows = 25 := by\n    -- Expand and simplify the equations to find the solution.\n    have h₅ : rows ≤ 450 := h₂\n    have h₆ : seats ≤ 450 := h₃\n    have h₇ : rows ≥ 1 := by\n      by_contra h₇\n      have h₈ : rows = 0 := by\n        omega\n      simp [h₈] at h₀ h₁\n      <;> omega\n    have h₈ : seats ≥ 1 := by\n      by_contra h₈\n      have h₉ : seats = 0 := by\n        omega\n      simp [h₉] at h₀ h₁\n      <;> omega\n    -- Use the constraints to find the unique solution.\n    have h₉ : rows = 25 := by\n      -- Use the fact that `rows` and `seats` are natural numbers to find the solution.\n      interval_cases rows <;> norm_num at h₀ h₁ ⊢ <;>\n        (try omega) <;>\n        (try {\n          have h₁₀ : seats ≤ 450 := by omega\n          have h₁₁ : seats ≥ 1 := by omega\n          interval_cases seats <;> norm_num at h₀ h₁ ⊢ <;> omega\n        }) <;"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 70,
+          "column": 12
+        },
+        "endPos": {
+          "line": 70,
+          "column": 13
+        },
+        "data": "unexpected token ';'; expected term"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 55
+        },
+        "endPos": {
+          "line": 70,
+          "column": 12
+        },
+        "data": "unsolved goals\nrows seats : ℕ\nh₀ : rows * seats = 450\nh₁ : (rows + 5) * (seats - 3) = 450\nh₂ : rows ≤ 450\nh₃ : seats ≤ 450\nh₄ : rows = 25\n⊢ rows = 25"
+      }
+    ],
+    "error_step": 55,
+    "error_line": 66,
+    "audit": null
+  },
+  "seconds": 1.908445649780333,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "46ea5c13f61dee900eeafd93f0817eb7c361129ceb3c685dc1855fc71a0ff06b",
+  "offset": 4,
+  "pid": "mathd_algebra_69",
+  "arm": "b",
+  "end": 768,
+  "source": "5dc6f83640a864e0241f008f2f53e5e07435b951b107d4d4884eb0f6e788279b"
+}

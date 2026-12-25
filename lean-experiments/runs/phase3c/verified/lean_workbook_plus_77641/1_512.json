@@ -1,0 +1,133 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove this by induction on `n`.\n  intro n\n  have h₁ : ((n + 1).choose (n + 1) : ℤ) = 1 := by\n    norm_num [Nat.choose_succ_succ]\n    <;> simp [Nat.choose_self]\n    <;> norm_num\n  \n  have h₂ : (∑ k in Finset.range (n + 1), ((-1 : ℤ) ^ (k + 1) / (k + 1) * (n + 1).choose k : ℤ)) = 0 := by\n    have h₃ : ∀ k ∈ Finset.range (n + 1), ((-1 : ℤ) ^ (k + 1) / (k + 1) * (n + 1).choose k : ℤ) = 0 := by\n      intro k hk\n      have h₄ : k < n + 1 := Finset.mem_range.mp hk\n      have h₅ : k ≤ n := by linarith\n      have h₆ : ((-1 : ℤ) ^ (k + 1) / (k + 1) : ℤ) = 0 := by\n        have h₇ : (k + 1 : ℤ) > 1 ∨ (k + 1 : ℤ) ≤ 1 := by\n          by_cases h : (k + 1 : ℤ) > 1\n          · exact Or.inl h\n          · exact Or.inr (by linarith)\n        cases h₇ with\n        | inl h₇ =>\n          have h₈ : (k + 1 : ℤ) > 1 := h₇\n          have h₉ : ((-1 : ℤ) ^ (k + 1) / (k + 1) : ℤ) = 0 := by\n            have h₁₀ : ((-1 : ℤ) ^ (k + 1) : ℤ) = 1 ∨ ((-1 : ℤ) ^ (k + 1) : ℤ) = -1 := by\n              cases' Nat.even_or_odd k with h₁₀ h₁₀\n              · -- Case: k is even\n                have h₁₁ : ((-1 : ℤ) ^ (k + 1) : ℤ) = -",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will prove this by induction on `n`.\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 6,
+      "text": "  have h₁ : ((n + 1).choose (n + 1) : ℤ) = 1 := by\n    norm_num [Nat.choose_succ_succ]\n    <;> simp [Nat.choose_self]\n    <;> norm_num\n"
+    },
+    {
+      "start": 7,
+      "end": 25,
+      "text": "  \n  have h₂ : (∑ k in Finset.range (n + 1), ((-1 : ℤ) ^ (k + 1) / (k + 1) * (n + 1).choose k : ℤ)) = 0 := by\n    have h₃ : ∀ k ∈ Finset.range (n + 1), ((-1 : ℤ) ^ (k + 1) / (k + 1) * (n + 1).choose k : ℤ) = 0 := by\n      intro k hk\n      have h₄ : k < n + 1 := Finset.mem_range.mp hk\n      have h₅ : k ≤ n := by linarith\n      have h₆ : ((-1 : ℤ) ^ (k + 1) / (k + 1) : ℤ) = 0 := by\n        have h₇ : (k + 1 : ℤ) > 1 ∨ (k + 1 : ℤ) ≤ 1 := by\n          by_cases h : (k + 1 : ℤ) > 1\n          · exact Or.inl h\n          · exact Or.inr (by linarith)\n        cases h₇ with\n        | inl h₇ =>\n          have h₈ : (k + 1 : ℤ) > 1 := h₇\n          have h₉ : ((-1 : ℤ) ^ (k + 1) / (k + 1) : ℤ) = 0 := by\n            have h₁₀ : ((-1 : ℤ) ^ (k + 1) : ℤ) = 1 ∨ ((-1 : ℤ) ^ (k + 1) : ℤ) = -1 := by\n              cases' Nat.even_or_odd k with h₁₀ h₁₀\n              · -- Case: k is even\n                have h₁₁ : ((-1 : ℤ) ^ (k + 1) : ℤ) = -"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 28,
+          "column": 55
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 27,
+          "column": 14
+        },
+        "endPos": {
+          "line": 27,
+          "column": 15
+        },
+        "data": "unsolved goals\ncase h₁₁\nn : ℕ\nh₁ : ↑((n + 1).choose (n + 1)) = 1\nk : ℕ\nhk : k ∈ Finset.range (n + 1)\nh₄ : k < n + 1\nh₅ : k ≤ n\nh₇ h₈ : ↑k + 1 > 1\nh₁₀ : Even k\n⊢ (-1) ^ (k + 1) = -sorryAx ℤ true\n\ncase inl\nn : ℕ\nh₁ : ↑((n + 1).choose (n + 1)) = 1\nk : ℕ\nhk : k ∈ Finset.range (n + 1)\nh₄ : k < n + 1\nh₅ : k ≤ n\nh₇ h₈ : ↑k + 1 > 1\nh₁₀ : Even k\nh₁₁ : (-1) ^ (k + 1) = -sorryAx ℤ true\n⊢ (-1) ^ (k + 1) = 1 ∨ (-1) ^ (k + 1) = -1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 87
+        },
+        "endPos": {
+          "line": 28,
+          "column": 55
+        },
+        "data": "unsolved goals\ncase inr\nn : ℕ\nh₁ : ↑((n + 1).choose (n + 1)) = 1\nk : ℕ\nhk : k ∈ Finset.range (n + 1)\nh₄ : k < n + 1\nh₅ : k ≤ n\nh₇ h₈ : ↑k + 1 > 1\nh₁₀ : Odd k\n⊢ (-1) ^ (k + 1) = 1 ∨ (-1) ^ (k + 1) = -1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 62
+        },
+        "endPos": {
+          "line": 28,
+          "column": 55
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : ↑((n + 1).choose (n + 1)) = 1\nk : ℕ\nhk : k ∈ Finset.range (n + 1)\nh₄ : k < n + 1\nh₅ : k ≤ n\nh₇ h₈ : ↑k + 1 > 1\nh₁₀ : (-1) ^ (k + 1) = 1 ∨ (-1) ^ (k + 1) = -1\n⊢ (-1) ^ (k + 1) / (↑k + 1) = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 17
+        },
+        "endPos": {
+          "line": 28,
+          "column": 55
+        },
+        "data": "unsolved goals\ncase inl\nn : ℕ\nh₁ : ↑((n + 1).choose (n + 1)) = 1\nk : ℕ\nhk : k ∈ Finset.range (n + 1)\nh₄ : k < n + 1\nh₅ : k ≤ n\nh₇ h₈ : ↑k + 1 > 1\nh₉ : (-1) ^ (k + 1) / (↑k + 1) = 0\n⊢ (-1) ^ (k + 1) / (↑k + 1) = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 12,
+          "column": 103
+        },
+        "endPos": {
+          "line": 28,
+          "column": 55
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : ↑((n + 1).choose (n + 1)) = 1\nk : ℕ\nhk : k ∈ Finset.range (n + 1)\nh₄ : k < n + 1\nh₅ : k ≤ n\nh₆ : (-1) ^ (k + 1) / (↑k + 1) = 0\n⊢ (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 11,
+          "column": 104
+        },
+        "endPos": {
+          "line": 28,
+          "column": 55
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : ↑((n + 1).choose (n + 1)) = 1\nh₃ : ∀ k ∈ Finset.range (n + 1), (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) = 0\n⊢ ∑ k ∈ Finset.range (n + 1), (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 165
+        },
+        "endPos": {
+          "line": 28,
+          "column": 55
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : ↑((n + 1).choose (n + 1)) = 1\nh₂ : ∑ k ∈ Finset.range (n + 1), (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) = 0\n⊢ ↑((n + 1).choose (n + 1)) - ∑ k ∈ Finset.range (n + 1), (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) = 1 / (↑n + 1)"
+      }
+    ],
+    "error_step": 23,
+    "error_line": 25,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.22255017701536417,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "e9ce18d32db80361f3c5adf0eb87a78e39547b2d0953c7e4a6103f58ed5e9c5c",
+  "pid": "lean_workbook_plus_77641",
+  "arm": 1,
+  "end": 512,
+  "source": "e4238cdaf27ccca61b174c0fde25aafa6f6e759db334734132be912a2777ea8a"
+}

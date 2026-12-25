@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_54122 :\n  ∀ a b c : ℝ,\n    (a - b) ^ 2 * ((a + b) ^ 2 * (a ^ 2 + b ^ 2) - 6 * a ^ 2 * b ^ 2 - c ^ 4) +\n    (b - c) ^ 2 * ((b + c) ^ 2 * (b ^ 2 + c ^ 2) - 6 * b ^ 2 * c ^ 2 - a ^ 4) +\n    (c - a) ^ 2 * ((c + a) ^ 2 * (c ^ 2 + a ^ 2) - 6 * c ^ 2 * a ^ 2 - b ^ 4) ≥ 0 := by",
+ "body": "  try\n    intro a b c\n  try\n    have h₁ : (a - b) ^ 2 * ((a + b) ^ 2 * (a ^ 2 + b ^ 2) - 6 * a ^ 2 * b ^ 2 - c ^ 4) + (b - c) ^ 2 * ((b + c) ^ 2 * (b ^ 2 + c ^ 2) - 6 * b ^ 2 * c ^ 2 - a ^ 4) + (c - a) ^ 2 * ((c + a) ^ 2 * (c ^ 2 + a ^ 2) - 6 * c ^ 2 * a ^ 2 - b ^ 4) ≥ 0 := by\n      nlinarith [sq_nonneg ((a - b) * (a + b) * (a ^ 2 - b ^ 2)), sq_nonneg ((b - c) * (b + c) * (b ^ 2 - c ^ 2)), sq_nonneg ((c - a) * (c + a) * (c ^ 2 - a ^ 2)), sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (b ^ 2 - c ^ 2), sq_nonneg (c ^ 2 - a ^ 2), sq_nonneg (a * b), sq_nonneg (b * c), sq_nonneg (c * a), sq_nonneg (a ^ 2 - a * b), sq_nonneg (b ^ 2 - b * c), sq_nonneg (c ^ 2 - c * a), sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b), sq_nonneg (a ^ 2 + b ^ 2 - 2 * a * b), sq_nonneg (b ^ 2 + c ^ 2 - 2 * b * c), sq_nonneg (c ^ 2 + a ^ 2 - 2 * c * a)]\n  try\n    exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 85
+   },
+   "endPos": {
+    "line": 15,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\n⊢ (a - b) ^ 2 * ((a + b) ^ 2 * (a ^ 2 + b ^ 2) - 6 * a ^ 2 * b ^ 2 - c ^ 4) +\n        (b - c) ^ 2 * ((b + c) ^ 2 * (b ^ 2 + c ^ 2) - 6 * b ^ 2 * c ^ 2 - a ^ 4) +\n      (c - a) ^ 2 * ((c + a) ^ 2 * (c ^ 2 + a ^ 2) - 6 * c ^ 2 * a ^ 2 - b ^ 4) ≥\n    0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 75.31353947613388
+}

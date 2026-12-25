@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_32242 (z1 z2 z3 : ℂ) (hz1 : z1 ≠ z2) (hz2 : z1 ≠ z3) (hz3 : z2 ≠ z3) (h1 : z1 ^ 3 = z2 ^ 3) (h2 : z1 ^ 3 = z3 ^ 3) (h3 : z2 ^ 3 = z3 ^ 3) : z1 + z2 + z3 = 0 := by",
+ "body": "  -- Plan: Use the fact that z1^3 = z2^3 = z3^3 to deduce that z1, z2, z3 are roots of unity or zero.\n  -- Since z1, z2, z3 are distinct, we can use the fact that the cube roots of unity are distinct to show that z1 + z2 + z3 = 0.\n  have h4 : z1 ^ 3 - z2 ^ 3 = 0 := by\n    rw [h1]\n    <;> simp [sub_self]\n  have h5 : z1 ^ 3 - z3 ^ 3 = 0 := by\n    rw [h2]\n    <;> simp [sub_self]\n  have h6 : z2 ^ 3 - z3 ^ 3 = 0 := by\n    rw [h3]\n    <;> simp [sub_self]\n  have h7 : (z1 - z2) * (z1 ^ 2 + z1 * z2 + z2 ^ 2) = 0 := by\n    ring_nf at h4 ⊢\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n  have h8 : (z1 - z3) * (z1 ^ 2 + z1 * z3 + z3 ^ 2) = 0 := by\n    ring_nf at h5 ⊢\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 33,
+    "column": 161
+   },
+   "endPos": {
+    "line": 33,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 187
+   },
+   "endPos": {
+    "line": 33,
+    "column": 182
+   },
+   "data": "unsolved goals\nz1 z2 z3 : ℂ\nhz1 : z1 ≠ z2\nhz2 : z1 ≠ z3\nhz3 : z2 ≠ z3\nh1 : z1 ^ 3 = z2 ^ 3\nh2 : z1 ^ 3 = z3 ^ 3\nh3 : z2 ^ 3 = z3 ^ 3\nh4 : z1 ^ 3 - z2 ^ 3 = 0\nh5 : z1 ^ 3 - z3 ^ 3 = 0\nh6 : z2 ^ 3 - z3 ^ 3 = 0\nh7 : (z1 - z2) * (z1 ^ 2 + z1 * z2 + z2 ^ 2) = 0\nh8 : (z1 - z3) * (z1 ^ 2 + z1 * z3 + z3 ^ 2) = 0\n⊢ z1 + z2 + z3 = 0"
+  }
+ ],
+ "error_step": 28,
+ "error_line": 30,
+ "audit": null,
+ "seconds": 1.8197026448324323,
+ "limit": 45
+}

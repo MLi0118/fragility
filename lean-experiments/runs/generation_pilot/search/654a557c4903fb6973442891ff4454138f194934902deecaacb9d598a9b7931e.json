@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem algebra_amgm_sqrtxymulxmyeqxpy_xpygeq4 (x y : ℝ) (h₀ : 0 < x ∧ 0 < y) (h₁ : y ≤ x)\n  (h₂ : Real.sqrt (x * y) * (x - y) = x + y) : x + y ≥ 4 := by",
+ "body": "  try\n    have h₃ : 0 < x := by linarith\n  try\n    have h₄ : 0 < y := by linarith\n  try\n    have h₅ : 0 < x * y := by positivity\n  try\n    have h₆ : 0 ≤ Real.sqrt (x * y) := Real.sqrt_nonneg (x * y)\n  try\n    have h₇ : (Real.sqrt (x * y)) ^ 2 = x * y := Real.sq_sqrt (by positivity)\n  try\n    have h₈ : Real.sqrt (x * y) * (x - y) = x + y := h₂\n  try\n    have h₉ : (Real.sqrt (x * y) * (x - y)) ^ 2 = (x + y) ^ 2 := by rw [h₈]\n  try\n    have h₁₀ : (Real.sqrt (x * y)) ^ 2 * (x - y) ^ 2 = (x + y) ^ 2 := by\n      calc\n        (Real.sqrt (x * y)) ^ 2 * (x - y) ^ 2 = (Real.sqrt (x * y) * (x - y)) ^ 2 := by\n          ring_nf\n          <;> field_simp [h₃.ne', h₄.ne', h₅.ne']\n          <;> ring_nf\n        _ = (x + y) ^ 2 := by rw [h₉]\n  try\n    have h₁₁ : (x * y) * (x - y) ^ 2 = (x + y) ^ 2 := by\n      calc\n        (x * y) * (x - y) ^ 2 = (Real.sqrt (x * y)) ^ 2 * (x - y) ^ 2 := by rw [h₇]\n        _ = (x + y) ^ 2 := by rw [h₁₀]\n  try\n    have h₁₂ : x + y ≥ 4 := by\n      by_contra h\n      have h₁₃ : x + y < 4 := by linarith\n      have h₁₄ : (x - y) ^ 2 ≥ 0 := by nlinarith\n      have h₁₅ : (x + y) ^ 2 < 16 := by nlinarith\n      have h₁₆ : (x * y) * (x - y) ^ 2 < 16 := by\n        nlinarith [sq_nonneg (x - y), sq_nonneg (x + y), mul_pos h₃ h₄,\n          mul_pos (sub_pos.mpr h₁₃) (sub_pos.mpr h₁₃)]\n      nlinarith [sq_nonneg (x - y), sq_nonneg (x + y), mul_pos h₃ h₄,\n        mul_pos (sub_pos.mpr h₁₃) (sub_pos.mpr h₁₃)]\n  try\n    exact h₁₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 60
+   },
+   "endPos": {
+    "line": 45,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₀ : 0 < x ∧ 0 < y\nh₁ : y ≤ x\nh₂ : √(x * y) * (x - y) = x + y\nh₃ : 0 < x\nh₄ : 0 < y\nh₅ : 0 < x * y\nh₆ : 0 ≤ √(x * y)\nh₇ : √(x * y) ^ 2 = x * y\nh₈ : √(x * y) * (x - y) = x + y\nh₉ : (√(x * y) * (x - y)) ^ 2 = (x + y) ^ 2\nh₁₀ : √(x * y) ^ 2 * (x - y) ^ 2 = (x + y) ^ 2\nh₁₁ : x * y * (x - y) ^ 2 = (x + y) ^ 2\n⊢ x + y ≥ 4"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 14.492585652507842
+}

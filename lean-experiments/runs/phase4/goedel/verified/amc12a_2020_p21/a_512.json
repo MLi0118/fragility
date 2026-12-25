@@ -1,0 +1,68 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will first characterize the elements of S and then compute its cardinality.\n  -- Step 1: Understand the condition `5 ∣ n ∧ Nat.lcm 5! n = 5 * Nat.gcd 10! n`.\n  -- Step 2: Simplify the condition using properties of LCM and GCD.\n  -- Step 3: Find all natural numbers `n` that satisfy the condition.\n  -- Step 4: Verify that the cardinality of S is 48.\n\n  -- Step 1: Simplify the condition `Nat.lcm 5! n = 5 * Nat.gcd 10! n`.\n  have h₁ : ∀ n : ℕ, n ∈ S ↔ 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n := by\n    intro n\n    rw [h₀]\n    <;> simp [Nat.factorial]\n    <;> ring_nf\n    <;> norm_num\n    <;> aesop\n  \n  -- Step 2: Find all natural numbers `n` that satisfy `5 ∣ n` and `Nat.lcm 120 n = 5 * Nat.gcd 3628800 n`.\n  -- Step 3: Verify that the cardinality of S is 48.\n  have h₂ : S = Finset.filter (fun n => 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n) (Finset.Icc 0 3628800) := by\n    apply Finset.ext\n    intro n\n    simp only [Finset.mem_filter, Finset.mem_Icc, h₁, Nat.lt_succ_iff]\n    <;>\n    (try omega) <;>\n    (try\n      {\n        constructor <;> intro h <;>\n        (try omega) <;>\n        (try\n          {\n            have h₃ : n ≤ 3628800 := by\n              by_contra h₄\n              have h₅ : n ≥ 3628801 := by omega\n              have h₆ : Nat.lcm 120 n = 5 * Nat.gcd 3628800 n := by tauto\n             ",
+  "steps": [
+    {
+      "start": 1,
+      "end": 14,
+      "text": "  -- Plan: We will first characterize the elements of S and then compute its cardinality.\n  -- Step 1: Understand the condition `5 ∣ n ∧ Nat.lcm 5! n = 5 * Nat.gcd 10! n`.\n  -- Step 2: Simplify the condition using properties of LCM and GCD.\n  -- Step 3: Find all natural numbers `n` that satisfy the condition.\n  -- Step 4: Verify that the cardinality of S is 48.\n\n  -- Step 1: Simplify the condition `Nat.lcm 5! n = 5 * Nat.gcd 10! n`.\n  have h₁ : ∀ n : ℕ, n ∈ S ↔ 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n := by\n    intro n\n    rw [h₀]\n    <;> simp [Nat.factorial]\n    <;> ring_nf\n    <;> norm_num\n    <;> aesop\n"
+    },
+    {
+      "start": 15,
+      "end": 34,
+      "text": "  \n  -- Step 2: Find all natural numbers `n` that satisfy `5 ∣ n` and `Nat.lcm 120 n = 5 * Nat.gcd 3628800 n`.\n  -- Step 3: Verify that the cardinality of S is 48.\n  have h₂ : S = Finset.filter (fun n => 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n) (Finset.Icc 0 3628800) := by\n    apply Finset.ext\n    intro n\n    simp only [Finset.mem_filter, Finset.mem_Icc, h₁, Nat.lt_succ_iff]\n    <;>\n    (try omega) <;>\n    (try\n      {\n        constructor <;> intro h <;>\n        (try omega) <;>\n        (try\n          {\n            have h₃ : n ≤ 3628800 := by\n              by_contra h₄\n              have h₅ : n ≥ 3628801 := by omega\n              have h₆ : Nat.lcm 120 n = 5 * Nat.gcd 3628800 n := by tauto\n             "
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 13
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '}'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 113
+        },
+        "endPos": {
+          "line": 37,
+          "column": 73
+        },
+        "data": "unsolved goals\ncase a\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ 5 ∣ n ∧ 5!.lcm n = 5 * 10!.gcd n\nh₁ : ∀ (n : ℕ), n ∈ S ↔ 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n\nn : ℕ\n⊢ 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n ↔ (0 ≤ n ∧ n ≤ 3628800) ∧ 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 84
+        },
+        "endPos": {
+          "line": 37,
+          "column": 73
+        },
+        "data": "unsolved goals\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ 5 ∣ n ∧ 5!.lcm n = 5 * 10!.gcd n\nh₁ : ∀ (n : ℕ), n ∈ S ↔ 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n\nh₂ : S = Finset.filter (fun n => 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n) (Finset.Icc 0 3628800)\n⊢ S.card = 48"
+      }
+    ],
+    "error_step": null,
+    "error_line": 34,
+    "audit": null
+  },
+  "seconds": 0.20440719090402126,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "600b1303186a42344f05d7d0a384def21dffa1d291ff2afcd84f5bcfa7554471",
+  "offset": 4,
+  "pid": "amc12a_2020_p21",
+  "arm": "a",
+  "end": 512,
+  "source": "433b206d59e9962472b5fe981d246e0cc394151ed27c579c83aab76e2543f12d"
+}

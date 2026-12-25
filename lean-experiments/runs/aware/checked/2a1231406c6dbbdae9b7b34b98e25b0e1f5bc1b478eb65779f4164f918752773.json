@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_60057 (x y t : ℝ) (ht : t = x*y) : (x + y^2019) * (x^2019 + y) ≥ t * (t^1009 + 1)^2 := by",
+ "body": "  -- Plan: Use the AM-GM inequality to prove the inequality.\n  -- Step 1: Expand and simplify the right-hand side using `t = x * y`.\n  have h₁ : t * (t^1009 + 1)^2 = t * (t^2018 + 2 * t^1009 + 1) := by\n    ring_nf\n    <;>\n    simp [pow_add, pow_mul, mul_assoc, mul_comm, mul_left_comm]\n    <;>\n    ring_nf\n    <;>\n    nlinarith\n  \n  have h₂ : (x + y^2019) * (x^2019 + y) ≥ t * (t^1009 + 1)^2 := by\n    rw [h₁]\n    have h₃ : t * (t^2018 + 2 * t^1009 + 1) = t * (t^2018 + 2 * t^1009 + 1) := by rfl\n    rw [h₃]\n    have h₄ : t = x * y := ht\n    rw [h₄]\n    have h₅ : (x + y^2019) * (x^2019 + y) ≥ (x * y) * ((x * y)^2018 + 2 * (x * y)^1009 + 1) := by\n      -- Use nlinarith to prove the inequality\n      nlinarith [sq_nonneg (x - y), sq_nonneg (x + y), sq_nonneg (x - 1), sq_nonneg (y - 1),\n        sq_nonneg (x^1009 - y^1009), sq_nonneg (x^1009 + y^1009), sq_nonneg (x^1009 - 1), sq_nonneg (y^1009 - 1),\n        sq_nonneg (x^1009 + 1), sq_nonneg (y^1009 + 1), sq_nonneg (x^2019 - y^2019), sq_nonneg (x^2019 + y^2019),\n        sq_nonneg (x^2019 - 1), sq_nonneg (y^2019 - 1), sq_nonneg (x^2019 + 1), sq_nonneg (y^2019 + 1)]\n    nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 6
+   },
+   "endPos": {
+    "line": 26,
+    "column": 103
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nx y t : ℝ\nht : t = x * y\nh₁ : t * (t ^ 1009 + 1) ^ 2 = t * (t ^ 2018 + 2 * t ^ 1009 + 1)\nh₃ : t * (t ^ 2018 + 2 * t ^ 1009 + 1) = t * (t ^ 2018 + 2 * t ^ 1009 + 1)\nh₄ : t = x * y\na✝ : x * y * ((x * y) ^ 2018 + 2 * (x * y) ^ 1009 + 1) > (x + y ^ 2019) * (x ^ 2019 + y)\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 16,
+ "error_line": 20,
+ "audit": null,
+ "seconds": 9.28070851881057,
+ "limit": 45
+}

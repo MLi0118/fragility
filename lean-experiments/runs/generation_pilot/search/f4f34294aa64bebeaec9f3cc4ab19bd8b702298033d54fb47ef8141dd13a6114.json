@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_62 : ∀ a b c : ℝ, 3 * (a ^ 2 * b + b ^ 2 * c + c ^ 2 * a) ≤ (a * b + b * c + c * a) ^ 2 ∧ (a * b + b * c + c * a) ^ 2 ≤ 9 := by",
+ "body": "  -- Plan: We will prove both inequalities separately for all real numbers a, b, c.\n  intro a b c\n  have h₁ : 3 * (a ^ 2 * b + b ^ 2 * c + c ^ 2 * a) ≤ (a * b + b * c + c * a) ^ 2 := by\n    -- Use non-linear arithmetic to prove the first inequality.\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      sq_nonneg (a * b + b * c + c * a - 3 * a), sq_nonneg (a * b + b * c + c * a - 3 * b), sq_nonneg (a * b + b * c + c * a - 3 * c)]\n  have h₂ : (a * b + b * c + c * a) ^ 2 ≤ 9 := by\n    -- Use non-linear arithmetic to prove the second inequality.\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      sq_nonneg (a * b + b * c + c * a - 3), sq_nonneg (a * b + b * c + c * a + 3)]\n  exact ⟨h₁, h₂⟩\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 153
+   },
+   "endPos": {
+    "line": 8,
+    "column": 163
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 152
+   },
+   "endPos": {
+    "line": 8,
+    "column": 174
+   },
+   "data": "unsolved goals\na b c : ℝ\nh₁ : 3 * (a ^ 2 * b + b ^ 2 * c + c ^ 2 * a) ≤ (a * b + b * c + c * a) ^ 2\n⊢ 3 * (a ^ 2 * b + b ^ 2 * c + c ^ 2 * a) ≤ (a * b + b * c + c * a) ^ 2 ∧ (a * b + b * c + c * a) ^ 2 ≤ 9"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 6
+   },
+   "endPos": {
+    "line": 9,
+    "column": 15
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 5,
+ "audit": null,
+ "seconds": 0.4494172539561987
+}

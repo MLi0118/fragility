@@ -1,0 +1,102 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will use Fermat's Little Theorem to find a suitable `n`.\n  -- By Fermat's Little Theorem, since `p` is a prime and `p ≠ 2`, we have `2^(p-1) ≡ 1 mod p`.\n  -- Thus, `p` divides `2^(p-1) - 1`.\n  have h_main : ∃ n : ℕ, p ∣ 2 ^ n - 1 := by\n    use p - 1\n    have h₁ : p ∣ 2 ^ (p - 1) - 1 := by\n      -- Use Fermat's Little Theorem to show that `p` divides `2^(p-1) - 1`.\n      have h₂ : p.Prime := hp\n      have h₃ : p ≠ 2 := hp2\n      have h₄ : p - 1 > 0 := by\n        have h₅ : p ≥ 2 := Nat.Prime.two_le h₂\n        omega\n      -- Use the fact that `p` is prime and `p ≠ 2` to apply Fermat's Little Theorem.\n      have h₅ : 2 ^ (p - 1) ≡ 1 [MOD p] := by\n        -- Use the theorem `Nat.ModEq.pow_totient` to apply Fermat's Little Theorem.\n        have h₆ : 2 ^ (p - 1) ≡ 1 [MOD p] := by\n          -- Use the fact that `p` is prime and `p ≠ 2` to apply Fermat's Little Theorem.\n          have h₇ : Nat.Coprime 2 p := by\n            -- Prove that `2` and `p` are coprime.\n            rw [Nat.coprime_comm]\n            have h₈ : p.Prime := hp\n            have h₉ : p ≠ 2 := hp2\n            have h₁₀ : ¬p ∣ 2 := by\n              intro h\n              have h₁₁ : p ∣ 2 := h\n              have h₁₂ : p ≤ 2 := Nat.le_of_dvd (by norm_num) h₁₁\n              interval_cases p <;> contradiction\n            simpa [Nat.Prime.coprime_iff_not_dvd h₈, h₉, h₁₀] using h₈",
+  "steps": [
+    {
+      "start": 1,
+      "end": 28,
+      "text": "  -- Plan: We will use Fermat's Little Theorem to find a suitable `n`.\n  -- By Fermat's Little Theorem, since `p` is a prime and `p ≠ 2`, we have `2^(p-1) ≡ 1 mod p`.\n  -- Thus, `p` divides `2^(p-1) - 1`.\n  have h_main : ∃ n : ℕ, p ∣ 2 ^ n - 1 := by\n    use p - 1\n    have h₁ : p ∣ 2 ^ (p - 1) - 1 := by\n      -- Use Fermat's Little Theorem to show that `p` divides `2^(p-1) - 1`.\n      have h₂ : p.Prime := hp\n      have h₃ : p ≠ 2 := hp2\n      have h₄ : p - 1 > 0 := by\n        have h₅ : p ≥ 2 := Nat.Prime.two_le h₂\n        omega\n      -- Use the fact that `p` is prime and `p ≠ 2` to apply Fermat's Little Theorem.\n      have h₅ : 2 ^ (p - 1) ≡ 1 [MOD p] := by\n        -- Use the theorem `Nat.ModEq.pow_totient` to apply Fermat's Little Theorem.\n        have h₆ : 2 ^ (p - 1) ≡ 1 [MOD p] := by\n          -- Use the fact that `p` is prime and `p ≠ 2` to apply Fermat's Little Theorem.\n          have h₇ : Nat.Coprime 2 p := by\n            -- Prove that `2` and `p` are coprime.\n            rw [Nat.coprime_comm]\n            have h₈ : p.Prime := hp\n            have h₉ : p ≠ 2 := hp2\n            have h₁₀ : ¬p ∣ 2 := by\n              intro h\n              have h₁₁ : p ∣ 2 := h\n              have h₁₂ : p ≤ 2 := Nat.le_of_dvd (by norm_num) h₁₁\n              interval_cases p <;> contradiction\n            simpa [Nat.Prime.coprime_iff_not_dvd h₈, h₉, h₁₀] using h₈"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 31,
+          "column": 12
+        },
+        "endPos": {
+          "line": 31,
+          "column": 70
+        },
+        "data": "try 'simp' instead of 'simpa'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 45
+        },
+        "endPos": {
+          "line": 31,
+          "column": 70
+        },
+        "data": "unsolved goals\np : ℕ\nhp : p.Prime\nhp2 : p ≠ 2\nh₂ : p.Prime\nh₃ : p ≠ 2\nh₄ : p - 1 > 0\nh₇ : Coprime 2 p\n⊢ 2 ^ (p - 1) ≡ 1 [MOD p]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 43
+        },
+        "endPos": {
+          "line": 31,
+          "column": 70
+        },
+        "data": "unsolved goals\np : ℕ\nhp : p.Prime\nhp2 : p ≠ 2\nh₂ : p.Prime\nh₃ : p ≠ 2\nh₄ : p - 1 > 0\nh₆ : 2 ^ (p - 1) ≡ 1 [MOD p]\n⊢ 2 ^ (p - 1) ≡ 1 [MOD p]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 9,
+          "column": 37
+        },
+        "endPos": {
+          "line": 31,
+          "column": 70
+        },
+        "data": "unsolved goals\np : ℕ\nhp : p.Prime\nhp2 : p ≠ 2\nh₂ : p.Prime\nh₃ : p ≠ 2\nh₄ : p - 1 > 0\nh₅ : 2 ^ (p - 1) ≡ 1 [MOD p]\n⊢ p ∣ 2 ^ (p - 1) - 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 42
+        },
+        "endPos": {
+          "line": 31,
+          "column": 70
+        },
+        "data": "unsolved goals\ncase h\np : ℕ\nhp : p.Prime\nhp2 : p ≠ 2\nh₁ : p ∣ 2 ^ (p - 1) - 1\n⊢ p ∣ 2 ^ (p - 1) - 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 97
+        },
+        "endPos": {
+          "line": 31,
+          "column": 70
+        },
+        "data": "unsolved goals\np : ℕ\nhp : p.Prime\nhp2 : p ≠ 2\nh_main : ∃ n, p ∣ 2 ^ n - 1\n⊢ ∃ n, p ∣ 2 ^ n - 1"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 16,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.11689052637666464,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "11f57ad542ea6c901456de46f37f724d23e70d15c27a009dae6a05772c454f74",
+  "pid": "lean_workbook_plus_2164",
+  "arm": 1,
+  "end": 512,
+  "source": "8b787fac659ec5c6c52105f6973f8c2ddc5e7f428bb1303730dd034e7b9d0a6d"
+}

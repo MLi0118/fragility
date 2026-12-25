@@ -1,0 +1,96 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove that if `a^3 ≡ 1 mod 10`, then `a ≡ 1 mod 10`.\n  -- First, we can use the fact that `a^3 ≡ 1 mod 10` implies `a ≡ 1 mod 10` by considering the possible residues of `a` modulo 10.\n  -- The possible residues modulo 10 are 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.\n  -- We will check each case to see if `a^3 ≡ 1 mod 10` holds.\n  have h_main : a^3 ≡ 1 [ZMOD 10] → a ≡ 1 [ZMOD 10] := by\n    intro h\n    have h₁ : (a : ℤ) % 10 = 1 := by\n      -- We know that `a^3 ≡ 1 mod 10`, so we can use this to find `a mod 10`.\n      have h₂ : (a : ℤ) % 10 = 0 ∨ (a : ℤ) % 10 = 1 ∨ (a : ℤ) % 10 = 2 ∨ (a : ℤ) % 10 = 3 ∨ (a : ℤ) % 10 = 4 ∨ (a : ℤ) % 10 = 5 ∨ (a : ℤ) % 10 = 6 ∨ (a : ℤ) % 10 = 7 ∨ (a : ℤ) % 10 = 8 ∨ (a : ℤ) % 10 = 9 := by\n        omega\n      -- We will check each case to see if `a^3 ≡ 1 mod 10` holds.\n      rcases h₂ with (h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂) <;>\n        simp [h₂, pow_succ, Int.ModEq, Int.mul_emod, Int.add_emod] at h ⊢ <;>\n        (try omega) <;>\n        (try {\n          norm_num at h ⊢\n          <;> omega\n        }) <;>\n        (try {\n          ring_nf at h ⊢\n          <;> omega\n        }) <;>\n        (try {\n          omega\n        })\n    -- Now we have `a ≡ 1 mod 10`, which is the desired result.\n    simpa [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] using h₁\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 27,
+      "text": "  -- Plan: We need to prove that if `a^3 ≡ 1 mod 10`, then `a ≡ 1 mod 10`.\n  -- First, we can use the fact that `a^3 ≡ 1 mod 10` implies `a ≡ 1 mod 10` by considering the possible residues of `a` modulo 10.\n  -- The possible residues modulo 10 are 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.\n  -- We will check each case to see if `a^3 ≡ 1 mod 10` holds.\n  have h_main : a^3 ≡ 1 [ZMOD 10] → a ≡ 1 [ZMOD 10] := by\n    intro h\n    have h₁ : (a : ℤ) % 10 = 1 := by\n      -- We know that `a^3 ≡ 1 mod 10`, so we can use this to find `a mod 10`.\n      have h₂ : (a : ℤ) % 10 = 0 ∨ (a : ℤ) % 10 = 1 ∨ (a : ℤ) % 10 = 2 ∨ (a : ℤ) % 10 = 3 ∨ (a : ℤ) % 10 = 4 ∨ (a : ℤ) % 10 = 5 ∨ (a : ℤ) % 10 = 6 ∨ (a : ℤ) % 10 = 7 ∨ (a : ℤ) % 10 = 8 ∨ (a : ℤ) % 10 = 9 := by\n        omega\n      -- We will check each case to see if `a^3 ≡ 1 mod 10` holds.\n      rcases h₂ with (h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂ | h₂) <;>\n        simp [h₂, pow_succ, Int.ModEq, Int.mul_emod, Int.add_emod] at h ⊢ <;>\n        (try omega) <;>\n        (try {\n          norm_num at h ⊢\n          <;> omega\n        }) <;>\n        (try {\n          ring_nf at h ⊢\n          <;> omega\n        }) <;>\n        (try {\n          omega\n        })\n    -- Now we have `a ≡ 1 mod 10`, which is the desired result.\n    simpa [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] using h₁\n"
+    },
+    {
+      "start": 28,
+      "end": 29,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 8
+        },
+        "endPos": {
+          "line": 17,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 8
+        },
+        "endPos": {
+          "line": 21,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 8
+        },
+        "endPos": {
+          "line": 25,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 8
+        },
+        "endPos": {
+          "line": 28,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_49883' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 0.5540014822036028,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "9a7a86b27667429e0dc01cf47c582e83998c66bf6f74643649376daa4c1a77df",
+  "pid": "lean_workbook_plus_49883",
+  "arm": 1,
+  "end": 608,
+  "source": "118700869091432d0587c943e0b1b404a6005162436f25f5b0c3e7d2986bbfc5"
+}

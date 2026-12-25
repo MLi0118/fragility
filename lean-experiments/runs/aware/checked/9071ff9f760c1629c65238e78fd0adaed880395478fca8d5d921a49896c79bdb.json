@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_55873 (x y : ℤ) (h₁ : 0 < x ∧ 0 < y) (h₂ : 3*y^2 = x^4 + x) : False := by",
+ "body": "  -- Plan: We will use the fact that x and y are positive integers to derive a contradiction.\n  have h₃ : x ≥ 1 := by linarith\n  have h₄ : y ≥ 1 := by linarith\n  -- We will use the fact that x and y are positive integers to derive a contradiction.\n  have h₅ : x^4 + x ≡ 0 [ZMOD 3] := by\n    rw [Int.ModEq]\n    have h₅₁ : 3 * y ^ 2 = x ^ 4 + x := h₂\n    have h₅₂ : x ^ 4 + x = 3 * y ^ 2 := by linarith\n    have h₅₃ : (x ^ 4 + x) % 3 = 0 := by\n      omega\n    omega\n  -- We will use the fact that x and y are positive integers to derive a contradiction.\n  have h₆ : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 161
+   },
+   "endPos": {
+    "line": 17,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 98
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℤ\nh₁ : 0 < x ∧ 0 < y\nh₂ : 3 * y ^ 2 = x ^ 4 + x\nh₃ : x ≥ 1\nh₄ : y ≥ 1\nh₅ : x ^ 4 + x ≡ 0 [ZMOD 3]\nh₆ : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2\n⊢ False"
+  }
+ ],
+ "error_step": 11,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 0.5960617465898395,
+ "limit": 45
+}

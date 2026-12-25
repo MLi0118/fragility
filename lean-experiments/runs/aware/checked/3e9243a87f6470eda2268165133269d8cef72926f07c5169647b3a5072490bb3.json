@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_76718 : (2^a + 1) * (2^a - 1) = (2^(2 * a) - 1) := by",
+ "body": "  -- Plan: Use the difference of squares formula to simplify the left-hand side.\n  have h1 : (2^a + 1) * (2^a - 1) = (2^a)^2 - 1^2 := by\n    -- Apply the difference of squares formula.\n    rw [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.pow_two, Nat.pow_two]\n    -- Simplify the expression.\n    ring\n  -- Simplify the right-hand side.\n  have h2 : (2^(2 * a) - 1) = (2^a)^2 - 1 := by\n    rw [Nat.pow_two]\n    rw [← pow_mul, mul_comm]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 34
+   },
+   "endPos": {
+    "line": 7,
+    "column": 59
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (?n - ?m) * ?k\na : ℕ\n⊢ (2 ^ a + 1) * 2 ^ a - (2 ^ a + 1) * 1 = (2 ^ a) ^ 2 - 1 ^ 2"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 8
+   },
+   "endPos": {
+    "line": 13,
+    "column": 17
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (?a ^ ?m) ^ ?n\na : ℕ\nh1 : (2 ^ a + 1) * (2 ^ a - 1) = (2 ^ a) ^ 2 - 1 ^ 2\n⊢ 2 ^ (2 * a) - 1 = 2 ^ a * 2 ^ a - 1"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 0.26372682861983776,
+ "limit": 45
+}

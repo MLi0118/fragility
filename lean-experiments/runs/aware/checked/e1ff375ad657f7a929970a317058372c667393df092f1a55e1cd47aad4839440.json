@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_2006_p3 (a b c : ℝ) :\n  a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤\n  9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 := by",
+ "body": "  -- Plan: Use the Cauchy-Schwarz inequality and AM-GM inequality to bound the expression.\n  -- Step 1: Use the inequality x^2 + y^2 + z^2 ≥ xy + yz + zx to bound the left-hand side.\n  have h₁ : (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 ≤ (a ^ 2 + b ^ 2 + c ^ 2) ^ 4 := by\n    nlinarith [sq_nonneg (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)),\n      sq_nonneg (a * b * (a ^ 2 - b ^ 2) - b * c * (b ^ 2 - c ^ 2)),\n      sq_nonneg (b * c * (b ^ 2 - c ^ 2) - c * a * (c ^ 2 - a ^ 2)),\n      sq_nonneg (c * a * (c ^ 2 - a ^ 2) - a * b * (a ^ 2 - b ^ 2)),\n      sq_nonneg (a ^ 2 - b ^ 2),\n      sq_nonneg (b ^ 2 - c ^ 2),\n      sq_nonneg (c ^ 2 - a ^ 2),\n      sq_nonneg (a * b + b * c + c * a),\n      sq_nonneg (a * b - b * c),\n      sq_nonneg (b * c - c * a),\n      sq_nonneg (c * a - a * b),\n      sq_nonneg (a ^ 2 + b ^ 2 + c ^ 2),\n      sq_nonneg (a ^ 2 - b ^ 2 + b ^ 2 - c ^ 2 + c ^ 2 - a ^ 2)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 56
+   },
+   "endPos": {
+    "line": 22,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nh₁ : (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 ≤ (a ^ 2 + b ^ 2 + c ^ 2) ^ 4\n⊢ a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤\n    9 * √2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 11.997570872306824,
+ "limit": 45
+}

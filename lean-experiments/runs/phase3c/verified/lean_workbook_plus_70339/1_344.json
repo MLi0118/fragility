@@ -1,0 +1,89 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Prove that the sum is always less than 3/2 for all n ≥ 1\n  intro n\n  have h_main : ∑ k in Finset.Icc 1 n, (k / (2 ^ k + k)) < 3 / 2 := by\n    -- Use the fact that the sum is bounded by a geometric series or similar\n    have h₁ : ∀ k : ℕ, k ≥ 1 → k / (2 ^ k + k) = 0 := by\n      intro k hk\n      have h₂ : k < 2 ^ k + k := by\n        have h₃ : 2 ^ k > 0 := by positivity\n        omega\n      have h₃ : k / (2 ^ k + k) = 0 := by\n        apply Nat.div_eq_of_lt\n        <;> omega\n      exact h₃\n    -- Use the above result to simplify the sum\n    have h₂ : ∑ k in Finset.Icc 1 n, (k / (2 ^ k + k)) = 0 := by\n      calc\n        _ = ∑ k in Finset.Icc 1 n, (k / (2 ^ k + k)) := rfl\n        _ = ∑ k in Finset.Icc 1 n, 0 := by\n          apply Finset.sum_congr rfl\n          intro k hk\n          rw [h₁ k (Finset.mem_Icc.mp hk).1]\n        _ = 0 := by simp\n    rw [h₂]\n    <;> norm_num\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove that the sum is always less than 3/2 for all n ≥ 1\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 24,
+      "text": "  have h_main : ∑ k in Finset.Icc 1 n, (k / (2 ^ k + k)) < 3 / 2 := by\n    -- Use the fact that the sum is bounded by a geometric series or similar\n    have h₁ : ∀ k : ℕ, k ≥ 1 → k / (2 ^ k + k) = 0 := by\n      intro k hk\n      have h₂ : k < 2 ^ k + k := by\n        have h₃ : 2 ^ k > 0 := by positivity\n        omega\n      have h₃ : k / (2 ^ k + k) = 0 := by\n        apply Nat.div_eq_of_lt\n        <;> omega\n      exact h₃\n    -- Use the above result to simplify the sum\n    have h₂ : ∑ k in Finset.Icc 1 n, (k / (2 ^ k + k)) = 0 := by\n      calc\n        _ = ∑ k in Finset.Icc 1 n, (k / (2 ^ k + k)) := rfl\n        _ = ∑ k in Finset.Icc 1 n, 0 := by\n          apply Finset.sum_congr rfl\n          intro k hk\n          rw [h₁ k (Finset.mem_Icc.mp hk).1]\n        _ = 0 := by simp\n    rw [h₂]\n    <;> norm_num\n"
+    },
+    {
+      "start": 25,
+      "end": 26,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 9,
+          "column": 14
+        },
+        "endPos": {
+          "line": 9,
+          "column": 16
+        },
+        "data": "unused variable `hk`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 8
+        },
+        "endPos": {
+          "line": 15,
+          "column": 11
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 4
+        },
+        "endPos": {
+          "line": 27,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_70339' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 0.22294201888144016,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "fb248f77d60f7d0d64c23138b988975e08cd377298589e3f4ff5b38b7ca054b6",
+  "pid": "lean_workbook_plus_70339",
+  "arm": 1,
+  "end": 344,
+  "source": "af05e6567cf646bb05be156f0917a2d44f9f3ecea3d10501282f2eca743f3197"
+}

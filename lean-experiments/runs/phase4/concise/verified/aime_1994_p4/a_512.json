@@ -1,0 +1,87 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove that n = 312 by contradiction.\n  have h₁ : n = 312 := by\n    -- We use the fact that the sum of the floors of the logarithms base 2 of the numbers from 1 to n is 1994.\n    -- We will check that n = 312 is the only solution.\n    have h₂ : n ≤ 312 := by\n      by_contra h\n      -- If n > 312, the sum would exceed 1994.\n      have h₃ : n ≥ 313 := by linarith\n      have h₄ : (∑ k in Finset.Icc 1 n, Int.floor (Real.logb 2 k)) > 1994 := by\n        have h₅ : (∑ k in Finset.Icc 1 n, Int.floor (Real.logb 2 k)) ≥ (∑ k in Finset.Icc 1 313, Int.floor (Real.logb 2 k)) := by\n          apply Finset.sum_le_sum_of_subset_of_nonneg\n          · -- Prove that Finset.Icc 1 313 is a subset of Finset.Icc 1 n\n            apply Finset.Icc_subset_Icc\n            · linarith\n            · linarith\n          · -- Prove that each term in the sum is non-negative\n            intro i _ _\n            exact Int.floor_nonneg.mpr (by\n              have h₆ : Real.logb 2 (i : ℝ) ≥ 0 := by\n                have h₇ : (i : ℝ) ≥ 1 := by\n                  simp_all [Finset.mem_Icc]\n                  <;> norm_num\n                  <;> linarith\n                have h₈ : Real.logb 2 (i : ℝ) = Real.log (i : ℝ) / Real.log 2 := by\n                  simp [Real.logb]\n                rw [h₈]\n                have h₉ : Real.log (i : ℝ) ≥ 0 := by\n                  apply Real.log_nonneg\n                  <;> norm_num\n                  <;> linarith\n                have h₁₀ : Real.log 2 > 0 := Real.log_pos (by norm_num)\n                have h₁₁ : Real.log (i : ℝ) / Real.log 2 ≥ ",
+  "steps": [
+    {
+      "start": 1,
+      "end": 32,
+      "text": "  -- Plan: We will prove that n = 312 by contradiction.\n  have h₁ : n = 312 := by\n    -- We use the fact that the sum of the floors of the logarithms base 2 of the numbers from 1 to n is 1994.\n    -- We will check that n = 312 is the only solution.\n    have h₂ : n ≤ 312 := by\n      by_contra h\n      -- If n > 312, the sum would exceed 1994.\n      have h₃ : n ≥ 313 := by linarith\n      have h₄ : (∑ k in Finset.Icc 1 n, Int.floor (Real.logb 2 k)) > 1994 := by\n        have h₅ : (∑ k in Finset.Icc 1 n, Int.floor (Real.logb 2 k)) ≥ (∑ k in Finset.Icc 1 313, Int.floor (Real.logb 2 k)) := by\n          apply Finset.sum_le_sum_of_subset_of_nonneg\n          · -- Prove that Finset.Icc 1 313 is a subset of Finset.Icc 1 n\n            apply Finset.Icc_subset_Icc\n            · linarith\n            · linarith\n          · -- Prove that each term in the sum is non-negative\n            intro i _ _\n            exact Int.floor_nonneg.mpr (by\n              have h₆ : Real.logb 2 (i : ℝ) ≥ 0 := by\n                have h₇ : (i : ℝ) ≥ 1 := by\n                  simp_all [Finset.mem_Icc]\n                  <;> norm_num\n                  <;> linarith\n                have h₈ : Real.logb 2 (i : ℝ) = Real.log (i : ℝ) / Real.log 2 := by\n                  simp [Real.logb]\n                rw [h₈]\n                have h₉ : Real.log (i : ℝ) ≥ 0 := by\n                  apply Real.log_nonneg\n                  <;> norm_num\n                  <;> linarith\n                have h₁₀ : Real.log 2 > 0 := Real.log_pos (by norm_num)\n                have h₁₁ : Real.log (i : ℝ) / Real.log 2 ≥ "
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 59
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 13,
+          "column": 77
+        },
+        "endPos": {
+          "line": 36,
+          "column": 58
+        },
+        "data": "unsolved goals\ncase refine_1\nn : ℕ\nh₀✝ : 0 < n\nh₀ : ∑ k ∈ Finset.Icc 1 n, ⌊logb 2 ↑k⌋ = 1994\nh : ¬n ≤ 312\nh₃ : n ≥ 313\n⊢ LocallyFiniteOrder ℝ\n\ncase refine_2\nn : ℕ\nh₀✝ : 0 < n\nh₀ : ∑ k ∈ Finset.Icc 1 n, ⌊logb 2 ↑k⌋ = 1994\nh : ¬n ≤ 312\nh₃ : n ≥ 313\nh₅ : ∑ k ∈ Finset.Icc 1 n, ⌊logb 2 ↑k⌋ ≥ ∑ k ∈ Finset.Icc 1 313, ⌊logb 2 k⌋\n⊢ ∑ k ∈ Finset.Icc 1 n, ⌊logb 2 ↑k⌋ > 1994"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 9,
+          "column": 25
+        },
+        "endPos": {
+          "line": 36,
+          "column": 58
+        },
+        "data": "unsolved goals\nn : ℕ\nh₀✝ : 0 < n\nh₀ : ∑ k ∈ Finset.Icc 1 n, ⌊logb 2 ↑k⌋ = 1994\nh : ¬n ≤ 312\nh₃ : n ≥ 313\nh₄ : ∑ k ∈ Finset.Icc 1 n, ⌊logb 2 ↑k⌋ > 1994\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 23
+        },
+        "endPos": {
+          "line": 36,
+          "column": 58
+        },
+        "data": "unsolved goals\nn : ℕ\nh₀✝ : 0 < n\nh₀ : ∑ k ∈ Finset.Icc 1 n, ⌊logb 2 ↑k⌋ = 1994\nh₂ : n ≤ 312\n⊢ n = 312"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 79
+        },
+        "endPos": {
+          "line": 36,
+          "column": 58
+        },
+        "data": "unsolved goals\nn : ℕ\nh₀✝ : 0 < n\nh₀ : ∑ k ∈ Finset.Icc 1 n, ⌊logb 2 ↑k⌋ = 1994\nh₁ : n = 312\n⊢ n = 312"
+      }
+    ],
+    "error_step": 28,
+    "error_line": 32,
+    "audit": null
+  },
+  "seconds": 0.18527749739587307,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "364bc19a7de16a388f11071dd20692b3221492a16e45d4fa6e15d97b8198ffb3",
+  "offset": 4,
+  "pid": "aime_1994_p4",
+  "arm": "a",
+  "end": 512,
+  "source": "aecfe98e2c8ab51995a9ec703d6f627a5b95c935e53a9b1166d0221880111bb5"
+}

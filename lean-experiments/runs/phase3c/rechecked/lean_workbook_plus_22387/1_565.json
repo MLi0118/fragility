@@ -1,0 +1,103 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove that (3 * (a * b + b * c + c * a)) / (a + b + c) ^ 2 ≤ 1.\n  -- We will consider two cases: a + b + c = 0 and a + b + c ≠ 0.\n  by_cases h : a + b + c = 0\n  · -- Case 1: a + b + c = 0\n    have h₁ : (3 * (a * b + b * c + c * a)) / (a + b + c) ^ 2 ≤ 1 := by\n      rw [h]\n      simp\n      <;>\n      (try norm_num) <;>\n      (try linarith [sq_nonneg (a + b + c), sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)])\n      <;>\n      (try ring_nf) <;>\n      (try nlinarith [sq_nonneg (a + b + c), sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)])\n    exact h₁\n  · -- Case 2: a + b + c ≠ 0\n    have h₁ : (a + b + c) ^ 2 > 0 := by\n      -- Prove that (a + b + c) ^ 2 > 0 since a + b + c ≠ 0\n      have h₂ : a + b + c ≠ 0 := h\n      have h₃ : (a + b + c) ^ 2 > 0 := by\n        exact sq_pos_of_ne_zero h₂\n      exact h₃\n    have h₂ : (3 * (a * b + b * c + c * a)) / (a + b + c) ^ 2 ≤ 1 := by\n      -- Prove that (3 * (a * b + b * c + c * a)) / (a + b + c) ^ 2 ≤ 1\n      rw [div_le_one (by positivity)]\n      -- We need to show 3 * (a * b + b * c + c * a) ≤ (a + b + c) ^ 2\n      nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n        sq_nonneg (a + b + c), sq_nonneg (a + b - c), sq_nonneg (a - b + c),\n        sq_nonneg (-a + b + c)]\n    exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 30,
+      "text": "  -- Plan: We need to prove that (3 * (a * b + b * c + c * a)) / (a + b + c) ^ 2 ≤ 1.\n  -- We will consider two cases: a + b + c = 0 and a + b + c ≠ 0.\n  by_cases h : a + b + c = 0\n  · -- Case 1: a + b + c = 0\n    have h₁ : (3 * (a * b + b * c + c * a)) / (a + b + c) ^ 2 ≤ 1 := by\n      rw [h]\n      simp\n      <;>\n      (try norm_num) <;>\n      (try linarith [sq_nonneg (a + b + c), sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)])\n      <;>\n      (try ring_nf) <;>\n      (try nlinarith [sq_nonneg (a + b + c), sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)])\n    exact h₁\n  · -- Case 2: a + b + c ≠ 0\n    have h₁ : (a + b + c) ^ 2 > 0 := by\n      -- Prove that (a + b + c) ^ 2 > 0 since a + b + c ≠ 0\n      have h₂ : a + b + c ≠ 0 := h\n      have h₃ : (a + b + c) ^ 2 > 0 := by\n        exact sq_pos_of_ne_zero h₂\n      exact h₃\n    have h₂ : (3 * (a * b + b * c + c * a)) / (a + b + c) ^ 2 ≤ 1 := by\n      -- Prove that (3 * (a * b + b * c + c * a)) / (a + b + c) ^ 2 ≤ 1\n      rw [div_le_one (by positivity)]\n      -- We need to show 3 * (a * b + b * c + c * a) ≤ (a + b + c) ^ 2\n      nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n        sq_nonneg (a + b + c), sq_nonneg (a + b - c), sq_nonneg (a - b + c),\n        sq_nonneg (-a + b + c)]\n    exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 9
+        },
+        "endPos": {
+          "line": 19,
+          "column": 11
+        },
+        "data": "unused variable `h₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 6
+        },
+        "endPos": {
+          "line": 12,
+          "column": 20
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 6
+        },
+        "endPos": {
+          "line": 13,
+          "column": 101
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 6
+        },
+        "endPos": {
+          "line": 15,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 16,
+          "column": 6
+        },
+        "endPos": {
+          "line": 16,
+          "column": 102
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_22387' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 0.9480794733390212,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "73c8a00c4c5f7e5a2df30effd409b7ac7aa8c962cc28546dfe060fb1306a54dd",
+  "pid": "lean_workbook_plus_22387",
+  "arm": 1,
+  "end": 565,
+  "source": "d39a9f7c35d9bea664e848f47e19a9d493a5c1b3f7a21b76d30d3496334a5729"
+}

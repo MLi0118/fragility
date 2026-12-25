@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_78689 (n : ℕ) (h : n % 2 = 1) : ¬ 3 ∣ (2^n - 1) := by",
+ "body": "  -- Plan: We will use the fact that if 3 divides 2^n - 1, then 2^n ≡ 1 mod 3.\n  -- However, since n is odd, we can show that 2^n ≡ 2 mod 3, which is a contradiction.\n  have h₁ : 2 ^ n % 3 = 2 := by\n    have h₂ : n % 2 = 1 := h\n    have h₃ : n % 2 = 1 := h₂\n    have h₄ : ∃ k, n = 2 * k + 1 := by\n      use n / 2\n      have h₅ : n % 2 = 1 := h₃\n      omega\n    rcases h₄ with ⟨k, rfl⟩\n    -- Now we need to show that 2^(2*k + 1) % 3 = 2\n    have h₅ : (2 : ℕ) ^ (2 * k + 1) % 3 = 2 := by\n      -- We will use the fact that 2^2 ≡ 1 mod 3 and properties of exponents\n      have h₆ : (2 : ℕ) ^ 2 % 3 = 1 := by norm_num\n      have h₇ : (2 : ℕ) ^ (2 * k + 1) % 3 = 2 := by\n        -- Use the fact that 2^2 ≡ 1 mod 3 and properties of exponents\n        rw [pow_add, pow_mul]\n        simp [h₆, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n        <;> induction k <;> simp [*, pow_add, pow_mul, Nat.mul_mod, Nat.pow_mod, Nat.add_mod] at * <;> omega\n      exact h₇\n    exact h₅\n  -- Now we need to show that 3 does not divide 2^n - 1\n  have h₂ : ¬ 3 ∣ (2 ^ n - 1) := by\n    intro h₃\n    have h₄ : 3 ∣ (2 ^ n - 1) := h₃\n    have h₅ : 2 ^ n % 3 = 2 := h₁\n    have h₆ : (2 ^ n - 1) % 3 = 1 := by\n      have h₇ : 2 ^ n % 3 = 2 := h₅\n      have h₈ : (2 ^ n - 1) % 3 = 1 := by\n        have h₉ : 2 ^ n % 3 = 2 := h₇\n        have h₁₀ : (2 ^ n - 1) % 3 = 1 := by\n          (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n        exact h₁₀\n      exact h₈\n    have h₇ : 3 ∣ (2 ^ n - 1) := h₄\n    have h₈ : (2 ^ n - 1) % 3 = 0 := by\n      omega\n    omega\n  exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 35,
+    "column": 159
+   },
+   "endPos": {
+    "line": 35,
+    "column": 169
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 26,
+ "error_line": 32,
+ "audit": null,
+ "seconds": 0.8085029637441039
+}

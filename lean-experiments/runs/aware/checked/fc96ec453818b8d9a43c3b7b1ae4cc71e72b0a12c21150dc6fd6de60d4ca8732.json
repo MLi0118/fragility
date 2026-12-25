@@ -1,0 +1,33 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_18009 : x^2 + y^2 ≥ 1 / 2 ∧ x * y ≤ 1 / 4 → 2 * (x^2 + y^2)^5 ≥ 1 / 16 ∧ 1 / 16 ≥ (x * y)^2 := by",
+ "body": "  -- Plan: Use `norm_num` and `nlinarith` to handle the inequalities.\n  intro h\n  have h₁ : 2 * (x^2 + y^2)^5 ≥ 1 / 16 := by\n    norm_num at h ⊢\n    <;>\n    (try omega) <;>\n    (try nlinarith [sq_nonneg (x^2 + y^2), sq_nonneg (x^2 - y^2), sq_nonneg (x * y)]) <;>\n    (try ring_nf at h ⊢) <;>\n    (try nlinarith) <;>\n    (try omega)\n    <;>\n    (try\n      {\n        cases x <;> cases y <;> norm_num at h ⊢ <;>\n        (try omega) <;>\n        (try nlinarith) <;>\n        (try ring_nf at h ⊢) <;>\n        (try nlinarith) <;>\n        (try omega)\n      })\n    <;>\n    (try\n      {\n        cases x <;> cases y <;> norm_num at h ⊢ <;>\n        (try omega) <;>\n        (",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 29,
+    "column": 9
+   },
+   "endPos": null,
+   "data": "unexpected end of input; expected '{'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 122
+   },
+   "endPos": {
+    "line": 29,
+    "column": 9
+   },
+   "data": "unsolved goals\nx y : ℕ\nh : x ^ 2 + y ^ 2 ≥ 1 / 2 ∧ x * y ≤ 1 / 4\nh₁ : 2 * (x ^ 2 + y ^ 2) ^ 5 ≥ 1 / 16\n⊢ 2 * (x ^ 2 + y ^ 2) ^ 5 ≥ 1 / 16 ∧ 1 / 16 ≥ (x * y) ^ 2"
+  }
+ ],
+ "error_step": 25,
+ "error_line": 26,
+ "audit": null,
+ "seconds": 0.1835843725129962,
+ "limit": 45
+}

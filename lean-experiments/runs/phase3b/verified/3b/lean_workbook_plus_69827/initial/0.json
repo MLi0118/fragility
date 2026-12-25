@@ -1,0 +1,144 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove two things: 0 < x + y and x + y ≤ 3.\n  have h₁ : 0 < x + y := by\n    by_contra h₁\n    -- Assume x + y ≤ 0 and derive a contradiction.\n    have h₂ : x + y ≤ 0 := by linarith\n    have h₃ : x ^ 3 + y ^ 3 + (x + y) / 4 ≤ (x + y) / 4 := by\n      have h₄ : x ^ 3 + y ^ 3 ≤ 0 := by\n        -- Prove that x^3 + y^3 ≤ 0 when x + y ≤ 0.\n        have h₅ : y ≤ -x := by linarith\n        have h₆ : y ^ 2 ≥ 0 := by nlinarith\n        have h₇ : y ^ 3 ≤ 0 := by\n          nlinarith [sq_nonneg (x + y), sq_nonneg (x - y), sq_nonneg (x - 1), sq_nonneg (y - 1)]\n        have h₈ : x ^ 3 ≤ 0 := by\n          nlinarith [sq_nonneg (x + y), sq_nonneg (x - y), sq_nonneg (x - 1), sq_nonneg (y - 1)]\n        nlinarith\n      nlinarith\n    have h₉ : (x + y) / 4 ≤ 0 := by linarith\n    have h₁₀ : x ^ 3 + y ^ 3 + (x + y) / 4 ≤ 0 := by linarith\n    linarith\n  have h₂ : x + y ≤ 3 := by\n    by_contra h₂\n    -- Assume x + y > 3 and derive a contradiction.\n    have h₃ : x + y > 3 := by linarith\n    have h₄ : x ^ 3 + y ^ 3 + (x + y) / 4 > 15 / 2 := by\n      have h₅ : x ^ 3 + y ^ 3 ≥ (x + y) ^ 3 / 4 := by\n        -- Prove that x^3 + y^3 ≥ (x + y)^3 / 4 when x + y > 3.\n        nlinarith [sq_nonneg (x - y), sq_nonneg (x + y), sq_nonneg (x + y - 2),\n          sq_nonneg (x + y - 3), sq_nonneg (x - 1), sq_nonneg (y - 1)]\n      have h₆ : (x + y) ^ 3 / 4 + (x + y) / 4 > 15 / 2 := by\n        -- Prove that (x + y)^3 / 4 + (x + y) / 4 > 15 / 2 when x + y > 3.\n        have h₇ : x + y > 3 := by linarith\n        have h₈ : (x + y) ^ 3 > 27 := by\n          nlinarith [sq_nonneg (x + y - 3), sq_nonneg (x + y + 3)]\n        have h₉ : (x + y) ^ 3 / 4 > 27 / 4 := by\n          nlinarith\n        nlinarith\n      nlinarith\n    linarith\n  exact ⟨h₁, h₂⟩\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 19,
+      "text": "  -- Plan: We need to prove two things: 0 < x + y and x + y ≤ 3.\n  have h₁ : 0 < x + y := by\n    by_contra h₁\n    -- Assume x + y ≤ 0 and derive a contradiction.\n    have h₂ : x + y ≤ 0 := by linarith\n    have h₃ : x ^ 3 + y ^ 3 + (x + y) / 4 ≤ (x + y) / 4 := by\n      have h₄ : x ^ 3 + y ^ 3 ≤ 0 := by\n        -- Prove that x^3 + y^3 ≤ 0 when x + y ≤ 0.\n        have h₅ : y ≤ -x := by linarith\n        have h₆ : y ^ 2 ≥ 0 := by nlinarith\n        have h₇ : y ^ 3 ≤ 0 := by\n          nlinarith [sq_nonneg (x + y), sq_nonneg (x - y), sq_nonneg (x - 1), sq_nonneg (y - 1)]\n        have h₈ : x ^ 3 ≤ 0 := by\n          nlinarith [sq_nonneg (x + y), sq_nonneg (x - y), sq_nonneg (x - 1), sq_nonneg (y - 1)]\n        nlinarith\n      nlinarith\n    have h₉ : (x + y) / 4 ≤ 0 := by linarith\n    have h₁₀ : x ^ 3 + y ^ 3 + (x + y) / 4 ≤ 0 := by linarith\n    linarith\n"
+    },
+    {
+      "start": 20,
+      "end": 38,
+      "text": "  have h₂ : x + y ≤ 3 := by\n    by_contra h₂\n    -- Assume x + y > 3 and derive a contradiction.\n    have h₃ : x + y > 3 := by linarith\n    have h₄ : x ^ 3 + y ^ 3 + (x + y) / 4 > 15 / 2 := by\n      have h₅ : x ^ 3 + y ^ 3 ≥ (x + y) ^ 3 / 4 := by\n        -- Prove that x^3 + y^3 ≥ (x + y)^3 / 4 when x + y > 3.\n        nlinarith [sq_nonneg (x - y), sq_nonneg (x + y), sq_nonneg (x + y - 2),\n          sq_nonneg (x + y - 3), sq_nonneg (x - 1), sq_nonneg (y - 1)]\n      have h₆ : (x + y) ^ 3 / 4 + (x + y) / 4 > 15 / 2 := by\n        -- Prove that (x + y)^3 / 4 + (x + y) / 4 > 15 / 2 when x + y > 3.\n        have h₇ : x + y > 3 := by linarith\n        have h₈ : (x + y) ^ 3 > 27 := by\n          nlinarith [sq_nonneg (x + y - 3), sq_nonneg (x + y + 3)]\n        have h₉ : (x + y) ^ 3 / 4 > 27 / 4 := by\n          nlinarith\n        nlinarith\n      nlinarith\n    linarith\n"
+    },
+    {
+      "start": 39,
+      "end": 40,
+      "text": "  exact ⟨h₁, h₂⟩\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 9
+        },
+        "endPos": {
+          "line": 8,
+          "column": 11
+        },
+        "data": "unused variable `h₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 13
+        },
+        "endPos": {
+          "line": 12,
+          "column": 15
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 13
+        },
+        "endPos": {
+          "line": 13,
+          "column": 15
+        },
+        "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 9
+        },
+        "endPos": {
+          "line": 20,
+          "column": 11
+        },
+        "data": "unused variable `h₉`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 9
+        },
+        "endPos": {
+          "line": 21,
+          "column": 12
+        },
+        "data": "unused variable `h₁₀`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 9
+        },
+        "endPos": {
+          "line": 26,
+          "column": 11
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 34,
+          "column": 13
+        },
+        "endPos": {
+          "line": 34,
+          "column": 15
+        },
+        "data": "unused variable `h₇`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 37,
+          "column": 13
+        },
+        "endPos": {
+          "line": 37,
+          "column": 15
+        },
+        "data": "unused variable `h₉`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_69827' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "source": "deab100a1cdb01e1133f89fa28644fc8c9be04c0631069728458cf6b321b0b04",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 7.415909421630204
+}

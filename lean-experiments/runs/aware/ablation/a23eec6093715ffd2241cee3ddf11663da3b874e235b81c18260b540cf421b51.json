@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem induction_sum2kp1npqsqm1 (n : ℕ) :\n  ∑ k ∈ Finset.range n, (2 * k + 3) = (n + 1) ^ 2 - 1 := by",
+ "body": "  -- Plan: Use induction on n to prove the statement.\n  have h : ∀ n : ℕ, ∑ k in Finset.range n, (2 * k + 3) = (n + 1) ^ 2 - 1 := by\n    intro n\n    induction n with\n    | zero =>\n      -- Base case: n = 0\n      simp\n    | succ n ih =>\n      -- Inductive step: assume the statement holds for n, prove for n + 1\n      rw [Finset.sum_range_succ, ih]\n      simp [Nat.succ_eq_add_one, pow_two, Nat.mul_succ, Nat.add_assoc]\n      <;> ring_nf at *\n      <;> omega",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 57
+   },
+   "endPos": {
+    "line": 17,
+    "column": 15
+   },
+   "data": "unsolved goals\nn : ℕ\nh : ∀ (n : ℕ), ∑ k ∈ Finset.range n, (2 * k + 3) = (n + 1) ^ 2 - 1\n⊢ ∑ k ∈ Finset.range n, (2 * k + 3) = (n + 1) ^ 2 - 1"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.30473851319402456,
+ "limit": 45
+}

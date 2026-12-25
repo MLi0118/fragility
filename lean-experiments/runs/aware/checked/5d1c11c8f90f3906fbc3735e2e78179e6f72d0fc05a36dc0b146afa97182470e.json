@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_51507 : √x = 5 → x = 25 := by",
+ "body": "  -- Plan: We will prove this by contradiction.\n  intro h\n  have h₁ : x = 25 := by\n    -- Use the property of square roots to derive a contradiction if x ≠ 25.\n    have h₂ : x ≤ 25 := by\n      by_contra h₃\n      -- If x > 25, then √x > 5, which contradicts the given √x = 5.\n      have h₄ : x ≥ 26 := by\n        omega\n      have h₅ : √x > 5 := by\n        -- Use the fact that if x ≥ 26, then √x > 5.\n        have h₆ : (x : ℝ) ≥ 26 := by\n          norm_cast\n        have h₇ : √x > 5 := by\n          apply Real.lt_sqrt_of_sq_lt\n          norm_num at h₆ ⊢\n          <;> nlinarith\n        exact h₇\n      linarith\n    -- If x ≤ 25, then √x ≤ 5, but we need to show x = 25.\n    have h₃ : x ≥ 25 := by\n      by_contra h₄\n      -- If x < 25, then √x < 5, which contradicts the given √x = 5.\n      have h₅ : x ≤ 24 := by\n        omega\n      have h₆ : √x < 5 := by\n        -- Use the fact that if x ≤ 24, then √x < 5.\n        have h₇ : (x : ℝ) ≤ 24 := by\n          norm_cast\n        have h₈ : √x < 5 := by\n          rw [Real.sqrt_lt (by positivity)] <;> norm_num at h₇ ⊢ <;>\n            (try norm_num) <;> (try nlinarith) <;> (try linarith)\n          <;> nlinarith\n        exact h₈\n      linarith\n    -- Combine the inequalities to get x = 25.\n    have h₄ : x = 25 := by\n      have h₅ : x ≤ 25 := h₂\n      have h₆ : x ≥ 25 := h₃\n      have h₇ : x = 25 := by\n        omega\n      exact h₇\n    exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 8
+   },
+   "endPos": {
+    "line": 12,
+    "column": 13
+   },
+   "data": "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants."
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 28,
+    "column": 8
+   },
+   "endPos": {
+    "line": 28,
+    "column": 13
+   },
+   "data": "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants."
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 34,
+    "column": 31
+   },
+   "endPos": {
+    "line": 34,
+    "column": 41
+   },
+   "data": "failed to prove positivity/nonnegativity/nonzeroness"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 44,
+    "column": 8
+   },
+   "endPos": {
+    "line": 44,
+    "column": 13
+   },
+   "data": "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants."
+  }
+ ],
+ "error_step": 6,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 0.3314180262386799,
+ "limit": 45
+}

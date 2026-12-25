@@ -1,0 +1,156 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Prove the inequality 2 - Real.sqrt 2 ≥ 2 - x - 1 / (2 * x) for all x > 0.\n  have h_main : ∀ (x : ℝ), x > 0 → 2 - Real.sqrt 2 ≥ 2 - x - 1 / (2 * x) := by\n    intro x hx\n    have h₁ : 0 < x := hx\n    have h₂ : 0 < 2 * x := by linarith\n    have h₃ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    have h₄ : 0 < Real.sqrt 2 * x := by positivity\n    have h₅ : 0 < Real.sqrt 2 * x * (2 * x) := by positivity\n    -- Use the fact that the square of any real number is non-negative to establish the inequality.\n    have h₆ : (x - Real.sqrt 2 / 2) ^ 2 ≥ 0 := by nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n    -- Use the non-negativity of the square to derive the desired inequality.\n    have h₇ : 2 - Real.sqrt 2 ≥ 2 - x - 1 / (2 * x) := by\n      have h₇₁ : 0 < 2 * x := by linarith\n      have h₇₂ : 0 < Real.sqrt 2 * x := by positivity\n      have h₇₃ : 0 < Real.sqrt 2 * x * (2 * x) := by positivity\n      field_simp\n      rw [div_le_iff (by positivity)]\n      nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n        sq_nonneg (x - Real.sqrt 2 / 2),\n        sq_nonneg (x - 1 / 2),\n        sq_nonneg (Real.sqrt 2 - 2 * x)]\n    exact h₇\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 22,
+      "text": "  -- Plan: Prove the inequality 2 - Real.sqrt 2 ≥ 2 - x - 1 / (2 * x) for all x > 0.\n  have h_main : ∀ (x : ℝ), x > 0 → 2 - Real.sqrt 2 ≥ 2 - x - 1 / (2 * x) := by\n    intro x hx\n    have h₁ : 0 < x := hx\n    have h₂ : 0 < 2 * x := by linarith\n    have h₃ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    have h₄ : 0 < Real.sqrt 2 * x := by positivity\n    have h₅ : 0 < Real.sqrt 2 * x * (2 * x) := by positivity\n    -- Use the fact that the square of any real number is non-negative to establish the inequality.\n    have h₆ : (x - Real.sqrt 2 / 2) ^ 2 ≥ 0 := by nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n    -- Use the non-negativity of the square to derive the desired inequality.\n    have h₇ : 2 - Real.sqrt 2 ≥ 2 - x - 1 / (2 * x) := by\n      have h₇₁ : 0 < 2 * x := by linarith\n      have h₇₂ : 0 < Real.sqrt 2 * x := by positivity\n      have h₇₃ : 0 < Real.sqrt 2 * x * (2 * x) := by positivity\n      field_simp\n      rw [div_le_iff (by positivity)]\n      nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n        sq_nonneg (x - Real.sqrt 2 / 2),\n        sq_nonneg (x - 1 / 2),\n        sq_nonneg (Real.sqrt 2 - 2 * x)]\n    exact h₇\n"
+    },
+    {
+      "start": 23,
+      "end": 24,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 9
+        },
+        "endPos": {
+          "line": 8,
+          "column": 11
+        },
+        "data": "unused variable `h₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 9,
+          "column": 9
+        },
+        "endPos": {
+          "line": 9,
+          "column": 11
+        },
+        "data": "unused variable `h₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 9
+        },
+        "endPos": {
+          "line": 10,
+          "column": 11
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 11,
+          "column": 9
+        },
+        "endPos": {
+          "line": 11,
+          "column": 11
+        },
+        "data": "unused variable `h₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 9
+        },
+        "endPos": {
+          "line": 12,
+          "column": 11
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 9
+        },
+        "endPos": {
+          "line": 14,
+          "column": 11
+        },
+        "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 11
+        },
+        "endPos": {
+          "line": 17,
+          "column": 14
+        },
+        "data": "unused variable `h₇₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 11
+        },
+        "endPos": {
+          "line": 18,
+          "column": 14
+        },
+        "data": "unused variable `h₇₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 11
+        },
+        "endPos": {
+          "line": 19,
+          "column": 14
+        },
+        "data": "unused variable `h₇₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'algebra_amgm_faxinrrp2msqrt2geq2mxm1div2x' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 1.3116874247789383,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "acc95f19ee12ea71109e335da19bed7bc5ef878390708832161b99a73518cbbf",
+  "offset": 4,
+  "pid": "algebra_amgm_faxinrrp2msqrt2geq2mxm1div2x",
+  "arm": "b",
+  "end": 442,
+  "source": "af26ed0abc7eaea2f3e224f40ac2ab8b39ac025cc4c4a0cae80eae2137a56262"
+}

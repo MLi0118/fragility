@@ -1,0 +1,101 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Compute f(4) and then f(f(4)) step by step.\n  have h₁ : f 4 = 13 := by\n    have h₂ : f 4 = (4 : ℝ) ^ 2 - 4 * Real.sqrt 4 + 1 := by\n      rw [h₀]\n      <;> norm_num\n    rw [h₂]\n    have h₃ : Real.sqrt 4 = 2 := by\n      rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n    rw [h₃]\n    <;> norm_num\n    <;> linarith\n  \n  have h₂ : f (f 4) = f 13 := by rw [h₁]\n  rw [h₂]\n  have h₃ : f 13 = (13 : ℝ) ^ 2 - 4 * Real.sqrt 13 + 1 := by\n    rw [h₀]\n    <;> norm_num\n  rw [h₃]\n  have h₄ : Real.sqrt 13 ≥ 0 := Real.sqrt_nonneg 13\n  have h₅ : Real.sqrt 13 ^ 2 = 13 := Real.sq_sqrt (by positivity)\n  nlinarith [Real.sqrt_nonneg 13, Real.sq_sqrt (show 0 ≤ 13 by norm_num)]\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 11,
+      "text": "  -- Plan: Compute f(4) and then f(f(4)) step by step.\n  have h₁ : f 4 = 13 := by\n    have h₂ : f 4 = (4 : ℝ) ^ 2 - 4 * Real.sqrt 4 + 1 := by\n      rw [h₀]\n      <;> norm_num\n    rw [h₂]\n    have h₃ : Real.sqrt 4 = 2 := by\n      rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n    rw [h₃]\n    <;> norm_num\n    <;> linarith\n"
+    },
+    {
+      "start": 12,
+      "end": 13,
+      "text": "  \n  have h₂ : f (f 4) = f 13 := by rw [h₁]\n"
+    },
+    {
+      "start": 14,
+      "end": 14,
+      "text": "  rw [h₂]\n"
+    },
+    {
+      "start": 15,
+      "end": 17,
+      "text": "  have h₃ : f 13 = (13 : ℝ) ^ 2 - 4 * Real.sqrt 13 + 1 := by\n    rw [h₀]\n    <;> norm_num\n"
+    },
+    {
+      "start": 18,
+      "end": 18,
+      "text": "  rw [h₃]\n"
+    },
+    {
+      "start": 19,
+      "end": 19,
+      "text": "  have h₄ : Real.sqrt 13 ≥ 0 := Real.sqrt_nonneg 13\n"
+    },
+    {
+      "start": 20,
+      "end": 20,
+      "text": "  have h₅ : Real.sqrt 13 ^ 2 = 13 := Real.sq_sqrt (by positivity)\n"
+    },
+    {
+      "start": 21,
+      "end": 22,
+      "text": "  nlinarith [Real.sqrt_nonneg 13, Real.sq_sqrt (show 0 ≤ 13 by norm_num)]\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 8
+        },
+        "endPos": {
+          "line": 15,
+          "column": 16
+        },
+        "data": "linarith failed to find a contradiction\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 4 * √x + 1\nh₂ : f 4 = 4 ^ 2 - 4 * √4 + 1\nh₃ : √4 = 2\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 24
+        },
+        "endPos": {
+          "line": 15,
+          "column": 16
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 4 * √x + 1\nh₂ : f 4 = 4 ^ 2 - 4 * √4 + 1\nh₃ : √4 = 2\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 2
+        },
+        "endPos": {
+          "line": 25,
+          "column": 73
+        },
+        "data": "linarith failed to find a contradiction\ncase h2.h\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 4 * √x + 1\nh₁ : f 4 = 13\nh₂ : f (f 4) = f 13\nh₃ : f 13 = 13 ^ 2 - 4 * √13 + 1\nh₄ : √13 ≥ 0\nh₅ : √13 ^ 2 = 13\na✝ : 70 < 13 ^ 2 - 4 * √13 + 1\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 11,
+    "audit": null
+  },
+  "seconds": 0.5615426134318113,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "95658f090d630de23c183823a96fb8bddee96d10808a5ff132ae938e945f80c1",
+  "offset": 4,
+  "pid": "mathd_algebra_493",
+  "arm": "a",
+  "end": 299,
+  "source": "e737ec3af4b2e987cb27647ce2f511568868ec49e2d9124589f3fa6f1166da3a"
+}

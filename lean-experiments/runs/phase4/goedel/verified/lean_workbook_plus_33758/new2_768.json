@@ -1,0 +1,135 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove this by induction on n.\n  have h_main : (∑ i in Finset.range n, x i)^2 - ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0 := by\n    have h₁ : (∑ i in Finset.range n, x i)^2 - ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0 := by\n      -- Use the fact that the difference of squares is non-negative\n      have h₂ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n        -- Prove that the square of the sum is at least the sum of the squares with coefficients\n        have h₃ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ (∑ i in Finset.range n, x i) * x i := by\n          intro i hi\n          have h₄ : i < n := Finset.mem_range.mp hi\n          have h₅ : (2 * i - 1) * x i ^ 2 ≤ (∑ i in Finset.range n, x i) * x i := by\n            have h₆ : x i ≤ ∑ i in Finset.range n, x i := by\n              apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n            have h₇ : 2 * i - 1 ≤ ∑ i in Finset.range n, x i := by\n              have h₈ : 2 * i - 1 ≤ i := by\n                cases i with\n                | zero => simp\n                | succ i =>\n                  simp [Nat.mul_succ, Nat.add_assoc]\n                  <;> omega\n              have h₉ : i ≤ ∑ i in Finset.range n, x i := by\n                have h₁₀ : i < n := Finset.mem_range.mp hi\n                have h₁₁ : i ≤ ∑ i in Finset.range n, x i := by\n                  calc\n                    i ≤ ∑ i in Finset.range n, x i := by\n                      have h₁₂ : i ∈ Finset.range n := hi\n                      have h₁₃ : x i ≤ ∑ i in Finset.range n, x i := by\n                        apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n                      omega\n                    _ = ∑ i in Finset.range n, x i := by rfl\n                exact h₁₁\n              omega\n            have h₁₀ : (2 * i - 1) * x i ^ 2 ≤ (∑ i in Finset.range n, x i) * x i := by\n              have h₁₁ : 2 * i - 1 ≤ ∑ i in Finset.range n, x i := h₇\n              have h₁₂ : x i ≤ ∑ i in Finset.range n, x i := h₆\n              have h₁₃ : (2 * i - 1) * x i ^ 2 ≤ (∑ i in Finset.range n, x i) * x i := by\n                calc\n                  (2 * i - 1) * x i ^ 2 = (2 * i - 1) * x i * x i := by ring\n                  _ ≤ (∑ i in Finset.range",
+  "steps": [
+    {
+      "start": 1,
+      "end": 38,
+      "text": "  -- Plan: We will prove this by induction on n.\n  have h_main : (∑ i in Finset.range n, x i)^2 - ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0 := by\n    have h₁ : (∑ i in Finset.range n, x i)^2 - ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0 := by\n      -- Use the fact that the difference of squares is non-negative\n      have h₂ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n        -- Prove that the square of the sum is at least the sum of the squares with coefficients\n        have h₃ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ (∑ i in Finset.range n, x i) * x i := by\n          intro i hi\n          have h₄ : i < n := Finset.mem_range.mp hi\n          have h₅ : (2 * i - 1) * x i ^ 2 ≤ (∑ i in Finset.range n, x i) * x i := by\n            have h₆ : x i ≤ ∑ i in Finset.range n, x i := by\n              apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n            have h₇ : 2 * i - 1 ≤ ∑ i in Finset.range n, x i := by\n              have h₈ : 2 * i - 1 ≤ i := by\n                cases i with\n                | zero => simp\n                | succ i =>\n                  simp [Nat.mul_succ, Nat.add_assoc]\n                  <;> omega\n              have h₉ : i ≤ ∑ i in Finset.range n, x i := by\n                have h₁₀ : i < n := Finset.mem_range.mp hi\n                have h₁₁ : i ≤ ∑ i in Finset.range n, x i := by\n                  calc\n                    i ≤ ∑ i in Finset.range n, x i := by\n                      have h₁₂ : i ∈ Finset.range n := hi\n                      have h₁₃ : x i ≤ ∑ i in Finset.range n, x i := by\n                        apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n                      omega\n                    _ = ∑ i in Finset.range n, x i := by rfl\n                exact h₁₁\n              omega\n            have h₁₀ : (2 * i - 1) * x i ^ 2 ≤ (∑ i in Finset.range n, x i) * x i := by\n              have h₁₁ : 2 * i - 1 ≤ ∑ i in Finset.range n, x i := h₇\n              have h₁₂ : x i ≤ ∑ i in Finset.range n, x i := h₆\n              have h₁₃ : (2 * i - 1) * x i ^ 2 ≤ (∑ i in Finset.range n, x i) * x i := by\n                calc\n                  (2 * i - 1) * x i ^ 2 = (2 * i - 1) * x i * x i := by ring\n                  _ ≤ (∑ i in Finset.range"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 42
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ','"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 25
+        },
+        "endPos": {
+          "line": 22,
+          "column": 27
+        },
+        "data": "unsolved goals\ncase succ\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i + 1 ∈ Finset.range n\nh₄ : i + 1 < n\nh₆ : x (i + 1) ≤ ∑ i ∈ Finset.range n, x i\n⊢ 2 * i ≤ i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 35,
+          "column": 85
+        },
+        "endPos": {
+          "line": 41,
+          "column": 42
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ : i < n\nh₆ : x i ≤ ∑ i ∈ Finset.range n, x i\nh₇ h₁₁ : 2 * i - 1 ≤ ∑ i ∈ Finset.range n, x i\nh₁₂ : x i ≤ ∑ i ∈ Finset.range n, x i\nh₁₃ : (2 * i - 1) * x i ^ 2 ≤ (∑ i ∈ Finset.range n, x i) * x i\n⊢ (2 * i - 1) * x i ^ 2 ≤ (∑ i ∈ Finset.range n, x i) * x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 13,
+          "column": 82
+        },
+        "endPos": {
+          "line": 41,
+          "column": 42
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ : i < n\nh₆ : x i ≤ ∑ i ∈ Finset.range n, x i\nh₇ : 2 * i - 1 ≤ ∑ i ∈ Finset.range n, x i\nh₁₀ : (2 * i - 1) * x i ^ 2 ≤ (∑ i ∈ Finset.range n, x i) * x i\n⊢ (2 * i - 1) * x i ^ 2 ≤ (∑ i ∈ Finset.range n, x i) * x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 10,
+          "column": 102
+        },
+        "endPos": {
+          "line": 41,
+          "column": 42
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\ni : ℕ\nhi : i ∈ Finset.range n\nh₄ : i < n\nh₅ : (2 * i - 1) * x i ^ 2 ≤ (∑ i ∈ Finset.range n, x i) * x i\n⊢ (2 * i - 1) * x i ^ 2 ≤ (∑ i ∈ Finset.range n, x i) * x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 8,
+          "column": 97
+        },
+        "endPos": {
+          "line": 41,
+          "column": 42
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₃ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ (∑ i ∈ Finset.range n, x i) * x i\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 99
+        },
+        "endPos": {
+          "line": 41,
+          "column": 42
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 - ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 101
+        },
+        "endPos": {
+          "line": 41,
+          "column": 42
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₁ : (∑ i ∈ Finset.range n, x i) ^ 2 - ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 - ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 140
+        },
+        "endPos": {
+          "line": 41,
+          "column": 42
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh_main : (∑ i ∈ Finset.range n, x i) ^ 2 - ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 - ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0"
+      }
+    ],
+    "error_step": 35,
+    "error_line": 38,
+    "audit": null
+  },
+  "seconds": 0.5135970888659358,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "a284e6fa05a00049bb72ddd501480a20562f21537b987f475a0b9a57e1d55e54",
+  "offset": 3,
+  "pid": "lean_workbook_plus_33758",
+  "arm": "new2",
+  "end": 768,
+  "source": "7d055f682698d94259ebe6b978dbc0dd6579da90dd6d65fcc0f6fa59b1bf2949"
+}

@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_131 (a b : ℝ) (f : ℝ → ℝ) (h₀ : ∀ x, f x = 2 * x ^ 2 - 7 * x + 2)\n  (h₁ : f a = 0) (h₂ : f b = 0) (h₃ : a ≠ b) : 1 / (a - 1) + 1 / (b - 1) = -1 := by",
+ "body": "  -- Plan: 1. Expand f(a) = 0 and f(b) = 0 to get equations in a and b.\n  -- 2. Use the fact that a ≠ b to find a relationship between a and b.\n  -- 3. Compute 1/(a - 1) + 1/(b - 1) using the relationship.\n  have h₄ : 2 * a ^ 2 - 7 * a + 2 = 0 := by\n    have h₄₁ : f a = 0 := h₁\n    have h₄₂ : f a = 2 * a ^ 2 - 7 * a + 2 := by rw [h₀]\n    linarith\n  have h₅ : 2 * b ^ 2 - 7 * b + 2 = 0 := by\n    have h₅₁ : f b = 0 := h₂\n    have h₅₂ : f b = 2 * b ^ 2 - 7 * b + 2 := by rw [h₀]\n    linarith\n  have h₆ : a ≠ b := h₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 161
+   },
+   "endPos": {
+    "line": 17,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 81
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = 2 * x ^ 2 - 7 * x + 2\nh₁ : f a = 0\nh₂ : f b = 0\nh₃ : a ≠ b\nh₄ : 2 * a ^ 2 - 7 * a + 2 = 0\nh₅ : 2 * b ^ 2 - 7 * b + 2 = 0\nh₆ : a ≠ b\n⊢ 1 / (a - 1) + 1 / (b - 1) = -1"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 1.008176188915968
+}

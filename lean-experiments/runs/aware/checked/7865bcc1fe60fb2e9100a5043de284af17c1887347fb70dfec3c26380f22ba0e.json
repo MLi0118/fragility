@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_156 (n : ℕ) (h₀ : 0 < n) : Nat.gcd (n + 7) (2 * n + 1) ≤ 13 := by",
+ "body": "  -- Plan: Use the Euclidean algorithm to find the gcd of (n + 7) and (2 * n + 1)\n  -- Step 1: Compute gcd(n + 7, 2 * n + 1) using the Euclidean algorithm\n  have h₁ : Nat.gcd (n + 7) (2 * n + 1) = Nat.gcd (n + 7) (2 * n + 1 - 2 * (n + 7)) := by\n    have h₂ : 2 * n + 1 = 2 * (n + 7) - (2 * 7 - 1) := by\n      omega\n    rw [h₂]\n    simp [Nat.gcd_comm]\n    <;>\n    simp [Nat.gcd_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_one_right]\n    <;>\n    ring_nf at *\n    <;>\n    omega\n  \n  have h₂ : Nat.gcd (n + 7) (2 * n + 1 - 2 * (n + 7)) ≤ 13 := by\n    have h₃ : 2 * n +\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 18
+   },
+   "endPos": {
+    "line": 20,
+    "column": 20
+   },
+   "data": "unexpected token '|'; expected ')', ',' or ':'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 87
+   },
+   "endPos": {
+    "line": 16,
+    "column": 9
+   },
+   "data": "unsolved goals\nn : ℕ\nh₀ : 0 < n\nh₂ : 1 + n * 2 = 14 + n * 2 - 13\n⊢ (7 + n).gcd (14 + n * 2 - 13) = 7 + n"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 62
+   },
+   "endPos": {
+    "line": 20,
+    "column": 18
+   },
+   "data": "unsolved goals\ncase h₃\nn : ℕ\nh₀ : 0 < n\nh₁ : (n + 7).gcd (2 * n + 1) = (n + 7).gcd (2 * n + 1 - 2 * (n + 7))\n⊢ 2 * n + sorryAx ?m.33091 true\n\nn : ℕ\nh₀ : 0 < n\nh₁ : (n + 7).gcd (2 * n + 1) = (n + 7).gcd (2 * n + 1 - 2 * (n + 7))\nh₃ : 2 * n + sorryAx ?m.33091 true\n⊢ (n + 7).gcd (2 * n + 1 - 2 * (n + 7)) ≤ 13"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 90
+   },
+   "endPos": {
+    "line": 20,
+    "column": 18
+   },
+   "data": "unsolved goals\nn : ℕ\nh₀ : 0 < n\nh₁ : (n + 7).gcd (2 * n + 1) = (n + 7).gcd (2 * n + 1 - 2 * (n + 7))\nh₂ : (n + 7).gcd (2 * n + 1 - 2 * (n + 7)) ≤ 13\n⊢ (n + 7).gcd (2 * n + 1) ≤ 13"
+  }
+ ],
+ "error_step": 14,
+ "error_line": 17,
+ "audit": null,
+ "seconds": 0.2679665070027113,
+ "limit": 45
+}

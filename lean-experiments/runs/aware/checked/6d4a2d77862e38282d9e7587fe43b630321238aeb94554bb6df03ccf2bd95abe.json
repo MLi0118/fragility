@@ -1,0 +1,109 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_35818 (n : ℕ) : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by",
+ "body": "  -- Plan: Use the fact that the sum of a/b is 1/6 for each term and simplify the general term.\n  have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n    intro k hk\n    have hk' : k ≥ 1 := by simp_all [Finset.mem_Icc]\n    have hk'' : k ≤ n := by simp_all [Finset.mem_Icc]\n    have h₁ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      apply Nat.div_eq_of_lt\n      have : k * (k + 1) * (k + 3) ≥ k * (k + 1) * (k + 3) := by nlinarith\n      have : 3 + k < k * (k + 1) * (k + 3) := by\n        nlinarith [mul_pos (by nlinarith : 0 < k) (by nlinarith : 0 < k + 1),\n          mul_pos (by nlinarith : 0 < k + 1) (by nlinarith : 0 < k + 3)]\n      nlinarith\n    simp_all\n  have h₂ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n    apply Finset.sum_eq_zero\n    intro k hk\n    exact h₁ k hk\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 8,
+    "column": 9
+   },
+   "endPos": {
+    "line": 8,
+    "column": 13
+   },
+   "data": "unused variable `hk''`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 21,
+    "column": 68
+   },
+   "endPos": {
+    "line": 21,
+    "column": 76
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 21,
+    "column": 79
+   },
+   "endPos": {
+    "line": 21,
+    "column": 87
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 21,
+    "column": 90
+   },
+   "endPos": {
+    "line": 21,
+    "column": 99
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 21,
+    "column": 102
+   },
+   "endPos": {
+    "line": 21,
+    "column": 131
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 21,
+    "column": 134
+   },
+   "endPos": {
+    "line": 21,
+    "column": 157
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 21,
+    "column": 160
+   },
+   "endPos": {
+    "line": 21,
+    "column": 181
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'lean_workbook_plus_35818' depends on axioms: [propext, Quot.sound, Classical.choice]"
+  }
+ ],
+ "seconds": 1.7996286125853658,
+ "limit": 45
+}

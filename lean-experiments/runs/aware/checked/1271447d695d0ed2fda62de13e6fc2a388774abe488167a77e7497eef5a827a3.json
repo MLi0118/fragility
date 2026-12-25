@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_289 (a b c : ℝ) :\n  a^4 * b^2 + b^4 * c^2 ≥ 2 * b^3 * a^2 * c ∧\n  a^4 * b^2 + c^4 * a^2 ≥ 2 * a^3 * c^2 * b ∧\n  b^4 * c^2 + c^4 * a^2 ≥ 2 * c^3 * b^2 * a := by",
+ "body": "  -- Plan: Use the AM-GM inequality to prove each inequality separately.\n  constructor\n  -- First inequality: a^4 * b^2 + b^4 * c^2 ≥ 2 * b^3 * a^2 * c\n  {\n    nlinarith [sq_nonneg (a^2 * b - b^2 * c), sq_nonneg (a^2 * b + b^2 * c),\n      sq_nonneg (a^2 * c - b^2 * c), sq_nonneg (a^2 * c + b^2 * c),\n      sq_nonneg (a^2 * b - a^2 * c), sq_nonneg (a^2 * b + a^2 * c),\n      sq_nonneg (b^2 * a - b^2 * c), sq_nonneg (b^2 * a + b^2 * c),\n      sq_nonneg (c^2 * a - c^2 * b), sq_nonneg (c^2 * a + c^2 * b)]\n  }\n  constructor\n  -- Second inequality: a^4 * b^2 + c^4 * a^2 ≥ 2 * a^3 * c^2 * b\n  {\n    nlinarith [sq_nonneg (a^2 * b - a^2 * c), sq_nonneg (a^2 * b + a^2 * c),\n      sq_nonneg (b^2 * a - b^2 * c), sq_nonneg (b^2 * a + b^2 * c),\n      sq_nonneg (c^2 * a - c^2 * b), sq_nonneg (c^2 * a + c^2 * b),\n      sq_nonneg (a^2 * c - a^2 * b), sq_nonneg (a^2 * c + a^2 * b),\n      sq_nonneg (b^2 * c - b^2 * a), sq_nonneg (b^2 * c + b^2 * a)]\n  }\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 4
+   },
+   "endPos": {
+    "line": 24,
+    "column": 67
+   },
+   "data": "linarith failed to find a contradiction\ncase right.left.a\na b c : ℝ\na✝ : 2 * a ^ 3 * c ^ 2 * b > a ^ 4 * b ^ 2 + c ^ 4 * a ^ 2\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 47
+   },
+   "endPos": {
+    "line": 26,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase right.right\na b c : ℝ\n⊢ b ^ 4 * c ^ 2 + c ^ 4 * a ^ 2 ≥ 2 * c ^ 3 * b ^ 2 * a"
+  }
+ ],
+ "error_step": 11,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 3.4313144478946924,
+ "limit": 45
+}

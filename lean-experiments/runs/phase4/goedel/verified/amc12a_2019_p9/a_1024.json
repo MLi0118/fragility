@@ -1,0 +1,148 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will first compute the first few terms of the sequence to identify a pattern.\n  -- Then, we will prove that the sequence is periodic with period 3, and finally, we will use this to compute a_2019.\n  have h₃ : a 3 = 3 / 14 := by\n    have h₃₁ : a 3 = a 1 * a 2 / (2 * a 1 - a 2) := by\n      have h₃₂ := h₂ 1\n      norm_num at h₃₂ ⊢\n      <;> linarith\n    rw [h₃₁]\n    rw [h₀, h₁]\n    norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n  \n  have h₄ : a 4 = 9 / 14 := by\n    have h₄₁ : a 4 = a 2 * a 3 / (2 * a 2 - a 3) := by\n      have h₄₂ := h₂ 2\n      norm_num at h₄₂ ⊢\n      <;> linarith\n    rw [h₄₁]\n    rw [h₁, h₃]\n    norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n  \n  have h₅ : a 5 = 3 / 14 := by\n    have h₅₁ : a 5 = a 3 * a 4 / (2 * a 3 - a 4) := by\n      have h₅₂ := h₂ 3\n      norm_num at h₅₂ ⊢\n      <;> linarith\n    rw [h₅₁]\n    rw [h₃, h₄]\n    norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n  \n  have h₆ : a 6 = 9 / 14 := by\n    have h₆₁ : a 6 = a 4 * a 5 / (2 * a 4 - a 5) := by\n      have h₆₂ := h₂ 4\n      norm_num at h₆₂ ⊢\n      <;> linarith\n    rw [h₆₁]\n    rw [h₄, h₅]\n    norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n  \n  have h₇ : ∀ n : ℕ, a (3 * n + 1) = 1 := by\n    intro n\n    induction n with\n    | zero =>\n      norm_num [h₀]\n    | succ n ih =>\n      have h₇₁ := h₂ (3 * n + 1)\n      have h₇₂ := h₂ (3 * n + 2)\n      have h₇₃ := h₂ (3 * n + 3)\n      have h₇₄ := h₂ (3 * n + 4)\n      simp [ih, h₃, h₄, h₅, h₆, Nat.mul_succ, Nat.add_assoc] at h₇₁ h₇₂ h₇₃ h₇₄ ⊢\n      <;>\n      (try ring_nf at h₇₁ h₇₂ h₇₃ h₇₄ ⊢) <;>\n      (try norm_num at h₇₁ h₇₂ h₇₃ h₇₄ ⊢) <;>\n      (try field_simp at h₇₁ h₇₂ h₇₃ h₇₄ ⊢) <;>\n      (try ring_nf at h₇₁ h₇₂ h₇₃ h₇₄ ⊢) <;>\n      (try norm_num at h₇₁ h₇₂ h₇₃ h₇₄ ⊢) <;>\n      (try linarith) <;>\n      (try simp_all [Nat.mul_succ, Nat.add_assoc]) <;>\n      (try ring_nf at * ) <;>\n      (try norm_num at * ) <;>\n      (try field_simp at * ) <;>\n      (try linarith)\n      <;>\n      simp_all [Nat.mul_succ, Nat.add_assoc]\n      <;>\n      ring_nf at *\n      <;>\n      norm_num at *\n      <;>\n      linarith\n  \n  have h₈ : a 2019 = 1 := by\n    have h₈₁ : a 2019 = 1 := by\n     ",
+  "steps": [
+    {
+      "start": 1,
+      "end": 13,
+      "text": "  -- Plan: We will first compute the first few terms of the sequence to identify a pattern.\n  -- Then, we will prove that the sequence is periodic with period 3, and finally, we will use this to compute a_2019.\n  have h₃ : a 3 = 3 / 14 := by\n    have h₃₁ : a 3 = a 1 * a 2 / (2 * a 1 - a 2) := by\n      have h₃₂ := h₂ 1\n      norm_num at h₃₂ ⊢\n      <;> linarith\n    rw [h₃₁]\n    rw [h₀, h₁]\n    norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n"
+    },
+    {
+      "start": 14,
+      "end": 25,
+      "text": "  \n  have h₄ : a 4 = 9 / 14 := by\n    have h₄₁ : a 4 = a 2 * a 3 / (2 * a 2 - a 3) := by\n      have h₄₂ := h₂ 2\n      norm_num at h₄₂ ⊢\n      <;> linarith\n    rw [h₄₁]\n    rw [h₁, h₃]\n    norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n"
+    },
+    {
+      "start": 26,
+      "end": 37,
+      "text": "  \n  have h₅ : a 5 = 3 / 14 := by\n    have h₅₁ : a 5 = a 3 * a 4 / (2 * a 3 - a 4) := by\n      have h₅₂ := h₂ 3\n      norm_num at h₅₂ ⊢\n      <;> linarith\n    rw [h₅₁]\n    rw [h₃, h₄]\n    norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n"
+    },
+    {
+      "start": 38,
+      "end": 49,
+      "text": "  \n  have h₆ : a 6 = 9 / 14 := by\n    have h₆₁ : a 6 = a 4 * a 5 / (2 * a 4 - a 5) := by\n      have h₆₂ := h₂ 4\n      norm_num at h₆₂ ⊢\n      <;> linarith\n    rw [h₆₁]\n    rw [h₄, h₅]\n    norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n"
+    },
+    {
+      "start": 50,
+      "end": 81,
+      "text": "  \n  have h₇ : ∀ n : ℕ, a (3 * n + 1) = 1 := by\n    intro n\n    induction n with\n    | zero =>\n      norm_num [h₀]\n    | succ n ih =>\n      have h₇₁ := h₂ (3 * n + 1)\n      have h₇₂ := h₂ (3 * n + 2)\n      have h₇₃ := h₂ (3 * n + 3)\n      have h₇₄ := h₂ (3 * n + 4)\n      simp [ih, h₃, h₄, h₅, h₆, Nat.mul_succ, Nat.add_assoc] at h₇₁ h₇₂ h₇₃ h₇₄ ⊢\n      <;>\n      (try ring_nf at h₇₁ h₇₂ h₇₃ h₇₄ ⊢) <;>\n      (try norm_num at h₇₁ h₇₂ h₇₃ h₇₄ ⊢) <;>\n      (try field_simp at h₇₁ h₇₂ h₇₃ h₇₄ ⊢) <;>\n      (try ring_nf at h₇₁ h₇₂ h₇₃ h₇₄ ⊢) <;>\n      (try norm_num at h₇₁ h₇₂ h₇₃ h₇₄ ⊢) <;>\n      (try linarith) <;>\n      (try simp_all [Nat.mul_succ, Nat.add_assoc]) <;>\n      (try ring_nf at * ) <;>\n      (try norm_num at * ) <;>\n      (try field_simp at * ) <;>\n      (try linarith)\n      <;>\n      simp_all [Nat.mul_succ, Nat.add_assoc]\n      <;>\n      ring_nf at *\n      <;>\n      norm_num at *\n      <;>\n      linarith\n"
+    },
+    {
+      "start": 82,
+      "end": 85,
+      "text": "  \n  have h₈ : a 2019 = 1 := by\n    have h₈₁ : a 2019 = 1 := by\n     "
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 6,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 90,
+          "column": 5
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '{'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 8,
+          "column": 28
+        },
+        "endPos": {
+          "line": 18,
+          "column": 16
+        },
+        "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃₁ : a 3 = a 1 * a 2 / (2 * a 1 - a 2)\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 28
+        },
+        "endPos": {
+          "line": 30,
+          "column": 16
+        },
+        "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄₁ : a 4 = a 2 * a 3 / (2 * a 2 - a 3)\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 28
+        },
+        "endPos": {
+          "line": 42,
+          "column": 16
+        },
+        "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄ : a 4 = 9 / 14\nh₅₁ : a 5 = a 3 * a 4 / (2 * a 3 - a 4)\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 44,
+          "column": 28
+        },
+        "endPos": {
+          "line": 54,
+          "column": 16
+        },
+        "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄ : a 4 = 9 / 14\nh₅ : a 5 = 3 / 14\nh₆₁ : a 6 = a 4 * a 5 / (2 * a 4 - a 5)\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 89,
+          "column": 29
+        },
+        "endPos": {
+          "line": 89,
+          "column": 31
+        },
+        "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄ : a 4 = 9 / 14\nh₅ : a 5 = 3 / 14\nh₆ : a 6 = 9 / 14\nh₇ : ∀ (n : ℕ), a (3 * n + 1) = 1\n⊢ a 2019 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 88,
+          "column": 26
+        },
+        "endPos": {
+          "line": 89,
+          "column": 31
+        },
+        "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄ : a 4 = 9 / 14\nh₅ : a 5 = 3 / 14\nh₆ : a 6 = 9 / 14\nh₇ : ∀ (n : ℕ), a (3 * n + 1) = 1\nh₈₁ : a 2019 = 1\n⊢ a 2019 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 41
+        },
+        "endPos": {
+          "line": 89,
+          "column": 31
+        },
+        "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\nh₄ : a 4 = 9 / 14\nh₅ : a 5 = 3 / 14\nh₆ : a 6 = 9 / 14\nh₇ : ∀ (n : ℕ), a (3 * n + 1) = 1\nh₈ : a 2019 = 1\n⊢ ↑(a 2019).den + (a 2019).num = 8078"
+      }
+    ],
+    "error_step": null,
+    "error_line": 85,
+    "audit": null
+  },
+  "seconds": 4.033851709216833,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "1197142b219ab7f1897d1769ca2bdf05a752b9ea834e0970ef6f68973c122663",
+  "offset": 5,
+  "pid": "amc12a_2019_p9",
+  "arm": "a",
+  "end": 1024,
+  "source": "26bd683c444908effaa90b2e34cf92fc336a7bbd45cdd463db4f69205c7f8cbd"
+}

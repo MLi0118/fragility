@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_3415 (f : ℝ → ℝ) (hf : ∀ x, f (f x) = 1 - x) : f (1 / 4) + f (3 / 4) = 1 := by",
+ "body": "  -- Plan:\n  -- 1. Evaluate f(f(1/4)) using the given functional equation.\n  -- 2. Evaluate f(f(3/4)) using the given functional equation.\n  -- 3. Add the two equations to eliminate f(1/4) and f(3/4).\n  -- 4. Simplify the resulting equation to find the sum.\n  have h1 := hf (1 / 4)\n  have h2 := hf (3 / 4)\n  have h3 := hf (f (1 / 4))\n  have h4 := hf (f (3 / 4))\n  have h5 := hf (f (f (1 / 4)))\n  have h6 := hf (f (f (3 / 4)))\n  -- Simplify the expressions using the given functional equation.\n  field_simp at *\n  ring_nf at *\n  (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 151
+   },
+   "endPos": {
+    "line": 18,
+    "column": 161
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 2.0616046926006675
+}

@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_13064 : ∀ n, (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * n + 1)) < (1 / (2 * n + 1)) := by",
+ "body": "  -- Plan:\n  -- 1. Handle the base case n = 0\n  -- 2. Handle the inductive step for n ≥ 1\n  intro n\n  induction' n with n IH\n  -- Base case: n = 0\n  norm_num\n  -- Inductive step: Assume the statement holds for n, prove for n + 1\n  cases n with\n  | zero =>\n    -- Handle n = 0 case\n    norm_num\n  | succ n =>\n    -- Handle n = k + 1 case\n    simp_all [Finset.prod_range_succ, Nat.div_eq_of_lt, Nat.lt_succ_iff, Nat.succ_div]\n    <;> norm_num <;> omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 9
+   },
+   "endPos": {
+    "line": 15,
+    "column": 12
+   },
+   "data": "unsolved goals\ncase succ.zero\nIH : (∏ i ∈ Finset.range (0 + 1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * 0 + 1)) < 1 / (2 * 0 + 1)\n⊢ False"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 0.5470866840332747
+}

@@ -1,0 +1,127 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Compute the sum ∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2 and ∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2, then multiply them to get 36.\n  have h₁ : z = (1 + Complex.I) / Real.sqrt 2 := h₀\n  have h₂ : z ^ 2 = -1 := by\n    rw [h₁]\n    field_simp [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;> ring_nf <;> norm_num <;>\n    simp_all [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;> norm_num <;>\n    linarith [Real.sqrt_nonneg 2]\n  have h₃ : ∀ n : ℕ, z ^ (2 * n) = 1 := by\n    intro n\n    rw [show z ^ (2 * n) = (z ^ 2) ^ n by\n      rw [← pow_mul]\n      <;> ring_nf]\n    rw [h₂]\n    simp [pow_mul]\n    <;> simp_all [Complex.ext_iff, pow_mul, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;> norm_num <;>\n    simp_all [Complex.ext_iff, pow_mul, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;> norm_num <;>\n    linarith [Real.sqrt_nonneg 2]\n  have h₄ : ∀ n : ℕ, z ^ (2 * n + 1) = z := by\n    intro n\n    rw [show z ^ (2 * n + 1) = z ^ (2 * n) * z by\n      rw [pow_add, pow_mul]\n      <;> ring_nf]\n    rw [h₃]\n    <;> simp [h₁, Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;> norm_num <;>\n    simp_all [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;> norm_num <;>\n    linarith [Real.sqrt_nonneg 2]\n  have h₅ : ∑ k in Finset.Icc 1 12, z ^ k ^ 2 = 12 := by\n    -- Compute the sum ∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2\n    norm_num [Finset.sum_Icc_succ_top, Finset.sum_range_succ, h₃, h₄, pow_two, pow_three, Complex.ext_iff,\n      Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;>\n    simp_all [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;>\n    norm_num <;>\n    linarith [Real.sqrt_nonneg 2]\n  have h₆ : ∑ k in Finset.Icc 1 12, 1 / z ^ k ^ 2 = 12 := by\n    -- Compute the sum ∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2\n    have h₇ : ∀ n : ℕ, n ∈ Finset.Icc 1 12 → 1 / z ^ n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Compute the sum ∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2 and ∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2, then multiply them to get 36.\n  have h₁ : z = (1 + Complex.I) / Real.sqrt 2 := h₀\n"
+    },
+    {
+      "start": 3,
+      "end": 9,
+      "text": "  have h₂ : z ^ 2 = -1 := by\n    rw [h₁]\n    field_simp [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;> ring_nf <;> norm_num <;>\n    simp_all [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;> norm_num <;>\n    linarith [Real.sqrt_nonneg 2]\n"
+    },
+    {
+      "start": 10,
+      "end": 21,
+      "text": "  have h₃ : ∀ n : ℕ, z ^ (2 * n) = 1 := by\n    intro n\n    rw [show z ^ (2 * n) = (z ^ 2) ^ n by\n      rw [← pow_mul]\n      <;> ring_nf]\n    rw [h₂]\n    simp [pow_mul]\n    <;> simp_all [Complex.ext_iff, pow_mul, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;> norm_num <;>\n    simp_all [Complex.ext_iff, pow_mul, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;> norm_num <;>\n    linarith [Real.sqrt_nonneg 2]\n"
+    },
+    {
+      "start": 22,
+      "end": 32,
+      "text": "  have h₄ : ∀ n : ℕ, z ^ (2 * n + 1) = z := by\n    intro n\n    rw [show z ^ (2 * n + 1) = z ^ (2 * n) * z by\n      rw [pow_add, pow_mul]\n      <;> ring_nf]\n    rw [h₃]\n    <;> simp [h₁, Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;> norm_num <;>\n    simp_all [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;> norm_num <;>\n    linarith [Real.sqrt_nonneg 2]\n"
+    },
+    {
+      "start": 33,
+      "end": 41,
+      "text": "  have h₅ : ∑ k in Finset.Icc 1 12, z ^ k ^ 2 = 12 := by\n    -- Compute the sum ∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2\n    norm_num [Finset.sum_Icc_succ_top, Finset.sum_range_succ, h₃, h₄, pow_two, pow_three, Complex.ext_iff,\n      Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;>\n    simp_all [Complex.ext_iff, pow_two, Complex.I_mul_I, Real.sqrt_eq_iff_sq_eq, mul_comm]\n    <;>\n    norm_num <;>\n    linarith [Real.sqrt_nonneg 2]\n"
+    },
+    {
+      "start": 42,
+      "end": 44,
+      "text": "  have h₆ : ∑ k in Finset.Icc 1 12, 1 / z ^ k ^ 2 = 12 := by\n    -- Compute the sum ∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2\n    have h₇ : ∀ n : ℕ, n ∈ Finset.Icc 1 12 → 1 / z ^ n"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 13,
+          "column": 4
+        },
+        "endPos": {
+          "line": 13,
+          "column": 33
+        },
+        "data": "linarith failed to find a contradiction\nz : ℂ\nh₁ : z.re = (√2)⁻¹ ∧ z.im = (√2)⁻¹\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 26
+        },
+        "endPos": {
+          "line": 13,
+          "column": 33
+        },
+        "data": "unsolved goals\nz : ℂ\nh₁ : z.re = (√2)⁻¹ ∧ z.im = (√2)⁻¹\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 4
+        },
+        "endPos": {
+          "line": 20,
+          "column": 18
+        },
+        "data": "simp made no progress"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 48,
+          "column": 45
+        },
+        "endPos": {
+          "line": 48,
+          "column": 54
+        },
+        "data": "failed to synthesize\n  HDiv ℕ ℂ (Sort ?u.70926)\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 58
+        },
+        "endPos": {
+          "line": 48,
+          "column": 54
+        },
+        "data": "unsolved goals\ncase h₇\nz : ℂ\nh₀ h₁ : z = (1 + Complex.I) / ↑√2\nh₂ : z ^ 2 = -1\nh₃ : ∀ (n : ℕ), z ^ (2 * n) = 1\nh₄ : ∀ (n : ℕ), z ^ (2 * n + 1) = z\nh₅ : ∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2 = 12\n⊢ (n : ℕ) → n ∈ Finset.Icc 1 12 → 1 / z ^ n\n\nz : ℂ\nh₀ h₁ : z = (1 + Complex.I) / ↑√2\nh₂ : z ^ 2 = -1\nh₃ : ∀ (n : ℕ), z ^ (2 * n) = 1\nh₄ : ∀ (n : ℕ), z ^ (2 * n + 1) = z\nh₅ : ∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2 = 12\nh₇ : (n : ℕ) → n ∈ Finset.Icc 1 12 → 1 / z ^ n\n⊢ ∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2 = 12"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 88
+        },
+        "endPos": {
+          "line": 48,
+          "column": 54
+        },
+        "data": "unsolved goals\nz : ℂ\nh₀ h₁ : z = (1 + Complex.I) / ↑√2\nh₂ : z ^ 2 = -1\nh₃ : ∀ (n : ℕ), z ^ (2 * n) = 1\nh₄ : ∀ (n : ℕ), z ^ (2 * n + 1) = z\nh₅ : ∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2 = 12\nh₆ : ∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2 = 12\n⊢ (∑ k ∈ Finset.Icc 1 12, z ^ k ^ 2) * ∑ k ∈ Finset.Icc 1 12, 1 / z ^ k ^ 2 = 36"
+      }
+    ],
+    "error_step": 8,
+    "error_line": 9,
+    "audit": null
+  },
+  "seconds": 1.095688640139997,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "0e5c7df7dcc65be3ef0573f4fe0f746cbceab83c14fef875e649c6052be28a71",
+  "offset": 4,
+  "pid": "amc12a_2019_p21",
+  "arm": "new2",
+  "end": 768,
+  "source": "6cb8bf572650eda74d8928740fbe13578760b8b835776a97b5d5cd4c8f2dc239"
+}

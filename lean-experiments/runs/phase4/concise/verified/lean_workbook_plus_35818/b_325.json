@@ -1,0 +1,47 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Prove by induction on n\n  have h_main : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n    intro n\n    induction n with\n    | zero =>\n      norm_num\n    | succ n ih =>\n      cases n with\n      | zero =>\n        norm_num [Finset.sum_Icc_succ_top]\n      | succ n =>\n        simp_all [Finset.sum_Icc_succ_top, Nat.div_eq_of_lt, Nat.succ_eq_add_one, Nat.add_assoc]\n        <;> ring_nf at *\n        <;> norm_num at *\n        <;>\n        (try omega) <;>\n        (try\n          {\n            cases n with\n            | zero => norm_num\n            | succ n =>\n              simp_all [Finset.sum_Icc_succ_top, Nat.div_eq_of_lt, Nat.succ_eq_add_one, Nat.add_assoc]\n              <;> ring_nf at *\n              <;> norm_num at *\n              <;> omega\n          }) <;>\n        (try\n          {\n            norm_num at *\n            <;> ring_nf at *\n            <;> norm_num at *\n            <;> omega\n          })\n  exact h_main n\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 33,
+      "text": "  -- Plan: Prove by induction on n\n  have h_main : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n    intro n\n    induction n with\n    | zero =>\n      norm_num\n    | succ n ih =>\n      cases n with\n      | zero =>\n        norm_num [Finset.sum_Icc_succ_top]\n      | succ n =>\n        simp_all [Finset.sum_Icc_succ_top, Nat.div_eq_of_lt, Nat.succ_eq_add_one, Nat.add_assoc]\n        <;> ring_nf at *\n        <;> norm_num at *\n        <;>\n        (try omega) <;>\n        (try\n          {\n            cases n with\n            | zero => norm_num\n            | succ n =>\n              simp_all [Finset.sum_Icc_succ_top, Nat.div_eq_of_lt, Nat.succ_eq_add_one, Nat.add_assoc]\n              <;> ring_nf at *\n              <;> norm_num at *\n              <;> omega\n          }) <;>\n        (try\n          {\n            norm_num at *\n            <;> ring_nf at *\n            <;> norm_num at *\n            <;> omega\n          })\n"
+    },
+    {
+      "start": 34,
+      "end": 35,
+      "text": "  exact h_main n\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 14,
+          "column": 15
+        },
+        "endPos": {
+          "line": 36,
+          "column": 12
+        },
+        "data": "unsolved goals\ncase succ.succ\nn✝ n : ℕ\nih :\n  (∀ (x : ℕ), 1 ≤ x → x ≤ n → (3 + x) / (x * 3 + x ^ 2 * 4 + x ^ 3) = 0) ∧\n    (4 + n) / (8 + n * 14 + n ^ 2 * 7 + n ^ 3) = 0\n⊢ (5 + n) / (30 + n * 31 + n ^ 2 * 10 + n ^ 3) = 0"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 11,
+    "audit": null
+  },
+  "seconds": 2.315521791577339,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "778f163f19c2532890c3ff6954015fcd9d4a2621a22587788893294cba016768",
+  "offset": 3,
+  "pid": "lean_workbook_plus_35818",
+  "arm": "b",
+  "end": 325,
+  "source": "53a4d5c497876e70d65b42bc3471aaef397de8597cc73b67af393f6451dbe7d3"
+}

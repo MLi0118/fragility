@@ -1,0 +1,96 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Take the natural logarithm of both sides to simplify the equation.\n  have h₁ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log (1000 ^ 5) := by rw [h₀]\n  -- Simplify the left-hand side using logarithm properties.\n  have h₂ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log ((10 : ℝ) ^ x) + Real.log (100 ^ (2 * x)) := by\n    rw [Real.log_mul (by positivity) (by positivity)]\n  -- Simplify the right-hand side using logarithm properties.\n  have h₃ : Real.log (1000 ^ 5) = 5 * Real.log 1000 := by\n    rw [Real.log_pow]\n    <;> ring_nf\n    <;> norm_num\n  -- Simplify the left-hand side further using logarithm properties.\n  have h₄ : Real.log ((10 : ℝ) ^ x) = x * Real.log 10 := by\n    rw [Real.log_rpow (by norm_num : (10 : ℝ) > 0)]\n  have h₅ : Real.log (100 ^ (2 * x)) = (2 * x) * Real.log 100 := by\n    rw [Real.log_rpow (by norm_num : (100 : ℝ) > 0)]\n  -- Substitute the simplified forms back into the equation.\n  have h₆ : x * Real.log 10 + (2 * x) * Real.log 100 = 5 * Real.log 1000 := by\n    linarith\n  -- Simplify using the fact that log 100 = 2 * log 10 and log 1000 = 3 * log 10.\n  have h₇ : Real.log 100 = 2 * Real.log 10 := by\n    have h₇₁ : Real.log 100 = Real.log (10 ^ 2) := by norm_num\n    rw [h₇₁]\n    have h₇₂ : Real.log (10 ^ 2) = 2 * Real.log 10 := by\n      rw [Real.log_pow]",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Take the natural logarithm of both sides to simplify the equation.\n  have h₁ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log (1000 ^ 5) := by rw [h₀]\n"
+    },
+    {
+      "start": 3,
+      "end": 5,
+      "text": "  -- Simplify the left-hand side using logarithm properties.\n  have h₂ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log ((10 : ℝ) ^ x) + Real.log (100 ^ (2 * x)) := by\n    rw [Real.log_mul (by positivity) (by positivity)]\n"
+    },
+    {
+      "start": 6,
+      "end": 10,
+      "text": "  -- Simplify the right-hand side using logarithm properties.\n  have h₃ : Real.log (1000 ^ 5) = 5 * Real.log 1000 := by\n    rw [Real.log_pow]\n    <;> ring_nf\n    <;> norm_num\n"
+    },
+    {
+      "start": 11,
+      "end": 13,
+      "text": "  -- Simplify the left-hand side further using logarithm properties.\n  have h₄ : Real.log ((10 : ℝ) ^ x) = x * Real.log 10 := by\n    rw [Real.log_rpow (by norm_num : (10 : ℝ) > 0)]\n"
+    },
+    {
+      "start": 14,
+      "end": 15,
+      "text": "  have h₅ : Real.log (100 ^ (2 * x)) = (2 * x) * Real.log 100 := by\n    rw [Real.log_rpow (by norm_num : (100 : ℝ) > 0)]\n"
+    },
+    {
+      "start": 16,
+      "end": 18,
+      "text": "  -- Substitute the simplified forms back into the equation.\n  have h₆ : x * Real.log 10 + (2 * x) * Real.log 100 = 5 * Real.log 1000 := by\n    linarith\n"
+    },
+    {
+      "start": 19,
+      "end": 24,
+      "text": "  -- Simplify using the fact that log 100 = 2 * log 10 and log 1000 = 3 * log 10.\n  have h₇ : Real.log 100 = 2 * Real.log 10 := by\n    have h₇₁ : Real.log 100 = Real.log (10 ^ 2) := by norm_num\n    rw [h₇₁]\n    have h₇₂ : Real.log (10 ^ 2) = 2 * Real.log 10 := by\n      rw [Real.log_pow]"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 7,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 26,
+          "column": 54
+        },
+        "endPos": {
+          "line": 27,
+          "column": 23
+        },
+        "data": "unsolved goals\nx : ℝ\nh₀ : 10 ^ x * 100 ^ (2 * x) = 1000 ^ 5\nh₁ : (10 ^ x * 100 ^ (2 * x)).log = (1000 ^ 5).log\nh₂ : (10 ^ x * 100 ^ (2 * x)).log = (10 ^ x).log + (100 ^ (2 * x)).log\nh₃ : (1000 ^ 5).log = 5 * Real.log 1000\nh₄ : (10 ^ x).log = x * Real.log 10\nh₅ : (100 ^ (2 * x)).log = 2 * x * Real.log 100\nh₆ : x * Real.log 10 + 2 * x * Real.log 100 = 5 * Real.log 1000\nh₇₁ : Real.log 100 = (10 ^ 2).log\n⊢ ↑2 * Real.log 10 = 2 * Real.log 10"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 23,
+          "column": 46
+        },
+        "endPos": {
+          "line": 27,
+          "column": 23
+        },
+        "data": "unsolved goals\nx : ℝ\nh₀ : 10 ^ x * 100 ^ (2 * x) = 1000 ^ 5\nh₁ : (10 ^ x * 100 ^ (2 * x)).log = (1000 ^ 5).log\nh₂ : (10 ^ x * 100 ^ (2 * x)).log = (10 ^ x).log + (100 ^ (2 * x)).log\nh₃ : (1000 ^ 5).log = 5 * Real.log 1000\nh₄ : (10 ^ x).log = x * Real.log 10\nh₅ : (100 ^ (2 * x)).log = 2 * x * Real.log 100\nh₆ : x * Real.log 10 + 2 * x * Real.log 100 = 5 * Real.log 1000\nh₇₁ : Real.log 100 = (10 ^ 2).log\nh₇₂ : (10 ^ 2).log = 2 * Real.log 10\n⊢ (10 ^ 2).log = 2 * Real.log 10"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 89
+        },
+        "endPos": {
+          "line": 27,
+          "column": 23
+        },
+        "data": "unsolved goals\nx : ℝ\nh₀ : 10 ^ x * 100 ^ (2 * x) = 1000 ^ 5\nh₁ : (10 ^ x * 100 ^ (2 * x)).log = (1000 ^ 5).log\nh₂ : (10 ^ x * 100 ^ (2 * x)).log = (10 ^ x).log + (100 ^ (2 * x)).log\nh₃ : (1000 ^ 5).log = 5 * Real.log 1000\nh₄ : (10 ^ x).log = x * Real.log 10\nh₅ : (100 ^ (2 * x)).log = 2 * x * Real.log 100\nh₆ : x * Real.log 10 + 2 * x * Real.log 100 = 5 * Real.log 1000\nh₇ : Real.log 100 = 2 * Real.log 10\n⊢ x = 3"
+      }
+    ],
+    "error_step": 17,
+    "error_line": 23,
+    "audit": null
+  },
+  "seconds": 0.2320716893300414,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "c7901f2f88208df399b442d2565d345c8ca37fe26a1a12b46bb66b0f588d0675",
+  "offset": 3,
+  "pid": "amc12a_2016_p2",
+  "arm": "a",
+  "end": 512,
+  "source": "f91999a2915209ccf3c4650acf1601b637806ad0e5e883a098859d2eb08276b6"
+}

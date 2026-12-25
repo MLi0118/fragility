@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_3415 (f : ℝ → ℝ) (hf : ∀ x, f (f x) = 1 - x) : f (1 / 4) + f (3 / 4) = 1 := by",
+ "body": "  -- Plan: Use the functional equation to find relationships between f(1/4) and f(3/4)\n  have h1 : f (f (1 / 4)) = 1 - (1 / 4 : ℝ) := by apply hf\n  have h2 : f (f (3 / 4)) = 1 - (3 / 4 : ℝ) := by apply hf\n  have h3 : f (f (f (1 / 4))) = 1 - f (1 / 4) := by\n    rw [hf]\n  have h4 : f (f (f (3 / 4))) = 1 - f (3 / 4) := by\n    rw [hf]\n  -- Simplify the expressions to find f(1/4) + f(3/4) = 1\n  have h5 : f (1 / 4) + f (3 / 4) = 1 := by\n    have h6 : f (f (f (1 / 4))) = 1 - f (1 / 4) := by rw [hf]\n    have h7 : f (f (f (3 / 4))) = 1 - f (3 / 4) := by rw [hf]\n    -- Use the given functional equation to derive a contradiction or find the sum\n    have h8 : f (f (1 / 4)) = 1 - (1 / 4 : ℝ) := by rw [hf]\n    have h9 : f (f (3 / 4)) = 1 - (3 / 4 : ℝ) := by rw [hf]\n    -- Use the derived equations to find the sum\n    have h10 : f (1 / 4) + f (3 / 4) = 1 := by\n      -- Use the derived equations to find the sum\n      have h11 : f (1 / 4) = 1 - f (f (1 / 4)) := by\n        have h12 : f (f (1 / 4)) = 1 - (1 / 4 : ℝ) := by rw [hf]\n        linarith\n      have h13 : f (3 / 4) = 1 - f (f (3 / 4)) := by\n        have h14 : f (f (3 / 4)) = 1 - (3 / 4 : ℝ) := by rw [hf]\n        linarith\n      have h15 : f (f (1 / 4)) = 1 - (1 / 4 : ℝ) := by rw [hf]\n      have h16 : f (f (3 / 4)) = 1 - (3 / 4 : ℝ) := by rw [hf]\n      -- Use the derived equations to find the sum\n      nlinarith\n    exact h10\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 8
+   },
+   "endPos": {
+    "line": 23,
+    "column": 16
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), f (f x) = 1 - x\nh1 : f (f (1 / 4)) = 1 - 1 / 4\nh2 : f (f (3 / 4)) = 1 - 3 / 4\nh3 : f (f (f (1 / 4))) = 1 - f (1 / 4)\nh4 : f (f (f (3 / 4))) = 1 - f (3 / 4)\nh6 : f (f (f (1 / 4))) = 1 - f (1 / 4)\nh7 : f (f (f (3 / 4))) = 1 - f (3 / 4)\nh8 : f (f (1 / 4)) = 1 - 1 / 4\nh9 : f (f (3 / 4)) = 1 - 3 / 4\nh12 : f (f (1 / 4)) = 1 - 1 / 4\na✝ : f (1 / 4) < 1 - f (f (1 / 4))\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 26,
+    "column": 8
+   },
+   "endPos": {
+    "line": 26,
+    "column": 16
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), f (f x) = 1 - x\nh1 : f (f (1 / 4)) = 1 - 1 / 4\nh2 : f (f (3 / 4)) = 1 - 3 / 4\nh3 : f (f (f (1 / 4))) = 1 - f (1 / 4)\nh4 : f (f (f (3 / 4))) = 1 - f (3 / 4)\nh6 : f (f (f (1 / 4))) = 1 - f (1 / 4)\nh7 : f (f (f (3 / 4))) = 1 - f (3 / 4)\nh8 : f (f (1 / 4)) = 1 - 1 / 4\nh9 : f (f (3 / 4)) = 1 - 3 / 4\nh11 : f (1 / 4) = 1 - f (f (1 / 4))\nh14 : f (f (3 / 4)) = 1 - 3 / 4\na✝ : f (3 / 4) < 1 - f (f (3 / 4))\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 15,
+ "error_line": 20,
+ "audit": null,
+ "seconds": 1.0831970516592264,
+ "limit": 45
+}

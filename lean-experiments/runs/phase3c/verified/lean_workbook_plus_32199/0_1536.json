@@ -1,0 +1,147 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove that the left-hand side is less than or equal to the square root of the right-hand side.\n  have h_main : ∀ (a b c : ℝ), (2 * a * (a + c) * (c + 2 * b) * (c + 2 * a)) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤ Real.sqrt (a * (a + c) / (b * (b + c))) := by\n    intro a b c\n    have h₁ : (2 * a * (a + c) * (c + 2 * b) * (c + 2 * a)) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤ 1 := by\n      by_cases h : (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2 : ℝ) = 0\n      · rw [h]\n        norm_num\n      · -- Prove that the denominator is positive\n        have h₂ : 0 < a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2 := by\n          by_contra h₂\n          have h₃ : a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2 ≤ 0 := by linarith\n          have h₄ : a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2 = 0 := by\n            nlinarith [sq_nonneg (a * (a + c) + b * (b + c)), sq_nonneg (a * (a + c) - b * (b + c)),\n              sq_nonneg (a * (c + 2 * b) + b * (c + 2 * a)), sq_nonneg (a * (c + 2 * b) - b * (c + 2 * a))]\n          contradiction\n        -- Prove that the numerator is less than or equal to the denominator\n        have h₃ : (2 * a * (a + c) * (c + 2 * b) * (c + 2 * a)) ≤ (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) := by\n          nlinarith [sq_nonneg (a * (c + 2 * b) - b * (c + 2 * a)), sq_nonneg (a * (a + c) - b * (b + c)),\n            sq_nonneg (a * (c + 2 * b) + b * (c + 2 * a)), sq_nonneg (a * (a + c) + b * (b + c)),\n            mul_nonneg (sq_nonneg (a - b)) (sq_nonneg (c + 2 * a)), mul_nonneg (sq_nonneg (a - b)) (sq_nonneg (c + 2 * b)),\n            mul_nonneg (sq_nonneg (a + c)) (sq_nonneg (b + c)), mul_nonneg (sq_nonneg (a + c)) (sq_nonneg (c + 2 * a)),\n            mul_nonneg (sq_nonneg (a + c)) (sq_nonneg (c + 2 * b)), mul_nonneg (sq_nonneg (b + c)) (sq_nonneg (c + 2 * a)),\n            mul_nonneg (sq_nonneg (b + c)) (sq_nonneg (c + 2 * b))]\n        -- Divide both sides by the denominator\n        have h₄ : (2 * a * (a + c) * (c + 2 * b) * (c + 2 * a)) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤ 1 := by\n          apply (div_le_one (by positivity)).mpr\n          nlinarith\n        exact h₄\n    have h₂ : Real.sqrt (a * (a + c) / (b * (b + c))) ≥ 1 := by\n      by_cases h₃ : (b * (b + c) : ℝ) = 0\n      · -- If b * (b + c) = 0, then the expression inside the square root is 0 or undefined\n        have h₄ : Real.sqrt (a * (a + c) / (b * (b + c))) ≥ 1 := by\n          by_cases h₅ : (a * (a + c) : ℝ) = 0\n          · -- If a * (a + c) = 0, then the expression inside the square root is 0\n            simp_all [h₃, h₅, Real.sqrt_eq_zero_of_nonpos]\n            <;> norm_num\n            <;> nlinarith\n          · -- If a * (a + c) ≠ 0, then the expression inside the square root is undefined\n            simp_all [h₃, h₅, Real.sqrt_eq_zero_of_nonpos]\n            <;> norm_num\n            <;> nlinarith\n        exact h₄\n      · -- If b * (b + c) ≠ 0, then the expression inside the square root is well-defined\n        have h₄ : Real.sqrt (a * (a + c) / (b * (b + c))) ≥ 1 := by\n          have h₅ : a * (a + c) / (b * (b + c)) ≥ 1 := by\n            by_cases h₆ : (b * (b + c) : ℝ) > 0\n            · -- If b * (b + c) > 0, then we can safely divide\n              have h₇ : a * (a + c) ≥ b * (b + c) := by\n                nlinarith [sq_nonneg (a - b), sq_nonneg (a + c - b - c), sq_nonneg (a + c + b + c),\n                  sq_nonneg (a * (a + c) - b * (b + c)), sq_nonneg (a * (a + c) + b * (b + c))]\n              have h₈ : a * (a + c) / (b * (b + c)) ≥ 1 := by\n                rw",
+  "steps": [
+    {
+      "start": 1,
+      "end": 52,
+      "text": "  -- Plan: Prove that the left-hand side is less than or equal to the square root of the right-hand side.\n  have h_main : ∀ (a b c : ℝ), (2 * a * (a + c) * (c + 2 * b) * (c + 2 * a)) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤ Real.sqrt (a * (a + c) / (b * (b + c))) := by\n    intro a b c\n    have h₁ : (2 * a * (a + c) * (c + 2 * b) * (c + 2 * a)) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤ 1 := by\n      by_cases h : (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2 : ℝ) = 0\n      · rw [h]\n        norm_num\n      · -- Prove that the denominator is positive\n        have h₂ : 0 < a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2 := by\n          by_contra h₂\n          have h₃ : a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2 ≤ 0 := by linarith\n          have h₄ : a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2 = 0 := by\n            nlinarith [sq_nonneg (a * (a + c) + b * (b + c)), sq_nonneg (a * (a + c) - b * (b + c)),\n              sq_nonneg (a * (c + 2 * b) + b * (c + 2 * a)), sq_nonneg (a * (c + 2 * b) - b * (c + 2 * a))]\n          contradiction\n        -- Prove that the numerator is less than or equal to the denominator\n        have h₃ : (2 * a * (a + c) * (c + 2 * b) * (c + 2 * a)) ≤ (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) := by\n          nlinarith [sq_nonneg (a * (c + 2 * b) - b * (c + 2 * a)), sq_nonneg (a * (a + c) - b * (b + c)),\n            sq_nonneg (a * (c + 2 * b) + b * (c + 2 * a)), sq_nonneg (a * (a + c) + b * (b + c)),\n            mul_nonneg (sq_nonneg (a - b)) (sq_nonneg (c + 2 * a)), mul_nonneg (sq_nonneg (a - b)) (sq_nonneg (c + 2 * b)),\n            mul_nonneg (sq_nonneg (a + c)) (sq_nonneg (b + c)), mul_nonneg (sq_nonneg (a + c)) (sq_nonneg (c + 2 * a)),\n            mul_nonneg (sq_nonneg (a + c)) (sq_nonneg (c + 2 * b)), mul_nonneg (sq_nonneg (b + c)) (sq_nonneg (c + 2 * a)),\n            mul_nonneg (sq_nonneg (b + c)) (sq_nonneg (c + 2 * b))]\n        -- Divide both sides by the denominator\n        have h₄ : (2 * a * (a + c) * (c + 2 * b) * (c + 2 * a)) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤ 1 := by\n          apply (div_le_one (by positivity)).mpr\n          nlinarith\n        exact h₄\n    have h₂ : Real.sqrt (a * (a + c) / (b * (b + c))) ≥ 1 := by\n      by_cases h₃ : (b * (b + c) : ℝ) = 0\n      · -- If b * (b + c) = 0, then the expression inside the square root is 0 or undefined\n        have h₄ : Real.sqrt (a * (a + c) / (b * (b + c))) ≥ 1 := by\n          by_cases h₅ : (a * (a + c) : ℝ) = 0\n          · -- If a * (a + c) = 0, then the expression inside the square root is 0\n            simp_all [h₃, h₅, Real.sqrt_eq_zero_of_nonpos]\n            <;> norm_num\n            <;> nlinarith\n          · -- If a * (a + c) ≠ 0, then the expression inside the square root is undefined\n            simp_all [h₃, h₅, Real.sqrt_eq_zero_of_nonpos]\n            <;> norm_num\n            <;> nlinarith\n        exact h₄\n      · -- If b * (b + c) ≠ 0, then the expression inside the square root is well-defined\n        have h₄ : Real.sqrt (a * (a + c) / (b * (b + c))) ≥ 1 := by\n          have h₅ : a * (a + c) / (b * (b + c)) ≥ 1 := by\n            by_cases h₆ : (b * (b + c) : ℝ) > 0\n            · -- If b * (b + c) > 0, then we can safely divide\n              have h₇ : a * (a + c) ≥ b * (b + c) := by\n                nlinarith [sq_nonneg (a - b), sq_nonneg (a + c - b - c), sq_nonneg (a + c + b + c),\n                  sq_nonneg (a * (a + c) - b * (b + c)), sq_nonneg (a * (a + c) + b * (b + c))]\n              have h₈ : a * (a + c) / (b * (b + c)) ≥ 1 := by\n                rw"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 55,
+          "column": 18
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '['"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 37,
+          "column": 10
+        },
+        "endPos": {
+          "line": 37,
+          "column": 11
+        },
+        "data": "unsolved goals\ncase pos\na b c : ℝ\nh₃ : b = 0 ∨ b + c = 0\nh₅ : a = 0 ∨ a + c = 0\n⊢ 1 ≤ a * (a + c) / (b * (b + c))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 10
+        },
+        "endPos": {
+          "line": 41,
+          "column": 11
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh₁ : 2 * a * (a + c) * (c + 2 * b) * (c + 2 * a) / (a * (a + c) * (c + 2 * b) ^ 2) ≤ 1\nh₃ : b = 0 ∨ b + c = 0\nh₅ : ¬a = 0 ∧ ¬a + c = 0\n⊢ 1 ≤ a * (a + c) / (b * (b + c))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 54,
+          "column": 59
+        },
+        "endPos": {
+          "line": 55,
+          "column": 18
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ : 2 * a * (a + c) * (c + 2 * b) * (c + 2 * a) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤ 1\nh₃ : ¬b * (b + c) = 0\nh₆ : b * (b + c) > 0\nh₇ : a * (a + c) ≥ b * (b + c)\n⊢ a * (a + c) / (b * (b + c)) ≥ 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 50,
+          "column": 12
+        },
+        "endPos": {
+          "line": 50,
+          "column": 13
+        },
+        "data": "unsolved goals\ncase pos\na b c : ℝ\nh₁ : 2 * a * (a + c) * (c + 2 * b) * (c + 2 * a) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤ 1\nh₃ : ¬b * (b + c) = 0\nh₆ : b * (b + c) > 0\nh₇ : a * (a + c) ≥ b * (b + c)\nh₈ : a * (a + c) / (b * (b + c)) ≥ 1\n⊢ a * (a + c) / (b * (b + c)) ≥ 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 48,
+          "column": 55
+        },
+        "endPos": {
+          "line": 55,
+          "column": 18
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh₁ : 2 * a * (a + c) * (c + 2 * b) * (c + 2 * a) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤ 1\nh₃ : ¬b * (b + c) = 0\nh₆ : ¬b * (b + c) > 0\n⊢ a * (a + c) / (b * (b + c)) ≥ 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 47,
+          "column": 65
+        },
+        "endPos": {
+          "line": 55,
+          "column": 18
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ : 2 * a * (a + c) * (c + 2 * b) * (c + 2 * a) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤ 1\nh₃ : ¬b * (b + c) = 0\nh₅ : a * (a + c) / (b * (b + c)) ≥ 1\n⊢ √(a * (a + c) / (b * (b + c))) ≥ 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 6
+        },
+        "endPos": {
+          "line": 46,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh₁ : 2 * a * (a + c) * (c + 2 * b) * (c + 2 * a) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤ 1\nh₃ : ¬b * (b + c) = 0\nh₄ : √(a * (a + c) / (b * (b + c))) ≥ 1\n⊢ √(a * (a + c) / (b * (b + c))) ≥ 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 188
+        },
+        "endPos": {
+          "line": 55,
+          "column": 18
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ : 2 * a * (a + c) * (c + 2 * b) * (c + 2 * a) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤ 1\nh₂ : √(a * (a + c) / (b * (b + c))) ≥ 1\n⊢ 2 * a * (a + c) * (c + 2 * b) * (c + 2 * a) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤\n    √(a * (a + c) / (b * (b + c)))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 205
+        },
+        "endPos": {
+          "line": 55,
+          "column": 18
+        },
+        "data": "unsolved goals\nh_main :\n  ∀ (a b c : ℝ),\n    2 * a * (a + c) * (c + 2 * b) * (c + 2 * a) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤\n      √(a * (a + c) / (b * (b + c)))\n⊢ ∀ (a b c : ℝ),\n    2 * a * (a + c) * (c + 2 * b) * (c + 2 * a) / (a * (a + c) * (c + 2 * b) ^ 2 + b * (b + c) * (c + 2 * a) ^ 2) ≤\n      √(a * (a + c) / (b * (b + c)))"
+      }
+    ],
+    "error_step": 49,
+    "error_line": 52,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 5.805948597379029,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "6915598a6baa0dc0863245f6dec8f27b6caa269ea7b697109e8e1ab6cd4edeec",
+  "pid": "lean_workbook_plus_32199",
+  "arm": 0,
+  "end": 1536,
+  "source": "2e954fac14d91e89aaa5ffaf75e26c9c402fde346ffa9c8b2925b519d52827a5"
+}

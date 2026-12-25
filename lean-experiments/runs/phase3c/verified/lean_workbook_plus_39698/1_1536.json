@@ -1,0 +1,87 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the AM-GM inequality and symmetry to find a lower bound for the sum.\n  have h_main : ∀ (a b c d : ℝ), a ≥ 0 ∧ b ≥ 0 ∧ c ≥ 0 ∧ d ≥ 0 → a^3 / (b + c) / (c + d) / (b + d) + b^3 / (c + d) / (d + a) / (c + a) + c^3 / (d + a) / (a + b) / (b + d) + d^3 / (a + b) / (b + c) / (c + a) ≥ 1 / 2 := by\n    intro a b c d h\n    have h₁ : a ≥ 0 := by linarith\n    have h₂ : b ≥ 0 := by linarith\n    have h₃ : c ≥ 0 := by linarith\n    have h₄ : d ≥ 0 := by linarith\n    -- Use the fact that each term is non-negative and apply the AM-GM inequality to find a lower bound.\n    have h₅ : a^3 / (b + c) / (c + d) / (b + d) + b^3 / (c + d) / (d + a) / (c + a) + c^3 / (d + a) / (a + b) / (b + d) + d^3 / (a + b) / (b + c) / (c + a) ≥ 1 / 2 := by\n      -- Use the AM-GM inequality to find a lower bound for each term.\n      have h₅₁ : a^3 / (b + c) / (c + d) / (b + d) ≥ a^3 / (a + b + c + d) / (a + b + c + d) / (a + b + c + d) := by\n        -- Prove that each term is at least the corresponding term in the sum.\n        by_cases h₅₁₁ : (b + c : ℝ) = 0\n        · have h₅₁₂ : b = 0 := by\n            nlinarith\n          have h₅₁₃ : c = 0 := by\n            nlinarith\n          simp_all [h₅₁₂, h₅₁₃]\n          <;> norm_num\n          <;> positivity\n        · by_cases h₅₁₂ : (c + d : ℝ) = 0\n          · have h₅₁₃ : c = 0 := by\n              nlinarith\n            have h₅₁₄ : d = 0 := by\n              nlinarith\n            simp_all [h₅₁₃, h₅₁₄]\n            <;> norm_num\n            <;> positivity\n          · by_cases h₅₁₃ : (b + d : ℝ) = 0\n            · have h₅₁₄ : b = 0 := by\n                nlinarith\n              have h₅₁₅ : d = 0 := by\n                nlinarith\n              simp_all [h₅₁₄, h₅₁₅]\n              <;> norm_num\n              <;> positivity\n            · have h₅₁₄ : a^3 / (b + c) / (c + d) / (b + d) ≥ a^3 / (a + b + c + d) / (a + b + c + d) / (a + b + c + d) := by\n                -- Use the fact that each term is non-negative and apply the AM-GM inequality to find a lower bound.\n                have h₅₁₅ : 0 ≤ a := by linarith\n                have h₅₁₆ : 0 ≤ b := by linarith\n                have h₅₁₇ : 0 ≤ c := by linarith\n                have h₅₁₈ : 0 ≤ d := by linarith\n                have h₅₁₉ : 0 ≤ a + b + c + d := by linarith\n                have h₅₂₀ : 0 < b + c := by positivity\n                have h₅₂₁ : 0 < c + d := by positivity\n                have h₅₂₂ : 0 < b + d := by positivity\n                have h₅₂₃ : 0 < a + b + c + d := by positivity\n                -- Use the fact that each term is non-negative and apply the AM-GM inequality to find a lower bound.\n                have h₅₂₄ : a^3 / (b + c) / (c + d) / (b + d) ≥ a^3 / (a + b + c + d) / (a + b + c + d) / (a + b + c + d) := by\n                  -- Use the fact that each term is non-negative and apply the AM-GM inequality to find a lower bound.\n                  calc\n                    a^3 / (b + c) / (c + d) / (b + d) = a^3 / ((b + c) * (c + d) * (b + d)) := by\n                      field_simp [h₅₁₁, h₅₁₂, h₅₁₃]\n                      <;> ring\n                      <;> field_simp [h₅₁₁, h₅₁₂, h₅₁₃]\n                      <;> ring\n                    _ ≥ a^3 / ((a + b + c + d) * (a + b + c + d) * (a + b + c + d)) := by\n                      -- Use the fact that each term is non-negative and apply the AM-GM inequality to find a lower bound.\n                      apply div_le_div_of_le_left (by positivity) (by positivity)\n                      have h₅₂₅ : (b + c : ℝ) * (c + d) * (b + d) ≤ (a + b + c + d) * (a + b + c + d) * (a + b + c + d) := by\n                        nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (a - d), sq_nonneg (b - c), sq_nonneg (b - d), sq_nonneg (c - d)]\n                      nlinarith\n                    _ = a^3 / (a + b + c + d) / (a + b + c + d) / (a + b + c + d) := by\n                      field_simp [h₅₁₉]\n                      <;> ring\n                      <;> field_simp [h₅₁₉]\n                      <;> ring\n                exact h₅₂₄\n              exact h₅₁₄\n            <;> simp_all [h₅₁₁, h₅₁₂, h₅₁₃]\n            <",
+  "steps": [
+    {
+      "start": 1,
+      "end": 71,
+      "text": "  -- Plan: Use the AM-GM inequality and symmetry to find a lower bound for the sum.\n  have h_main : ∀ (a b c d : ℝ), a ≥ 0 ∧ b ≥ 0 ∧ c ≥ 0 ∧ d ≥ 0 → a^3 / (b + c) / (c + d) / (b + d) + b^3 / (c + d) / (d + a) / (c + a) + c^3 / (d + a) / (a + b) / (b + d) + d^3 / (a + b) / (b + c) / (c + a) ≥ 1 / 2 := by\n    intro a b c d h\n    have h₁ : a ≥ 0 := by linarith\n    have h₂ : b ≥ 0 := by linarith\n    have h₃ : c ≥ 0 := by linarith\n    have h₄ : d ≥ 0 := by linarith\n    -- Use the fact that each term is non-negative and apply the AM-GM inequality to find a lower bound.\n    have h₅ : a^3 / (b + c) / (c + d) / (b + d) + b^3 / (c + d) / (d + a) / (c + a) + c^3 / (d + a) / (a + b) / (b + d) + d^3 / (a + b) / (b + c) / (c + a) ≥ 1 / 2 := by\n      -- Use the AM-GM inequality to find a lower bound for each term.\n      have h₅₁ : a^3 / (b + c) / (c + d) / (b + d) ≥ a^3 / (a + b + c + d) / (a + b + c + d) / (a + b + c + d) := by\n        -- Prove that each term is at least the corresponding term in the sum.\n        by_cases h₅₁₁ : (b + c : ℝ) = 0\n        · have h₅₁₂ : b = 0 := by\n            nlinarith\n          have h₅₁₃ : c = 0 := by\n            nlinarith\n          simp_all [h₅₁₂, h₅₁₃]\n          <;> norm_num\n          <;> positivity\n        · by_cases h₅₁₂ : (c + d : ℝ) = 0\n          · have h₅₁₃ : c = 0 := by\n              nlinarith\n            have h₅₁₄ : d = 0 := by\n              nlinarith\n            simp_all [h₅₁₃, h₅₁₄]\n            <;> norm_num\n            <;> positivity\n          · by_cases h₅₁₃ : (b + d : ℝ) = 0\n            · have h₅₁₄ : b = 0 := by\n                nlinarith\n              have h₅₁₅ : d = 0 := by\n                nlinarith\n              simp_all [h₅₁₄, h₅₁₅]\n              <;> norm_num\n              <;> positivity\n            · have h₅₁₄ : a^3 / (b + c) / (c + d) / (b + d) ≥ a^3 / (a + b + c + d) / (a + b + c + d) / (a + b + c + d) := by\n                -- Use the fact that each term is non-negative and apply the AM-GM inequality to find a lower bound.\n                have h₅₁₅ : 0 ≤ a := by linarith\n                have h₅₁₆ : 0 ≤ b := by linarith\n                have h₅₁₇ : 0 ≤ c := by linarith\n                have h₅₁₈ : 0 ≤ d := by linarith\n                have h₅₁₉ : 0 ≤ a + b + c + d := by linarith\n                have h₅₂₀ : 0 < b + c := by positivity\n                have h₅₂₁ : 0 < c + d := by positivity\n                have h₅₂₂ : 0 < b + d := by positivity\n                have h₅₂₃ : 0 < a + b + c + d := by positivity\n                -- Use the fact that each term is non-negative and apply the AM-GM inequality to find a lower bound.\n                have h₅₂₄ : a^3 / (b + c) / (c + d) / (b + d) ≥ a^3 / (a + b + c + d) / (a + b + c + d) / (a + b + c + d) := by\n                  -- Use the fact that each term is non-negative and apply the AM-GM inequality to find a lower bound.\n                  calc\n                    a^3 / (b + c) / (c + d) / (b + d) = a^3 / ((b + c) * (c + d) * (b + d)) := by\n                      field_simp [h₅₁₁, h₅₁₂, h₅₁₃]\n                      <;> ring\n                      <;> field_simp [h₅₁₁, h₅₁₂, h₅₁₃]\n                      <;> ring\n                    _ ≥ a^3 / ((a + b + c + d) * (a + b + c + d) * (a + b + c + d)) := by\n                      -- Use the fact that each term is non-negative and apply the AM-GM inequality to find a lower bound.\n                      apply div_le_div_of_le_left (by positivity) (by positivity)\n                      have h₅₂₅ : (b + c : ℝ) * (c + d) * (b + d) ≤ (a + b + c + d) * (a + b + c + d) * (a + b + c + d) := by\n                        nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (a - d), sq_nonneg (b - c), sq_nonneg (b - d), sq_nonneg (c - d)]\n                      nlinarith\n                    _ = a^3 / (a + b + c + d) / (a + b + c + d) / (a + b + c + d) := by\n                      field_simp [h₅₁₉]\n                      <;> ring\n                      <;> field_simp [h₅₁₉]\n                      <;> ring\n                exact h₅₂₄\n              exact h₅₁₄\n            <;> simp_all [h₅₁₁, h₅₁₂, h₅₁₃]\n            <"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 74,
+          "column": 13
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 14,
+          "column": 114
+        },
+        "endPos": {
+          "line": 73,
+          "column": 43
+        },
+        "data": "unsolved goals\na b c d : ℝ\nh : a ≥ 0 ∧ b ≥ 0 ∧ c ≥ 0 ∧ d ≥ 0\nh₁ : a ≥ 0\nh₂ : b ≥ 0\nh₃ : c ≥ 0\nh₄ : d ≥ 0\n⊢ ?m.13286"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 12,
+          "column": 167
+        },
+        "endPos": {
+          "line": 74,
+          "column": 13
+        },
+        "data": "unsolved goals\na b c d : ℝ\nh : a ≥ 0 ∧ b ≥ 0 ∧ c ≥ 0 ∧ d ≥ 0\nh₁ : a ≥ 0\nh₂ : b ≥ 0\nh₃ : c ≥ 0\nh₄ : d ≥ 0\nh₅₁ : a ^ 3 / (b + c) / (c + d) / (b + d) ≥ a ^ 3 / (a + b + c + d) / (a + b + c + d) / (a + b + c + d)\n⊢ a ^ 3 / (b + c) / (c + d) / (b + d) + b ^ 3 / (c + d) / (d + a) / (c + a) + c ^ 3 / (d + a) / (a + b) / (b + d) +\n      d ^ 3 / (a + b) / (b + c) / (c + a) ≥\n    1 / 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 218
+        },
+        "endPos": {
+          "line": 74,
+          "column": 13
+        },
+        "data": "unsolved goals\na b c d : ℝ\nh : a ≥ 0 ∧ b ≥ 0 ∧ c ≥ 0 ∧ d ≥ 0\nh₁ : a ≥ 0\nh₂ : b ≥ 0\nh₃ : c ≥ 0\nh₄ : d ≥ 0\nh₅ :\n  a ^ 3 / (b + c) / (c + d) / (b + d) + b ^ 3 / (c + d) / (d + a) / (c + a) + c ^ 3 / (d + a) / (a + b) / (b + d) +\n      d ^ 3 / (a + b) / (b + c) / (c + a) ≥\n    1 / 2\n⊢ a ^ 3 / (b + c) / (c + d) / (b + d) + b ^ 3 / (c + d) / (d + a) / (c + a) + c ^ 3 / (d + a) / (a + b) / (b + d) +\n      d ^ 3 / (a + b) / (b + c) / (c + a) ≥\n    1 / 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 235
+        },
+        "endPos": {
+          "line": 74,
+          "column": 13
+        },
+        "data": "unsolved goals\nh_main :\n  ∀ (a b c d : ℝ),\n    a ≥ 0 ∧ b ≥ 0 ∧ c ≥ 0 ∧ d ≥ 0 →\n      a ^ 3 / (b + c) / (c + d) / (b + d) + b ^ 3 / (c + d) / (d + a) / (c + a) + c ^ 3 / (d + a) / (a + b) / (b + d) +\n          d ^ 3 / (a + b) / (b + c) / (c + a) ≥\n        1 / 2\n⊢ ∀ (a b c d : ℝ),\n    a ≥ 0 ∧ b ≥ 0 ∧ c ≥ 0 ∧ d ≥ 0 →\n      a ^ 3 / (b + c) / (c + d) / (b + d) + b ^ 3 / (c + d) / (d + a) / (c + a) + c ^ 3 / (d + a) / (a + b) / (b + d) +\n          d ^ 3 / (a + b) / (b + c) / (c + a) ≥\n        1 / 2"
+      }
+    ],
+    "error_step": 63,
+    "error_line": 71,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.26052068173885345,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "df854d974c8e63983bc16219ffd38c7c068d92af855021eea52a70ceb7820730",
+  "pid": "lean_workbook_plus_39698",
+  "arm": 1,
+  "end": 1536,
+  "source": "828ef16301c74e80ee0e7c78c93955831befe24edad4ecd278c7fce8329a0480"
+}

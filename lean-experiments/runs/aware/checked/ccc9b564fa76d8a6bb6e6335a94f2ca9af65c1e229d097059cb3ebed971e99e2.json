@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_74017 (b : ℝ) (hb : 0 < b) : ∀ a : ℝ, (x = a / b ↔ b * x = a) := by",
+ "body": "  -- Plan: Prove the equivalence by manipulating the equations.\n  intro a\n  constructor\n  · -- Prove the forward direction: if x = a / b, then b * x = a.\n    intro h\n    have h₁ : x = a / b := h\n    have h₂ : b * x = a := by\n      calc\n        b * x = b * (a / b) := by rw [h₁]\n        _ = a := by\n          field_simp [hb.ne']\n          <;> ring\n          <;> linarith\n    exact h₂\n  · -- Prove the reverse direction: if b * x = a, then x = a / b.\n    intro h\n    have h₁ : b * x = a := h\n    have h₂ : x = a / b := by\n      have h₃ : b ≠ 0 := by linarith\n      have h₄ : x = a / b := by\n        -- Use the fact that b ≠ 0 to solve for x.\n        apply Eq.symm\n        -- Use field_simp to simplify the equation.\n        field_simp [h₃] at h₁ ⊢\n        <;\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 28,
+    "column": 9
+   },
+   "endPos": {
+    "line": 28,
+    "column": 10
+   },
+   "data": "unexpected token ';'; expected term"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 2
+   },
+   "endPos": {
+    "line": 18,
+    "column": 3
+   },
+   "data": "unsolved goals\ncase mpr\nx b : ℝ\nhb : 0 < b\na : ℝ\nh h₁ : b * x = a\nh₂ : x = a / b\n⊢ x = a / b"
+  }
+ ],
+ "error_step": 22,
+ "error_line": 25,
+ "audit": null,
+ "seconds": 0.13582592085003853,
+ "limit": 45
+}

@@ -1,0 +1,56 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will use modular arithmetic to show that 2^n + 1 is never divisible by 7 for any natural number n.\n  have h : ∀ n : ℕ, 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 8 % 7 ∨ 2 ^ n % 7 = 16 % 7 ∨ 2 ^ n % 7 = 32 % 7 := by\n    intro n\n    induction n with\n    | zero => simp\n    | succ n ih =>\n      rcases ih with (h | h | h | h | h | h) <;>\n      simp [pow_succ, Nat.mul_mod, h, Nat.add_mod, Nat.mod_mod]\n      <;>\n      (try omega) <;>\n      (try norm_num) <;>\n      (try omega) <;>\n      (try\n        {\n          omega\n        }) <;>\n      (try\n        {\n          norm_num at *\n          <;> omega\n        })\n  have h₁ : ∀ n : ℕ, ¬7 ∣ 2 ^ n + 1 := by\n    intro n\n    have h₂ : 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 8 % 7 ∨ 2 ^ n % 7 = 16 % 7 ∨ 2 ^ n % 7 = 32 % 7 := h n\n    rcases h₂ with (h₂ | h₂ | h₂ | h₂ | h₂ | h₂) <;>\n    (try omega) <;>\n    (try\n      {\n        intro h₃\n        have h₄ : 7 ∣ 2 ^ n + 1 := h₃\n        have h₅ : 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 8 % 7 ∨ 2 ^ n % 7 = 16 % 7 ∨ 2 ^ n % 7 =",
+  "steps": [
+    {
+      "start": 1,
+      "end": 21,
+      "text": "  -- Plan: We will use modular arithmetic to show that 2^n + 1 is never divisible by 7 for any natural number n.\n  have h : ∀ n : ℕ, 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 8 % 7 ∨ 2 ^ n % 7 = 16 % 7 ∨ 2 ^ n % 7 = 32 % 7 := by\n    intro n\n    induction n with\n    | zero => simp\n    | succ n ih =>\n      rcases ih with (h | h | h | h | h | h) <;>\n      simp [pow_succ, Nat.mul_mod, h, Nat.add_mod, Nat.mod_mod]\n      <;>\n      (try omega) <;>\n      (try norm_num) <;>\n      (try omega) <;>\n      (try\n        {\n          omega\n        }) <;>\n      (try\n        {\n          norm_num at *\n          <;> omega\n        })\n"
+    },
+    {
+      "start": 22,
+      "end": 31,
+      "text": "  have h₁ : ∀ n : ℕ, ¬7 ∣ 2 ^ n + 1 := by\n    intro n\n    have h₂ : 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 8 % 7 ∨ 2 ^ n % 7 = 16 % 7 ∨ 2 ^ n % 7 = 32 % 7 := h n\n    rcases h₂ with (h₂ | h₂ | h₂ | h₂ | h₂ | h₂) <;>\n    (try omega) <;>\n    (try\n      {\n        intro h₃\n        have h₄ : 7 ∣ 2 ^ n + 1 := h₃\n        have h₅ : 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 8 % 7 ∨ 2 ^ n % 7 = 16 % 7 ∨ 2 ^ n % 7 ="
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 34,
+          "column": 118
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 50
+        },
+        "endPos": {
+          "line": 34,
+          "column": 118
+        },
+        "data": "unsolved goals\nn : ℕ\nh :\n  ∀ (n : ℕ), 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 8 % 7 ∨ 2 ^ n % 7 = 16 % 7 ∨ 2 ^ n % 7 = 32 % 7\nh₁ : ∀ (n : ℕ), ¬7 ∣ 2 ^ n + 1\n⊢ ¬7 ∣ 2 ^ n + 1"
+      }
+    ],
+    "error_step": 30,
+    "error_line": 31,
+    "audit": null
+  },
+  "seconds": 0.34453005716204643,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "8e85597021edb5caf4605f8656247530bdd80d42c652398923d190d1a2d34ef9",
+  "offset": 3,
+  "pid": "imo_1964_p1_2",
+  "arm": "a",
+  "end": 512,
+  "source": "4d9207bcf3070bae456d58c33531cc927462989d408eb4fb9baf05b29ad5bd75"
+}

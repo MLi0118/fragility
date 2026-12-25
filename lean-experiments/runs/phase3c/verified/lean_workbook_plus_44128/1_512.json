@@ -1,0 +1,116 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove this by considering the cases where the denominators are zero or non-zero and using the fact that the inequality is trivially true in some cases.\n  intro a b c\n  have h₁ : a / (b + c) ≥ 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) := by\n    -- We will use the fact that the inequality is trivially true in some cases.\n    by_cases h : b + c = 0\n    · -- Case 1: b + c = 0\n      have h₂ : a / (b + c) = 0 := by\n        rw [h]\n        simp\n      rw [h₂]\n      have h₃ : 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) ≤ 0 := by\n        by_cases h₄ : a^(3 / 2) + b^(3 / 2) + c^(3 / 2) = 0\n        · -- Subcase 1: a^(3 / 2) + b^(3 / 2) + c^(3 / 2) = 0\n          rw [h₄]\n          simp\n        · -- Subcase 2: a^(3 / 2) + b^(3 / 2) + c^(3 / 2) ≠ 0\n          have h₅ : 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) ≤ 0 := by\n            apply div_nonpos_of_nonneg_of_nonpos\n            · -- Prove 3 * a^(3 / 2) ≥ 0\n              norm_num [pow_three]\n              <;>\n              (try positivity) <;>\n              (try ring_nf) <;>\n              (try nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c)])\n            · -- Prove 2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2)) ≤ 0\n              norm_num [",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will prove this by considering the cases where the denominators are zero or non-zero and using the fact that the inequality is trivially true in some cases.\n  intro a b c\n"
+    },
+    {
+      "start": 3,
+      "end": 26,
+      "text": "  have h₁ : a / (b + c) ≥ 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) := by\n    -- We will use the fact that the inequality is trivially true in some cases.\n    by_cases h : b + c = 0\n    · -- Case 1: b + c = 0\n      have h₂ : a / (b + c) = 0 := by\n        rw [h]\n        simp\n      rw [h₂]\n      have h₃ : 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) ≤ 0 := by\n        by_cases h₄ : a^(3 / 2) + b^(3 / 2) + c^(3 / 2) = 0\n        · -- Subcase 1: a^(3 / 2) + b^(3 / 2) + c^(3 / 2) = 0\n          rw [h₄]\n          simp\n        · -- Subcase 2: a^(3 / 2) + b^(3 / 2) + c^(3 / 2) ≠ 0\n          have h₅ : 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) ≤ 0 := by\n            apply div_nonpos_of_nonneg_of_nonpos\n            · -- Prove 3 * a^(3 / 2) ≥ 0\n              norm_num [pow_three]\n              <;>\n              (try positivity) <;>\n              (try ring_nf) <;>\n              (try nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c)])\n            · -- Prove 2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2)) ≤ 0\n              norm_num ["
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 24
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 12
+        },
+        "endPos": {
+          "line": 22,
+          "column": 13
+        },
+        "data": "unsolved goals\ncase ha\na b c : ℝ\nh : b + c = 0\nh₂ : a / (b + c) = 0\nh₄ : ¬a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2) = 0\n⊢ 0 ≤ a"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 28,
+          "column": 12
+        },
+        "endPos": {
+          "line": 28,
+          "column": 13
+        },
+        "data": "unsolved goals\ncase hb\na b c : ℝ\nh : b + c = 0\nh₂ : a / (b + c) = 0\nh₄ : ¬a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2) = 0\n⊢ 2 * (a + b + c) ≤ 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 8
+        },
+        "endPos": {
+          "line": 19,
+          "column": 9
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh : b + c = 0\nh₂ : a / (b + c) = 0\nh₄ : ¬a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2) = 0\nh₅ : 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2))) ≤ 0\n⊢ 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2))) ≤ 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 9,
+          "column": 4
+        },
+        "endPos": {
+          "line": 9,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase pos\na b c : ℝ\nh : b + c = 0\nh₂ : a / (b + c) = 0\nh₃ : 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2))) ≤ 0\n⊢ 0 ≥ 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2)))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 87
+        },
+        "endPos": {
+          "line": 29,
+          "column": 24
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh : ¬b + c = 0\n⊢ a / (b + c) ≥ 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2)))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 123
+        },
+        "endPos": {
+          "line": 29,
+          "column": 24
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ : a / (b + c) ≥ 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2)))\n⊢ a / (b + c) ≥ 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2)))"
+      }
+    ],
+    "error_step": 24,
+    "error_line": 26,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.4127224534749985,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "a9d581fee3b387e5426298282fea55d91a9508f26dca177c05c10b465fa88304",
+  "pid": "lean_workbook_plus_44128",
+  "arm": 1,
+  "end": 512,
+  "source": "5cdd4a1bbbbc17110046e354f174cdc5d71d79d055364051eaf08e048e11565d"
+}

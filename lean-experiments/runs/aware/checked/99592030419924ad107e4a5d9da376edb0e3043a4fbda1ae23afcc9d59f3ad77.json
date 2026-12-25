@@ -1,0 +1,93 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1988_p4 (n : ℕ) (a : ℕ → ℝ) (h₀ : ∀ n, abs (a n) < 1)\n  (h₁ : (∑ k ∈ Finset.range n, abs (a k)) = 19 + abs (∑ k ∈ Finset.range n, a k)) : 20 ≤ n := by",
+ "body": "  -- Plan: Use contradiction to show that if n < 20, then the sum of absolute values cannot be 19 + |sum of a_k|, because each |a_k| < 1.\n  have h₂ : 20 ≤ n := by\n    by_contra h\n    -- If n < 20, then n ≤ 19.\n    have h₃ : n ≤ 19 := by linarith\n    -- Use the fact that each |a_k| < 1 to bound the sum of absolute values.\n    have h₄ : (∑ k in Finset.range n, abs (a k)) < n := by\n      have h₅ : ∀ k ∈ Finset.range n, abs (a k) < 1 := by\n        intro k hk\n        exact h₀ k\n      have h₆ : (∑ k in Finset.range n, abs (a k)) < ∑ k in Finset.range n, (1 : ℝ) := by\n        apply Finset.sum_lt_sum_of_nonempty\n        · -- Prove that the range is nonempty if n > 0\n          by_cases h₇ : n = 0\n          · --",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 14
+   },
+   "endPos": null,
+   "data": "unexpected end of input; expected '{'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 10
+   },
+   "endPos": {
+    "line": 19,
+    "column": 11
+   },
+   "data": "unsolved goals\ncase pos\nn : ℕ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), |a n| < 1\nh₁ : ∑ k ∈ Finset.range n, |a k| = 19 + |∑ k ∈ Finset.range n, a k|\nh : ¬20 ≤ n\nh₃ : n ≤ 19\nh₅ : ∀ k ∈ Finset.range n, |a k| < 1\nh₇ : n = 0\n⊢ (Finset.range n).Nonempty"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 8
+   },
+   "endPos": {
+    "line": 17,
+    "column": 9
+   },
+   "data": "unsolved goals\ncase neg\nn : ℕ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), |a n| < 1\nh₁ : ∑ k ∈ Finset.range n, |a k| = 19 + |∑ k ∈ Finset.range n, a k|\nh : ¬20 ≤ n\nh₃ : n ≤ 19\nh₅ : ∀ k ∈ Finset.range n, |a k| < 1\nh₇ : ¬n = 0\n⊢ (Finset.range n).Nonempty"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 87
+   },
+   "endPos": {
+    "line": 19,
+    "column": 11
+   },
+   "data": "unsolved goals\ncase hlt\nn : ℕ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), |a n| < 1\nh₁ : ∑ k ∈ Finset.range n, |a k| = 19 + |∑ k ∈ Finset.range n, a k|\nh : ¬20 ≤ n\nh₃ : n ≤ 19\nh₅ : ∀ k ∈ Finset.range n, |a k| < 1\n⊢ ∀ i ∈ Finset.range n, |a i| < 1"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 56
+   },
+   "endPos": {
+    "line": 19,
+    "column": 11
+   },
+   "data": "unsolved goals\nn : ℕ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), |a n| < 1\nh₁ : ∑ k ∈ Finset.range n, |a k| = 19 + |∑ k ∈ Finset.range n, a k|\nh : ¬20 ≤ n\nh₃ : n ≤ 19\nh₅ : ∀ k ∈ Finset.range n, |a k| < 1\nh₆ : ∑ k ∈ Finset.range n, |a k| < ∑ k ∈ Finset.range n, 1\n⊢ ∑ k ∈ Finset.range n, |a k| < ↑n"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 22
+   },
+   "endPos": {
+    "line": 19,
+    "column": 11
+   },
+   "data": "unsolved goals\nn : ℕ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), |a n| < 1\nh₁ : ∑ k ∈ Finset.range n, |a k| = 19 + |∑ k ∈ Finset.range n, a k|\nh : ¬20 ≤ n\nh₃ : n ≤ 19\nh₄ : ∑ k ∈ Finset.range n, |a k| < ↑n\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 94
+   },
+   "endPos": {
+    "line": 19,
+    "column": 11
+   },
+   "data": "unsolved goals\nn : ℕ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), |a n| < 1\nh₁ : ∑ k ∈ Finset.range n, |a k| = 19 + |∑ k ∈ Finset.range n, a k|\nh₂ : 20 ≤ n\n⊢ 20 ≤ n"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 0.1392105370759964,
+ "limit": 45
+}

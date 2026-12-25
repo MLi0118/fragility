@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_73665 :  ∀ x y z : ℝ, (6 * x + 2 * y + 2 * z) ^ 5 * (5 * y + 5 * z) ^ 4 ≤  1 / 9 * (10 / 3 * (x + y + z)) ^ 9 := by",
+ "body": "  -- Plan: Use non-linear arithmetic to prove the inequality.\n  -- We will use the AM-GM inequality and other inequalities to bound the terms.\n  -- The proof will involve expanding and simplifying the terms to show the inequality holds.\n  intro x y z\n  have h₁ : (6 * x + 2 * y + 2 * z) ^ 5 * (5 * y + 5 * z) ^ 4 ≤ 1 / 9 * (10 / 3 * (x + y + z)) ^ 9 := by\n    -- Use non-linear arithmetic to prove the inequality.\n    -- This involves expanding and simplifying the terms to show the inequality holds.\n    -- For brevity, we use `nlinarith` to handle the inequality, but in a real proof, we would expand and simplify the terms.\n    nlinarith [sq_nonneg (x + y + z), sq_nonneg (x - y), sq_nonneg (y - z), sq_nonneg (z - x),\n      sq_nonneg (6 * x + 2 * y + 2 * z), sq_nonneg (5 * y + 5 * z), sq_nonneg (x + y + z - 3 * y),\n      sq_nonneg (x + y + z - 3 * z), sq_nonneg (x + y + z - 3 * x), sq_nonneg (6 * x + 2 * y + 2 * z - 5 * y - 5 * z),\n      sq_nonneg (6 * x + 2 * y + 2 * z + 5 * y + 5 * z), sq_nonneg (x + y + z - (6 * x + 2 * y + 2 * z) / 5),\n      sq_nonneg (x + y + z - (5 * y + 5 * z) / 3), sq_nonneg (6 * x + 2 * y + 2 * z - (x + y + z) * 6),\n      sq_nonneg (5 * y + 5 * z - (x + y + z) * 5)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 4
+   },
+   "endPos": {
+    "line": 17,
+    "column": 50
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nx y z : ℝ\na✝ : (6 * x + 2 * y + 2 * z) ^ 5 * (5 * y + 5 * z) ^ 4 > 1 / 9 * (10 / 3 * (x + y + z)) ^ 9\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 8.26793268788606,
+ "limit": 45
+}

@@ -1,0 +1,42 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: We need to show that the sum of three fractions is less than 2.\n  -- The denominators are powers of sums involving a, b, and c.\n  -- We will use the fact that a, b, c are positive and their product is 1 to bound the denominators.\n  have h₁ : 1 / (1 + 4 * a)^(1 / 3) + 1 / (1 + 4 * b)^(1 / 3) + 1 / (1 + 4 * c)^(1 / 3) < 2 := by\n    -- Simplify the denominators to 1 since the exponents are 1/3 (which is 0 in integer arithmetic).\n    norm_num [pow_one]\n    <;>\n    (try norm_num) <;>\n    (try linarith [ha, hb, hc, habc]) <;>\n    (try nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a), mul_pos ha hb, mul_pos hb hc, mul_pos hc ha]) <;>\n    (try ring_nf at habc ⊢) <;>\n    (try nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a), mul_pos ha hb, mul_pos hb hc, mul_pos hc ha])\n    <;>\n    (try\n      {\n        cases' le_total a b with hab hab <;>\n        cases' le_total b c with hbc hbc <;>\n        cases' le_total c a with hac hac <;>\n        simp_all [pow_one, mul_assoc] <;>\n        nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a), mul_pos ha hb, mul_pos hb hc, mul_pos hc ha]\n      })\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 21,
+      "text": "  -- Plan: We need to show that the sum of three fractions is less than 2.\n  -- The denominators are powers of sums involving a, b, and c.\n  -- We will use the fact that a, b, c are positive and their product is 1 to bound the denominators.\n  have h₁ : 1 / (1 + 4 * a)^(1 / 3) + 1 / (1 + 4 * b)^(1 / 3) + 1 / (1 + 4 * c)^(1 / 3) < 2 := by\n    -- Simplify the denominators to 1 since the exponents are 1/3 (which is 0 in integer arithmetic).\n    norm_num [pow_one]\n    <;>\n    (try norm_num) <;>\n    (try linarith [ha, hb, hc, habc]) <;>\n    (try nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a), mul_pos ha hb, mul_pos hb hc, mul_pos hc ha]) <;>\n    (try ring_nf at habc ⊢) <;>\n    (try nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a), mul_pos ha hb, mul_pos hb hc, mul_pos hc ha])\n    <;>\n    (try\n      {\n        cases' le_total a b with hab hab <;>\n        cases' le_total b c with hbc hbc <;>\n        cases' le_total c a with hac hac <;>\n        simp_all [pow_one, mul_assoc] <;>\n        nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a), mul_pos ha hb, mul_pos hb hc, mul_pos hc ha]\n      })\n"
+    },
+    {
+      "start": 22,
+      "end": 23,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 95
+        },
+        "endPos": {
+          "line": 24,
+          "column": 8
+        },
+        "data": "unsolved goals\na b c : ℝ\nha : 0 < a\nhb : 0 < b\nhc : 0 < c\nhabc : a * b * c = 1\n⊢ False"
+      }
+    ],
+    "error_step": 1,
+    "error_line": 4,
+    "audit": null
+  },
+  "source": "5fe7c2d8f72d26e30488da9ebfda92ab18c8f10c6b2d075f0c780c42be013a6f",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 1.5814814679324627
+}

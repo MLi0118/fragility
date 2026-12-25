@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_10124 (f : ℝ → ℝ) (hf: f 0 = 1/2) (h: ∃ a:ℝ, ∀ x y:ℝ, f (a - y) * f x + f (a - x) * f y = f (x + y)) : ∃ k:ℝ, ∀ x:ℝ, f x = k * x := by",
+ "body": "  -- Plan: Assume the existence of `a` and use the given functional equation to derive a contradiction or find a suitable form for `f(x)`.\n  obtain ⟨a, ha⟩ := h\n  have h₁ := ha 0 0\n  have h₂ := ha a 0\n  have h₃ := ha 0 a\n  have h₄ := ha a a\n  have h₅ := ha (-a) a\n  have h₆ := ha a (-a)\n  have h₇ := ha (-a) (-a)\n  have h₈ := ha (a / 2) (a / 2)\n  have h₉ := ha (a / 2 + a / 2) 0\n  have h₁₀ := ha (a / 2 - a / 2) 0\n  have h₁₁ := ha 0 (a / 2)\n  have h₁₂ := ha (a / 2) 0\n  have h₁₃ := ha (a / 2) (a / 2)\n  have h₁₄ := ha (-a / 2) (a / 2)\n  have h₁₅ := ha (a / 2) (-a / 2)\n  have h₁₆ := ha (-a / 2) (-a / 2)\n  norm_num at h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆\n  <;>\n  (try ring_nf at h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆) <;>\n  (try norm_num at h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆) <;>\n  (try nlinarith) <;>\n  (try\n    {\n      use 0\n      intro x\n      have h₁₇ := ha x 0\n      have h₁₈ := ha 0 x\n      have h₁₉ := ha x x\n      have h₂₀ := ha (-x) x\n      have h₂₁ := ha x (-x)\n      have h₂₂ := ha (-x) (-x)\n      ring_nf at h₁₇ h₁₈ h₁₉ h₂₀ h₂₁ h₂₂\n      nlinarith\n    }) <;>\n  (try\n    {\n      use (f a) / a\n      intro x\n      have h₂₃ := ha x 0\n      have h₂₄ := ha 0 x\n      have h₂₅ := ha x x\n      have h₂₆ := ha (-x) x\n      have h₂₇ := ha x (-x)\n      have h₂₈ := ha (-x) (-x)\n      ring_nf at h₂₃ h₂₄ h₂₅ h₂₆ h₂₇ h₂₈\n      <;>\n      (try norm_num at h₂₃ h₂₄ h₂₅ h₂₆ h₂₇ h₂₈) <;>\n      (try nlinarith) <;>\n      (try\n        {\n          field_simp [hf] at h₂₃ h₂₄ h₂₅ h₂₆ h₂₇ h₂₈ ⊢\n          <;>\n          ring_nf at h₂₃ h₂₄ h₂₅ h₂₆ h₂₇ h₂₈ ⊢ <;>\n          nlinarith\n        })\n    }) <;>\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 62,
+    "column": 21
+   },
+   "endPos": {
+    "line": 62,
+    "column": 31
+   },
+   "data": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  }
+ ],
+ "error_step": 58,
+ "error_line": 59,
+ "audit": null,
+ "seconds": 17.110106057487428,
+ "limit": 45
+}

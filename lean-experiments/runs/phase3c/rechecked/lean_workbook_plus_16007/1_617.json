@@ -1,0 +1,84 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the AM-GM inequality to bound the sum of reciprocals.\n  have h_main : ∀ (a b : ℝ), a * b ≠ 0 → 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n    intro a b hab\n    have h₁ : 0 < a ^ 2 := by\n      by_contra h\n      have h₂ : a = 0 := by\n        nlinarith [sq_nonneg a]\n      have h₃ : a * b = 0 := by\n        rw [h₂]\n        ring\n      contradiction\n    have h₂ : 0 < b ^ 2 := by\n      by_contra h\n      have h₃ : b = 0 := by\n        nlinarith [sq_nonneg b]\n      have h₄ : a * b = 0 := by\n        rw [h₃]\n        ring\n      contradiction\n    have h₃ : 0 < a ^ 2 * b ^ 2 := by positivity\n    have h₄ : 0 < |a * b| := by\n      have h₅ : a * b ≠ 0 := hab\n      exact abs_pos.mpr (by aesop)\n    have h₅ : 0 < 2 * a ^ 2 := by positivity\n    have h₆ : 0 < 2 * b ^ 2 := by positivity\n    have h₇ : 0 < 2 * a ^ 2 * (2 * b ^ 2) := by positivity\n    have h₈ : 0 < 2 * a ^ 2 * (2 * b ^ 2) * |a * b| := by positivity\n    -- Use the AM-GM inequality to prove the desired inequality.\n    have h₉ : 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n      -- Prove the inequality using the AM-GM inequality.\n      field_simp [h₁.ne', h₂.ne', h₄.ne', h₅.ne', h₆.ne']\n      rw [div_le_div_iff (by positivity) (by positivity)]\n      cases' abs_cases (a * b) with h₉ h₉ <;>\n        nlinarith [sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (a ^ 2 + b ^ 2),\n          sq_nonneg (a ^ 2 - a * b), sq_nonneg (a * b - b ^ 2),\n          sq_nonneg (a ^ 2 + a * b), sq_nonneg (a * b + b ^ 2)]\n    exact h₉\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 37,
+      "text": "  -- Plan: Use the AM-GM inequality to bound the sum of reciprocals.\n  have h_main : ∀ (a b : ℝ), a * b ≠ 0 → 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n    intro a b hab\n    have h₁ : 0 < a ^ 2 := by\n      by_contra h\n      have h₂ : a = 0 := by\n        nlinarith [sq_nonneg a]\n      have h₃ : a * b = 0 := by\n        rw [h₂]\n        ring\n      contradiction\n    have h₂ : 0 < b ^ 2 := by\n      by_contra h\n      have h₃ : b = 0 := by\n        nlinarith [sq_nonneg b]\n      have h₄ : a * b = 0 := by\n        rw [h₃]\n        ring\n      contradiction\n    have h₃ : 0 < a ^ 2 * b ^ 2 := by positivity\n    have h₄ : 0 < |a * b| := by\n      have h₅ : a * b ≠ 0 := hab\n      exact abs_pos.mpr (by aesop)\n    have h₅ : 0 < 2 * a ^ 2 := by positivity\n    have h₆ : 0 < 2 * b ^ 2 := by positivity\n    have h₇ : 0 < 2 * a ^ 2 * (2 * b ^ 2) := by positivity\n    have h₈ : 0 < 2 * a ^ 2 * (2 * b ^ 2) * |a * b| := by positivity\n    -- Use the AM-GM inequality to prove the desired inequality.\n    have h₉ : 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n      -- Prove the inequality using the AM-GM inequality.\n      field_simp [h₁.ne', h₂.ne', h₄.ne', h₅.ne', h₆.ne']\n      rw [div_le_div_iff (by positivity) (by positivity)]\n      cases' abs_cases (a * b) with h₉ h₉ <;>\n        nlinarith [sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (a ^ 2 + b ^ 2),\n          sq_nonneg (a ^ 2 - a * b), sq_nonneg (a * b - b ^ 2),\n          sq_nonneg (a ^ 2 + a * b), sq_nonneg (a * b + b ^ 2)]\n    exact h₉\n"
+    },
+    {
+      "start": 38,
+      "end": 39,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 9
+        },
+        "endPos": {
+          "line": 23,
+          "column": 11
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 29,
+          "column": 9
+        },
+        "endPos": {
+          "line": 29,
+          "column": 11
+        },
+        "data": "unused variable `h₇`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 30,
+          "column": 9
+        },
+        "endPos": {
+          "line": 30,
+          "column": 11
+        },
+        "data": "unused variable `h₈`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_16007' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 3.9825436817482114,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "92b2d0338c6c83aa0d17ee86a0732fac09fe7d03b96dd64324ecb7a67f4b666d",
+  "pid": "lean_workbook_plus_16007",
+  "arm": 1,
+  "end": 617,
+  "source": "3ead4c4df13459d57fd3b2863861710bd6a00eaa7308dda29517b8ca82afe8a2"
+}

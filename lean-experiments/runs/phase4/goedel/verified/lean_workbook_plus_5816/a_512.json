@@ -1,0 +1,54 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove the identity by expanding the left-hand side using trigonometric identities and simplifying.\n  intro a b c\n  have h₁ : sin (a + b + c) = sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c := by\n    -- Expand sin(a + b + c) using the sine addition formula twice.\n    have h₁ : sin (a + b + c) = sin (a + b) * cos c + cos (a + b) * sin c := by\n      rw [sin_add]\n      <;> ring_nf\n      <;> simp [sin_add, cos_add]\n      <;> ring_nf\n    rw [h₁]\n    have h₂ : sin (a + b) = sin a * cos b + cos a * sin b := by\n      rw [sin_add]\n    have h₃ : cos (a + b) = cos a * cos b - sin a * sin b := by\n      rw [cos_add]\n    rw [h₂, h₃]\n    ring_nf\n    <;>\n    simp [sin_add, cos_add, mul_assoc]\n    <;>\n    ring_nf\n    <;>\n    linarith [sin_le_one (a + b + c), sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one (a + b + c), cos_le_one a, cos_le_one b, cos_le_one c]\n  have h₂ : cos a * cos b * cos c ≠ 0 → (sin (a + b + c)) / (cos a * cos b * cos c) = (sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c) / (cos a * cos b * cos c) := by\n    intro h\n    rw [h₁]\n    <;> field_simp [h]\n    <;> ring_nf\n    <;> linarith [sin_le_one (a + b + c), sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one (a + b + c), cos_le_one a, cos_le_one b, cos_le_one c]\n  have h₃ : (sin (",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will prove the identity by expanding the left-hand side using trigonometric identities and simplifying.\n  intro a b c\n"
+    },
+    {
+      "start": 3,
+      "end": 22,
+      "text": "  have h₁ : sin (a + b + c) = sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c := by\n    -- Expand sin(a + b + c) using the sine addition formula twice.\n    have h₁ : sin (a + b + c) = sin (a + b) * cos c + cos (a + b) * sin c := by\n      rw [sin_add]\n      <;> ring_nf\n      <;> simp [sin_add, cos_add]\n      <;> ring_nf\n    rw [h₁]\n    have h₂ : sin (a + b) = sin a * cos b + cos a * sin b := by\n      rw [sin_add]\n    have h₃ : cos (a + b) = cos a * cos b - sin a * sin b := by\n      rw [cos_add]\n    rw [h₂, h₃]\n    ring_nf\n    <;>\n    simp [sin_add, cos_add, mul_assoc]\n    <;>\n    ring_nf\n    <;>\n    linarith [sin_le_one (a + b + c), sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one (a + b + c), cos_le_one a, cos_le_one b, cos_le_one c]\n"
+    },
+    {
+      "start": 23,
+      "end": 28,
+      "text": "  have h₂ : cos a * cos b * cos c ≠ 0 → (sin (a + b + c)) / (cos a * cos b * cos c) = (sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c) / (cos a * cos b * cos c) := by\n    intro h\n    rw [h₁]\n    <;> field_simp [h]\n    <;> ring_nf\n    <;> linarith [sin_le_one (a + b + c), sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one (a + b + c), cos_le_one a, cos_le_one b, cos_le_one c]\n"
+    },
+    {
+      "start": 29,
+      "end": 29,
+      "text": "  have h₃ : (sin ("
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 18
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', '↑', '↥' or '⇑'"
+      }
+    ],
+    "error_step": 27,
+    "error_line": 29,
+    "audit": null
+  },
+  "seconds": 0.1834489218890667,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "719100adb8eb607c08c1049f1c3518b60ac754ce569ad37004998c5d7bec1473",
+  "offset": 3,
+  "pid": "lean_workbook_plus_5816",
+  "arm": "a",
+  "end": 512,
+  "source": "6b36fbcb7de28b9c3a03cfaf6b844d691a6cf7cdb0e3150c37bb41c4d72ab6ff"
+}

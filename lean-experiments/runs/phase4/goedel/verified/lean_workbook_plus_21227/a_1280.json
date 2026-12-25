@@ -1,0 +1,104 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will use trigonometric identities and inequalities to prove the statement.\n  -- First, note that A + B + C = π and each angle is greater than π/2.\n  -- We will use the identity for the product of sines and the fact that the cosine squared is non-negative.\n  intro A B C h\n  have h₁ : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) ≤ (1 / 8) * (Real.cos ((B - C) / 2)) ^ 2 := by\n    have h₂ : A + B + C = Real.pi := by linarith\n    have h₃ : Real.pi / 2 < A := by linarith\n    have h₄ : Real.pi / 2 < B := by linarith\n    have h₅ : Real.pi / 2 < C := by linarith\n    have h₆ : 0 < A := by linarith [Real.pi_pos]\n    have h₇ : 0 < B := by linarith [Real.pi_pos]\n    have h₈ : 0 < C := by linarith [Real.pi_pos]\n    have h₉ : A / 2 + B / 2 + C / 2 = Real.pi / 2 := by linarith\n    have h₁₀ : Real.sin (A / 2) > 0 := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith [Real.pi_pos])\n    have h₁₁ : Real.sin (B / 2) > 0 := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith [Real.pi_pos])\n    have h₁₂ : Real.sin (C / 2) > 0 := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith [Real.pi_pos])\n    have h₁₃ : Real.cos ((B - C) / 2) ^ 2 ≥ 0 := by positivity\n    have h₁₄ : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) ≤ (1 / 8) * (Real.cos ((B - C) / 2)) ^ 2 := by\n      -- Use the identity for the product of sines\n      have h₁₅ : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) = (1 / 8) * (Real.cos ((B - C) / 2) ^ 2 - Real.cos ((B + C - 2 * A) / 2) ^ 2) := by\n        have h₁₅₁ : A / 2 = Real.pi / 2 - (B / 2 + C / 2) := by linarith\n        rw [h₁₅₁]\n        have h₁₅₂ : Real.sin (Real.pi / 2 - (B / 2 + C / 2)) = Real.cos (B / 2 + C / 2) := by\n          rw [Real.sin_sub, Real.sin_pi_div_two]\n          <;> simp [Real.cos_pi_div_two]\n        rw [h₁₅₂]\n        have h₁₅₃ : Real.cos (B / 2 + C / 2) * Real.sin (B / 2) * Real.sin (C / 2) = (1 / 8) * (Real.cos ((B - C) / 2) ^ 2 - Real.cos ((B + C - 2 * A) / 2) ^ 2) := by\n          have h₁₅₄ : Real.cos (B / 2 + C / 2) * Real.sin (B / 2) * Real.sin (C / 2) = (1 / 4) * (Real.cos ((B - C) / 2) ^ 2 - Real.cos ((B + C) / 2) ^ 2) := by\n            have h₁₅₅ : Real.cos (B / 2 + C / 2) = Real.cos (B / 2) * Real.cos (C / 2) - Real.sin (B / 2) * Real.sin (C / 2) := by\n              rw [Real.cos_add]\n            rw [h₁₅₅]\n            have h₁₅₆ : Real.cos ((B - C) / 2) ^ 2 = (Real.cos (B / 2) * Real.cos (C / 2) + Real.sin (B / 2) * Real.sin (C / 2)) ^ 2 := by\n              have h₁₅₇ : Real.cos ((B - C) / 2) = Real.cos (B / 2) * Real.cos (C / 2) + Real.sin (B / 2) * Real.sin (C / 2) := by\n                have h₁₅₈ : Real.cos ((B - C) / 2) = Real.cos (B / 2 - C / 2) := by ring\n                rw [h₁₅₈]\n                have h₁₅₉ : Real.cos (B / 2 - C / 2) = Real.cos (B / 2) * Real.cos (C / 2) + Real.sin (B / 2) * Real.sin (C / 2) := by\n                  rw [Real.cos_sub]\n                  <;> ring_nf\n                  <;> simp [Real.cos_add, Real.sin_add, Real.cos_sub, Real.sin_sub]\n                  <;> ring_nf\n                  <;> linarith\n                rw [h₁₅₉]\n              rw [h₁₅₇]\n              <;> ring_nf\n            have h₁₅₇ : Real.cos ((B + C",
+  "steps": [
+    {
+      "start": 1,
+      "end": 4,
+      "text": "  -- Plan: We will use trigonometric identities and inequalities to prove the statement.\n  -- First, note that A + B + C = π and each angle is greater than π/2.\n  -- We will use the identity for the product of sines and the fact that the cosine squared is non-negative.\n  intro A B C h\n"
+    },
+    {
+      "start": 5,
+      "end": 45,
+      "text": "  have h₁ : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) ≤ (1 / 8) * (Real.cos ((B - C) / 2)) ^ 2 := by\n    have h₂ : A + B + C = Real.pi := by linarith\n    have h₃ : Real.pi / 2 < A := by linarith\n    have h₄ : Real.pi / 2 < B := by linarith\n    have h₅ : Real.pi / 2 < C := by linarith\n    have h₆ : 0 < A := by linarith [Real.pi_pos]\n    have h₇ : 0 < B := by linarith [Real.pi_pos]\n    have h₈ : 0 < C := by linarith [Real.pi_pos]\n    have h₉ : A / 2 + B / 2 + C / 2 = Real.pi / 2 := by linarith\n    have h₁₀ : Real.sin (A / 2) > 0 := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith [Real.pi_pos])\n    have h₁₁ : Real.sin (B / 2) > 0 := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith [Real.pi_pos])\n    have h₁₂ : Real.sin (C / 2) > 0 := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith [Real.pi_pos])\n    have h₁₃ : Real.cos ((B - C) / 2) ^ 2 ≥ 0 := by positivity\n    have h₁₄ : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) ≤ (1 / 8) * (Real.cos ((B - C) / 2)) ^ 2 := by\n      -- Use the identity for the product of sines\n      have h₁₅ : Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) = (1 / 8) * (Real.cos ((B - C) / 2) ^ 2 - Real.cos ((B + C - 2 * A) / 2) ^ 2) := by\n        have h₁₅₁ : A / 2 = Real.pi / 2 - (B / 2 + C / 2) := by linarith\n        rw [h₁₅₁]\n        have h₁₅₂ : Real.sin (Real.pi / 2 - (B / 2 + C / 2)) = Real.cos (B / 2 + C / 2) := by\n          rw [Real.sin_sub, Real.sin_pi_div_two]\n          <;> simp [Real.cos_pi_div_two]\n        rw [h₁₅₂]\n        have h₁₅₃ : Real.cos (B / 2 + C / 2) * Real.sin (B / 2) * Real.sin (C / 2) = (1 / 8) * (Real.cos ((B - C) / 2) ^ 2 - Real.cos ((B + C - 2 * A) / 2) ^ 2) := by\n          have h₁₅₄ : Real.cos (B / 2 + C / 2) * Real.sin (B / 2) * Real.sin (C / 2) = (1 / 4) * (Real.cos ((B - C) / 2) ^ 2 - Real.cos ((B + C) / 2) ^ 2) := by\n            have h₁₅₅ : Real.cos (B / 2 + C / 2) = Real.cos (B / 2) * Real.cos (C / 2) - Real.sin (B / 2) * Real.sin (C / 2) := by\n              rw [Real.cos_add]\n            rw [h₁₅₅]\n            have h₁₅₆ : Real.cos ((B - C) / 2) ^ 2 = (Real.cos (B / 2) * Real.cos (C / 2) + Real.sin (B / 2) * Real.sin (C / 2)) ^ 2 := by\n              have h₁₅₇ : Real.cos ((B - C) / 2) = Real.cos (B / 2) * Real.cos (C / 2) + Real.sin (B / 2) * Real.sin (C / 2) := by\n                have h₁₅₈ : Real.cos ((B - C) / 2) = Real.cos (B / 2 - C / 2) := by ring\n                rw [h₁₅₈]\n                have h₁₅₉ : Real.cos (B / 2 - C / 2) = Real.cos (B / 2) * Real.cos (C / 2) + Real.sin (B / 2) * Real.sin (C / 2) := by\n                  rw [Real.cos_sub]\n                  <;> ring_nf\n                  <;> simp [Real.cos_add, Real.sin_add, Real.cos_sub, Real.sin_sub]\n                  <;> ring_nf\n                  <;> linarith\n                rw [h₁₅₉]\n              rw [h₁₅₇]\n              <;> ring_nf\n            have h₁₅₇ : Real.cos ((B + C"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 50,
+          "column": 40
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', ',' or ':'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 164
+        },
+        "endPos": {
+          "line": 50,
+          "column": 40
+        },
+        "data": "unsolved goals\nA B C : ℝ\nh : π / 2 < A ∧ π / 2 < B ∧ π / 2 < C ∧ A + B + C = π\nh₂ : A + B + C = π\nh₃ : π / 2 < A\nh₄ : π / 2 < B\nh₅ : π / 2 < C\nh₆ : 0 < A\nh₇ : 0 < B\nh₈ : 0 < C\nh₉ : A / 2 + B / 2 + C / 2 = π / 2\nh₁₀ : (A / 2).sin > 0\nh₁₁ : (B / 2).sin > 0\nh₁₂ : (C / 2).sin > 0\nh₁₃ : ((B - C) / 2).cos ^ 2 ≥ 0\nh₁₅₁ : A / 2 = π / 2 - (B / 2 + C / 2)\nh₁₅₂ : (π / 2 - (B / 2 + C / 2)).sin = (B / 2 + C / 2).cos\nh₁₅₄ : (B / 2 + C / 2).cos * (B / 2).sin * (C / 2).sin = 1 / 4 * (((B - C) / 2).cos ^ 2 - ((B + C) / 2).cos ^ 2)\n⊢ (B / 2 + C / 2).cos * (B / 2).sin * (C / 2).sin = 1 / 8 * (((B - C) / 2).cos ^ 2 - ((B + C - 2 * A) / 2).cos ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 153
+        },
+        "endPos": {
+          "line": 50,
+          "column": 40
+        },
+        "data": "unsolved goals\nA B C : ℝ\nh : π / 2 < A ∧ π / 2 < B ∧ π / 2 < C ∧ A + B + C = π\nh₂ : A + B + C = π\nh₃ : π / 2 < A\nh₄ : π / 2 < B\nh₅ : π / 2 < C\nh₆ : 0 < A\nh₇ : 0 < B\nh₈ : 0 < C\nh₉ : A / 2 + B / 2 + C / 2 = π / 2\nh₁₀ : (A / 2).sin > 0\nh₁₁ : (B / 2).sin > 0\nh₁₂ : (C / 2).sin > 0\nh₁₃ : ((B - C) / 2).cos ^ 2 ≥ 0\nh₁₅₁ : A / 2 = π / 2 - (B / 2 + C / 2)\nh₁₅₂ : (π / 2 - (B / 2 + C / 2)).sin = (B / 2 + C / 2).cos\nh₁₅₃ : (B / 2 + C / 2).cos * (B / 2).sin * (C / 2).sin = 1 / 8 * (((B - C) / 2).cos ^ 2 - ((B + C - 2 * A) / 2).cos ^ 2)\n⊢ (B / 2 + C / 2).cos * (B / 2).sin * (C / 2).sin = 1 / 8 * (((B - C) / 2).cos ^ 2 - ((B + C - 2 * A) / 2).cos ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 23,
+          "column": 114
+        },
+        "endPos": {
+          "line": 50,
+          "column": 40
+        },
+        "data": "unsolved goals\nA B C : ℝ\nh : π / 2 < A ∧ π / 2 < B ∧ π / 2 < C ∧ A + B + C = π\nh₂ : A + B + C = π\nh₃ : π / 2 < A\nh₄ : π / 2 < B\nh₅ : π / 2 < C\nh₆ : 0 < A\nh₇ : 0 < B\nh₈ : 0 < C\nh₉ : A / 2 + B / 2 + C / 2 = π / 2\nh₁₀ : (A / 2).sin > 0\nh₁₁ : (B / 2).sin > 0\nh₁₂ : (C / 2).sin > 0\nh₁₃ : ((B - C) / 2).cos ^ 2 ≥ 0\nh₁₅ : (A / 2).sin * (B / 2).sin * (C / 2).sin = 1 / 8 * (((B - C) / 2).cos ^ 2 - ((B + C - 2 * A) / 2).cos ^ 2)\n⊢ (A / 2).sin * (B / 2).sin * (C / 2).sin ≤ 1 / 8 * ((B - C) / 2).cos ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 10,
+          "column": 111
+        },
+        "endPos": {
+          "line": 50,
+          "column": 40
+        },
+        "data": "unsolved goals\nA B C : ℝ\nh : π / 2 < A ∧ π / 2 < B ∧ π / 2 < C ∧ A + B + C = π\nh₂ : A + B + C = π\nh₃ : π / 2 < A\nh₄ : π / 2 < B\nh₅ : π / 2 < C\nh₆ : 0 < A\nh₇ : 0 < B\nh₈ : 0 < C\nh₉ : A / 2 + B / 2 + C / 2 = π / 2\nh₁₀ : (A / 2).sin > 0\nh₁₁ : (B / 2).sin > 0\nh₁₂ : (C / 2).sin > 0\nh₁₃ : ((B - C) / 2).cos ^ 2 ≥ 0\nh₁₄ : (A / 2).sin * (B / 2).sin * (C / 2).sin ≤ 1 / 8 * ((B - C) / 2).cos ^ 2\n⊢ (A / 2).sin * (B / 2).sin * (C / 2).sin ≤ 1 / 8 * ((B - C) / 2).cos ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 101
+        },
+        "endPos": {
+          "line": 50,
+          "column": 40
+        },
+        "data": "unsolved goals\nA B C : ℝ\nh : π / 2 < A ∧ π / 2 < B ∧ π / 2 < C ∧ A + B + C = π\nh₁ : (A / 2).sin * (B / 2).sin * (C / 2).sin ≤ 1 / 8 * ((B - C) / 2).cos ^ 2\n⊢ (A / 2).sin * (B / 2).sin * (C / 2).sin ≤ 1 / 8 * ((B - C) / 2).cos ^ 2"
+      }
+    ],
+    "error_step": 41,
+    "error_line": 45,
+    "audit": null
+  },
+  "seconds": 1.9765068292617798,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "71edd7731b2cc458029d546f695e6f9e3134266cce60f40a4af87b82c69fef54",
+  "offset": 5,
+  "pid": "lean_workbook_plus_21227",
+  "arm": "a",
+  "end": 1280,
+  "source": "ee27b1be322da62a10ae7446673f6d7622fe384555f99966020ded2d31942c1f"
+}

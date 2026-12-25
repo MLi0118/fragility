@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_24127 (f : ℕ → ℕ) (h₁ : f 0 = 2013) (h₂ : ∀ x, f (x + 1) + f x = 2 ^ x) : f 2013 ≡ 18 [ZMOD 100] ∧ f 2014 ≡ 66 [ZMOD 100] := by",
+ "body": "  -- Plan: Compute f 2013 and f 2014 modulo 100 using the recurrence relation.\n  have h₃ : ∀ n, f n ≥ 1 := by\n    intro n\n    induction n with\n    | zero =>\n      -- Base case: n = 0\n      norm_num [h₁]\n    | succ n ih =>\n      -- Inductive step: assume f n ≥ 1, prove f (n + 1) ≥ 1\n      have h₄ := h₂ n\n      have h₅ : f (n + 1) + f n = 2 ^ n := h₂ n\n      have h₆ : f (n + 1) ≥ 1 := by\n        by_contra h\n        have h₇ : f (n + 1) = 0 := by\n          omega\n        rw [h₇] at h₅\n        have h₈ : f n = 2 ^ n := by omega\n        have h₉ : f n ≥ 1 := ih\n        have h₁₀ : (2 : ℕ) ^ n ≥ 1 := by\n          apply Nat.one_le_pow\n          <;> norm_num\n        omega\n      omega\n  \n  have h₄ : ∀ n, f n ≥ 1 := h₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 8
+   },
+   "endPos": {
+    "line": 25,
+    "column": 13
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 1\nwhere\n a := ↑2 ^ n"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 29,
+    "column": 161
+   },
+   "endPos": {
+    "line": 29,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 152
+   },
+   "endPos": {
+    "line": 29,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℕ → ℕ\nh₁ : f 0 = 2013\nh₂ : ∀ (x : ℕ), f (x + 1) + f x = 2 ^ x\nh₃ h₄ : ∀ (n : ℕ), f n ≥ 1\n⊢ ↑(f 2013) ≡ 18 [ZMOD 100] ∧ ↑(f 2014) ≡ 66 [ZMOD 100]"
+  }
+ ],
+ "error_step": 19,
+ "error_line": 22,
+ "audit": null,
+ "seconds": 0.599146319553256
+}

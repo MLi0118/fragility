@@ -1,0 +1,108 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_23198 : ∀ a b c : ℝ, (a^2 + b^2 * c) / (b + c) + (b^2 + c^2 * a) / (a + c) + (c^2 + a^2 * b) / (a + b) ≥ 2 / 3 := by",
+ "body": "  -- Plan: Use symmetry and assume a = b = c to find the minimum.\n  -- First, consider the case when a = b = c.\n  have h_main : ∀ (a b c : ℝ), (a^2 + b^2 * c) / (b + c) + (b^2 + c^2 * a) / (a + c) + (c^2 + a^2 * b) / (a + b) ≥ 2 / 3 := by\n    intro a b c\n    by_cases h₁ : (b + c = 0)\n    · -- Case: b + c = 0\n      have h₂ : c = -b := by linarith\n      rw [h₂]\n      by_cases h₃ : (a + (-b) = 0)\n      · -- Subcase: a + (-b) = 0\n        have h₄ : a = b := by linarith\n        rw [h₄]\n        norm_num\n        <;>\n        (try norm_num) <;>\n        (try ring_nf) <;>\n        (try field_simp) <;>\n        (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n      · -- Subcase: a + (-b) ≠ 0\n        have h₄ : a + (-b) ≠ 0 := h₃\n        have h₅ : (a + b) ≠ 0 := by\n          intro h₅\n          apply h₄\n          linarith\n        field_simp [h₁, h₄, h₅]\n        <;>\n        (try ring_nf) <;>\n        (try norm_num) <;>\n        (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n    · -- Case: b + c ≠ 0\n      by_cases h₂ : (a + c = 0)\n      · -- Subcase: a + c = 0\n        have h₃ : c = -a := by linarith\n        rw [h₃]\n        by_cases h₄ : (a + b = 0)\n        · -- Subcase: a + b = 0\n          have h₅ : b = -a := by linarith\n          rw [h₅]\n          norm_num\n          <;>\n          (try ring_nf) <;>\n          (try field_simp [h₁, h₂, h₄]) <;>\n          (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n        · -- Subcase: a + b ≠ 0\n          have h₅ : a + b ≠ 0 := h₄\n          field_simp [h₁, h₂, h₅]\n          <;>\n          (try ring_nf) <;>\n          (try norm_num) <;>\n          (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n      · -- Subcase: a + c ≠ 0\n        by_cases h₃ : (a + b = 0)\n        · -- Subcase: a + b = 0\n          have h₄ : b = -a := by linarith\n          rw [h₄]\n          by_cases h₅ : (b + c = 0)\n          · -- Subcase: b + c = 0\n            have h₆ : c = -b := by linarith\n            rw [h₆]\n            norm_num\n            <;>\n            (try ring_nf) <;>\n            (try field_simp [h₁, h₂, h₃, h₅]) <;>\n            (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n          · -- Subcase: b + c ≠ 0\n            have h₆ : b + c ≠ 0 := h₅\n            field_simp [h₁, h₂, h₃, h₆]\n            <;>\n            (try ring_nf) <;>\n            (try norm_num) <;>\n            (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n        · -- Subcase: a + b ≠ 0\n          have h₄ : a + b ≠ 0 := h₃\n          have h₅ : b + c ≠ 0 := h₁\n          have h₆ : a + c ≠ 0 := h₂\n          field_simp [h₅, h₆, h₄]\n          <;>\n          (try ring_nf) <;>\n          (try norm_num) <;>\n          (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1),\n            sq_nonneg (a - c), sq_nonneg (b - c), sq_nonneg (a + c - 1), sq_nonneg (a + c + 1),\n            sq_nonneg (b + c - 1), sq_nonneg (b + c + 1)])\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 6
+   },
+   "endPos": {
+    "line": 13,
+    "column": 7
+   },
+   "data": "unsolved goals\ncase pos\na b c : ℝ\nh₁ : b + c = 0\nh₂ : c = -b\nh₃ : a + -b = 0\nh₄ : a = b\n⊢ 2 / 3 ≤ (b ^ 2 + b ^ 3) / (b * 2)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 27,
+    "column": 10
+   },
+   "endPos": {
+    "line": 27,
+    "column": 18
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\na b c : ℝ\nh₁ : b + c = 0\nh₂ : c = -b\nh₃ : ¬a + -b = 0\nh₄ : a + -b ≠ 0\nh₅ : a + b = 0\na✝ : a + -b < 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 22,
+    "column": 6
+   },
+   "endPos": {
+    "line": 22,
+    "column": 7
+   },
+   "data": "unsolved goals\ncase neg\na b c : ℝ\nh₁ : b + c = 0\nh₂ : c = -b\nh₃ : ¬a + -b = 0\nh₄ : a + -b ≠ 0\nh₅ : a + b ≠ 0\n⊢ 2 / 3 ≤ b * a ^ 3 * (-b ^ 2 + a ^ 2)⁻¹ + b ^ 2 * a * (-b ^ 2 + a ^ 2)⁻¹ * 2 + b ^ 3 * a * (-b ^ 2 + a ^ 2)⁻¹"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 39,
+    "column": 8
+   },
+   "endPos": {
+    "line": 39,
+    "column": 9
+   },
+   "data": "unsolved goals\ncase pos\na b c : ℝ\nh₁ : ¬b + c = 0\nh₂ : a + c = 0\nh₃ : c = -a\nh₄ : a + b = 0\nh₅ : b = -a\n⊢ 2 / 3 ≤ (-a ^ 2 + a ^ 3) / (a * 2)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 47,
+    "column": 8
+   },
+   "endPos": {
+    "line": 47,
+    "column": 9
+   },
+   "data": "unsolved goals\ncase neg\na b c : ℝ\nh₁ : ¬b + c = 0\nh₂ : a + c = 0\nh₃ : c = -a\nh₄ : ¬a + b = 0\nh₅ : a + b ≠ 0\n⊢ 2 / 3 ≤\n    -(a * b ^ 3 * (-a + b)⁻¹ * (a + b)⁻¹) + a ^ 2 * b * (-a + b)⁻¹ * (a + b)⁻¹ +\n          (a ^ 2 * b * (a + b)⁻¹ - a ^ 2 * b ^ 2 * (-a + b)⁻¹ * (a + b)⁻¹) +\n        a ^ 2 * (a + b)⁻¹ +\n      a ^ 3 * (-a + b)⁻¹ * (a + b)⁻¹"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 60,
+    "column": 10
+   },
+   "endPos": {
+    "line": 60,
+    "column": 11
+   },
+   "data": "unsolved goals\ncase pos\na b c : ℝ\nh₁ : ¬b + c = 0\nh₂ : ¬a + c = 0\nh₃ : a + b = 0\nh₄ : b = -a\nh₅ : b + c = 0\nh₆ : c = -b\n⊢ 2 / 3 ≤ a * b ^ 2 / (a - b) - a ^ 2 * b / (-a - b) + a ^ 2 / (-a - b) + a ^ 2 / (a - b)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 68,
+    "column": 10
+   },
+   "endPos": {
+    "line": 68,
+    "column": 11
+   },
+   "data": "unsolved goals\ncase neg\na b c : ℝ\nh₁ : ¬b + c = 0\nh₂ : ¬a + c = 0\nh₃ : a + b = 0\nh₄ : b = -a\nh₅ : ¬b + c = 0\nh₆ : b + c ≠ 0\n⊢ 2 / 3 ≤\n    a * c ^ 2 * (a + c)⁻¹ + a ^ 2 * c * (-a + c)⁻¹ * (a + c)⁻¹ + a ^ 2 * c ^ 2 * (-a + c)⁻¹ * (a + c)⁻¹ +\n          a ^ 2 * (a + c)⁻¹ +\n        a ^ 3 * c * (-a + c)⁻¹ * (a + c)⁻¹ +\n      a ^ 3 * (-a + c)⁻¹ * (a + c)⁻¹"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 75,
+    "column": 8
+   },
+   "endPos": {
+    "line": 75,
+    "column": 9
+   },
+   "data": "unsolved goals\ncase neg\na b c : ℝ\nh₁ : ¬b + c = 0\nh₂ : ¬a + c = 0\nh₃ : ¬a + b = 0\nh₄ : a + b ≠ 0\nh₅ : b + c ≠ 0\nh₆ : a + c ≠ 0\n⊢ 2 / 3 ≤\n    a * b * c ^ 2 * (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c)⁻¹ +\n                                            a * b * c ^ 3 *\n                                              (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c +\n                                                    b * c ^ 2 +\n                                                  b ^ 2 * c)⁻¹ +\n                                          a * b ^ 2 * c *\n                                            (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 +\n                                                b ^ 2 * c)⁻¹ +\n                                        a * b ^ 2 * c ^ 2 *\n                                            (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 +\n                                                b ^ 2 * c)⁻¹ *\n                                          2 +\n                                      a * b ^ 3 * c *\n                                        (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 +\n                                            b ^ 2 * c)⁻¹ +\n                                    a * b ^ 3 *\n                                      (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 +\n                                          b ^ 2 * c)⁻¹ +\n                                  a * c ^ 3 *\n                                    (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 +\n                                        b ^ 2 * c)⁻¹ +\n                                a ^ 2 * b * c *\n                                  (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 +\n                                      b ^ 2 * c)⁻¹ +\n                              a ^ 2 * b * c ^ 2 *\n                                  (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 +\n                                      b ^ 2 * c)⁻¹ *\n                                2 +\n                            a ^ 2 * b ^ 2 * c *\n                                (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 +\n                                    b ^ 2 * c)⁻¹ *\n                              2 +\n                          a ^ 2 * c ^ 3 *\n                            (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c)⁻¹ +\n                        a ^ 3 * b * c *\n                          (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c)⁻¹ +\n                      a ^ 3 * b *\n                        (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c)⁻¹ +\n                    a ^ 3 * b ^ 2 *\n                      (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c)⁻¹ +\n                  a ^ 3 * c *\n                    (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c)⁻¹ +\n                a ^ 4 * (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c)⁻¹ +\n              b * c ^ 3 * (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c)⁻¹ +\n            b ^ 3 * c * (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c)⁻¹ +\n          b ^ 3 * c ^ 2 * (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c)⁻¹ +\n        b ^ 4 * (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c)⁻¹ +\n      c ^ 4 * (a * b * c * 2 + a * b ^ 2 + a * c ^ 2 + a ^ 2 * b + a ^ 2 * c + b * c ^ 2 + b ^ 2 * c)⁻¹"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 11.77521301060915,
+ "limit": 45
+}

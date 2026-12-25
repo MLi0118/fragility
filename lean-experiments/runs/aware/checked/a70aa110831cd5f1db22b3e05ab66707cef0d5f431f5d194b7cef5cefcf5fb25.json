@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_38826 (k ε : ℝ)\n  (a : ℕ → ℝ)\n  (b : ℕ → ℝ)\n  (h₀ : 0 < k ∧ 0 < ε)\n  (h₁ : ∀ n, b 0 = k ∧ b (n + 1) = (b n + ε) / 2)\n  (h₂ : ∀ n, |a (n + N)| ≤ b n) :\n  ∀ n, |a (n + N + 1)| ≤ b (n + 1) := by",
+ "body": "  -- Plan: Prove the statement for all n by induction on n.\n  have h_main : ∀ n, |a (n + N + 1)| ≤ b (n + 1) := by\n    intro n\n    have h₃ := h₂ (n + 1)\n    have h₄ := h₂ n\n    have h₅ := h₁ (n + 1)\n    have h₆ := h₁ n\n    have h₇ : b (n + 1) = (b n + ε) / 2 := by\n      have h₇₁ := h₁ n\n      have h₇₂ := h₁ (n + 1)\n      linarith\n    have h₈ : b 0 = k := by\n      have h₈₁ := h₁ 0\n      linarith\n    have h₉ : |a (n + N + 1)| ≤ b (n + 1) := by\n      -- Use the given conditions to prove the inequality.\n      have h₉₁ := h₂ (n + N + 1)\n      have h₉₂ := h₂ (n + N)\n      have h₉₃ := h₁ (n + N + 1)\n      have h₉₄ := h₁ (n + N)\n      have h₉₅ : |a (n + N + 1)| ≤ b (n + 1) := by\n        -- Use the given conditions to prove the inequality.\n        simp_all [abs_le]\n        <;>\n        (try norm_num) <;>\n        (try linarith) <;>\n        (try nlinarith) <;>\n        (try\n          {\n            cases' abs_cases (a (n + N + 1)) with h₉₆ h₉₆ <;>\n            cases' abs_cases (a (n + N)) with h₉₇ h₉₇ <;>\n            nlinarith\n          })\n        <;>\n        (try\n          {\n            cases' abs_cases (a (n + N + 1)) with h₉₆ h₉₆ <;>\n            cases' abs_cases (a (n + N)) with h₉₇ h₉₇ <;>\n            nlinarith\n          })\n        <;>\n        (try\n          {\n            cases' abs_cases (a (n + N + 1)) with h₉₆ h₉₆ <;>\n            cases' abs_cases (a (n + N)) with h₉₇ h₉₇ <;>\n            nlinarith\n          })\n        <;>\n        (try\n          {\n            cases' abs_cases (a (n + N + 1)) with h₉₆ h₉₆ <;>\n            cases' abs_cases (a (n + N)) with h₉₇ h₉₇ <;>\n            nlinarith\n          })\n      exact h₉₅\n    exact h₉\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 30,
+    "column": 48
+   },
+   "endPos": {
+    "line": 63,
+    "column": 12
+   },
+   "data": "unsolved goals\nN : ℕ\nk ε : ℝ\na b : ℕ → ℝ\nh₀ : 0 < k ∧ 0 < ε\nn : ℕ\nh₁ : ∀ (n : ℕ), b (n + 1) = (b n + ε) / 2\nh₂ : ∀ (n : ℕ), -b n ≤ a (n + N) ∧ a (n + N) ≤ b n\nh₃ : -((b n + ε) / 2) ≤ a (n + 1 + N) ∧ a (n + 1 + N) ≤ (b n + ε) / 2\nh₉₁ : -((b (n + N) + ε) / 2) ≤ a (n + N + 1 + N) ∧ a (n + N + 1 + N) ≤ (b (n + N) + ε) / 2\nh₉₄ : b 0 = k\n⊢ -((b n + ε) / 2) ≤ a (n + N + 1) ∧ a (n + N + 1) ≤ (b n + ε) / 2"
+  }
+ ],
+ "error_step": 19,
+ "error_line": 21,
+ "audit": null,
+ "seconds": 1.9868124350905418,
+ "limit": 45
+}

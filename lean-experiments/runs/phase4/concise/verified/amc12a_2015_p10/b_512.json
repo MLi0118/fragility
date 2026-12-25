@@ -1,0 +1,83 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Solve the equation x + y + xy = 80 for integers x, y with 0 < y < x.\n  -- Step 1: Factor the equation to (x + 1)(y + 1) = 81.\n  have h₃ : (x + 1) * (y + 1) = 81 := by\n    ring_nf at h₂ ⊢\n    <;> linarith\n  \n  -- Step 2: Find all integer factor pairs of 81.\n  -- Possible factor pairs (a, b) of 81 where a = x + 1 and b = y + 1, with a > b > 1.\n  -- Since y > 0, b > 1.\n  -- The factor pairs are (81, 1), (27, 3), (9, 9), but only (27, 3) and (9, 9) satisfy a > b > 1.\n  -- However, since y < x and y > 0, we have b < a and a, b > 1.\n  -- But (9, 9) would give y = 8, x = 8, which violates y < x.\n  -- So the only valid pair is (27, 3), giving x = 26, y = 2.\n  have h₄ : x = 26 := by\n    have h₅ : x + 1 > 0 := by\n      nlinarith\n    have h₆ : y + 1 > 0 := by\n      nlinarith\n    have h₇ : x + 1 > y + 1 := by\n      nlinarith\n    have h₈ : (x + 1 : ℤ) ∣ 81 := by\n      use y + 1\n      linarith\n    have h₉ : x + 1 = 1 ∨ x + 1 = 3 ∨ x + 1 = 9 ∨ x + 1 = 27 ∨ x + 1 = 81 := by\n      have h₁₀ : x + 1 ∣ 81 := by\n        exact h₈\n      have h₁₁ : x + 1 > 0 := by\n        nlinarith\n      have h₁₂ : x + 1",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Solve the equation x + y + xy = 80 for integers x, y with 0 < y < x.\n  -- Step 1: Factor the equation to (x + 1)(y + 1) = 81.\n  have h₃ : (x + 1) * (y + 1) = 81 := by\n    ring_nf at h₂ ⊢\n    <;> linarith\n"
+    },
+    {
+      "start": 6,
+      "end": 29,
+      "text": "  \n  -- Step 2: Find all integer factor pairs of 81.\n  -- Possible factor pairs (a, b) of 81 where a = x + 1 and b = y + 1, with a > b > 1.\n  -- Since y > 0, b > 1.\n  -- The factor pairs are (81, 1), (27, 3), (9, 9), but only (27, 3) and (9, 9) satisfy a > b > 1.\n  -- However, since y < x and y > 0, we have b < a and a, b > 1.\n  -- But (9, 9) would give y = 8, x = 8, which violates y < x.\n  -- So the only valid pair is (27, 3), giving x = 26, y = 2.\n  have h₄ : x = 26 := by\n    have h₅ : x + 1 > 0 := by\n      nlinarith\n    have h₆ : y + 1 > 0 := by\n      nlinarith\n    have h₇ : x + 1 > y + 1 := by\n      nlinarith\n    have h₈ : (x + 1 : ℤ) ∣ 81 := by\n      use y + 1\n      linarith\n    have h₉ : x + 1 = 1 ∨ x + 1 = 3 ∨ x + 1 = 9 ∨ x + 1 = 27 ∨ x + 1 = 81 := by\n      have h₁₀ : x + 1 ∣ 81 := by\n        exact h₈\n      have h₁₁ : x + 1 > 0 := by\n        nlinarith\n      have h₁₂ : x + 1"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 17
+        },
+        "endPos": {
+          "line": 32,
+          "column": 22
+        },
+        "data": "failed to synthesize\n  HAdd ℤ ℕ (Sort ?u.9839)\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 27,
+          "column": 77
+        },
+        "endPos": {
+          "line": 32,
+          "column": 22
+        },
+        "data": "unsolved goals\ncase h₁₂\nx y : ℤ\nh₀ : 0 < y\nh₁ : y < x\nh₂ : x + y + x * y = 80\nh₃ : (x + 1) * (y + 1) = 81\nh₅ : x + 1 > 0\nh₆ : y + 1 > 0\nh₇ : x + 1 > y + 1\nh₈ h₁₀ : x + 1 ∣ 81\nh₁₁ : x + 1 > 0\n⊢ x + 1\n\nx y : ℤ\nh₀ : 0 < y\nh₁ : y < x\nh₂ : x + y + x * y = 80\nh₃ : (x + 1) * (y + 1) = 81\nh₅ : x + 1 > 0\nh₆ : y + 1 > 0\nh₇ : x + 1 > y + 1\nh₈ h₁₀ : x + 1 ∣ 81\nh₁₁ : x + 1 > 0\nh₁₂ : x + 1\n⊢ x + 1 = 1 ∨ x + 1 = 3 ∨ x + 1 = 9 ∨ x + 1 = 27 ∨ x + 1 = 81"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 22
+        },
+        "endPos": {
+          "line": 32,
+          "column": 22
+        },
+        "data": "unsolved goals\nx y : ℤ\nh₀ : 0 < y\nh₁ : y < x\nh₂ : x + y + x * y = 80\nh₃ : (x + 1) * (y + 1) = 81\nh₅ : x + 1 > 0\nh₆ : y + 1 > 0\nh₇ : x + 1 > y + 1\nh₈ : x + 1 ∣ 81\nh₉ : x + 1 = 1 ∨ x + 1 = 3 ∨ x + 1 = 9 ∨ x + 1 = 27 ∨ x + 1 = 81\n⊢ x = 26"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 98
+        },
+        "endPos": {
+          "line": 32,
+          "column": 22
+        },
+        "data": "unsolved goals\nx y : ℤ\nh₀ : 0 < y\nh₁ : y < x\nh₂ : x + y + x * y = 80\nh₃ : (x + 1) * (y + 1) = 81\nh₄ : x = 26\n⊢ x = 26"
+      }
+    ],
+    "error_step": 19,
+    "error_line": 29,
+    "audit": null
+  },
+  "seconds": 0.5213378509506583,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "de8ee06fc83876721d16a34267c0131fe9a08026ce83b314d45020076fd7649b",
+  "offset": 3,
+  "pid": "amc12a_2015_p10",
+  "arm": "b",
+  "end": 512,
+  "source": "49a9df261ae7e747650adff2bb21540beb4bace71fa8811a461aac8d8ec6e3b1"
+}

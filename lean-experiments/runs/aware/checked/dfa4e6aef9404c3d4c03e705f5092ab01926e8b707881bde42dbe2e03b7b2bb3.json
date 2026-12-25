@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_71483 (x y : ℝ) (h₁ : Real.cos x = Real.cos y) (h₂ : Real.sin x = -Real.sin y) : (Real.sin ((x + y) / 2))^2 = 0 := by",
+ "body": "  -- Plan: Use trigonometric identities to express sin^2((x + y)/2) in terms of x and y.\n  -- We know that sin^2 θ = (1 - cos(2θ)) / 2, so sin^2((x + y)/2) = (1 - cos(x + y)) / 2.\n  -- We need to prove that cos(x + y) = 1.\n  -- Use the cosine addition formula: cos(x + y) = cos x cos y - sin x sin y.\n  -- Substitute h₁ and h₂ into the formula to get cos(x + y) = cos y cos y - (-sin y) sin y = cos^2 y + sin^2 y = 1.\n  -- Therefore, sin^2((x + y)/2) = (1 - 1)/2 = 0.\n  have h₃ : Real.cos (x + y) = 1 := by\n    have h₄ : Real.cos (x + y) = Real.cos x * Real.cos y - Real.sin x * Real.sin y := by\n      rw [Real.cos_add]\n    rw [h₄]\n    rw [h₁, h₂]\n    have h₅ : Real.cos y * Real.cos y - (-Real.sin y) * Real.sin y = Real.cos y ^ 2 + Real.sin y ^ 2 := by\n      ring_nf\n      <;> nlinarith [Real.sin_le_one y, Real.cos_le_one y, Real.sin_sq_add_cos_sq y]\n    rw [h₅]\n    have h₆ : Real.cos y ^ 2 + Real.sin y ^ 2 = 1 := by\n      rw [Real.cos_sq_add_sin_sq]\n    rw [h₆]\n    <;> ring\n    <;> nlinarith [Real.sin_le_one y, Real.cos_le_one y, Real.sin_sq_add_cos_sq y]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 142
+   },
+   "endPos": {
+    "line": 24,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₁ : x.cos = y.cos\nh₂ : x.sin = -y.sin\nh₃ : (x + y).cos = 1\n⊢ ((x + y) / 2).sin ^ 2 = 0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.5017965789884329,
+ "limit": 45
+}

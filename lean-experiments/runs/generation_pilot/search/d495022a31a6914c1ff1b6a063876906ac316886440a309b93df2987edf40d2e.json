@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2020_p21 (S : Finset ℕ)\n  (h₀ : ∀ n : ℕ, n ∈ S ↔ 5 ∣ n ∧ Nat.lcm 5! n = 5 * Nat.gcd 10! n) : S.card = 48 := by",
+ "body": "  try\n    have h₁ : ∀ n : ℕ, n ∈ S ↔ 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 161
+   },
+   "endPos": {
+    "line": 8,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 84
+   },
+   "endPos": {
+    "line": 8,
+    "column": 182
+   },
+   "data": "unsolved goals\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ 5 ∣ n ∧ 5!.lcm n = 5 * 10!.gcd n\nh₁ : ∀ (n : ℕ), n ∈ S ↔ 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n\n⊢ S.card = 48"
+  }
+ ],
+ "error_step": 4,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 0.5735369138419628
+}

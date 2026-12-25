@@ -1,0 +1,130 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We know a = 3 * b and a + b = 20. Substitute a = 3 * b into the second equation to find b.\n  -- Then, find a and verify that a - b = 10.\n  have h₃ : b = 5 := by\n    have h₃₁ : a = 3 * b := h₂\n    have h₃₂ : a + b = 20 := h₁\n    have h₃₃ : 3 * b + b = 20 := by\n      rw [h₃₁] at h₃₂\n      exact h₃₂\n    have h₃₄ : 4 * b = 20 := by\n      ring_nf at h₃₃ ⊢\n      <;> omega\n    have h₃₅ : b = 5 := by\n      omega\n    exact h₃₅\n  \n  have h₄ : a = 15 := by\n    have h₄₁ : a = 3 * b := h₂\n    have h₄₂ : b = 5 := h₃\n    rw [h₄₂] at h₄₁\n    norm_num at h₄₁ ⊢\n    <;> omega\n  \n  have h₅ : a - b = 10 := by\n    have h₅₁ : a = 15 := h₄\n    have h₅₂ : b = 5 := h₃\n    have h₅₃ : a - b = 10 := by\n      rw [h₅₁, h₅₂]\n      <;> norm_num\n      <;> omega\n    exact h₅₃\n  \n  exact h₅\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 14,
+      "text": "  -- Plan: We know a = 3 * b and a + b = 20. Substitute a = 3 * b into the second equation to find b.\n  -- Then, find a and verify that a - b = 10.\n  have h₃ : b = 5 := by\n    have h₃₁ : a = 3 * b := h₂\n    have h₃₂ : a + b = 20 := h₁\n    have h₃₃ : 3 * b + b = 20 := by\n      rw [h₃₁] at h₃₂\n      exact h₃₂\n    have h₃₄ : 4 * b = 20 := by\n      ring_nf at h₃₃ ⊢\n      <;> omega\n    have h₃₅ : b = 5 := by\n      omega\n    exact h₃₅\n"
+    },
+    {
+      "start": 15,
+      "end": 21,
+      "text": "  \n  have h₄ : a = 15 := by\n    have h₄₁ : a = 3 * b := h₂\n    have h₄₂ : b = 5 := h₃\n    rw [h₄₂] at h₄₁\n    norm_num at h₄₁ ⊢\n    <;> omega\n"
+    },
+    {
+      "start": 22,
+      "end": 30,
+      "text": "  \n  have h₅ : a - b = 10 := by\n    have h₅₁ : a = 15 := h₄\n    have h₅₂ : b = 5 := h₃\n    have h₅₃ : a - b = 10 := by\n      rw [h₅₁, h₅₂]\n      <;> norm_num\n      <;> omega\n    exact h₅₃\n"
+    },
+    {
+      "start": 31,
+      "end": 33,
+      "text": "  \n  exact h₅\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 37
+        },
+        "endPos": {
+          "line": 3,
+          "column": 39
+        },
+        "data": "unused variable `h₀`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 9
+        },
+        "endPos": {
+          "line": 13,
+          "column": 12
+        },
+        "data": "unused variable `h₃₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 32,
+          "column": 10
+        },
+        "endPos": {
+          "line": 32,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 33,
+          "column": 10
+        },
+        "endPos": {
+          "line": 33,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 6
+        },
+        "endPos": {
+          "line": 15,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 4
+        },
+        "endPos": {
+          "line": 25,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'mathd_algebra_123' depends on axioms: [propext, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 0.2654951186850667,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "729bf43a08ae62a9e83ab718227844aed80835ed40a2283508b2fd894a368abe",
+  "offset": 4,
+  "pid": "mathd_algebra_123",
+  "arm": "b",
+  "end": 389,
+  "source": "78e53e0f969bb9080f2414f9674132b8c63455137b91b807632409842d573b82"
+}

@@ -1,0 +1,107 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove the theorem by considering different cases for n and simplifying the expressions.\n  intro n\n  have h₁ : (n * (n + 2) * (n ^ 2 + 1)) / n ^ 4 = (n ^ 2 - 1 + n + 1 + n - 1 + 1) / (n ^ 2 - 1) * ((n ^ 2 - 1) * (n ^ 2 + 1)) / n ^ 4 := by\n    have h₂ : n = 0 ∨ n = 1 ∨ n ≥ 2 := by\n      by_cases h : n = 0\n      · exact Or.inl h\n      · by_cases h' : n = 1\n        · exact Or.inr (Or.inl h')\n        · have h'' : n ≥ 2 := by\n            by_contra h'''\n            interval_cases n <;> simp_all (config := {decide := true})\n          exact Or.inr (Or.inr h'')\n    rcases h₂ with (rfl | rfl | h₂)\n    · -- Case n = 0\n      norm_num\n    · -- Case n = 1\n      norm_num\n    · -- Case n ≥ 2\n      have h₃ : n ≥ 2 := h₂\n      have h₄ : n ^ 2 - 1 ≥ 3 := by\n        have h₅ : n ^ 2 ≥ 4 := by\n          nlinarith\n        have h₆ : n ^ 2 - 1 ≥ 3 := by\n          omega\n        exact h₆\n      have h₅ : (n * (n + 2) * (n ^ 2 + 1)) / n ^ 4 = 0 := by\n        have h₆ : n * (n + 2) * (n ^ 2 + 1) < n ^ 4 := by\n          cases n with\n          | zero => contradiction\n          | succ n =>\n            cases n with\n            | zero => contradiction\n            | succ n =>\n              cases n with\n              | zero =>\n                norm_num\n              | succ n =>\n                simp [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.mul_add, Nat.add_mul, Nat.pow_succ, Nat.mul_assoc]\n                ring_nf",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will prove the theorem by considering different cases for n and simplifying the expressions.\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 39,
+      "text": "  have h₁ : (n * (n + 2) * (n ^ 2 + 1)) / n ^ 4 = (n ^ 2 - 1 + n + 1 + n - 1 + 1) / (n ^ 2 - 1) * ((n ^ 2 - 1) * (n ^ 2 + 1)) / n ^ 4 := by\n    have h₂ : n = 0 ∨ n = 1 ∨ n ≥ 2 := by\n      by_cases h : n = 0\n      · exact Or.inl h\n      · by_cases h' : n = 1\n        · exact Or.inr (Or.inl h')\n        · have h'' : n ≥ 2 := by\n            by_contra h'''\n            interval_cases n <;> simp_all (config := {decide := true})\n          exact Or.inr (Or.inr h'')\n    rcases h₂ with (rfl | rfl | h₂)\n    · -- Case n = 0\n      norm_num\n    · -- Case n = 1\n      norm_num\n    · -- Case n ≥ 2\n      have h₃ : n ≥ 2 := h₂\n      have h₄ : n ^ 2 - 1 ≥ 3 := by\n        have h₅ : n ^ 2 ≥ 4 := by\n          nlinarith\n        have h₆ : n ^ 2 - 1 ≥ 3 := by\n          omega\n        exact h₆\n      have h₅ : (n * (n + 2) * (n ^ 2 + 1)) / n ^ 4 = 0 := by\n        have h₆ : n * (n + 2) * (n ^ 2 + 1) < n ^ 4 := by\n          cases n with\n          | zero => contradiction\n          | succ n =>\n            cases n with\n            | zero => contradiction\n            | succ n =>\n              cases n with\n              | zero =>\n                norm_num\n              | succ n =>\n                simp [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.mul_add, Nat.add_mul, Nat.pow_succ, Nat.mul_assoc]\n                ring_nf"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 4
+        },
+        "endPos": {
+          "line": 19,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase inr.inl\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 21
+        },
+        "endPos": {
+          "line": 39,
+          "column": 24
+        },
+        "data": "unsolved goals\ncase succ.succ.zero\nh₂ h₃ : 0 + 1 + 1 ≥ 2\nh₄ : (0 + 1 + 1) ^ 2 - 1 ≥ 3\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 40,
+          "column": 23
+        },
+        "endPos": {
+          "line": 42,
+          "column": 23
+        },
+        "data": "unsolved goals\ncase succ.succ.succ\nn : ℕ\nh₂ h₃ : n + 1 + 1 + 1 ≥ 2\nh₄ : (n + 1 + 1 + 1) ^ 2 - 1 ≥ 3\n⊢ 150 + n * 170 + n ^ 2 * 73 + n ^ 3 * 14 + n ^ 4 < 81 + n * 108 + n ^ 2 * 54 + n ^ 3 * 12 + n ^ 4"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 59
+        },
+        "endPos": {
+          "line": 42,
+          "column": 23
+        },
+        "data": "unsolved goals\nn : ℕ\nh₂ h₃ : n ≥ 2\nh₄ : n ^ 2 - 1 ≥ 3\nh₆ : n * (n + 2) * (n ^ 2 + 1) < n ^ 4\n⊢ n * (n + 2) * (n ^ 2 + 1) / n ^ 4 = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 21,
+          "column": 4
+        },
+        "endPos": {
+          "line": 21,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase inr.inr\nn : ℕ\nh₂ h₃ : n ≥ 2\nh₄ : n ^ 2 - 1 ≥ 3\nh₅ : n * (n + 2) * (n ^ 2 + 1) / n ^ 4 = 0\n⊢ n * (n + 2) * (n ^ 2 + 1) / n ^ 4 =\n    (n ^ 2 - 1 + n + 1 + n - 1 + 1) / (n ^ 2 - 1) * ((n ^ 2 - 1) * (n ^ 2 + 1)) / n ^ 4"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 169
+        },
+        "endPos": {
+          "line": 42,
+          "column": 23
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ :\n  n * (n + 2) * (n ^ 2 + 1) / n ^ 4 =\n    (n ^ 2 - 1 + n + 1 + n - 1 + 1) / (n ^ 2 - 1) * ((n ^ 2 - 1) * (n ^ 2 + 1)) / n ^ 4\n⊢ n * (n + 2) * (n ^ 2 + 1) / n ^ 4 =\n    (n ^ 2 - 1 + n + 1 + n - 1 + 1) / (n ^ 2 - 1) * ((n ^ 2 - 1) * (n ^ 2 + 1)) / n ^ 4"
+      }
+    ],
+    "error_step": 15,
+    "error_line": 16,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.5967879174277186,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "0f815e59a4cac29b6d1ccbd960987c6ebe11db0f30cca8d44d2156660f82ba5b",
+  "pid": "lean_workbook_plus_73978",
+  "arm": 0,
+  "end": 512,
+  "source": "55a6173b710e53b76a58b4681dfa7e04f93b3d5c7467210b470ebc1c70857395"
+}

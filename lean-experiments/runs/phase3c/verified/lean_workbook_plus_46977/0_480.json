@@ -1,0 +1,52 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Prove two parts: 1) sin x * cos x = (t^2 - 1) / 2, and 2) |t| ≤ Real.sqrt 2\n  have h1 : sin x * cos x = (t^2 - 1) / 2 := by\n    rw [ht]\n    have h1 : (sin x + cos x) ^ 2 = sin x ^ 2 + cos x ^ 2 + 2 * (sin x * cos x) := by\n      ring\n    have h2 : sin x ^ 2 + cos x ^ 2 = 1 := by\n      rw [Real.sin_sq_add_cos_sq]\n    have h3 : (sin x + cos x) ^ 2 = 1 + 2 * (sin x * cos x) := by\n      linarith\n    have h4 : (sin x + cos x) ^ 2 = t ^ 2 := by\n      rw [ht]\n      <;> ring\n    have h5 : t ^ 2 = 1 + 2 * (sin x * cos x) := by\n      linarith\n    have h6 : sin x * cos x = (t ^ 2 - 1) / 2 := by\n      linarith\n    exact h6\n  \n  have h2 : |t| ≤ Real.sqrt 2 := by\n    rw [ht]\n    have h3 : (sin x + cos x) ^ 2 ≤ 2 := by\n      nlinarith [sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x),\n        sq_nonneg (sin x - cos x + sin x + cos x), sq_nonneg (sin x - cos x - sin x - cos x)]\n    have h4 : |sin x + cos x| ≤ Real.sqrt 2 := by\n      rw [abs_le]\n      constructor <;> nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n        Real.sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x)]\n    exact h4\n  exact ⟨h1, h2⟩\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 17,
+      "text": "  -- Plan: Prove two parts: 1) sin x * cos x = (t^2 - 1) / 2, and 2) |t| ≤ Real.sqrt 2\n  have h1 : sin x * cos x = (t^2 - 1) / 2 := by\n    rw [ht]\n    have h1 : (sin x + cos x) ^ 2 = sin x ^ 2 + cos x ^ 2 + 2 * (sin x * cos x) := by\n      ring\n    have h2 : sin x ^ 2 + cos x ^ 2 = 1 := by\n      rw [Real.sin_sq_add_cos_sq]\n    have h3 : (sin x + cos x) ^ 2 = 1 + 2 * (sin x * cos x) := by\n      linarith\n    have h4 : (sin x + cos x) ^ 2 = t ^ 2 := by\n      rw [ht]\n      <;> ring\n    have h5 : t ^ 2 = 1 + 2 * (sin x * cos x) := by\n      linarith\n    have h6 : sin x * cos x = (t ^ 2 - 1) / 2 := by\n      linarith\n    exact h6\n"
+    },
+    {
+      "start": 18,
+      "end": 28,
+      "text": "  \n  have h2 : |t| ≤ Real.sqrt 2 := by\n    rw [ht]\n    have h3 : (sin x + cos x) ^ 2 ≤ 2 := by\n      nlinarith [sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x),\n        sq_nonneg (sin x - cos x + sin x + cos x), sq_nonneg (sin x - cos x - sin x - cos x)]\n    have h4 : |sin x + cos x| ≤ Real.sqrt 2 := by\n      rw [abs_le]\n      constructor <;> nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n        Real.sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x)]\n    exact h4\n"
+    },
+    {
+      "start": 29,
+      "end": 30,
+      "text": "  exact ⟨h1, h2⟩\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 4
+        },
+        "endPos": {
+          "line": 20,
+          "column": 12
+        },
+        "data": "type mismatch\n  h6\nhas type\n  x.sin * x.cos = (t ^ 2 - 1) / 2 : Prop\nbut is expected to have type\n  x.sin * x.cos = ((x.sin + x.cos) ^ 2 - 1) / 2 : Prop"
+      }
+    ],
+    "error_step": 16,
+    "error_line": 17,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 2.0989396423101425,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "838da994f88a6bb6f7d9677cf2c1660a9f81718d01035ccad32551f4cd981e13",
+  "pid": "lean_workbook_plus_46977",
+  "arm": 0,
+  "end": 480,
+  "source": "8b4c86588e665833b95515b382985af3ee5510f05c8102e48cf9a00c29269cee"
+}

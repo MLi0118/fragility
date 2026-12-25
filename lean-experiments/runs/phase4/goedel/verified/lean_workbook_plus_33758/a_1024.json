@@ -1,0 +1,126 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove that the difference is non-negative by showing that the square of the sum is greater than or equal to the sum of the terms.\n  have h₁ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n    have h₂ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * (∑ j in Finset.range n, x j) := by\n      intro i hi\n      have h₃ : 2 * i - 1 ≤ ∑ j in Finset.range n, x j := by\n        have h₄ : 2 * i - 1 ≤ ∑ j in Finset.range n, x j := by\n          have h₅ : i < n := Finset.mem_range.mp hi\n          have h₆ : 2 * i - 1 ≤ i := by\n            have h₇ : i < n := Finset.mem_range.mp hi\n            have h₈ : 2 * i - 1 ≤ i := by\n              have h₉ : i ≥ 0 := by linarith\n              have h₁₀ : 2 * i - 1 ≤ i := by\n                omega\n              exact h₁₀\n            exact h₈\n          have h₇ : i ≤ ∑ j in Finset.range n, x j := by\n            have h₈ : x i ≤ ∑ j in Finset.range n, x j := by\n              apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n            omega\n          omega\n        exact h₄\n      have h₅ : (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * (∑ j in Finset.range n, x j) := by\n        have h₆ : 2 * i - 1 ≤ ∑ j in Finset.range n, x j := h₃\n        have h₇ : x i ^ 2 ≥ 0 := by positivity\n        have h₈ : (2 * i - 1) * x i ^ 2 ≤ (∑ j in Finset.range n, x j) * x i ^ 2 := by\n          exact Nat.mul_le_mul_right (x i ^ 2) h₆\n        have h₉ : (∑ j in Finset.range n, x j) * x i ^ 2 = x i ^ 2 * (∑ j in Finset.range n, x j) := by\n          ring\n        rw [h₉] at h₈\n        exact h₈\n      exact h₅\n    calc\n      (∑ i in Finset.range n, x i)^2 = (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by ring\n      _ ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n        have h₃ : ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 ≤ ∑ i in Finset.range n, x i ^ 2 * (∑ j in Finset.range n, x j) := by\n          apply Finset.sum_le_sum\n          intro i hi\n          exact h₂ i hi\n        have h₄ : ∑ i in Finset.range n, x i ^ 2 * (∑ j in Finset.range n, x j) = (∑ i in Finset.range n, x i ^ 2) * (∑ j in Finset.range n, x j) := by\n          simp [Finset.sum_mul]\n        have h₅ : (∑ i in Finset.range n, x i ^ 2) * (∑ j in Finset.range n, x j) ≤ (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by\n          have h₆ : ∑ i in Finset.range n, x i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n            have h₇ : ∑ i in Finset.range n, x i ^ 2 ≤ ∑ i in Finset.range n, x i * (∑ j in Finset.range n, x j) := by\n              apply Finset.sum_le_sum\n              intro i hi\n              have h₈ : x i ≤ ∑ j in Finset.range n, x j := by\n                apply Finset.single_le",
+  "steps": [
+    {
+      "start": 1,
+      "end": 47,
+      "text": "  -- Plan: We will prove that the difference is non-negative by showing that the square of the sum is greater than or equal to the sum of the terms.\n  have h₁ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n    have h₂ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * (∑ j in Finset.range n, x j) := by\n      intro i hi\n      have h₃ : 2 * i - 1 ≤ ∑ j in Finset.range n, x j := by\n        have h₄ : 2 * i - 1 ≤ ∑ j in Finset.range n, x j := by\n          have h₅ : i < n := Finset.mem_range.mp hi\n          have h₆ : 2 * i - 1 ≤ i := by\n            have h₇ : i < n := Finset.mem_range.mp hi\n            have h₈ : 2 * i - 1 ≤ i := by\n              have h₉ : i ≥ 0 := by linarith\n              have h₁₀ : 2 * i - 1 ≤ i := by\n                omega\n              exact h₁₀\n            exact h₈\n          have h₇ : i ≤ ∑ j in Finset.range n, x j := by\n            have h₈ : x i ≤ ∑ j in Finset.range n, x j := by\n              apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n            omega\n          omega\n        exact h₄\n      have h₅ : (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * (∑ j in Finset.range n, x j) := by\n        have h₆ : 2 * i - 1 ≤ ∑ j in Finset.range n, x j := h₃\n        have h₇ : x i ^ 2 ≥ 0 := by positivity\n        have h₈ : (2 * i - 1) * x i ^ 2 ≤ (∑ j in Finset.range n, x j) * x i ^ 2 := by\n          exact Nat.mul_le_mul_right (x i ^ 2) h₆\n        have h₉ : (∑ j in Finset.range n, x j) * x i ^ 2 = x i ^ 2 * (∑ j in Finset.range n, x j) := by\n          ring\n        rw [h₉] at h₈\n        exact h₈\n      exact h₅\n    calc\n      (∑ i in Finset.range n, x i)^2 = (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by ring\n      _ ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n        have h₃ : ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 ≤ ∑ i in Finset.range n, x i ^ 2 * (∑ j in Finset.range n, x j) := by\n          apply Finset.sum_le_sum\n          intro i hi\n          exact h₂ i hi\n        have h₄ : ∑ i in Finset.range n, x i ^ 2 * (∑ j in Finset.range n, x j) = (∑ i in Finset.range n, x i ^ 2) * (∑ j in Finset.range n, x j) := by\n          simp [Finset.sum_mul]\n        have h₅ : (∑ i in Finset.range n, x i ^ 2) * (∑ j in Finset.range n, x j) ≤ (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by\n          have h₆ : ∑ i in Finset.range n, x i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n            have h₇ : ∑ i in Finset.range n, x i ^ 2 ≤ ∑ i in Finset.range n, x i * (∑ j in Finset.range n, x j) := by\n              apply Finset.sum_le_sum\n              intro i hi\n              have h₈ : x i ≤ ∑ j in Finset.range n, x j := by\n                apply Finset.single_le"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 16
+        },
+        "endPos": {
+          "line": 16,
+          "column": 21
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 2\n  a - b ≥ 1\n  b ≥ 1\n  a ≥ 0\nwhere\n a := ↑n\n b := ↑i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 12
+        },
+        "endPos": {
+          "line": 22,
+          "column": 17
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 2\n  a ≥ 0\nwhere\n a := ↑n"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 50,
+          "column": 22
+        },
+        "endPos": {
+          "line": 50,
+          "column": 38
+        },
+        "data": "unknown constant 'Finset.single_le'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 116
+        },
+        "endPos": {
+          "line": 50,
+          "column": 38
+        },
+        "data": "unsolved goals\ncase h\nn : ℕ\nx : ℕ → ℕ\nh₂ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * ∑ j ∈ Finset.range n, x j\nh₃ : ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ ∑ i ∈ Finset.range n, x i ^ 2 * ∑ j ∈ Finset.range n, x j\nh₄ :\n  ∑ i ∈ Finset.range n, x i ^ 2 * ∑ j ∈ Finset.range n, x j =\n    (∑ i ∈ Finset.range n, x i ^ 2) * ∑ j ∈ Finset.range n, x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₈ : x i ≤ ∑ j ∈ Finset.range n, x j\n⊢ x i ^ 2 ≤ x i * ∑ j ∈ Finset.range n, x j"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 45,
+          "column": 89
+        },
+        "endPos": {
+          "line": 50,
+          "column": 38
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * ∑ j ∈ Finset.range n, x j\nh₃ : ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ ∑ i ∈ Finset.range n, x i ^ 2 * ∑ j ∈ Finset.range n, x j\nh₄ :\n  ∑ i ∈ Finset.range n, x i ^ 2 * ∑ j ∈ Finset.range n, x j =\n    (∑ i ∈ Finset.range n, x i ^ 2) * ∑ j ∈ Finset.range n, x j\nh₇ : ∑ i ∈ Finset.range n, x i ^ 2 ≤ ∑ i ∈ Finset.range n, x i * ∑ j ∈ Finset.range n, x j\n⊢ ∑ i ∈ Finset.range n, x i ^ 2 ≤ (∑ i ∈ Finset.range n, x i) ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 44,
+          "column": 147
+        },
+        "endPos": {
+          "line": 50,
+          "column": 38
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * ∑ j ∈ Finset.range n, x j\nh₃ : ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ ∑ i ∈ Finset.range n, x i ^ 2 * ∑ j ∈ Finset.range n, x j\nh₄ :\n  ∑ i ∈ Finset.range n, x i ^ 2 * ∑ j ∈ Finset.range n, x j =\n    (∑ i ∈ Finset.range n, x i ^ 2) * ∑ j ∈ Finset.range n, x j\nh₆ : ∑ i ∈ Finset.range n, x i ^ 2 ≤ (∑ i ∈ Finset.range n, x i) ^ 2\n⊢ (∑ i ∈ Finset.range n, x i ^ 2) * ∑ j ∈ Finset.range n, x j ≤ (∑ i ∈ Finset.range n, x i) * ∑ i ∈ Finset.range n, x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 37,
+          "column": 58
+        },
+        "endPos": {
+          "line": 50,
+          "column": 38
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * ∑ j ∈ Finset.range n, x j\nh₃ : ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ ∑ i ∈ Finset.range n, x i ^ 2 * ∑ j ∈ Finset.range n, x j\nh₄ :\n  ∑ i ∈ Finset.range n, x i ^ 2 * ∑ j ∈ Finset.range n, x j =\n    (∑ i ∈ Finset.range n, x i ^ 2) * ∑ j ∈ Finset.range n, x j\nh₅ :\n  (∑ i ∈ Finset.range n, x i ^ 2) * ∑ j ∈ Finset.range n, x j ≤ (∑ i ∈ Finset.range n, x i) * ∑ i ∈ Finset.range n, x i\n⊢ (∑ i ∈ Finset.range n, x i) * ∑ i ∈ Finset.range n, x i ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 140
+        },
+        "endPos": {
+          "line": 50,
+          "column": 38
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₁ : (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 - ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0"
+      }
+    ],
+    "error_step": 12,
+    "error_line": 13,
+    "audit": null
+  },
+  "seconds": 0.3980121370404959,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "28a45f207395f35fcb4e4112f9f140f2297fa8aa470abd0acf67caa76e74cdd0",
+  "offset": 3,
+  "pid": "lean_workbook_plus_33758",
+  "arm": "a",
+  "end": 1024,
+  "source": "1a5306df3025c1b8e9765d9602cdf94742da9e1206031dcb8026e71b46cd6f67"
+}

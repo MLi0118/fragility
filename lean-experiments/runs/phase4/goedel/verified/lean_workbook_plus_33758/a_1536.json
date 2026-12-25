@@ -1,0 +1,75 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove that the difference is non-negative by showing that the square of the sum is greater than or equal to the sum of the terms.\n  have h₁ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n    have h₂ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * (∑ j in Finset.range n, x j) := by\n      intro i hi\n      have h₃ : 2 * i - 1 ≤ ∑ j in Finset.range n, x j := by\n        have h₄ : 2 * i - 1 ≤ ∑ j in Finset.range n, x j := by\n          have h₅ : i < n := Finset.mem_range.mp hi\n          have h₆ : 2 * i - 1 ≤ i := by\n            have h₇ : i < n := Finset.mem_range.mp hi\n            have h₈ : 2 * i - 1 ≤ i := by\n              have h₉ : i ≥ 0 := by linarith\n              have h₁₀ : 2 * i - 1 ≤ i := by\n                omega\n              exact h₁₀\n            exact h₈\n          have h₇ : i ≤ ∑ j in Finset.range n, x j := by\n            have h₈ : x i ≤ ∑ j in Finset.range n, x j := by\n              apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n            omega\n          omega\n        exact h₄\n      have h₅ : (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * (∑ j in Finset.range n, x j) := by\n        have h₆ : 2 * i - 1 ≤ ∑ j in Finset.range n, x j := h₃\n        have h₇ : x i ^ 2 ≥ 0 := by positivity\n        have h₈ : (2 * i - 1) * x i ^ 2 ≤ (∑ j in Finset.range n, x j) * x i ^ 2 := by\n          exact Nat.mul_le_mul_right (x i ^ 2) h₆\n        have h₉ : (∑ j in Finset.range n, x j) * x i ^ 2 = x i ^ 2 * (∑ j in Finset.range n, x j) := by\n          ring\n        rw [h₉] at h₈\n        exact h₈\n      exact h₅\n    calc\n      (∑ i in Finset.range n, x i)^2 = (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by ring\n      _ ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n        have h₃ : ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 ≤ ∑ i in Finset.range n, x i ^ 2 * (∑ j in Finset.range n, x j) := by\n          apply Finset.sum_le_sum\n          intro i hi\n          exact h₂ i hi\n        have h₄ : ∑ i in Finset.range n, x i ^ 2 * (∑ j in Finset.range n, x j) = (∑ i in Finset.range n, x i ^ 2) * (∑ j in Finset.range n, x j) := by\n          simp [Finset.sum_mul]\n        have h₅ : (∑ i in Finset.range n, x i ^ 2) * (∑ j in Finset.range n, x j) ≤ (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by\n          have h₆ : ∑ i in Finset.range n, x i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n            have h₇ : ∑ i in Finset.range n, x i ^ 2 ≤ ∑ i in Finset.range n, x i * (∑ j in Finset.range n, x j) := by\n              apply Finset.sum_le_sum\n              intro i hi\n              have h₈ : x i ≤ ∑ j in Finset.range n, x j := by\n                apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n              have h₉ : x i ^ 2 ≤ x i * (∑ j in Finset.range n, x j) := by\n                have h₁₀ : x i ≤ ∑ j in Finset.range n, x j := h₈\n                have h₁₁ : x i ^ 2 ≤ x i * (∑ j in Finset.range n, x j) := by\n                  calc\n                    x i ^ 2 = x i * x i := by ring\n                    _ ≤ x i * (∑ j in Finset.range n, x j) := by\n                      exact Nat.mul_le_mul_left (x i) h₁₀\n                exact h₁₁\n              exact h₉\n            have h₁₀ : ∑ i in Finset.range n, x i * (∑ j in Finset.range n, x j) = (∑ i in Finset.range n, x i) * (∑ j in Finset.range n, x j) := by\n              simp [Finset.sum_mul]\n            rw [h₁₀] at h₇\n            have h₁₁ : ∑ i in Finset.range n, x i ^ 2 ≤ (∑ i in Finset.range n, x i) * (∑ j in Finset.range n, x j) := by\n              exact h₇\n            have h₁₂ : (∑ i in Finset.range n, x i) * (∑ j in Finset.range n, x j) ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n              have h₁₃ : ∑ i in Finset.range n, x i ≥ 0 := by positivity\n              nlinarith\n            nlinarith\n          have h₇ : (∑ i in Finset.range n, x i ^ 2) * (∑ j in Finset.range n, x j) ≤ (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by\n            have h₈ : ∑ i in Finset.range n, x i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := h₆\n            have h₉ : (∑ i in Finset.range n, x i ^ 2) *",
+  "steps": [
+    {
+      "start": 1,
+      "end": 68,
+      "text": "  -- Plan: We will prove that the difference is non-negative by showing that the square of the sum is greater than or equal to the sum of the terms.\n  have h₁ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n    have h₂ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * (∑ j in Finset.range n, x j) := by\n      intro i hi\n      have h₃ : 2 * i - 1 ≤ ∑ j in Finset.range n, x j := by\n        have h₄ : 2 * i - 1 ≤ ∑ j in Finset.range n, x j := by\n          have h₅ : i < n := Finset.mem_range.mp hi\n          have h₆ : 2 * i - 1 ≤ i := by\n            have h₇ : i < n := Finset.mem_range.mp hi\n            have h₈ : 2 * i - 1 ≤ i := by\n              have h₉ : i ≥ 0 := by linarith\n              have h₁₀ : 2 * i - 1 ≤ i := by\n                omega\n              exact h₁₀\n            exact h₈\n          have h₇ : i ≤ ∑ j in Finset.range n, x j := by\n            have h₈ : x i ≤ ∑ j in Finset.range n, x j := by\n              apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n            omega\n          omega\n        exact h₄\n      have h₅ : (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * (∑ j in Finset.range n, x j) := by\n        have h₆ : 2 * i - 1 ≤ ∑ j in Finset.range n, x j := h₃\n        have h₇ : x i ^ 2 ≥ 0 := by positivity\n        have h₈ : (2 * i - 1) * x i ^ 2 ≤ (∑ j in Finset.range n, x j) * x i ^ 2 := by\n          exact Nat.mul_le_mul_right (x i ^ 2) h₆\n        have h₉ : (∑ j in Finset.range n, x j) * x i ^ 2 = x i ^ 2 * (∑ j in Finset.range n, x j) := by\n          ring\n        rw [h₉] at h₈\n        exact h₈\n      exact h₅\n    calc\n      (∑ i in Finset.range n, x i)^2 = (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by ring\n      _ ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n        have h₃ : ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 ≤ ∑ i in Finset.range n, x i ^ 2 * (∑ j in Finset.range n, x j) := by\n          apply Finset.sum_le_sum\n          intro i hi\n          exact h₂ i hi\n        have h₄ : ∑ i in Finset.range n, x i ^ 2 * (∑ j in Finset.range n, x j) = (∑ i in Finset.range n, x i ^ 2) * (∑ j in Finset.range n, x j) := by\n          simp [Finset.sum_mul]\n        have h₅ : (∑ i in Finset.range n, x i ^ 2) * (∑ j in Finset.range n, x j) ≤ (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by\n          have h₆ : ∑ i in Finset.range n, x i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n            have h₇ : ∑ i in Finset.range n, x i ^ 2 ≤ ∑ i in Finset.range n, x i * (∑ j in Finset.range n, x j) := by\n              apply Finset.sum_le_sum\n              intro i hi\n              have h₈ : x i ≤ ∑ j in Finset.range n, x j := by\n                apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n              have h₉ : x i ^ 2 ≤ x i * (∑ j in Finset.range n, x j) := by\n                have h₁₀ : x i ≤ ∑ j in Finset.range n, x j := h₈\n                have h₁₁ : x i ^ 2 ≤ x i * (∑ j in Finset.range n, x j) := by\n                  calc\n                    x i ^ 2 = x i * x i := by ring\n                    _ ≤ x i * (∑ j in Finset.range n, x j) := by\n                      exact Nat.mul_le_mul_left (x i) h₁₀\n                exact h₁₁\n              exact h₉\n            have h₁₀ : ∑ i in Finset.range n, x i * (∑ j in Finset.range n, x j) = (∑ i in Finset.range n, x i) * (∑ j in Finset.range n, x j) := by\n              simp [Finset.sum_mul]\n            rw [h₁₀] at h₇\n            have h₁₁ : ∑ i in Finset.range n, x i ^ 2 ≤ (∑ i in Finset.range n, x i) * (∑ j in Finset.range n, x j) := by\n              exact h₇\n            have h₁₂ : (∑ i in Finset.range n, x i) * (∑ j in Finset.range n, x j) ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n              have h₁₃ : ∑ i in Finset.range n, x i ≥ 0 := by positivity\n              nlinarith\n            nlinarith\n          have h₇ : (∑ i in Finset.range n, x i ^ 2) * (∑ j in Finset.range n, x j) ≤ (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by\n            have h₈ : ∑ i in Finset.range n, x i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := h₆\n            have h₉ : (∑ i in Finset.range n, x i ^ 2) *"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 71,
+          "column": 56
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 44,
+          "column": 147
+        },
+        "endPos": {
+          "line": 71,
+          "column": 56
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * ∑ j ∈ Finset.range n, x j\nh₃ : ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ ∑ i ∈ Finset.range n, x i ^ 2 * ∑ j ∈ Finset.range n, x j\nh₄ :\n  ∑ i ∈ Finset.range n, x i ^ 2 * ∑ j ∈ Finset.range n, x j =\n    (∑ i ∈ Finset.range n, x i ^ 2) * ∑ j ∈ Finset.range n, x j\nh₆ : ∑ i ∈ Finset.range n, x i ^ 2 ≤ (∑ i ∈ Finset.range n, x i) ^ 2\nh₇ :\n  (∑ i ∈ Finset.range n, x i ^ 2) * ∑ j ∈ Finset.range n, x j ≤ (∑ i ∈ Finset.range n, x i) * ∑ i ∈ Finset.range n, x i\n⊢ (∑ i ∈ Finset.range n, x i ^ 2) * ∑ j ∈ Finset.range n, x j ≤ (∑ i ∈ Finset.range n, x i) * ∑ i ∈ Finset.range n, x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 37,
+          "column": 58
+        },
+        "endPos": {
+          "line": 71,
+          "column": 56
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : ∀ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 * ∑ j ∈ Finset.range n, x j\nh₃ : ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≤ ∑ i ∈ Finset.range n, x i ^ 2 * ∑ j ∈ Finset.range n, x j\nh₄ :\n  ∑ i ∈ Finset.range n, x i ^ 2 * ∑ j ∈ Finset.range n, x j =\n    (∑ i ∈ Finset.range n, x i ^ 2) * ∑ j ∈ Finset.range n, x j\nh₅ :\n  (∑ i ∈ Finset.range n, x i ^ 2) * ∑ j ∈ Finset.range n, x j ≤ (∑ i ∈ Finset.range n, x i) * ∑ i ∈ Finset.range n, x i\n⊢ (∑ i ∈ Finset.range n, x i) * ∑ i ∈ Finset.range n, x i ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 140
+        },
+        "endPos": {
+          "line": 71,
+          "column": 56
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₁ : (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 - ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0"
+      }
+    ],
+    "error_step": 67,
+    "error_line": 68,
+    "audit": null
+  },
+  "seconds": 1.0670675318688154,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "c24817ebb7e2275ea23c0b72b81b479fa3a2117a05dc30d497827218852c6e2a",
+  "offset": 3,
+  "pid": "lean_workbook_plus_33758",
+  "arm": "a",
+  "end": 1536,
+  "source": "b389985259f97123d4f6979a7f9bfbe7e3a2ca2bd2c241dc9f120cdc3abd0814"
+}

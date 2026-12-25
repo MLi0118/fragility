@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_82145 (x y p : ℝ) (r : ℝ) : x + p ∈ Metric.ball (x + y) r ↔ p ∈ Metric.ball y r := by",
+ "body": "  -- Plan: Prove both directions of the equivalence using the definition of Metric.ball.\n  have h₁ : x + p ∈ Metric.ball (x + y) r ↔ |x + p - (x + y)| < r := by\n    simp [Metric.mem_ball, Real.dist_eq, abs_sub_lt_iff]\n    <;>\n    constructor <;>\n    intro h <;>\n    (try constructor) <;>\n    (try simp_all [abs_lt, sub_lt_iff_lt_add, add_assoc]) <;>\n    (try linarith) <;>\n    (try ring_nf at * <;> linarith)\n    <;>\n    (try constructor <;> linarith)\n    <;>\n    (try ring_nf at * <;> linarith)\n  \n  have h₂ : p ∈ Metric.ball y r ↔ |p - y| < r := by\n    simp [Metric.mem_ball, Real.dist_eq, abs_sub_lt_iff]\n    <;>\n    constructor <;>\n    intro h <;>\n    (try constructor) <;>\n    (try simp_all [abs_lt, sub_lt_iff_lt_add, add_assoc]) <;>\n    (try linarith) <;>\n    (try ring_nf at * <;> linarith)\n    <;>\n    (try constructor <;> linarith)\n    <;>\n    (try ring_nf at * <;> linarith)",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 110
+   },
+   "endPos": {
+    "line": 31,
+    "column": 35
+   },
+   "data": "unsolved goals\nx y p r : ℝ\nh₁ : x + p ∈ Metric.ball (x + y) r ↔ |x + p - (x + y)| < r\nh₂ : p ∈ Metric.ball y r ↔ |p - y| < r\n⊢ x + p ∈ Metric.ball (x + y) r ↔ p ∈ Metric.ball y r"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.2307976447045803,
+ "limit": 45
+}

@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_412 (x y : ℤ) (h₀ : x % 19 = 4) (h₁ : y % 19 = 7) :\n  (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = 13 := by",
+ "body": "  -- Plan: Simplify the expression using modular arithmetic properties and compute the result modulo 19.\n  have h₂ : x % 19 = 4 := h₀\n  have h₃ : y % 19 = 7 := h₁\n  have h₄ : (x + 1) ^ 2 % 19 = 0 := by\n    have h₄₁ : x % 19 = 4 := h₂\n    have h₄₂ : (x + 1) % 19 = 5 := by\n      omega\n    have h₄₃ : (x + 1) ^ 2 % 19 = 0 := by\n      have h₄₄ : (x + 1) % 19 = 5 := h₄₂\n      have h₄₅ : ((x + 1) ^ 2) % 19 = 0 := by\n        norm_num [pow_two, Int.mul_emod, h₄₄]\n      exact h₄₅\n    exact h₄₃\n  have h₅ : (y + 5) ^ 3 % 19 = 11 := by\n    have h₅₁ : y % 19 = 7 := h₃\n    have h₅₂ : (y + 5) % 19 = 12 := by\n      omega\n    have h₅₃ : (y + 5) ^ 3 % 19 = 11 := by\n      have h₅₄ : (y + 5) % 19 = 12 := h₅₂\n      have h₅₅ : ((y + 5) ^ 3) % 19 = 11 := by\n        norm_num [pow_three, Int.mul_emod, h₅₄]\n      exact h₅₅\n    exact h₅₃\n  have h₆ : ((x + 1) ^ 2 * (y + 5) ^ 3) % 19 = 13 := by\n    have h₆₁ : ((x + 1) ^ 2 * (y + 5) ^ 3) % 19 = (((x + 1) ^ 2 % 19) * ((y + 5) ^ 3 % 19)) % 19 := by\n      simp [Int.mul_emod, Int.pow_succ]\n    rw [h₆₁]\n    rw [h₄, h₅]\n    <;> norm_num\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 43
+   },
+   "endPos": {
+    "line": 15,
+    "column": 45
+   },
+   "data": "unsolved goals\nx y : ℤ\nh₀ : x % 19 = 4\nh₁ : y % 19 = 7\nh₂ : x % 19 = 4\nh₃ : y % 19 = 7\nh₄₁ : x % 19 = 4\nh₄₂ h₄₄ : (x + 1) % 19 = 5\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 44
+   },
+   "endPos": {
+    "line": 25,
+    "column": 47
+   },
+   "data": "unsolved goals\nx y : ℤ\nh₀ : x % 19 = 4\nh₁ : y % 19 = 7\nh₂ : x % 19 = 4\nh₃ : y % 19 = 7\nh₄ : (x + 1) ^ 2 % 19 = 0\nh₅₁ : y % 19 = 7\nh₅₂ h₅₄ : (y + 5) % 19 = 12\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 28,
+    "column": 53
+   },
+   "endPos": {
+    "line": 33,
+    "column": 16
+   },
+   "data": "unsolved goals\nx y : ℤ\nh₀ : x % 19 = 4\nh₁ : y % 19 = 7\nh₂ : x % 19 = 4\nh₃ : y % 19 = 7\nh₄ : (x + 1) ^ 2 % 19 = 0\nh₅ : (y + 5) ^ 3 % 19 = 11\nh₆₁ : (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = (x + 1) ^ 2 % 19 * ((y + 5) ^ 3 % 19) % 19\n⊢ False"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 0.34920631535351276,
+ "limit": 45
+}

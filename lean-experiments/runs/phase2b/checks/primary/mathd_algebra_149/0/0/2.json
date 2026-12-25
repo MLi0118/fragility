@@ -1,0 +1,80 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Find all x such that f(x) = 10 and sum them up.\n  -- Step 1: Solve f(x) = 10 using the given definitions of f.\n  have h₃ : (f ⁻¹' {10}).toFinset = { -2, -10 } := by\n    apply Finset.ext\n    intro x\n    simp only [Finset.mem_insert, Finset.mem_singleton, Set.mem_preimage, Set.mem_singleton_iff]\n    constructor\n    · -- Prove the forward direction: if x is in the preimage, then x is -2 or -10.\n      intro h\n      have h₄ : f x = 10 := by simpa using h\n      have h₅ : x < -5 ∨ x ≥ -5 := by\n        by_cases h₅ : x < -5\n        · exact Or.inl h₅\n        · exact Or.inr (by linarith)\n      cases h₅ with\n      | inl h₅ =>\n        -- Case: x < -5\n        have h₆ : f x = x ^ 2 + 5 := h₀ x h₅\n        rw [h₆] at h₄\n        have h₇ : x ^ 2 + 5 = 10 := by linarith\n        have h₈ : x ^ 2 = 5 := by linarith\n        have h₉ : x = -Real.sqrt 5 ∨ x = Real.sqrt 5 := by\n          apply or_iff_not_imp_left.mpr\n          intro h₉\n          apply eq_of_sub_eq_zero\n          apply mul_left_cancel₀ (sub_ne_zero.mpr h₉)\n          nlinarith [Real.sq_sqrt (show 0 ≤ 5 by norm_num), Real.sqrt_nonneg 5]\n        cases h₉ with\n        | inl h₉ =>\n          have h₁₀ : x = -Real.sqrt 5 := h₉\n          have h₁₁ : x < -5 := h₅\n          have h₁₂ : -Real.sqrt 5 < -5 := by\n            nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n          nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n        | inr h₉ =>\n          have h₁₀ : x = Real.sqrt 5 := h₉\n          have h₁₁ : x < -5 := h₅\n          have h₁₂ : Real.sqrt 5 < -5 := by\n            nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n          nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n      | inr h₅ =>\n        -- Case: x ≥ -5\n        have h₆ : f x = 3 * x - 8 := h₁ x h₅\n        rw [h₆] at h₄\n        have h₇ : 3 * x - 8 = 10 := by linarith\n        have h₈ : 3 * x = 18 := by linarith\n        have h₉ : x = 6 := by linarith\n        have h₁₀ : x ≥ -5 := h₅\n        have h₁₁ : x = 6 := h₉\n        norm_num [h₁₁] at h₁₁ ⊢\n        <;>\n        (try norm_num) <;>\n        (try\n          {\n            nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n          }) <;>\n        (try\n          {\n            aesop\n          })\n    · -- Prove the reverse direction: if x is -2 or -10, then x is in the preimage.\n      intro h\n      cases h with\n      | inl h =>\n        -- Case: x = -2\n        have h₄ : x = -2 := h\n        rw [h₄]\n        have h₅ : f (-2 : ℝ) = 10 := by\n          have h₅₁ : (-2 : ℝ) ≥ -5 := by norm_num\n          have h₅₂ : f (-2 : ℝ) = 3 * (-2 : ℝ) - 8 := h₁ (-2 : ℝ) h₅₁\n          rw [h₅₂]\n          norm_num\n        simpa using h₅\n      | inr h =>\n        -- Case: x = -10\n        have h₄ : x = -10 := h\n        rw [h₄]\n        have h₅ : f (-10 : ℝ) = 10 := by\n          have h₅₁ : (-10 : ℝ) < -5 := by norm_num\n          have h₅₂ : f (-10 : ℝ) = (-10 : ℝ) ^ 2 + 5 := h₀ (-10 : ℝ) h₅₁\n          rw [h₅₂]\n          norm_num\n        simpa using h₅\n  -- Step 2: Calculate the sum of the preimage.\n  have h₄ : (∑ k ∈ (f ⁻¹' {10}).toFinset, k) = 6 := by\n    rw [h₃]\n    norm_num [Finset.sum_pair (show (-2 : ℝ) ≠ -10 by norm_num)]\n    <;>\n    (try norm_num) <;>\n    (try\n      {\n        aesop\n      })\n  exact h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 83,
+      "text": "  -- Plan: Find all x such that f(x) = 10 and sum them up.\n  -- Step 1: Solve f(x) = 10 using the given definitions of f.\n  have h₃ : (f ⁻¹' {10}).toFinset = { -2, -10 } := by\n    apply Finset.ext\n    intro x\n    simp only [Finset.mem_insert, Finset.mem_singleton, Set.mem_preimage, Set.mem_singleton_iff]\n    constructor\n    · -- Prove the forward direction: if x is in the preimage, then x is -2 or -10.\n      intro h\n      have h₄ : f x = 10 := by simpa using h\n      have h₅ : x < -5 ∨ x ≥ -5 := by\n        by_cases h₅ : x < -5\n        · exact Or.inl h₅\n        · exact Or.inr (by linarith)\n      cases h₅ with\n      | inl h₅ =>\n        -- Case: x < -5\n        have h₆ : f x = x ^ 2 + 5 := h₀ x h₅\n        rw [h₆] at h₄\n        have h₇ : x ^ 2 + 5 = 10 := by linarith\n        have h₈ : x ^ 2 = 5 := by linarith\n        have h₉ : x = -Real.sqrt 5 ∨ x = Real.sqrt 5 := by\n          apply or_iff_not_imp_left.mpr\n          intro h₉\n          apply eq_of_sub_eq_zero\n          apply mul_left_cancel₀ (sub_ne_zero.mpr h₉)\n          nlinarith [Real.sq_sqrt (show 0 ≤ 5 by norm_num), Real.sqrt_nonneg 5]\n        cases h₉ with\n        | inl h₉ =>\n          have h₁₀ : x = -Real.sqrt 5 := h₉\n          have h₁₁ : x < -5 := h₅\n          have h₁₂ : -Real.sqrt 5 < -5 := by\n            nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n          nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n        | inr h₉ =>\n          have h₁₀ : x = Real.sqrt 5 := h₉\n          have h₁₁ : x < -5 := h₅\n          have h₁₂ : Real.sqrt 5 < -5 := by\n            nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n          nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n      | inr h₅ =>\n        -- Case: x ≥ -5\n        have h₆ : f x = 3 * x - 8 := h₁ x h₅\n        rw [h₆] at h₄\n        have h₇ : 3 * x - 8 = 10 := by linarith\n        have h₈ : 3 * x = 18 := by linarith\n        have h₉ : x = 6 := by linarith\n        have h₁₀ : x ≥ -5 := h₅\n        have h₁₁ : x = 6 := h₉\n        norm_num [h₁₁] at h₁₁ ⊢\n        <;>\n        (try norm_num) <;>\n        (try\n          {\n            nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 by norm_num)]\n          }) <;>\n        (try\n          {\n            aesop\n          })\n    · -- Prove the reverse direction: if x is -2 or -10, then x is in the preimage.\n      intro h\n      cases h with\n      | inl h =>\n        -- Case: x = -2\n        have h₄ : x = -2 := h\n        rw [h₄]\n        have h₅ : f (-2 : ℝ) = 10 := by\n          have h₅₁ : (-2 : ℝ) ≥ -5 := by norm_num\n          have h₅₂ : f (-2 : ℝ) = 3 * (-2 : ℝ) - 8 := h₁ (-2 : ℝ) h₅₁\n          rw [h₅₂]\n          norm_num\n        simpa using h₅\n      | inr h =>\n        -- Case: x = -10\n        have h₄ : x = -10 := h\n        rw [h₄]\n        have h₅ : f (-10 : ℝ) = 10 := by\n          have h₅₁ : (-10 : ℝ) < -5 := by norm_num\n          have h₅₂ : f (-10 : ℝ) = (-10 : ℝ) ^ 2 + 5 := h₀ (-10 : ℝ) h₅₁\n          rw [h₅₂]\n          norm_num\n        simpa using h₅\n"
+    },
+    {
+      "start": 84,
+      "end": 93,
+      "text": "  -- Step 2: Calculate the sum of the preimage.\n  have h₄ : (∑ k ∈ (f ⁻¹' {10}).toFinset, k) = 6 := by\n    rw [h₃]\n    norm_num [Finset.sum_pair (show (-2 : ℝ) ≠ -10 by norm_num)]\n    <;>\n    (try norm_num) <;>\n    (try\n      {\n        aesop\n      })\n"
+    },
+    {
+      "start": 94,
+      "end": 95,
+      "text": "  exact h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 15
+        },
+        "endPos": {
+          "line": 65,
+          "column": 12
+        },
+        "data": "unsolved goals\ncase a.mp.inr\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₁ : ∀ x ≥ -5, f x = 3 * x - 8\nh₂ : Fintype ↑(f ⁻¹' {10})\nx : ℝ\nh : x ∈ (f ⁻¹' {10}).toFinset\nh₄ : 3 * x - 8 = 10\nh₅ : x ≥ -5\nh₆ : f x = 3 * x - 8\nh₇ : 3 * x - 8 = 10\nh₈ : 3 * x = 18\nh₉ : x = 6\nh₁₀ : x ≥ -5\nh₁₁ : True\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 73,
+          "column": 37
+        },
+        "endPos": {
+          "line": 77,
+          "column": 18
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₁ : ∀ x ≥ -5, f x = 3 * x - 8\nh₂ : Fintype ↑(f ⁻¹' {10})\nx : ℝ\nh h₄ : x = -2\nh₅₁ : -2 ≥ -5\nh₅₂ : f (-2) = 3 * -2 - 8\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 83,
+          "column": 38
+        },
+        "endPos": {
+          "line": 87,
+          "column": 18
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₁ : ∀ x ≥ -5, f x = 3 * x - 8\nh₂ : Fintype ↑(f ⁻¹' {10})\nx : ℝ\nh h₄ : x = -10\nh₅₁ : -10 < -5\nh₅₂ : f (-10) = (-10) ^ 2 + 5\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 90,
+          "column": 52
+        },
+        "endPos": {
+          "line": 98,
+          "column": 8
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ x < -5, f x = x ^ 2 + 5\nh₁ : ∀ x ≥ -5, f x = 3 * x - 8\nh₂ : Fintype ↑(f ⁻¹' {10})\nh₃ : (f ⁻¹' {10}).toFinset = {-2, -10}\n⊢ False"
+      }
+    ],
+    "error_step": 38,
+    "error_line": 41,
+    "audit": null
+  },
+  "source": "33bf29529fccb99423a037d1a3589dcb8ffd6bc70646cd98fb23f027a69e24c1"
+}

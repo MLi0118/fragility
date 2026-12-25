@@ -1,0 +1,87 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: 1. Understand the condition `Real.sqrt n < 7 / 2 ∧ 2 < Real.sqrt n`.\n  -- 2. Simplify the condition to find the range of `n` that satisfies it.\n  -- 3. Find the natural numbers `n` that satisfy the condition.\n  -- 4. Verify that there are exactly 8 such numbers.\n  have h₁ : S = {3, 4, 5, 6, 7, 8, 9, 10} := by\n    apply Finset.ext\n    intro n\n    simp only [Finset.mem_insert, Finset.mem_singleton, h₀]\n    constructor\n    · intro h\n      -- Prove that if `n` satisfies the condition, then `n` is one of the specified numbers.\n      have h₂ : (n : ℝ) ≥ 0 := by exact_mod_cast Nat.zero_le n\n      have h₃ : Real.sqrt n < 7 / 2 := h.1\n      have h₄ : 2 < Real.sqrt n := h.2\n      have h₅ : n ≤ 10 := by\n        by_contra h₅\n        have h₅₁ : n ≥ 11 := by\n          omega\n        have h₅₂ : (n : ℝ) ≥ 11 := by exact_mod_cast h₅₁\n        have h₅₃ : Real.sqrt n ≥ Real.sqrt 11 := by\n          apply Real.sqrt_le_sqrt\n          linarith\n        have h₅₄ : Real.sqrt 11 ≥ 3 := by\n          have h₅₄₁ : Real.sqrt 11 ≥ 3 := by\n            nlinarith [Real.sqrt_nonneg 11, Real.sq_sqrt (show 0 ≤ 11 from by norm_num)]\n          linarith\n        have h₅₅ : Real.sqrt n ≥ 3 := by linarith\n        have h₅₆ : Real.sqrt n < 7 / 2 := h₃\n        nlinarith [Real.sqrt_nonneg n, Real.sq_sqrt (show 0 ≤ (n : ℝ) from by positivity)]\n      have h₆ : n ≥ 3 := by\n        by_contra h₆\n        have h₆₁ : n ≤ 2 := by omega\n        have h₆₂ : (n : ℝ) ≤ 2 := by exact_mod_cast h₆₁\n        have h₆₃ : Real.sqrt n ≤ Real.sqrt 2 := by\n          apply Real.sqrt_le_sqrt\n          linarith\n        have h₆₄ : Real.sqrt 2 < 2 := by\n          nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 from by norm_num)]\n        have h₆₅ : Real.sqrt n < 2 := by linarith\n        have h₆₆ : 2 < Real.sqrt n := h₄\n        linarith\n      interval_cases n <;> norm_num [Real.sqrt_lt, Real.lt_sqrt, Real.sqrt_le_iff] at h₃ h₄ ⊢ <;>\n        (try omega) <;> (try norm_num) <;> (try linarith)\n    · intro h\n      -- Prove that if `n` is one of the specified numbers, then it satisfies the condition.\n      rcases h with (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl)\n      · -- Case `n = 3`\n        norm_num [Real.sqrt_lt, Real.lt_sqrt, Real.sqrt_le_iff]\n        <;>\n        (try norm_num) <;>\n        (try\n          {\n            constructor <;>\n            nlinarith [Real.sqrt_nonneg 3, Real.sq_sqrt (show 0 ≤ 3 from by norm_num)]\n          })\n      · -- Case `n = 4`\n        norm_num [Real.sqrt_lt, Real.lt_sqrt, Real.sqrt_le_iff]\n        <;>\n        (try norm_num) <;>\n        (try\n          {\n            constructor <;>\n            nlinarith [Real.sqrt_nonneg 4, Real.sq_sqrt (show 0 ≤ 4 from by norm_num)]\n          })\n      · -- Case `n = 5`\n        norm_num [Real.sqrt_lt, Real.lt_sqrt, Real.sqrt_le_iff]\n        <;>\n        (try norm_num) <;>\n        (try\n          {\n            constructor <;>\n            nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 from by norm_num)]\n          })\n      · -- Case `n = 6`\n        norm_num [Real.sqrt_lt, Real.lt_sqrt, Real.sqrt_le",
+  "steps": [
+    {
+      "start": 1,
+      "end": 75,
+      "text": "  -- Plan: 1. Understand the condition `Real.sqrt n < 7 / 2 ∧ 2 < Real.sqrt n`.\n  -- 2. Simplify the condition to find the range of `n` that satisfies it.\n  -- 3. Find the natural numbers `n` that satisfy the condition.\n  -- 4. Verify that there are exactly 8 such numbers.\n  have h₁ : S = {3, 4, 5, 6, 7, 8, 9, 10} := by\n    apply Finset.ext\n    intro n\n    simp only [Finset.mem_insert, Finset.mem_singleton, h₀]\n    constructor\n    · intro h\n      -- Prove that if `n` satisfies the condition, then `n` is one of the specified numbers.\n      have h₂ : (n : ℝ) ≥ 0 := by exact_mod_cast Nat.zero_le n\n      have h₃ : Real.sqrt n < 7 / 2 := h.1\n      have h₄ : 2 < Real.sqrt n := h.2\n      have h₅ : n ≤ 10 := by\n        by_contra h₅\n        have h₅₁ : n ≥ 11 := by\n          omega\n        have h₅₂ : (n : ℝ) ≥ 11 := by exact_mod_cast h₅₁\n        have h₅₃ : Real.sqrt n ≥ Real.sqrt 11 := by\n          apply Real.sqrt_le_sqrt\n          linarith\n        have h₅₄ : Real.sqrt 11 ≥ 3 := by\n          have h₅₄₁ : Real.sqrt 11 ≥ 3 := by\n            nlinarith [Real.sqrt_nonneg 11, Real.sq_sqrt (show 0 ≤ 11 from by norm_num)]\n          linarith\n        have h₅₅ : Real.sqrt n ≥ 3 := by linarith\n        have h₅₆ : Real.sqrt n < 7 / 2 := h₃\n        nlinarith [Real.sqrt_nonneg n, Real.sq_sqrt (show 0 ≤ (n : ℝ) from by positivity)]\n      have h₆ : n ≥ 3 := by\n        by_contra h₆\n        have h₆₁ : n ≤ 2 := by omega\n        have h₆₂ : (n : ℝ) ≤ 2 := by exact_mod_cast h₆₁\n        have h₆₃ : Real.sqrt n ≤ Real.sqrt 2 := by\n          apply Real.sqrt_le_sqrt\n          linarith\n        have h₆₄ : Real.sqrt 2 < 2 := by\n          nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 from by norm_num)]\n        have h₆₅ : Real.sqrt n < 2 := by linarith\n        have h₆₆ : 2 < Real.sqrt n := h₄\n        linarith\n      interval_cases n <;> norm_num [Real.sqrt_lt, Real.lt_sqrt, Real.sqrt_le_iff] at h₃ h₄ ⊢ <;>\n        (try omega) <;> (try norm_num) <;> (try linarith)\n    · intro h\n      -- Prove that if `n` is one of the specified numbers, then it satisfies the condition.\n      rcases h with (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl)\n      · -- Case `n = 3`\n        norm_num [Real.sqrt_lt, Real.lt_sqrt, Real.sqrt_le_iff]\n        <;>\n        (try norm_num) <;>\n        (try\n          {\n            constructor <;>\n            nlinarith [Real.sqrt_nonneg 3, Real.sq_sqrt (show 0 ≤ 3 from by norm_num)]\n          })\n      · -- Case `n = 4`\n        norm_num [Real.sqrt_lt, Real.lt_sqrt, Real.sqrt_le_iff]\n        <;>\n        (try norm_num) <;>\n        (try\n          {\n            constructor <;>\n            nlinarith [Real.sqrt_nonneg 4, Real.sq_sqrt (show 0 ≤ 4 from by norm_num)]\n          })\n      · -- Case `n = 5`\n        norm_num [Real.sqrt_lt, Real.lt_sqrt, Real.sqrt_le_iff]\n        <;>\n        (try norm_num) <;>\n        (try\n          {\n            constructor <;>\n            nlinarith [Real.sqrt_nonneg 5, Real.sq_sqrt (show 0 ≤ 5 from by norm_num)]\n          })\n      · -- Case `n = 6`\n        norm_num [Real.sqrt_lt, Real.lt_sqrt, Real.sqrt_le"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 79,
+          "column": 58
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 51,
+          "column": 6
+        },
+        "endPos": {
+          "line": 51,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase a.mpr.inl\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ √↑n < 7 / 2 ∧ 2 < √↑n\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 60,
+          "column": 6
+        },
+        "endPos": {
+          "line": 60,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase a.mpr.inr.inl\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ √↑n < 7 / 2 ∧ 2 < √↑n\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 48,
+          "column": 4
+        },
+        "endPos": {
+          "line": 48,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase a.mpr.inr.inr.inr.inr.inl\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ √↑n < 7 / 2 ∧ 2 < √↑n\n⊢ √↑7 < 7 / 2 ∧ 2 < √↑7\n\ncase a.mpr.inr.inr.inr.inr.inr.inl\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ √↑n < 7 / 2 ∧ 2 < √↑n\n⊢ √↑8 < 7 / 2 ∧ 2 < √↑8\n\ncase a.mpr.inr.inr.inr.inr.inr.inr.inl\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ √↑n < 7 / 2 ∧ 2 < √↑n\n⊢ √↑9 < 7 / 2 ∧ 2 < √↑9\n\ncase a.mpr.inr.inr.inr.inr.inr.inr.inr\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ √↑n < 7 / 2 ∧ 2 < √↑n\n⊢ √↑10 < 7 / 2 ∧ 2 < √↑10"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 80
+        },
+        "endPos": {
+          "line": 79,
+          "column": 58
+        },
+        "data": "unsolved goals\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ √↑n < 7 / 2 ∧ 2 < √↑n\nh₁ : S = {3, 4, 5, 6, 7, 8, 9, 10}\n⊢ S.card = 8"
+      }
+    ],
+    "error_step": 69,
+    "error_line": 75,
+    "audit": null
+  },
+  "seconds": 2.1159652285277843,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "d8413e1909c3af18e5fbb76f7d47b7d7b1c78ac486221e5adf458ed9baf96f5a",
+  "offset": 4,
+  "pid": "mathd_algebra_224",
+  "arm": "a",
+  "end": 1024,
+  "source": "9104d6754fe849d4e87078211000b0a4d2c9f052cfe8ac0de1560e20697ff982"
+}

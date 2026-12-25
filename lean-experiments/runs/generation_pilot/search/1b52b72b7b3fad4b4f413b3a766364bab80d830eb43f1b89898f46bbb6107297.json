@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1987_p6 (p : ℕ) (f : ℕ → ℕ) (h₀ : ∀ x, f x = x ^ 2 + x + p)\n  (h₀ : ∀ k : ℕ, k ≤ Nat.floor (Real.sqrt (p / 3)) → Nat.Prime (f k)) :\n   ∀ i ≤ p - 2, Nat.Prime (f i) := by",
+ "body": "  -- Plan: We will use the given condition to prove the statement.\n  -- 1. For any `i ≤ p - 2`, we need to show that `f i` is prime.\n  -- 2. We will use the given condition `h₀` to deduce that `f i` is prime for `i ≤ p - 2`.\n  -- 3. We will show that `i ≤ Nat.floor (Real.sqrt (p / 3))` under the assumption `i ≤ p - 2`.\n  have h₁ : ∀ i ≤ p - 2, Nat.Prime (f i) := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 152
+   },
+   "endPos": {
+    "line": 11,
+    "column": 162
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 6,
+ "audit": null,
+ "seconds": 0.5861716875806451
+}

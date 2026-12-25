@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_920 : ∀ a b c d k : ℝ, k < 3 → 2 * (a * b + b * c + c * d + d * a + a * c + b * d) ≤ a + b + c + d + k * (a * b * c + a * b * d + a * c * d + b * c * d) := by",
+ "body": "  try\n    intro a b c d k hk\n  try\n    have h₁ : 2 * (a * b + b * c + c * d + d * a + a * c + b * d) ≤ a + b + c + d + k * (a * b * c + a * b * d + a * c * d + b * c * d) := by\n      nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - d), sq_nonneg (d - a), sq_nonneg (a - c), sq_nonneg (b - d),\n        mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a + b + c + d)), mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a - b + c - d)),\n        mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a + b - c - d)), mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a - b - c + d)),\n        mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a * b + c * d - a * c - b * d)), mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a * b - c * d + a * c - b * d)),\n        mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a * b + c * d + a * c + b * d)), mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a * b - c * d - a * c + b * d))]\n  try\n    exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 161
+   },
+   "endPos": {
+    "line": 15,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 183
+   },
+   "endPos": {
+    "line": 15,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c d k : ℝ\nhk : k < 3\n⊢ 2 * (a * b + b * c + c * d + d * a + a * c + b * d) ≤\n    a + b + c + d + k * (a * b * c + a * b * d + a * c * d + b * c * d)"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 12,
+ "audit": null,
+ "seconds": 12.550850816071033
+}

@@ -1,0 +1,252 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will use the Binomial Theorem to expand (1 + x)^n and compare it to 1 + n * x.\n  have h_main : (1 + x) ^ n ≥ 1 + n * x := by\n    -- Use the Binomial Theorem to expand (1 + x)^n and show that it is ≥ 1 + n * x.\n    have h₁ : (1 + x) ^ n ≥ 1 + n * x := by\n      -- Use the fact that (1 + x)^n ≥ 1 + n * x for x > -1 and n ∈ ℕ.\n      have h₂ : ∀ (n : ℕ), (1 + x) ^ n ≥ 1 + n * x := by\n        intro n\n        induction n with\n        | zero =>\n          -- Base case: when n = 0, (1 + x)^0 = 1 and 1 + 0 * x = 1.\n          norm_num\n        | succ n ih =>\n          -- Inductive step: assume the statement holds for n, prove for n + 1.\n          have h₃ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x) := by\n            ring_nf\n            <;> simp [pow_succ]\n            <;> ring_nf\n          rw [h₃]\n          have h₄ : (1 + x) ^ n ≥ 1 + n * x := ih\n          have h₅ : (1 + x) ^ n * (1 + x) ≥ (1 + n * x) * (1 + x) := by\n            -- Use the fact that (1 + x) ≥ 0 to preserve the inequality direction.\n            have h₅₁ : 1 + x ≥ 0 := by\n              linarith\n            nlinarith\n          have h₆ : (1 + n * x) * (1 + x) = 1 + n * x + (1 + n * x) * x := by\n            ring_nf\n            <;> nlinarith\n          have h₇ : 1 + n * x + (1 + n * x) * x = 1 + n * x + x + n * x * x := by\n            ring_nf\n            <;> nlinarith\n          have h₈ : (1 + n * x) * (1 + x) = 1 + n * x + x + n * x * x := by\n            linarith\n          have h₉ : (1 + x) ^ n * (1 + x) ≥ 1 + n * x + x + n * x * x := by\n            linarith\n          have h₁₀ : 1 + n * x + x + n * x * x = 1 + (n + 1 : ℝ) * x + n * x * x := by\n            ring_nf\n            <;> nlinarith\n          have h₁₁ : (1 + x) ^ n * (1 + x) ≥ 1 + (n + 1 : ℝ) * x + n * x * x := by\n            linarith\n          have h₁₂ : (1 + x) ^ (n + 1) ≥ 1 + (n + 1 : ℝ) * x := by\n            -- Use the fact that (1 + x)^n * (1 + x) ≥ 1 + (n + 1) * x + n * x * x.\n            have h₁₃ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x) := by\n              ring_nf\n              <;> simp [pow_succ]\n              <;> ring_nf\n            rw [h₁₃]\n            have h₁₄ : (1 + x) ^ n * (1 + x) ≥ 1 + (n + 1 : ℝ) * x := by\n              -- Use the fact that n * x * x ≥ 0 to simplify the inequality.\n              have h₁₅ : n * x * x ≥ 0 := by\n                by_cases h : x ≥ 0\n                · -- Case: x ≥ 0\n                  have h₁₆ : x ≥ 0 := h\n                  have h₁₇ : n * x * x ≥ 0 := by\n                    have h₁₈ : n * x ≥ 0 := by\n                      nlinarith\n                    nlinarith\n                  exact h₁₇\n                · -- Case: x < 0\n                  have h₁₆ : x < 0 := by linarith\n                  have h₁₇ : n * x * x ≥ 0 := by\n                    have h₁₈ : n * x ≤ 0 := by\n                      nlinarith\n                    nlinarith\n                  exact h₁₇\n              nlinarith\n            linarith\n          simpa [pow_succ, mul_add, add_mul, mul_one, mul_comm, mul_left_comm, mul_assoc] using h₁₂\n      exact h₂ n\n    exact h₁\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 69,
+      "text": "  -- Plan: We will use the Binomial Theorem to expand (1 + x)^n and compare it to 1 + n * x.\n  have h_main : (1 + x) ^ n ≥ 1 + n * x := by\n    -- Use the Binomial Theorem to expand (1 + x)^n and show that it is ≥ 1 + n * x.\n    have h₁ : (1 + x) ^ n ≥ 1 + n * x := by\n      -- Use the fact that (1 + x)^n ≥ 1 + n * x for x > -1 and n ∈ ℕ.\n      have h₂ : ∀ (n : ℕ), (1 + x) ^ n ≥ 1 + n * x := by\n        intro n\n        induction n with\n        | zero =>\n          -- Base case: when n = 0, (1 + x)^0 = 1 and 1 + 0 * x = 1.\n          norm_num\n        | succ n ih =>\n          -- Inductive step: assume the statement holds for n, prove for n + 1.\n          have h₃ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x) := by\n            ring_nf\n            <;> simp [pow_succ]\n            <;> ring_nf\n          rw [h₃]\n          have h₄ : (1 + x) ^ n ≥ 1 + n * x := ih\n          have h₅ : (1 + x) ^ n * (1 + x) ≥ (1 + n * x) * (1 + x) := by\n            -- Use the fact that (1 + x) ≥ 0 to preserve the inequality direction.\n            have h₅₁ : 1 + x ≥ 0 := by\n              linarith\n            nlinarith\n          have h₆ : (1 + n * x) * (1 + x) = 1 + n * x + (1 + n * x) * x := by\n            ring_nf\n            <;> nlinarith\n          have h₇ : 1 + n * x + (1 + n * x) * x = 1 + n * x + x + n * x * x := by\n            ring_nf\n            <;> nlinarith\n          have h₈ : (1 + n * x) * (1 + x) = 1 + n * x + x + n * x * x := by\n            linarith\n          have h₉ : (1 + x) ^ n * (1 + x) ≥ 1 + n * x + x + n * x * x := by\n            linarith\n          have h₁₀ : 1 + n * x + x + n * x * x = 1 + (n + 1 : ℝ) * x + n * x * x := by\n            ring_nf\n            <;> nlinarith\n          have h₁₁ : (1 + x) ^ n * (1 + x) ≥ 1 + (n + 1 : ℝ) * x + n * x * x := by\n            linarith\n          have h₁₂ : (1 + x) ^ (n + 1) ≥ 1 + (n + 1 : ℝ) * x := by\n            -- Use the fact that (1 + x)^n * (1 + x) ≥ 1 + (n + 1) * x + n * x * x.\n            have h₁₃ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x) := by\n              ring_nf\n              <;> simp [pow_succ]\n              <;> ring_nf\n            rw [h₁₃]\n            have h₁₄ : (1 + x) ^ n * (1 + x) ≥ 1 + (n + 1 : ℝ) * x := by\n              -- Use the fact that n * x * x ≥ 0 to simplify the inequality.\n              have h₁₅ : n * x * x ≥ 0 := by\n                by_cases h : x ≥ 0\n                · -- Case: x ≥ 0\n                  have h₁₆ : x ≥ 0 := h\n                  have h₁₇ : n * x * x ≥ 0 := by\n                    have h₁₈ : n * x ≥ 0 := by\n                      nlinarith\n                    nlinarith\n                  exact h₁₇\n                · -- Case: x < 0\n                  have h₁₆ : x < 0 := by linarith\n                  have h₁₇ : n * x * x ≥ 0 := by\n                    have h₁₈ : n * x ≤ 0 := by\n                      nlinarith\n                    nlinarith\n                  exact h₁₇\n              nlinarith\n            linarith\n          simpa [pow_succ, mul_add, add_mul, mul_one, mul_comm, mul_left_comm, mul_assoc] using h₁₂\n      exact h₂ n\n    exact h₁\n"
+    },
+    {
+      "start": 70,
+      "end": 71,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 15
+        },
+        "endPos": {
+          "line": 22,
+          "column": 17
+        },
+        "data": "unused variable `h₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 17
+        },
+        "endPos": {
+          "line": 25,
+          "column": 20
+        },
+        "data": "unused variable `h₅₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 15
+        },
+        "endPos": {
+          "line": 28,
+          "column": 17
+        },
+        "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 31,
+          "column": 15
+        },
+        "endPos": {
+          "line": 31,
+          "column": 17
+        },
+        "data": "unused variable `h₇`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 34,
+          "column": 15
+        },
+        "endPos": {
+          "line": 34,
+          "column": 17
+        },
+        "data": "unused variable `h₈`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 36,
+          "column": 15
+        },
+        "endPos": {
+          "line": 36,
+          "column": 17
+        },
+        "data": "unused variable `h₉`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 38,
+          "column": 15
+        },
+        "endPos": {
+          "line": 38,
+          "column": 18
+        },
+        "data": "unused variable `h₁₀`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 41,
+          "column": 15
+        },
+        "endPos": {
+          "line": 41,
+          "column": 18
+        },
+        "data": "unused variable `h₁₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 55,
+          "column": 23
+        },
+        "endPos": {
+          "line": 55,
+          "column": 26
+        },
+        "data": "unused variable `h₁₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 62,
+          "column": 23
+        },
+        "endPos": {
+          "line": 62,
+          "column": 26
+        },
+        "data": "unused variable `h₁₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 16
+        },
+        "endPos": {
+          "line": 19,
+          "column": 31
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 16
+        },
+        "endPos": {
+          "line": 20,
+          "column": 23
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 30,
+          "column": 16
+        },
+        "endPos": {
+          "line": 30,
+          "column": 25
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 33,
+          "column": 16
+        },
+        "endPos": {
+          "line": 33,
+          "column": 25
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 40,
+          "column": 16
+        },
+        "endPos": {
+          "line": 40,
+          "column": 25
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 47,
+          "column": 18
+        },
+        "endPos": {
+          "line": 47,
+          "column": 33
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 48,
+          "column": 18
+        },
+        "endPos": {
+          "line": 48,
+          "column": 25
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_60873' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 3.4646630864590406,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "0a38023aa6fdd30099e535df71e8b2c0183824686242b1d7b92c66faf2bd601e",
+  "pid": "lean_workbook_plus_60873",
+  "arm": 1,
+  "end": 1115,
+  "source": "9a3b1a1eebfef2bc3db7a2b2ea611092ae01720d7b5aa1e8a6281c66fd4f90ba"
+}

@@ -1,0 +1,59 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_51507 : √x = 5 → x = 25 := by",
+ "body": "  -- Plan: We will prove this by contradiction.\n  intro h\n  have h₁ : x = 25 := by\n    -- Use the property of square roots to derive a contradiction if x ≠ 25.\n    have h₂ : x ≤ 25 := by\n      by_contra h₃\n      -- If x > 25, then √x > 5, which contradicts the given √x = 5.\n      have h₄ : x ≥ 26 := by\n        (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      have h₅ : √x > 5 := by\n        -- Use the fact that if x ≥ 26, then √x > 5.\n        have h₆ : (x : ℝ) ≥ 26 := by\n          norm_cast\n        have h₇ : √x > 5 := by\n          apply Real.lt_sqrt_of_sq_lt\n          norm_num at h₆ ⊢\n          <;> nlinarith\n        exact h₇\n      linarith\n    -- If x ≤ 25, then √x ≤ 5, but we need to show x = 25.\n    have h₃ : x ≥ 25 := by\n      by_contra h₄\n      -- If x < 25, then √x < 5, which contradicts the given √x = 5.\n      have h₅ : x ≤ 24 := by\n        (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      have h₆ : √x < 5 := by\n        -- Use the fact that if x ≤ 24, then √x < 5.\n        have h₇ : (x : ℝ) ≤ 24 := by\n          norm_cast\n        have h₈ : √x < 5 := by\n          try rw [Real.sqrt_lt (by positivity)] <;> norm_num at h₇ ⊢ <;>\n            (try norm_num) <;> (try nlinarith) <;> (try linarith)\n          <;> nlinarith\n        exact h₈\n      linarith\n    -- Combine the inequalities to get x = 25.\n    have h₄ : x = 25 := by\n      have h₅ : x ≤ 25 := h₂\n      have h₆ : x ≥ 25 := h₃\n      have h₇ : x = 25 := by\n        (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      exact h₇\n    exact h₄\n  exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 12,
+    "column": 172
+   },
+   "endPos": {
+    "line": 12,
+    "column": 176
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 9
+   },
+   "endPos": {
+    "line": 12,
+    "column": 177
+   },
+   "data": "unsolved goals\nx : ℝ\nh : √x = 5\nh₃ : ¬x ≤ 25\n⊢ 26 ≤ x"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 28,
+    "column": 157
+   },
+   "endPos": {
+    "line": 28,
+    "column": 167
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 33,
+    "column": 28
+   },
+   "endPos": {
+    "line": 36,
+    "column": 23
+   },
+   "data": "unsolved goals\nx : ℝ\nh : √x = 5\nh₂ : x ≤ 25\nh₄ : ¬x ≥ 25\nh₅ h₇ : x ≤ 24\n⊢ √x < 5"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 0.48690954595804214
+}

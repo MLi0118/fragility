@@ -1,0 +1,72 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2019_p9 (a : ℕ → ℚ) (h₀ : a 1 = 1) (h₁ : a 2 = 3 / 7)\n  (h₂ : ∀ n, a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))) :\n  ↑(a 2019).den + (a 2019).num = 8078 := by",
+ "body": "  -- Plan: We will first compute the first few terms of the sequence to identify a pattern.\n  -- Then, we will prove that the sequence is periodic with period 3, and finally, we will use this to compute a_2019.\n  have h₃ : a 3 = 3 / 14 := by\n    have h₃₁ : a 3 = a 1 * a 2 / (2 * a 1 - a 2) := by\n      have h₃₂ := h₂ 1\n      norm_num at h₃₂ ⊢\n      <;> linarith\n    rw [h₃₁]\n    rw [h₀, h₁]\n    norm_num\n    <;> field_simp\n    <;> ring\n    <;> norm_num\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 8
+   },
+   "endPos": {
+    "line": 16,
+    "column": 18
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 17,
+    "column": 8
+   },
+   "endPos": {
+    "line": 17,
+    "column": 12
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 28
+   },
+   "endPos": {
+    "line": 18,
+    "column": 16
+   },
+   "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃₁ : a 3 = a 1 * a 2 / (2 * a 1 - a 2)\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 161
+   },
+   "endPos": {
+    "line": 19,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 41
+   },
+   "endPos": {
+    "line": 19,
+    "column": 182
+   },
+   "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 14\n⊢ ↑(a 2019).den + (a 2019).num = 8078"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 0.6491374270990491,
+ "limit": 45
+}

@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_51507 : √x = 5 → x = 25 := by",
+ "body": "  try\n    intro h\n  try\n    have h₁ : x = 25 := by\n      have h₂ : x ≤ 25 := by\n        by_contra h₃\n        have h₄ : x ≥ 26 := by\n          omega\n        have h₅ : √x > 5 := by\n          have h₆ : (x : ℝ) ≥ 26 := by\n            norm_cast\n          have h₇ : √x > 5 := by\n            apply Real.lt_sqrt_of_sq_lt\n            norm_num at h₆ ⊢\n            <;> nlinarith\n          exact h₇\n        linarith\n      have h₃ : x ≥ 25 := by\n        by_contra h₄\n        have h₅ : x ≤ 24 := by\n          omega\n        have h₆ : √x < 5 := by\n          have h₇ : (x : ℝ) ≤ 24 := by\n            norm_cast\n          have h₈ : √x < 5 := by\n            rw [Real.sqrt_lt (by positivity)] <;> norm_num at h₇ ⊢ <;>\n              (try norm_num) <;> (try nlinarith) <;> (try linarith)\n            <;> nlinarith\n          exact h₈\n        linarith\n      have h₄ : x = 25 := by\n        have h₅ : x ≤ 25 := h₂\n        have h₆ : x ≥ 25 := h₃\n        have h₇ : x = 25 := by\n          omega\n        exact h₇\n      exact h₄\n  try\n    exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 43,
+    "column": 161
+   },
+   "endPos": {
+    "line": 43,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 54
+   },
+   "endPos": {
+    "line": 43,
+    "column": 182
+   },
+   "data": "unsolved goals\nx : ℝ\nh : √x = 5\n⊢ x = 25"
+  }
+ ],
+ "error_step": 40,
+ "error_line": 40,
+ "audit": null,
+ "seconds": 0.21416625287383795
+}

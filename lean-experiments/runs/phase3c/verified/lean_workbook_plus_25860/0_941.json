@@ -1,0 +1,168 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will use the fact that for each i, x i > 0 and 1 / x i > 0. We can apply the AM-GM inequality to each pair (x i, 1 / x i), but since we don't have the AM-GM inequality directly, we will instead use the fact that x i + 1 / x i ≥ 2 for each i, and sum this inequality over all i in the range n.\n  have h_main : (∑ i in Finset.range n, x i + ∑ i in Finset.range n, (1 / x i)) ≥ 2 * n → (∑ i in Finset.range n, x i) ≥ n ∨ (∑ i in Finset.range n, (1 / x i)) ≥ n := by\n    intro h\n    by_cases h₁ : (∑ i in Finset.range n, x i) ≥ n\n    · -- If the first sum is ≥ n, we are done.\n      exact Or.inl h₁\n    · -- Otherwise, the first sum is < n.\n      have h₂ : (∑ i in Finset.range n, (1 / x i)) ≥ n := by\n        -- Use the fact that x i + 1 / x i ≥ 2 for each i, and sum this inequality over all i in the range n.\n        have h₃ : ∀ i ∈ Finset.range n, x i + 1 / x i ≥ 2 := by\n          intro i hi\n          have h₄ : x i > 0 := hx i\n          have h₅ : x i + 1 / x i ≥ 2 := by\n            -- Use the fact that x i > 0 to prove x i + 1 / x i ≥ 2.\n            have h₆ : x i + 1 / x i - 2 = (x i - 1) ^ 2 / x i := by\n              field_simp [h₄.ne']\n              <;> ring_nf\n              <;> field_simp [h₄.ne']\n              <;> ring_nf\n            have h₇ : (x i - 1) ^ 2 / x i ≥ 0 := by\n              apply div_nonneg\n              · -- Prove (x i - 1) ^ 2 ≥ 0.\n                nlinarith\n              · -- Prove x i > 0.\n                exact le_of_lt h₄\n            linarith\n          exact h₅\n        -- Sum the inequalities over all i in the range n.\n        have h₈ : ∑ i in Finset.range n, (x i + 1 / x i) ≥ ∑ i in Finset.range n, 2 := by\n          apply Finset.sum_le_sum\n          intro i hi\n          exact h₃ i hi\n        -- Simplify the sums.\n        have h₉ : ∑ i in Finset.range n, (x i + 1 / x i) = ∑ i in Finset.range n, x i + ∑ i in Finset.range n, (1 / x i) := by\n          rw [Finset.sum_add_distrib]\n        have h₁₀ : ∑ i in Finset.range n, (2 : ℝ) = (n : ℝ) * 2 := by\n          simp [Finset.sum_const, nsmul_eq_mul]\n          <;> ring_nf\n          <;> field_simp\n          <;> ring_nf\n        rw [h₉] at h₈\n        rw [h₁₀] at h₈\n        -- Use the given hypothesis to derive the desired result.\n        have h₁₁ : (∑ i in Finset.range n, x i + ∑ i in Finset.range n, (1 / x i)) ≥ 2 * n := h\n        have h₁₂ : (∑ i in Finset.range n, x i) < n := by\n          by_contra h₁₃\n          have h₁₄ : (∑ i in Finset.range n, x i) ≥ n := by linarith\n          contradiction\n        have h₁₃ : (∑ i in Finset.range n, (1 / x i)) ≥ n := by\n          nlinarith\n        exact h₁₃\n      exact Or.inr h₂\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 52,
+      "text": "  -- Plan: We will use the fact that for each i, x i > 0 and 1 / x i > 0. We can apply the AM-GM inequality to each pair (x i, 1 / x i), but since we don't have the AM-GM inequality directly, we will instead use the fact that x i + 1 / x i ≥ 2 for each i, and sum this inequality over all i in the range n.\n  have h_main : (∑ i in Finset.range n, x i + ∑ i in Finset.range n, (1 / x i)) ≥ 2 * n → (∑ i in Finset.range n, x i) ≥ n ∨ (∑ i in Finset.range n, (1 / x i)) ≥ n := by\n    intro h\n    by_cases h₁ : (∑ i in Finset.range n, x i) ≥ n\n    · -- If the first sum is ≥ n, we are done.\n      exact Or.inl h₁\n    · -- Otherwise, the first sum is < n.\n      have h₂ : (∑ i in Finset.range n, (1 / x i)) ≥ n := by\n        -- Use the fact that x i + 1 / x i ≥ 2 for each i, and sum this inequality over all i in the range n.\n        have h₃ : ∀ i ∈ Finset.range n, x i + 1 / x i ≥ 2 := by\n          intro i hi\n          have h₄ : x i > 0 := hx i\n          have h₅ : x i + 1 / x i ≥ 2 := by\n            -- Use the fact that x i > 0 to prove x i + 1 / x i ≥ 2.\n            have h₆ : x i + 1 / x i - 2 = (x i - 1) ^ 2 / x i := by\n              field_simp [h₄.ne']\n              <;> ring_nf\n              <;> field_simp [h₄.ne']\n              <;> ring_nf\n            have h₇ : (x i - 1) ^ 2 / x i ≥ 0 := by\n              apply div_nonneg\n              · -- Prove (x i - 1) ^ 2 ≥ 0.\n                nlinarith\n              · -- Prove x i > 0.\n                exact le_of_lt h₄\n            linarith\n          exact h₅\n        -- Sum the inequalities over all i in the range n.\n        have h₈ : ∑ i in Finset.range n, (x i + 1 / x i) ≥ ∑ i in Finset.range n, 2 := by\n          apply Finset.sum_le_sum\n          intro i hi\n          exact h₃ i hi\n        -- Simplify the sums.\n        have h₉ : ∑ i in Finset.range n, (x i + 1 / x i) = ∑ i in Finset.range n, x i + ∑ i in Finset.range n, (1 / x i) := by\n          rw [Finset.sum_add_distrib]\n        have h₁₀ : ∑ i in Finset.range n, (2 : ℝ) = (n : ℝ) * 2 := by\n          simp [Finset.sum_const, nsmul_eq_mul]\n          <;> ring_nf\n          <;> field_simp\n          <;> ring_nf\n        rw [h₉] at h₈\n        rw [h₁₀] at h₈\n        -- Use the given hypothesis to derive the desired result.\n        have h₁₁ : (∑ i in Finset.range n, x i + ∑ i in Finset.range n, (1 / x i)) ≥ 2 * n := h\n        have h₁₂ : (∑ i in Finset.range n, x i) < n := by\n          by_contra h₁₃\n          have h₁₄ : (∑ i in Finset.range n, x i) ≥ n := by linarith\n          contradiction\n        have h₁₃ : (∑ i in Finset.range n, (1 / x i)) ≥ n := by\n          nlinarith\n        exact h₁₃\n      exact Or.inr h₂\n"
+    },
+    {
+      "start": 53,
+      "end": 54,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 18
+        },
+        "endPos": {
+          "line": 14,
+          "column": 20
+        },
+        "data": "unused variable `hi`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 39,
+          "column": 21
+        },
+        "endPos": {
+          "line": 39,
+          "column": 22
+        },
+        "data": "unused variable `i`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 47,
+          "column": 13
+        },
+        "endPos": {
+          "line": 47,
+          "column": 16
+        },
+        "data": "unused variable `h₁₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 48,
+          "column": 13
+        },
+        "endPos": {
+          "line": 48,
+          "column": 16
+        },
+        "data": "unused variable `h₁₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 18
+        },
+        "endPos": {
+          "line": 21,
+          "column": 37
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 18
+        },
+        "endPos": {
+          "line": 22,
+          "column": 25
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 41,
+          "column": 14
+        },
+        "endPos": {
+          "line": 41,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 42,
+          "column": 14
+        },
+        "endPos": {
+          "line": 42,
+          "column": 24
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 43,
+          "column": 14
+        },
+        "endPos": {
+          "line": 43,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 14
+        },
+        "endPos": {
+          "line": 20,
+          "column": 17
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_25860' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 0.9793345527723432,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "b08b9eb34dffbbdf3e9d64aa864bd3e1f24840be18a5d5c76c6fcc6cec3bae37",
+  "pid": "lean_workbook_plus_25860",
+  "arm": 0,
+  "end": 941,
+  "source": "6d6fa776546030764c6e1f4e102db9cbd71a6d48a43333a0c2781ba20b88dd77"
+}

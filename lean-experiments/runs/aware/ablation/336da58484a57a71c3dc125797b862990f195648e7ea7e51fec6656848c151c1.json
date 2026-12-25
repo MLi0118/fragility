@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_6938 :\n  ∑ x in Finset.Icc 1 26, (x * (53 - x)) = ∑ x in Finset.Icc 1 26, (53 * x) - ∑ x in Finset.Icc 1 26, (x ^ 2) := by",
+ "body": "  -- Plan: We will use the fact that the sum of (x * (53 - x)) can be rewritten as the sum of (53 * x - x^2) and then split the sum into two separate sums.\n  have h₁ : ∑ x in Finset.Icc 1 26, (x * (53 - x)) = ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) := by\n    apply Finset.sum_congr rfl\n    intro x hx\n    have h₂ : x ∈ Finset.Icc 1 26 := hx\n    have h₃ : 1 ≤ x := by\n      simp [Finset.mem_Icc] at h₂\n      linarith\n    have h₄ : x ≤ 26 := by\n      simp [Finset.mem_Icc] at h₂\n      linarith\n    have h₅ : x * (53 - x) = 53 * x - x ^ 2 := by\n      have h₅₁ : x ≤ 53 := by linarith\n      have h₅₂ : 53 - x ≥ 0 := by omega\n      have h₅₃ : x * (53 - x) = 53 * x - x ^ 2 := by\n        cases' le_or_lt x 53 with h h <;>\n          simp_all [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.pow_succ, Nat.mul_add, Nat.add_mul]\n        <;> ring_nf at * <;> omega\n      exact h₅₃\n    rw [h₅]\n  rw [h₁]",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 113
+   },
+   "endPos": {
+    "line": 25,
+    "column": 9
+   },
+   "data": "unsolved goals\nh₁ : ∑ x ∈ Finset.Icc 1 26, x * (53 - x) = ∑ x ∈ Finset.Icc 1 26, (53 * x - x ^ 2)\n⊢ ∑ x ∈ Finset.Icc 1 26, (53 * x - x ^ 2) = ∑ x ∈ Finset.Icc 1 26, 53 * x - ∑ x ∈ Finset.Icc 1 26, x ^ 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.3757837386801839,
+ "limit": 45
+}

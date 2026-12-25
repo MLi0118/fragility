@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_480 (f : ℝ → ℝ) (h₀ : ∀ x < 0, f x = -x ^ 2 - 1)\n  (h₁ : ∀ x, 0 ≤ x ∧ x < 4 → f x = 2) (h₂ : ∀ x ≥ 4, f x = Real.sqrt x) : f Real.pi = 2 := by",
+ "body": "  -- Plan:\n  -- 1. Check if π is in the interval [0, 4).\n  -- 2. If it is, use the given function definition for f(x) = 2.\n  -- 3. If π is not in [0, 4), check if it is ≥ 4.\n  -- 4. If it is, use the given function definition for f(x) = sqrt(x).\n  -- 5. Since π ≈ 3.14, it is in [0, 4), so f(π) = 2.\n  have h₃ : 0 ≤ Real.pi ∧ Real.pi < 4 := ⟨by linarith [Real.pi_pos], by linarith [Real.pi_gt_three]⟩\n  have h₄ : f Real.pi = 2 := h₁ Real.pi h₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 72
+   },
+   "endPos": {
+    "line": 11,
+    "column": 99
+   },
+   "data": "linarith failed to find a contradiction\ncase h\nf : ℝ → ℝ\nh₀ : ∀ x < 0, f x = -x ^ 2 - 1\nh₁ : ∀ (x : ℝ), 0 ≤ x ∧ x < 4 → f x = 2\nh₂ : ∀ x ≥ 4, f x = √x\na✝ : π ≥ 4\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 0.1350941900163889,
+ "limit": 45
+}

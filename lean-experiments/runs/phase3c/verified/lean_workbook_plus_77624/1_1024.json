@@ -1,0 +1,75 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will show that there exists a natural number `k` such that either `2^k` is in `S` or there exist distinct natural numbers `x` and `y` such that `2^k = x + y`.\n  -- We will use the fact that `S` has at least `(n / 2) + 1` elements and that the number of powers of 2 up to `2^(n - 1)` is `n`.\n  have h₁ : ∃ k : ℕ, (2 ^ k ∈ S) ∨ (∃ x y : ℕ, x ≠ y ∧ 2 ^ k = x + y) := by\n    by_contra! h\n    -- Assume for contradiction that no such `k` exists.\n    have h₂ : ∀ k : ℕ, 2 ^ k ∉ S := by\n      intro k\n      have h₃ := h k\n      by_cases h₄ : 2 ^ k ∈ S\n      · exfalso\n        aesop\n      · aesop\n    -- We have shown that `2^k` is not in `S` for any `k`.\n    have h₃ : S ⊆ Finset.image (fun k => 2 ^ k) (Finset.range n) := by\n      intro x hx\n      have h₄ : x ∉ S := by\n        intro h₅\n        have h₆ := h₂ 0\n        have h₇ := h₂ 1\n        have h₈ := h₂ 2\n        have h₉ := h₂ 3\n        simp_all [Finset.mem_image, Finset.mem_range]\n        <;> aesop\n      -- We need to show that `x` is in the image of the function `k ↦ 2^k` restricted to `range n`.\n      have h₅ : x ∈ Finset.image (fun k => 2 ^ k) (Finset.range n) := by\n        -- We will show that `x` is a power of 2 and is less than `2^n`.\n        have h₆ := h₂ 0\n        have h₇ := h₂ 1\n        have h₈ := h₂ 2\n        have h₉ := h₂ 3\n        simp_all [Finset.mem_image, Finset.mem_range]\n        <;>\n        (try omega) <;>\n        (try\n          {\n            aesop\n          }) <;>\n        (try\n          {\n            use 0\n            <;> aesop\n          }) <;>\n        (try\n          {\n            use 1\n            <;> aesop\n          }) <;>\n        (try\n          {\n            use 2\n            <;> aesop\n          }) <;>\n        (try\n          {\n            use 3\n            <;> aesop\n          })\n      exact h₅\n    -- We have shown that `S` is a subset of the image of the function `k ↦ 2^k` restricted to `range n`.\n    have h₄ : S.card ≤ n := by\n      -- The cardinality of `S` is at most `n` because it is a subset of the image of `k ↦ 2^k` restricted to `range n`.\n      have h₅ : S ⊆ Finset.image (fun k => 2 ^ k) (Finset.range n) := h₃\n      have h₆ : S.card ≤ (Finset.image (fun k => 2 ^ k) (Finset.range n)).card := Finset.card_le_of_subset h₅\n      have h₇ : (Finset.image (fun k => 2 ^ k) (Finset.range n)).card ≤ n := by\n        -- The cardinality of the image of `k ↦ 2^k` restricted to `range n` is at most `n`.\n        have h₈ : (Finset.image (fun k => 2 ^ k) (Finset.range n)).card ≤ n := by\n          -- The cardinality of the image of `k ↦ 2^k` restricted to `range n` is at most `n`.\n          calc\n            (Finset.image (fun k => 2 ^ k) (Finset.range n)).card ≤ (Finset.range n).card := by\n              apply Finset.card_image_le\n            _ = n := by simp\n            _ ≤ n := by simp\n        exact h₈\n      linarith\n    -- We have shown that the cardinality of `S` is at most `n`.\n    have h₅ : (n : ℕ) / 2 + 1 ≤ S.card := hS\n    have h₆ :",
+  "steps": [
+    {
+      "start": 1,
+      "end": 77,
+      "text": "  -- Plan: We will show that there exists a natural number `k` such that either `2^k` is in `S` or there exist distinct natural numbers `x` and `y` such that `2^k = x + y`.\n  -- We will use the fact that `S` has at least `(n / 2) + 1` elements and that the number of powers of 2 up to `2^(n - 1)` is `n`.\n  have h₁ : ∃ k : ℕ, (2 ^ k ∈ S) ∨ (∃ x y : ℕ, x ≠ y ∧ 2 ^ k = x + y) := by\n    by_contra! h\n    -- Assume for contradiction that no such `k` exists.\n    have h₂ : ∀ k : ℕ, 2 ^ k ∉ S := by\n      intro k\n      have h₃ := h k\n      by_cases h₄ : 2 ^ k ∈ S\n      · exfalso\n        aesop\n      · aesop\n    -- We have shown that `2^k` is not in `S` for any `k`.\n    have h₃ : S ⊆ Finset.image (fun k => 2 ^ k) (Finset.range n) := by\n      intro x hx\n      have h₄ : x ∉ S := by\n        intro h₅\n        have h₆ := h₂ 0\n        have h₇ := h₂ 1\n        have h₈ := h₂ 2\n        have h₉ := h₂ 3\n        simp_all [Finset.mem_image, Finset.mem_range]\n        <;> aesop\n      -- We need to show that `x` is in the image of the function `k ↦ 2^k` restricted to `range n`.\n      have h₅ : x ∈ Finset.image (fun k => 2 ^ k) (Finset.range n) := by\n        -- We will show that `x` is a power of 2 and is less than `2^n`.\n        have h₆ := h₂ 0\n        have h₇ := h₂ 1\n        have h₈ := h₂ 2\n        have h₉ := h₂ 3\n        simp_all [Finset.mem_image, Finset.mem_range]\n        <;>\n        (try omega) <;>\n        (try\n          {\n            aesop\n          }) <;>\n        (try\n          {\n            use 0\n            <;> aesop\n          }) <;>\n        (try\n          {\n            use 1\n            <;> aesop\n          }) <;>\n        (try\n          {\n            use 2\n            <;> aesop\n          }) <;>\n        (try\n          {\n            use 3\n            <;> aesop\n          })\n      exact h₅\n    -- We have shown that `S` is a subset of the image of the function `k ↦ 2^k` restricted to `range n`.\n    have h₄ : S.card ≤ n := by\n      -- The cardinality of `S` is at most `n` because it is a subset of the image of `k ↦ 2^k` restricted to `range n`.\n      have h₅ : S ⊆ Finset.image (fun k => 2 ^ k) (Finset.range n) := h₃\n      have h₆ : S.card ≤ (Finset.image (fun k => 2 ^ k) (Finset.range n)).card := Finset.card_le_of_subset h₅\n      have h₇ : (Finset.image (fun k => 2 ^ k) (Finset.range n)).card ≤ n := by\n        -- The cardinality of the image of `k ↦ 2^k` restricted to `range n` is at most `n`.\n        have h₈ : (Finset.image (fun k => 2 ^ k) (Finset.range n)).card ≤ n := by\n          -- The cardinality of the image of `k ↦ 2^k` restricted to `range n` is at most `n`.\n          calc\n            (Finset.image (fun k => 2 ^ k) (Finset.range n)).card ≤ (Finset.range n).card := by\n              apply Finset.card_image_le\n            _ = n := by simp\n            _ ≤ n := by simp\n        exact h₈\n      linarith\n    -- We have shown that the cardinality of `S` is at most `n`.\n    have h₅ : (n : ℕ) / 2 + 1 ≤ S.card := hS\n    have h₆ :"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 80,
+          "column": 13
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 25
+        },
+        "endPos": {
+          "line": 26,
+          "column": 17
+        },
+        "data": "unsolved goals\nn : ℕ\nhn : 1 ≤ n\nS : Finset ℕ\nhS : n / 2 + 1 ≤ S.card\nx : ℕ\nh : ∀ (k x y : ℕ), ¬x = y → ¬2 ^ k = x + y\nh₂ : ∀ (k : ℕ), 2 ^ k ∉ S\nh₅ : x ∈ S\nh₆ : 1 ∉ S\nh₇ : 2 ∉ S\nh₈ : 4 ∉ S\nh₉ : 8 ∉ S\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 73
+        },
+        "endPos": {
+          "line": 80,
+          "column": 13
+        },
+        "data": "unsolved goals\ncase h₆\nn : ℕ\nhn : 1 ≤ n\nS : Finset ℕ\nhS : n / 2 + 1 ≤ S.card\nh : ∀ (k : ℕ), 2 ^ k ∉ S ∧ ∀ (x y : ℕ), x ≠ y → 2 ^ k ≠ x + y\nh₂ : ∀ (k : ℕ), 2 ^ k ∉ S\nh₃ : S ⊆ Finset.image (fun k => 2 ^ k) (Finset.range n)\nh₄ : S.card ≤ n\nh₅ : n / 2 + 1 ≤ S.card\n⊢ sorryAx (Sort ?u.799581) true\n\nn : ℕ\nhn : 1 ≤ n\nS : Finset ℕ\nhS : n / 2 + 1 ≤ S.card\nh : ∀ (k : ℕ), 2 ^ k ∉ S ∧ ∀ (x y : ℕ), x ≠ y → 2 ^ k ≠ x + y\nh₂ : ∀ (k : ℕ), 2 ^ k ∉ S\nh₃ : S ⊆ Finset.image (fun k => 2 ^ k) (Finset.range n)\nh₄ : S.card ≤ n\nh₅ : n / 2 + 1 ≤ S.card\nh₆ : sorryAx (Sort ?u.799581) true\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 164
+        },
+        "endPos": {
+          "line": 80,
+          "column": 13
+        },
+        "data": "unsolved goals\nn : ℕ\nhn : 1 ≤ n\nS : Finset ℕ\nhS : n / 2 + 1 ≤ S.card\nh₁ : ∃ k, 2 ^ k ∈ S ∨ ∃ x y, x ≠ y ∧ 2 ^ k = x + y\n⊢ ∃ k, 2 ^ k ∈ S ∨ ∃ x y, x ≠ y ∧ 2 ^ k = x + y"
+      }
+    ],
+    "error_step": 66,
+    "error_line": 77,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 4.404269556514919,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "ae4d60f3c779e828d55a1f1a9b563480da70d45e5b068f18a2ebfe5ccd7f3e3c",
+  "pid": "lean_workbook_plus_77624",
+  "arm": 1,
+  "end": 1024,
+  "source": "7b5c8fa1c50e4f001c9d1d2242fe57749beee920dd6f163850e3cfb7c3722aab"
+}

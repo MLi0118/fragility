@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1990_p2 :\n  (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by",
+ "body": "  -- Plan:\n  -- 1. Recognize that 52 + 6 * Real.sqrt 43 and 52 - 6 * Real.sqrt 43 are roots of a quadratic equation.\n  -- 2. Use the properties of exponents and the fact that sqrt(43) is positive to simplify the expression.\n  -- 3. Recognize that the expression can be simplified using the identity for the difference of cubes.\n  -- 4. Simplify the expression to get the final result.\n  have h₁ : 0 < Real.sqrt 43 := by positivity\n  have h₂ : 0 < 52 + 6 * Real.sqrt 43 := by positivity\n  have h₃ : 0 < 52 - 6 * Real.sqrt 43 := by\n    nlinarith [Real.sq_sqrt (show 0 ≤ 43 from by positivity)]\n  have h₄ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 152
+   },
+   "endPos": {
+    "line": 15,
+    "column": 162
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 1.1466870289295912
+}

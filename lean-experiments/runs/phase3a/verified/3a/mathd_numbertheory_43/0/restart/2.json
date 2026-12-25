@@ -1,0 +1,55 @@
+{
+  "status": "resource_failure",
+  "body": "  -- Plan: Prove that 233 is the greatest natural number n such that 15^n divides 942!\n  have h₀ : 15 ^ 233 ∣ 942! := by\n    -- Prove that 15^233 divides 942!\n    apply Nat.dvd_of_mod_eq_zero\n    rfl\n  have h₁ : ∀ n : ℕ, n ∈ { n : ℕ | 15 ^ n ∣ 942! } → n ≤ 233 := by\n    intro n hn\n    -- Prove that if 15^n divides 942!, then n ≤ 233\n    have h₂ : 15 ^ n ∣ 942! := hn\n    have h₃ : n ≤ 233 := by\n      by_contra h\n      -- If n > 233, then 15^n does not divide 942!\n      have h₄ : n ≥ 234 := by linarith\n      have h₅ : 15 ^ n ∣ 942! := h₂\n      have h₆ : 15 ^ 234 ∣ 942! := by\n        calc\n          15 ^ 234 ∣ 15 ^ n := by\n            apply pow_dvd_pow _\n            linarith\n          _ ∣ 942! := h₅\n      have h₇ : ¬(15 ^ 234 ∣ 942!) := by\n        -- Prove that 15^234 does not divide 942!\n        norm_num [Nat.dvd_iff_mod_eq_zero, Nat.factorial_succ, Nat.pow_succ, Nat.mul_assoc] at h₆ ⊢\n        <;>\n        (try decide) <;>\n        (try\n          {\n            norm_num [Nat.factorial_succ, Nat.pow_succ, Nat.mul_assoc] at h₆ ⊢\n            <;>\n            omega\n          }) <;>\n        (try\n          {\n            contradiction\n          }) <;>\n        (try\n          {\n            norm_num [Nat.factorial_succ, Nat.pow_succ, Nat.mul_assoc] at h₆ ⊢\n            <;>\n            omega\n          })\n      exact h₇ h₆\n    exact h₃\n  have h₂ : 233 ∈ { n : ℕ | 15 ^ n ∣ 942! } := by\n    -- Prove that 233 is in the set { n : ℕ | 15 ^ n ∣ 942! }\n    exact h₀\n  have h₃ : IsGreatest { n : ℕ | 15 ^ n ∣ 942! } 233 := by\n    -- Prove that 233 is the greatest element in the set { n : ℕ | 15 ^ n ∣ 942! }\n    refine' ⟨h₂, _⟩\n    intro n hn\n    have h₄ : n ≤ 233 := h₁ n hn\n    exact h₄\n  exact h₃\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Prove that 233 is the greatest natural number n such that 15^n divides 942!\n  have h₀ : 15 ^ 233 ∣ 942! := by\n    -- Prove that 15^233 divides 942!\n    apply Nat.dvd_of_mod_eq_zero\n    rfl\n"
+    },
+    {
+      "start": 6,
+      "end": 43,
+      "text": "  have h₁ : ∀ n : ℕ, n ∈ { n : ℕ | 15 ^ n ∣ 942! } → n ≤ 233 := by\n    intro n hn\n    -- Prove that if 15^n divides 942!, then n ≤ 233\n    have h₂ : 15 ^ n ∣ 942! := hn\n    have h₃ : n ≤ 233 := by\n      by_contra h\n      -- If n > 233, then 15^n does not divide 942!\n      have h₄ : n ≥ 234 := by linarith\n      have h₅ : 15 ^ n ∣ 942! := h₂\n      have h₆ : 15 ^ 234 ∣ 942! := by\n        calc\n          15 ^ 234 ∣ 15 ^ n := by\n            apply pow_dvd_pow _\n            linarith\n          _ ∣ 942! := h₅\n      have h₇ : ¬(15 ^ 234 ∣ 942!) := by\n        -- Prove that 15^234 does not divide 942!\n        norm_num [Nat.dvd_iff_mod_eq_zero, Nat.factorial_succ, Nat.pow_succ, Nat.mul_assoc] at h₆ ⊢\n        <;>\n        (try decide) <;>\n        (try\n          {\n            norm_num [Nat.factorial_succ, Nat.pow_succ, Nat.mul_assoc] at h₆ ⊢\n            <;>\n            omega\n          }) <;>\n        (try\n          {\n            contradiction\n          }) <;>\n        (try\n          {\n            norm_num [Nat.factorial_succ, Nat.pow_succ, Nat.mul_assoc] at h₆ ⊢\n            <;>\n            omega\n          })\n      exact h₇ h₆\n    exact h₃\n"
+    },
+    {
+      "start": 44,
+      "end": 46,
+      "text": "  have h₂ : 233 ∈ { n : ℕ | 15 ^ n ∣ 942! } := by\n    -- Prove that 233 is in the set { n : ℕ | 15 ^ n ∣ 942! }\n    exact h₀\n"
+    },
+    {
+      "start": 47,
+      "end": 52,
+      "text": "  have h₃ : IsGreatest { n : ℕ | 15 ^ n ∣ 942! } 233 := by\n    -- Prove that 233 is the greatest element in the set { n : ℕ | 15 ^ n ∣ 942! }\n    refine' ⟨h₂, _⟩\n    intro n hn\n    have h₄ : n ≤ 233 := h₁ n hn\n    exact h₄\n"
+    },
+    {
+      "start": 53,
+      "end": 54,
+      "text": "  exact h₃\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 26,
+          "column": 8
+        },
+        "endPos": {
+          "line": 26,
+          "column": 99
+        },
+        "data": "tactic 'simp' failed, nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information"
+      }
+    ],
+    "error_step": 18,
+    "error_line": 23,
+    "audit": null
+  },
+  "source": "37b3c97b4ce290d603d142561b4e2584f8c72126257a2019d5531003592beb1a",
+  "timeout": 45
+}

@@ -1,0 +1,156 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem algebra_amgm_prod1toneq1_sum1tongeqn (a : ℕ → NNReal) (n : ℕ)\n  (h₀ : Finset.prod (Finset.range n) a = 1) : Finset.sum (Finset.range n) a ≥ n := by",
+ "body": "  -- Plan: We will use the AM-GM inequality to prove the result.\n  have h₁ : Finset.sum (Finset.range n) a ≥ n := by\n    -- Use the fact that the product of the terms is 1 to apply the AM-GM inequality.\n    have h₂ : ∀ i ∈ Finset.range n, a i ≥ 1 := by\n      intro i hi\n      have h₃ : a i ≥ 1 := by\n        -- Prove that each term is at least 1.\n        by_contra h\n        -- If a term is less than 1, the product would be less than 1.\n        have h₄ : a i < 1 := by\n          -- Use the fact that a_i < 1.\n          simp_all [NNReal.coe_lt_coe, NNReal.coe_one, not_le]\n          <;> aesop\n        have h₅ : (a i : ℝ) < 1 := by\n          exact_mod_cast h₄\n        have h₆ : (Finset.prod (Finset.range n) a : ℝ) < 1 := by\n          calc\n            (Finset.prod (Finset.range n) a : ℝ) = ∏ j in Finset.range n, (a j : ℝ) := by\n              simp [Finset.prod_coe_sort]\n            _ < 1 := by\n              -- Use the fact that the product of the terms is less than 1.\n              have h₇ : (a i : ℝ) < 1 := h₅\n              have h₈ : (a i : ℝ) > 0 := by\n                exact_mod_cast (a i).prop\n              have h₉ : ∏ j in Finset.range n, (a j : ℝ) < 1 := by\n                calc\n                  ∏ j in Finset.range n, (a j : ℝ) = (a i : ℝ) * ∏ j in (Finset.range n).erase i, (a j : ℝ) := by\n                    rw [Finset.mul_prod_erase _ _ hi]\n                    <;> simp_all\n                  _ < 1 * ∏ j in (Finset.range n).erase i, (a j : ℝ) := by\n                    gcongr\n                  _ = ∏ j in (Finset.range n).erase i, (a j : ℝ) := by simp\n                  _ ≤ 1 := by\n                    -- Use the fact that the product of the terms is less than or equal to 1.\n                    have h₁₀ : ∏ j in (Finset.range n).erase i, (a j : ℝ) ≤ 1 := by\n                      -- Use the fact that the product of the terms is less than or equal to 1.\n                      have h₁₁ : ∏ j in (Finset.range n).erase i, (a j : ℝ) ≤ 1 := by\n                        -- Use the fact that the product of the terms is less than or equal to 1.\n                        have h₁₂ : ∏ j in (Finset.range n).erase i, (a j : ℝ) ≤ ∏ j in (Finset.range n).erase i, (1 : ℝ) := by\n                          apply Finset.prod_le_prod\n                          · intro j hj\n                            exact by positivity\n                          · intro j hj\n                            have h₁₃ : (a j : ℝ) ≤ 1 := by\n                              by_contra h₁₄\n                              have h₁₅ : (a j : ℝ) > 1 := by linarith\n                              have h₁₆ : (a j : ℝ) > 1 := by linarith\n                              have h₁₇ : ∏ k in Finset.range n, (a k : ℝ) > 1 := by\n                                calc\n                                  ∏ k in Finset.range n, (a k : ℝ) ≥ ∏ k in (Finset.range n).erase i, (a k : ℝ) := by\n                                    apply Finset.prod_le_prod_of_subset_of_one_le'\n                                    · intro x hx\n                                      simp_all [Finset.mem_erase]\n                                      <;> aesop\n                                    · intro x hx\n                                      simp_all [Finset.mem_erase]\n                                      <;>\n                                      (try aesop) <;>\n                                      (try simp_all [Finset.mem_erase]) <;>\n                                      (try linarith) <;>\n                                      (try nlinarith)\n                                  _ > 1 := by\n                                    have h₁₈ : ∏ k in (Finset.range n).erase i, (a k : ℝ) > 1 := by\n                                      calc\n                                        ∏ k in (Finset.range n).erase i, (a k : ℝ) ≥ ∏ k in (Finset.range n).erase i, (a k : ℝ) := by rfl\n                                        _ > 1 := by\n                                          have h₁₉ : ∏ k in (Finset.range n).erase i, (a k : ℝ) > 1 := by\n                                            have h₂₀ : i ∈ Finset.range n := hi\n                                            have h₂₁ : ∏ k in (Finset.range n).erase i, (a k : ℝ) > 1 := by\n                                              -- Use the fact that the product of the terms is greater than 1.\n                                              simp_all [Finset.prod_eq_zero_iff, Finset.mem_erase]\n                                              <;>\n                                              (try aesop) <;>\n                                              (try simp_all [Finset.prod_eq_zero_iff, Finset.mem_erase]) <;>\n                                              (try linarith) <;>\n                                              (try nlinarith)\n                                            exact h₂₁\n                                          exact h₁₉\n                                    exact h₁₈\n                              have h₂₂ : ∏ k in Finset.range n, (a k : ℝ) > 1 := h₁₇\n                              linarith\n                            linarith\n                          <;> aesop\n                        have h₂₃ : ∏ j in (Finset.range n).erase i, (1 : ℝ) = 1 := by simp\n                        linarith\n                      linarith\n                    linarith\n              linarith\n            _ = 1 := by simp\n        have h₁₀ : (Finset.prod (Finset.range n) a : ℝ) = 1 := by\n          simp_all [Finset.prod_coe_sort]\n        linarith\n      exact h₃\n    -- Use the fact that each term is at least 1 to prove the sum is at least n.\n    have h₃ : Finset.sum (Finset.range n) a ≥ n := by\n      calc\n        Finset.sum (Finset.range n) a ≥ ∑ i in Finset.range n, 1 := by\n          -- Use the fact that each term is at least 1.\n          apply Finset.sum_le_sum\n          intro i hi\n          have h₄ : a i ≥ 1 := h₂ i hi\n          exact h₄\n        _ = n := by\n          simp [Finset.sum_const, Finset.card_range]\n    exact h₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 48
+   },
+   "endPos": {
+    "line": 20,
+    "column": 49
+   },
+   "data": "application type mismatch\n  (Finset.range n).prod a\nargument\n  a\nhas type\n  ℕ → NNReal : Type\nbut is expected to have type\n  ℕ → ℝ : Type"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 22,
+    "column": 42
+   },
+   "endPos": {
+    "line": 22,
+    "column": 43
+   },
+   "data": "application type mismatch\n  (Finset.range n).prod a\nargument\n  a\nhas type\n  ℕ → NNReal : Type\nbut is expected to have type\n  ℕ → ℝ : Type"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 14
+   },
+   "endPos": {
+    "line": 23,
+    "column": 41
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 28,
+    "column": 16
+   },
+   "endPos": {
+    "line": 28,
+    "column": 41
+   },
+   "data": "mod_cast has type\n  0 ≤ ↑(a i) : Prop\nbut is expected to have type\n  0 < a i : Prop"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 32,
+    "column": 24
+   },
+   "endPos": {
+    "line": 32,
+    "column": 52
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ?m.9533 i * ∏ x ∈ (Finset.range n).erase i, ?m.9533 x\na : ℕ → NNReal\nn : ℕ\nh₀ : (Finset.range n).prod a = 1\ni : ℕ\nhi : i ∈ Finset.range n\nh : ¬a i ≥ 1\nh₄ : a i < 1\nh₅ h₇ : ↑(a i) < 1\nh₈ : ↑(a i) > 0\n⊢ ∏ j ∈ Finset.range n, ↑(a j) = ↑(a i) * ∏ j ∈ (Finset.range n).erase i, ↑(a j)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 34,
+    "column": 72
+   },
+   "endPos": {
+    "line": 35,
+    "column": 26
+   },
+   "data": "unsolved goals\ncase a0\na : ℕ → NNReal\nn : ℕ\nh₀ : (Finset.range n).prod a = 1\ni : ℕ\nhi : i ∈ Finset.range n\nh : ¬a i ≥ 1\nh₄ : a i < 1\nh₅ h₇ : ↑(a i) < 1\nh₈ : ↑(a i) > 0\n⊢ 0 < ∏ j ∈ (Finset.range n).erase i, ↑(a j)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 55,
+    "column": 36
+   },
+   "endPos": {
+    "line": 55,
+    "column": 82
+   },
+   "data": "tactic 'apply' failed, failed to unify\n  ∏ i ∈ ?s, ?f i ≤ ∏ i ∈ ?t, ?f i\nwith\n  ∏ k ∈ Finset.range n, ↑(a k) ≥ ∏ k ∈ (Finset.range n).erase i, ↑(a k)\na : ℕ → NNReal\nn : ℕ\nh₀ : (Finset.range n).prod a = 1\ni : ℕ\nhi : i ∈ Finset.range n\nh : ¬a i ≥ 1\nh₄ : a i < 1\nh₅ h₇ : ↑(a i) < 1\nh₈ : ↑(a i) > 0\nj : ℕ\nhj : j ∈ (Finset.range n).erase i\nh₁₄ : ¬↑(a j) ≤ 1\nh₁₅ h₁₆ : ↑(a j) > 1\n⊢ ∏ k ∈ Finset.range n, ↑(a k) ≥ ∏ k ∈ (Finset.range n).erase i, ↑(a k)"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 77,
+    "column": 51
+   },
+   "endPos": {
+    "line": 77,
+    "column": 56
+   },
+   "data": "aesop: failed to prove the goal after exhaustive search."
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 73,
+    "column": 105
+   },
+   "endPos": {
+    "line": 80,
+    "column": 61
+   },
+   "data": "unsolved goals\na : ℕ → NNReal\nn : ℕ\nh₀ : (Finset.range n).prod a = 1\ni : ℕ\nh₄ : a i < 1\nj : ℕ\nh₈ : 0 < a i\nh₁₄ : 1 < a j\nh₂₀ : i < n\nleft : ¬j = i\nright : j < n\n⊢ 1 < ∏ k ∈ (Finset.range n).erase i, ↑(a k)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 85,
+    "column": 30
+   },
+   "endPos": {
+    "line": 85,
+    "column": 38
+   },
+   "data": "linarith failed to find a contradiction\na : ℕ → NNReal\nn : ℕ\nh₀ : (Finset.range n).prod a = 1\ni : ℕ\nhi : i ∈ Finset.range n\nh : ¬a i ≥ 1\nh₄ : a i < 1\nh₅ h₇ : ↑(a i) < 1\nh₈ : ↑(a i) > 0\nj : ℕ\nhj : j ∈ (Finset.range n).erase i\nh₁₄ : ¬↑(a j) ≤ 1\nh₁₅ h₁₆ : ↑(a j) > 1\nh₁₇ h₂₂ : ∏ k ∈ Finset.range n, ↑(a k) > 1\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 94,
+    "column": 49
+   },
+   "endPos": {
+    "line": 94,
+    "column": 50
+   },
+   "data": "application type mismatch\n  (Finset.range n).prod a\nargument\n  a\nhas type\n  ℕ → NNReal : Type\nbut is expected to have type\n  ℕ → ℝ : Type"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 94,
+    "column": 63
+   },
+   "endPos": {
+    "line": 95,
+    "column": 41
+   },
+   "data": "unsolved goals\na : ℕ → NNReal\nn : ℕ\nh₀ : (Finset.range n).prod a = 1\ni : ℕ\nhi : i < n\nh₄ : a i < 1\nh₆ : (Finset.range n).prod (sorryAx (ℕ → ℝ) true) < 1\n⊢ (Finset.range n).prod (sorryAx (ℕ → ℝ) true) = 1"
+  }
+ ],
+ "error_step": 11,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 1.3559515411034226,
+ "limit": 45
+}

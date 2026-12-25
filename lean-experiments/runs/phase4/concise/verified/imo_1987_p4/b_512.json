@@ -1,0 +1,93 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove that there exists some n such that f(f(n)) ≠ n + 1987.\n  -- The proof will use the fact that if no such n exists, then f is bijective, which leads to a contradiction.\n  by_contra! h\n  have h₁ : ∀ n, f (f n) = n + 1987 := by simpa using h\n  have h₂ : Function.Bijective f := by\n    constructor\n    · -- Prove injectivity\n      intro a b hfab\n      have h₃ := h₁ a\n      have h₄ := h₁ b\n      have h₅ := h₁ (f a)\n      have h₆ := h₁ (f b)\n      simp [hfab] at h₃ h₄ h₅ h₆ ⊢\n      <;> omega\n    · -- Prove surjectivity\n      intro b\n      have h₃ := h₁ (f (b - 1987))\n      have h₄ := h₁ (f (b - 1987 + 1987))\n      have h₅ := h₁ (f (b - 1987 + 1987 - 1987))\n      simp at h₃ h₄ h₅\n      <;>\n      (try omega) <;>\n      (try\n        {\n          cases b with\n          | zero => omega\n          | succ b =>\n            simp [Nat.succ_eq_add_one, Nat.add_assoc] at h₃ h₄ h₅ ⊢\n            <;> omega\n        })\n      <;>\n      (try\n        {\n          use b - 1987\n          <;> omega\n        })\n      <;>\n      omega\n  -- Contradiction: A bijective function cannot satisfy f(f(n)) = n + 1987 for all n.\n  have h₃ : False := by\n    have h₄ := h₂.surjective\n    have h₅ := h₂.injective\n    have h₆ := h₁ 0\n    have h₇ := h₁ 1987\n    have h₈ := h₁ (f 0)\n    have h₉ := h₁ (f 1987)\n    have h₁",
+  "steps": [
+    {
+      "start": 1,
+      "end": 3,
+      "text": "  -- Plan: We will prove that there exists some n such that f(f(n)) ≠ n + 1987.\n  -- The proof will use the fact that if no such n exists, then f is bijective, which leads to a contradiction.\n  by_contra! h\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₁ : ∀ n, f (f n) = n + 1987 := by simpa using h\n"
+    },
+    {
+      "start": 5,
+      "end": 38,
+      "text": "  have h₂ : Function.Bijective f := by\n    constructor\n    · -- Prove injectivity\n      intro a b hfab\n      have h₃ := h₁ a\n      have h₄ := h₁ b\n      have h₅ := h₁ (f a)\n      have h₆ := h₁ (f b)\n      simp [hfab] at h₃ h₄ h₅ h₆ ⊢\n      <;> omega\n    · -- Prove surjectivity\n      intro b\n      have h₃ := h₁ (f (b - 1987))\n      have h₄ := h₁ (f (b - 1987 + 1987))\n      have h₅ := h₁ (f (b - 1987 + 1987 - 1987))\n      simp at h₃ h₄ h₅\n      <;>\n      (try omega) <;>\n      (try\n        {\n          cases b with\n          | zero => omega\n          | succ b =>\n            simp [Nat.succ_eq_add_one, Nat.add_assoc] at h₃ h₄ h₅ ⊢\n            <;> omega\n        })\n      <;>\n      (try\n        {\n          use b - 1987\n          <;> omega\n        })\n      <;>\n      omega\n"
+    },
+    {
+      "start": 39,
+      "end": 47,
+      "text": "  -- Contradiction: A bijective function cannot satisfy f(f(n)) = n + 1987 for all n.\n  have h₃ : False := by\n    have h₄ := h₂.surjective\n    have h₅ := h₂.injective\n    have h₆ := h₁ 0\n    have h₇ := h₁ 1987\n    have h₈ := h₁ (f 0)\n    have h₉ := h₁ (f 1987)\n    have h₁"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 6
+        },
+        "endPos": {
+          "line": 41,
+          "column": 11
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  a ≥ 0\nwhere\n a := ↑(f (b - 1987))\n c := ↑(f (b - 1987 + 1987))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 18,
+          "column": 4
+        },
+        "endPos": {
+          "line": 18,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase right\nf : ℕ → ℕ\nh h₁ : ∀ (n : ℕ), f (f n) = n + 1987\nb : ℕ\nh₃ : f (f (f (b - 1987))) = f (b - 1987) + 1987\nh₄ : f (f (f (b - 1987 + 1987))) = f (b - 1987 + 1987) + 1987\nh₅ : f (f (f (b - 1987))) = f (b - 1987) + 1987\n⊢ ∃ a, f a = b"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 43,
+          "column": 21
+        },
+        "endPos": {
+          "line": 50,
+          "column": 11
+        },
+        "data": "unsolved goals\ncase h₁\nf : ℕ → ℕ\nh h₁ : ∀ (n : ℕ), f (f n) = n + 1987\nh₂ : Function.Bijective f\nh₄ : Function.Surjective f\nh₅ : Function.Injective f\nh₆ : f (f 0) = 0 + 1987\nh₇ : f (f 1987) = 1987 + 1987\nh₈ : f (f (f 0)) = f 0 + 1987\nh₉ : f (f (f 1987)) = f 1987 + 1987\n⊢ ?m.26223\n\nf : ℕ → ℕ\nh h₁✝ : ∀ (n : ℕ), f (f n) = n + 1987\nh₂ : Function.Bijective f\nh₄ : Function.Surjective f\nh₅ : Function.Injective f\nh₆ : f (f 0) = 0 + 1987\nh₇ : f (f 1987) = 1987 + 1987\nh₈ : f (f (f 0)) = f 0 + 1987\nh₉ : f (f (f 1987)) = f 1987 + 1987\nh₁ : ?m.26223\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 61
+        },
+        "endPos": {
+          "line": 50,
+          "column": 11
+        },
+        "data": "unsolved goals\nf : ℕ → ℕ\nh h₁ : ∀ (n : ℕ), f (f n) = n + 1987\nh₂ : Function.Bijective f\nh₃ : False\n⊢ False"
+      }
+    ],
+    "error_step": 36,
+    "error_line": 38,
+    "audit": null
+  },
+  "seconds": 0.27806071657687426,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "2665ae5a295d3dfc6d017389bd9be99e90fa555ff2d04372dbb19d3c670f7f56",
+  "offset": 3,
+  "pid": "imo_1987_p4",
+  "arm": "b",
+  "end": 512,
+  "source": "84e5e8213b577adb8226a1540ab9ddf77ebeb758b025ee441aa5b71f037ba9a0"
+}

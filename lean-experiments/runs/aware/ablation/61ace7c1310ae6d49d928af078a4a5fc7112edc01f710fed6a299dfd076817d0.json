@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_73844 (a b : ℝ) (ha : 0 < a) (hb : 0 < b) : (a^2 - a*b + b^2)*(a + b)^4 ≥ 16*a^3*b^3 := by",
+ "body": "  -- Plan: Use the AM-GM inequality to bound the terms appropriately.\n  have h₁ : 0 < a * b := mul_pos ha hb\n  have h₂ : 0 < a * b ^ 2 := by positivity\n  have h₃ : 0 < a ^ 2 * b := by positivity\n  have h₄ : 0 < a ^ 3 * b ^ 3 := by positivity\n  have h₅ : (a + b) ^ 2 ≥ 4 * a * b := by\n    nlinarith [sq_nonneg (a - b)]\n  have h₆ : (a + b) ^ 4 ≥ 16 * a ^ 2 * b ^ 2 := by\n    have h₆₁ : (a + b) ^ 2 ≥ 4 * a * b := h₅\n    have h₆₂ : (a + b) ^ 4 = ((a + b) ^ 2) ^ 2 := by ring\n    rw [h₆₂]\n    nlinarith [sq_nonneg (a - b)]\n  have h₇ : a ^ 2 - a * b + b ^ 2 ≥ a * b := by\n    nlinarith [sq_nonneg (a - b)]\n  have h₈ : (a ^ 2 - a * b + b ^ 2) * (a + b) ^ 4 ≥ (a * b) * (a + b) ^ 4 := by\n    exact mul_le_mul_of_nonneg_right h₇ (by positivity)",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 115
+   },
+   "endPos": {
+    "line": 19,
+    "column": 55
+   },
+   "data": "unsolved goals\na b : ℝ\nha : 0 < a\nhb : 0 < b\nh₁ : 0 < a * b\nh₂ : 0 < a * b ^ 2\nh₃ : 0 < a ^ 2 * b\nh₄ : 0 < a ^ 3 * b ^ 3\nh₅ : (a + b) ^ 2 ≥ 4 * a * b\nh₆ : (a + b) ^ 4 ≥ 16 * a ^ 2 * b ^ 2\nh₇ : a ^ 2 - a * b + b ^ 2 ≥ a * b\nh₈ : (a ^ 2 - a * b + b ^ 2) * (a + b) ^ 4 ≥ a * b * (a + b) ^ 4\n⊢ (a ^ 2 - a * b + b ^ 2) * (a + b) ^ 4 ≥ 16 * a ^ 3 * b ^ 3"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.3252173159271479,
+ "limit": 45
+}

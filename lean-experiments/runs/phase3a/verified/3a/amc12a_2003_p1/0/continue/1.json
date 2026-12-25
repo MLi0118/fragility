@@ -1,0 +1,213 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Compute the sum of u and v over the range 2003 and find their difference.\n  have h₂ : (∑ k in Finset.range 2003, u k) = ∑ k in Finset.range 2003, (2 * k + 2) := by\n    apply Finset.sum_congr rfl\n    intro k hk\n    rw [h₀]\n  have h₃ : (∑ k in Finset.range 2003, v k) = ∑ k in Finset.range 2003, (2 * k + 1) := by\n    apply Finset.sum_congr rfl\n    intro k hk\n    rw [h₁]\n  rw [h₂, h₃]\n  -- Simplify the sum expressions\n  have h₄ : ∑ k in Finset.range 2003, (2 * k + 2) = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n  have h₅ : ∑ k in Finset.range 2003, (2 * k + 1) = ∑ k in Finset.range 2003, (2 * k + 1) := rfl\n  rw [h₄, h₅]\n  -- Calculate the difference of sums\n  have h₆ : (∑ k in Finset.range 2003, (2 * k + 2)) - ∑ k in Finset.range 2003, (2 * k + 1) = 2003 := by\n    -- Use the formula for the sum of the first n natural numbers\n    have h₇ : ∑ k in Finset.range 2003, (2 * k + 2) = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n      calc\n        ∑ k in Finset.range 2003, (2 * k + 2) = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n        _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n        _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n        _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n        _ = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n          calc\n            ∑ k in Finset.range 2003, (2 * k + 2) = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n            _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n            _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n            _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n            _ = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n              have h₈ : ∑ k in Finset.range 2003, (2 * k + 2) = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n                calc\n                  ∑ k in Finset.range 2003, (2 * k + 2) = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n                  _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n                  _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n                  _ = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n                    have h₉ : ∑ k in Finset.range 2003, (2 * k + 2) = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n                      calc\n                        ∑ k in Finset.range 2003, (2 * k + 2) = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n                        _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n                        _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n                        _ = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n                          simp [Finset.mul_sum, Finset.sum_add_distrib, mul_add, mul_comm, mul_left_comm,\n                            mul_assoc, add_mul]\n                          <;>\n                          norm_num\n                          <;>\n                          rfl\n                    exact h₉\n              exact h₈\n            _ = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by rfl\n    have h₈ : ∑ k in Finset.range 2003, (2 * k + 1) = 2 * ∑ k in Finset.range 2003, k + 2003 := by\n      calc\n        ∑ k in Finset.range 2003, (2 * k + 1) = ∑ k in Finset.range 2003, (2 * k + 1) := rfl\n        _ = ∑ k in Finset.range 2003, (2 * k + 1) := rfl\n        _ = 2 * ∑ k in Finset.range 2003, k + 2003 := by\n          have h₉ : ∑ k in Finset.range 2003, (2 * k + 1) = 2 * ∑ k in Finset.range 2003, k + 2003 := by\n            calc\n              ∑ k in Finset.range 2003, (2 * k + 1) = ∑ k in Finset.range 2003, (2 * k + 1) := rfl\n              _ = ∑ k in Finset.range 2003, (2 * k + 1) := rfl\n              _ = 2 * ∑ k in Finset.range 2003, k + 2003 := by\n                simp [Finset.mul_sum, Finset.sum_add_distrib, mul_add, mul_comm, mul_left_comm,\n                  mul_assoc, add_mul]\n                <;>\n                norm_num\n                <;>\n                rfl\n          exact h₉\n        _ = 2 * ∑ k in Finset.range 2003, k + 2003 := by rfl\n    rw [h₇, h₈]\n    <;>\n    simp [Finset.sum_range_id, Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.mul_zero, Nat.add_assoc]\n    <;>\n    norm_num\n    <;>\n    rfl\n  rw [h₆]\n  <;>\n  norm_num\n  <;>\n  rfl\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Compute the sum of u and v over the range 2003 and find their difference.\n  have h₂ : (∑ k in Finset.range 2003, u k) = ∑ k in Finset.range 2003, (2 * k + 2) := by\n    apply Finset.sum_congr rfl\n    intro k hk\n    rw [h₀]\n"
+    },
+    {
+      "start": 6,
+      "end": 9,
+      "text": "  have h₃ : (∑ k in Finset.range 2003, v k) = ∑ k in Finset.range 2003, (2 * k + 1) := by\n    apply Finset.sum_congr rfl\n    intro k hk\n    rw [h₁]\n"
+    },
+    {
+      "start": 10,
+      "end": 10,
+      "text": "  rw [h₂, h₃]\n"
+    },
+    {
+      "start": 11,
+      "end": 12,
+      "text": "  -- Simplify the sum expressions\n  have h₄ : ∑ k in Finset.range 2003, (2 * k + 2) = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n"
+    },
+    {
+      "start": 13,
+      "end": 13,
+      "text": "  have h₅ : ∑ k in Finset.range 2003, (2 * k + 1) = ∑ k in Finset.range 2003, (2 * k + 1) := rfl\n"
+    },
+    {
+      "start": 14,
+      "end": 14,
+      "text": "  rw [h₄, h₅]\n"
+    },
+    {
+      "start": 15,
+      "end": 76,
+      "text": "  -- Calculate the difference of sums\n  have h₆ : (∑ k in Finset.range 2003, (2 * k + 2)) - ∑ k in Finset.range 2003, (2 * k + 1) = 2003 := by\n    -- Use the formula for the sum of the first n natural numbers\n    have h₇ : ∑ k in Finset.range 2003, (2 * k + 2) = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n      calc\n        ∑ k in Finset.range 2003, (2 * k + 2) = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n        _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n        _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n        _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n        _ = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n          calc\n            ∑ k in Finset.range 2003, (2 * k + 2) = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n            _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n            _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n            _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n            _ = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n              have h₈ : ∑ k in Finset.range 2003, (2 * k + 2) = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n                calc\n                  ∑ k in Finset.range 2003, (2 * k + 2) = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n                  _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n                  _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n                  _ = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n                    have h₉ : ∑ k in Finset.range 2003, (2 * k + 2) = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n                      calc\n                        ∑ k in Finset.range 2003, (2 * k + 2) = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n                        _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n                        _ = ∑ k in Finset.range 2003, (2 * k + 2) := rfl\n                        _ = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by\n                          simp [Finset.mul_sum, Finset.sum_add_distrib, mul_add, mul_comm, mul_left_comm,\n                            mul_assoc, add_mul]\n                          <;>\n                          norm_num\n                          <;>\n                          rfl\n                    exact h₉\n              exact h₈\n            _ = 2 * ∑ k in Finset.range 2003, k + 2 * 2003 := by rfl\n    have h₈ : ∑ k in Finset.range 2003, (2 * k + 1) = 2 * ∑ k in Finset.range 2003, k + 2003 := by\n      calc\n        ∑ k in Finset.range 2003, (2 * k + 1) = ∑ k in Finset.range 2003, (2 * k + 1) := rfl\n        _ = ∑ k in Finset.range 2003, (2 * k + 1) := rfl\n        _ = 2 * ∑ k in Finset.range 2003, k + 2003 := by\n          have h₉ : ∑ k in Finset.range 2003, (2 * k + 1) = 2 * ∑ k in Finset.range 2003, k + 2003 := by\n            calc\n              ∑ k in Finset.range 2003, (2 * k + 1) = ∑ k in Finset.range 2003, (2 * k + 1) := rfl\n              _ = ∑ k in Finset.range 2003, (2 * k + 1) := rfl\n              _ = 2 * ∑ k in Finset.range 2003, k + 2003 := by\n                simp [Finset.mul_sum, Finset.sum_add_distrib, mul_add, mul_comm, mul_left_comm,\n                  mul_assoc, add_mul]\n                <;>\n                norm_num\n                <;>\n                rfl\n          exact h₉\n        _ = 2 * ∑ k in Finset.range 2003, k + 2003 := by rfl\n    rw [h₇, h₈]\n    <;>\n    simp [Finset.sum_range_id, Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.mul_zero, Nat.add_assoc]\n    <;>\n    norm_num\n    <;>\n    rfl\n"
+    },
+    {
+      "start": 77,
+      "end": 78,
+      "text": "  rw [h₆]\n  <;>\n"
+    },
+    {
+      "start": 79,
+      "end": 80,
+      "text": "  norm_num\n  <;>\n"
+    },
+    {
+      "start": 81,
+      "end": 82,
+      "text": "  rfl\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 12
+        },
+        "endPos": {
+          "line": 8,
+          "column": 14
+        },
+        "data": "unused variable `hk`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 12
+        },
+        "endPos": {
+          "line": 12,
+          "column": 14
+        },
+        "data": "unused variable `hk`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 50,
+          "column": 26
+        },
+        "endPos": {
+          "line": 50,
+          "column": 34
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 52,
+          "column": 26
+        },
+        "endPos": {
+          "line": 52,
+          "column": 29
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 69,
+          "column": 16
+        },
+        "endPos": {
+          "line": 69,
+          "column": 24
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 71,
+          "column": 16
+        },
+        "endPos": {
+          "line": 71,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 78,
+          "column": 4
+        },
+        "endPos": {
+          "line": 78,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 80,
+          "column": 4
+        },
+        "endPos": {
+          "line": 80,
+          "column": 7
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 83,
+          "column": 2
+        },
+        "endPos": {
+          "line": 83,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 85,
+          "column": 2
+        },
+        "endPos": {
+          "line": 85,
+          "column": 5
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 75,
+          "column": 4
+        },
+        "endPos": {
+          "line": 75,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'amc12a_2003_p1' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "source": "351a23a9e22f3e53138d488c2b9f9c9eafe751fa65f762545e4a8adecff4cceb",
+  "timeout": 45
+}

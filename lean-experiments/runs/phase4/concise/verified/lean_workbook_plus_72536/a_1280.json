@@ -1,0 +1,151 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Assume the contrary and derive a contradiction.\n  intro h\n  rcases h with ⟨x, hx⟩\n  have h₃ : (∑ i in Finset.range n, (x i)^2) = k * ∏ i in Finset.range n, x i := hx\n  have h₄ : ∑ i in Finset.range n, (x i)^2 ≥ ∑ i in Finset.range n, x i := by\n    -- Prove that the sum of squares is at least the sum of the numbers.\n    have h₅ : ∀ i, i ∈ Finset.range n → (x i)^2 ≥ x i := by\n      intro i hi\n      have h₆ : x i ≤ (x i)^2 := by\n        cases x i with\n        | zero => simp\n        | succ a => nlinarith\n      exact h₆\n    exact Finset.sum_le_sum h₅\n  have h₅ : k * ∏ i in Finset.range n, x i ≥ ∑ i in Finset.range n, x i := by\n    -- Prove that k * product is at least the sum.\n    linarith\n  have h₆ : k * ∏ i in Finset.range n, x i > ∑ i in Finset.range n, x i := by\n    -- Prove that k * product is strictly greater than the sum.\n    have h₇ : k > n := h₁\n    have h₈ : 0 < n := h₂\n    have h₉ : ∏ i in Finset.range n, x i ≥ 0 := by\n      apply Finset.prod_nonneg\n      intro i hi\n      exact Nat.zero_le _\n    have h₁₀ : k * ∏ i in Finset.range n, x i > ∑ i in Finset.range n, x i := by\n      -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n      have h₁₁ : ∑ i in Finset.range n, x i ≤ k * ∏ i in Finset.range n, x i := by\n        linarith\n      have h₁₂ : k * ∏ i in Finset.range n, x i > ∑ i in Finset.range n, x i := by\n        -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n        have h₁₃ : ∑ i in Finset.range n, x i < k * ∏ i in Finset.range n, x i := by\n          -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n          have h₁₄ : ∑ i in Finset.range n, x i < k * ∏ i in Finset.range n, x i := by\n            -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n            have h₁₅ : ∑ i in Finset.range n, x i ≤ n * ∏ i in Finset.range n, x i := by\n              -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n              have h₁₆ : ∑ i in Finset.range n, x i ≤ n * ∏ i in Finset.range n, x i := by\n                calc\n                  ∑ i in Finset.range n, x i ≤ ∑ i in Finset.range n, (∏ j in Finset.range n, x j) := by\n                    apply Finset.sum_le_sum\n                    intro i hi\n                    have h₁₇ : x i ≤ ∏ j in Finset.range n, x j := by\n                      -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n                      have h₁₈ : x i ≤ ∏ j in Finset.range n, x j := by\n                        calc\n                          x i ≤ ∏ j in Finset.range n, x j := by\n                            -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n                            have h₁₉ : x i ≤ ∏ j in Finset.range n, x j := by\n                              -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n                              have h₂₀ : x i ≤ ∏ j in Finset.range n, x j := by\n                                -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n                                calc\n                                  x i ≤ ∏ j in Finset.range n, x j := by\n                                    -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n                                    have h₂₁ : x i ≤ ∏ j in Finset.range n, x j := by\n                                      -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n                                      exact Finset.single_le_prod (fun j _ => Nat.zero_le (x j)) hi\n                                    exact h₂₁\n                                  _ = ∏ j in Finset.range n, x j := by rfl\n                              exact h₂₀\n                            exact h₁₉\n                          _ = ∏ j in Finset.range n, x j := by rfl\n                      exact h₁₈\n                    exact h₁₇\n                  _ = n * ∏ i in Finset.range n, x i := by\n                    simp [Finset.sum_const, Finset.card_range]\n                    <;> ring\n              exact h₁₆\n            have h₁₇ : n * ∏ i in Finset.range n, x i < k * ∏ i in Finset.range n, x i := by\n              have h₁₈ : n < k := h₇\n              have h₁₉ : 0 ≤ ∏ i in Finset.range n, x i := by\n                apply Finset.prod_nonneg\n                intro i hi\n                exact Nat.zero_le _\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Assume the contrary and derive a contradiction.\n  intro h\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  rcases h with ⟨x, hx⟩\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₃ : (∑ i in Finset.range n, (x i)^2) = k * ∏ i in Finset.range n, x i := hx\n"
+    },
+    {
+      "start": 5,
+      "end": 14,
+      "text": "  have h₄ : ∑ i in Finset.range n, (x i)^2 ≥ ∑ i in Finset.range n, x i := by\n    -- Prove that the sum of squares is at least the sum of the numbers.\n    have h₅ : ∀ i, i ∈ Finset.range n → (x i)^2 ≥ x i := by\n      intro i hi\n      have h₆ : x i ≤ (x i)^2 := by\n        cases x i with\n        | zero => simp\n        | succ a => nlinarith\n      exact h₆\n    exact Finset.sum_le_sum h₅\n"
+    },
+    {
+      "start": 15,
+      "end": 17,
+      "text": "  have h₅ : k * ∏ i in Finset.range n, x i ≥ ∑ i in Finset.range n, x i := by\n    -- Prove that k * product is at least the sum.\n    linarith\n"
+    },
+    {
+      "start": 18,
+      "end": 76,
+      "text": "  have h₆ : k * ∏ i in Finset.range n, x i > ∑ i in Finset.range n, x i := by\n    -- Prove that k * product is strictly greater than the sum.\n    have h₇ : k > n := h₁\n    have h₈ : 0 < n := h₂\n    have h₉ : ∏ i in Finset.range n, x i ≥ 0 := by\n      apply Finset.prod_nonneg\n      intro i hi\n      exact Nat.zero_le _\n    have h₁₀ : k * ∏ i in Finset.range n, x i > ∑ i in Finset.range n, x i := by\n      -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n      have h₁₁ : ∑ i in Finset.range n, x i ≤ k * ∏ i in Finset.range n, x i := by\n        linarith\n      have h₁₂ : k * ∏ i in Finset.range n, x i > ∑ i in Finset.range n, x i := by\n        -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n        have h₁₃ : ∑ i in Finset.range n, x i < k * ∏ i in Finset.range n, x i := by\n          -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n          have h₁₄ : ∑ i in Finset.range n, x i < k * ∏ i in Finset.range n, x i := by\n            -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n            have h₁₅ : ∑ i in Finset.range n, x i ≤ n * ∏ i in Finset.range n, x i := by\n              -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n              have h₁₆ : ∑ i in Finset.range n, x i ≤ n * ∏ i in Finset.range n, x i := by\n                calc\n                  ∑ i in Finset.range n, x i ≤ ∑ i in Finset.range n, (∏ j in Finset.range n, x j) := by\n                    apply Finset.sum_le_sum\n                    intro i hi\n                    have h₁₇ : x i ≤ ∏ j in Finset.range n, x j := by\n                      -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n                      have h₁₈ : x i ≤ ∏ j in Finset.range n, x j := by\n                        calc\n                          x i ≤ ∏ j in Finset.range n, x j := by\n                            -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n                            have h₁₉ : x i ≤ ∏ j in Finset.range n, x j := by\n                              -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n                              have h₂₀ : x i ≤ ∏ j in Finset.range n, x j := by\n                                -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n                                calc\n                                  x i ≤ ∏ j in Finset.range n, x j := by\n                                    -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n                                    have h₂₁ : x i ≤ ∏ j in Finset.range n, x j := by\n                                      -- Use the fact that k > n and the product is non-negative to derive a contradiction.\n                                      exact Finset.single_le_prod (fun j _ => Nat.zero_le (x j)) hi\n                                    exact h₂₁\n                                  _ = ∏ j in Finset.range n, x j := by rfl\n                              exact h₂₀\n                            exact h₁₉\n                          _ = ∏ j in Finset.range n, x j := by rfl\n                      exact h₁₈\n                    exact h₁₇\n                  _ = n * ∏ i in Finset.range n, x i := by\n                    simp [Finset.sum_const, Finset.card_range]\n                    <;> ring\n              exact h₁₆\n            have h₁₇ : n * ∏ i in Finset.range n, x i < k * ∏ i in Finset.range n, x i := by\n              have h₁₈ : n < k := h₇\n              have h₁₉ : 0 ≤ ∏ i in Finset.range n, x i := by\n                apply Finset.prod_nonneg\n                intro i hi\n                exact Nat.zero_le _\n"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 6,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 61,
+          "column": 44
+        },
+        "endPos": {
+          "line": 61,
+          "column": 99
+        },
+        "data": "unknown constant 'Finset.single_le_prod'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 73,
+          "column": 90
+        },
+        "endPos": {
+          "line": 78,
+          "column": 35
+        },
+        "data": "unsolved goals\nn k : ℕ\nh₁ : k > n\nh₂ : 0 < n\nx : ℕ → ℕ\nhx h₃ : ∑ i ∈ Finset.range n, x i ^ 2 = k * ∏ i ∈ Finset.range n, x i\nh₄ : ∑ i ∈ Finset.range n, x i ^ 2 ≥ ∑ i ∈ Finset.range n, x i\nh₅ : k * ∏ i ∈ Finset.range n, x i ≥ ∑ i ∈ Finset.range n, x i\nh₇ : k > n\nh₈ : 0 < n\nh₉ : ∏ i ∈ Finset.range n, x i ≥ 0\nh₁₁ : ∑ i ∈ Finset.range n, x i ≤ k * ∏ i ∈ Finset.range n, x i\nh₁₅ : ∑ i ∈ Finset.range n, x i ≤ n * ∏ i ∈ Finset.range n, x i\nh₁₈ : n < k\nh₁₉ : 0 ≤ ∏ i ∈ Finset.range n, x i\n⊢ n * ∏ i ∈ Finset.range n, x i < k * ∏ i ∈ Finset.range n, x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 37,
+          "column": 84
+        },
+        "endPos": {
+          "line": 78,
+          "column": 35
+        },
+        "data": "unsolved goals\nn k : ℕ\nh₁ : k > n\nh₂ : 0 < n\nx : ℕ → ℕ\nhx h₃ : ∑ i ∈ Finset.range n, x i ^ 2 = k * ∏ i ∈ Finset.range n, x i\nh₄ : ∑ i ∈ Finset.range n, x i ^ 2 ≥ ∑ i ∈ Finset.range n, x i\nh₅ : k * ∏ i ∈ Finset.range n, x i ≥ ∑ i ∈ Finset.range n, x i\nh₇ : k > n\nh₈ : 0 < n\nh₉ : ∏ i ∈ Finset.range n, x i ≥ 0\nh₁₁ : ∑ i ∈ Finset.range n, x i ≤ k * ∏ i ∈ Finset.range n, x i\nh₁₅ : ∑ i ∈ Finset.range n, x i ≤ n * ∏ i ∈ Finset.range n, x i\nh₁₇ : n * ∏ i ∈ Finset.range n, x i < k * ∏ i ∈ Finset.range n, x i\n⊢ ∑ i ∈ Finset.range n, x i < k * ∏ i ∈ Finset.range n, x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 35,
+          "column": 82
+        },
+        "endPos": {
+          "line": 78,
+          "column": 35
+        },
+        "data": "unsolved goals\nn k : ℕ\nh₁ : k > n\nh₂ : 0 < n\nx : ℕ → ℕ\nhx h₃ : ∑ i ∈ Finset.range n, x i ^ 2 = k * ∏ i ∈ Finset.range n, x i\nh₄ : ∑ i ∈ Finset.range n, x i ^ 2 ≥ ∑ i ∈ Finset.range n, x i\nh₅ : k * ∏ i ∈ Finset.range n, x i ≥ ∑ i ∈ Finset.range n, x i\nh₇ : k > n\nh₈ : 0 < n\nh₉ : ∏ i ∈ Finset.range n, x i ≥ 0\nh₁₁ : ∑ i ∈ Finset.range n, x i ≤ k * ∏ i ∈ Finset.range n, x i\nh₁₄ : ∑ i ∈ Finset.range n, x i < k * ∏ i ∈ Finset.range n, x i\n⊢ ∑ i ∈ Finset.range n, x i < k * ∏ i ∈ Finset.range n, x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 33,
+          "column": 80
+        },
+        "endPos": {
+          "line": 78,
+          "column": 35
+        },
+        "data": "unsolved goals\nn k : ℕ\nh₁ : k > n\nh₂ : 0 < n\nx : ℕ → ℕ\nhx h₃ : ∑ i ∈ Finset.range n, x i ^ 2 = k * ∏ i ∈ Finset.range n, x i\nh₄ : ∑ i ∈ Finset.range n, x i ^ 2 ≥ ∑ i ∈ Finset.range n, x i\nh₅ : k * ∏ i ∈ Finset.range n, x i ≥ ∑ i ∈ Finset.range n, x i\nh₇ : k > n\nh₈ : 0 < n\nh₉ : ∏ i ∈ Finset.range n, x i ≥ 0\nh₁₁ : ∑ i ∈ Finset.range n, x i ≤ k * ∏ i ∈ Finset.range n, x i\nh₁₃ : ∑ i ∈ Finset.range n, x i < k * ∏ i ∈ Finset.range n, x i\n⊢ k * ∏ i ∈ Finset.range n, x i > ∑ i ∈ Finset.range n, x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 78
+        },
+        "endPos": {
+          "line": 78,
+          "column": 35
+        },
+        "data": "unsolved goals\nn k : ℕ\nh₁ : k > n\nh₂ : 0 < n\nx : ℕ → ℕ\nhx h₃ : ∑ i ∈ Finset.range n, x i ^ 2 = k * ∏ i ∈ Finset.range n, x i\nh₄ : ∑ i ∈ Finset.range n, x i ^ 2 ≥ ∑ i ∈ Finset.range n, x i\nh₅ : k * ∏ i ∈ Finset.range n, x i ≥ ∑ i ∈ Finset.range n, x i\nh₇ : k > n\nh₈ : 0 < n\nh₉ : ∏ i ∈ Finset.range n, x i ≥ 0\nh₁₁ : ∑ i ∈ Finset.range n, x i ≤ k * ∏ i ∈ Finset.range n, x i\nh₁₂ : k * ∏ i ∈ Finset.range n, x i > ∑ i ∈ Finset.range n, x i\n⊢ k * ∏ i ∈ Finset.range n, x i > ∑ i ∈ Finset.range n, x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 21,
+          "column": 75
+        },
+        "endPos": {
+          "line": 78,
+          "column": 35
+        },
+        "data": "unsolved goals\nn k : ℕ\nh₁ : k > n\nh₂ : 0 < n\nx : ℕ → ℕ\nhx h₃ : ∑ i ∈ Finset.range n, x i ^ 2 = k * ∏ i ∈ Finset.range n, x i\nh₄ : ∑ i ∈ Finset.range n, x i ^ 2 ≥ ∑ i ∈ Finset.range n, x i\nh₅ : k * ∏ i ∈ Finset.range n, x i ≥ ∑ i ∈ Finset.range n, x i\nh₇ : k > n\nh₈ : 0 < n\nh₉ : ∏ i ∈ Finset.range n, x i ≥ 0\nh₁₀ : k * ∏ i ∈ Finset.range n, x i > ∑ i ∈ Finset.range n, x i\n⊢ k * ∏ i ∈ Finset.range n, x i > ∑ i ∈ Finset.range n, x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 160
+        },
+        "endPos": {
+          "line": 78,
+          "column": 35
+        },
+        "data": "unsolved goals\ncase intro\nn k : ℕ\nh₁ : k > n\nh₂ : 0 < n\nx : ℕ → ℕ\nhx h₃ : ∑ i ∈ Finset.range n, x i ^ 2 = k * ∏ i ∈ Finset.range n, x i\nh₄ : ∑ i ∈ Finset.range n, x i ^ 2 ≥ ∑ i ∈ Finset.range n, x i\nh₅ : k * ∏ i ∈ Finset.range n, x i ≥ ∑ i ∈ Finset.range n, x i\nh₆ : k * ∏ i ∈ Finset.range n, x i > ∑ i ∈ Finset.range n, x i\n⊢ False"
+      }
+    ],
+    "error_step": 43,
+    "error_line": 58,
+    "audit": null
+  },
+  "seconds": 0.7234166469424963,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "a93f7e3855c4c3b51cefa077bdb6c3c43020f7391006d341f569059a292254b3",
+  "offset": 3,
+  "pid": "lean_workbook_plus_72536",
+  "arm": "a",
+  "end": 1280,
+  "source": "846145912881277098c350bbee240df32b4cda3886fc973adb5ab1add65edf4e"
+}

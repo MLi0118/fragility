@@ -1,0 +1,97 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_76565 (x : ℝ) :\n  6 * (Real.sin x ^ 4 + Real.cos x ^ 4) - 4 * (Real.sin x ^ 6 + Real.cos x ^ 6) = 2 * (Real.sin x ^ 2 + Real.cos x ^ 2) := by",
+ "body": "  -- Plan: Simplify the expression using trigonometric identities and algebraic manipulations.\n  -- Step 1: Simplify the left-hand side (LHS) using the Pythagorean identity sin² x + cos² x = 1.\n  -- Step 2: Use the identity sin⁴ x + cos⁴ x = (sin² x + cos² x)² - 2 sin² x cos² x = 1 - 2 sin² x cos² x.\n  -- Step 3: Use the identity sin⁶ x + cos⁶ x = (sin² x + cos² x)(sin⁴ x - sin² x cos² x + cos⁴ x) = sin⁴ x + cos⁴ x - sin² x cos² x.\n  -- Step 4: Substitute the simplified forms back into the LHS and simplify further.\n  have h1 : Real.sin x ^ 2 + Real.cos x ^ 2 = 1 := by\n    rw [Real.sin_sq_add_cos_sq]\n  \n  have h2 : Real.sin x ^ 4 + Real.cos x ^ 4 = 1 - 2 * Real.sin x ^ 2 * Real.cos x ^ 2 := by\n    have h3 : Real.sin x ^ 4 + Real.cos x ^ 4 = (Real.sin x ^ 2 + Real.cos x ^ 2) ^ 2 - 2 * (Real.sin x ^ 2 * Real.cos x ^ 2) := by\n      ring\n    rw [h3]\n    rw [h1]\n    <;> ring\n    <;> nlinarith [Real.sin_le_one x, Real.cos_le_one x, Real.sin_sq_add_cos_sq x]\n  \n  have h3 : Real.sin x ^ 6 + Real.cos x ^ 6 = (Real.sin x ^ 2 + Real.cos x ^ 2) * (Real.sin x ^ 4 - Real.sin x ^ 2 * Real.cos x ^ 2 + Real.cos x ^ 4) := by\n    ring\n    <;>\n    nlinarith [Real.sin_le_one x, Real.cos_le_one x, Real.sin_sq_add_cos_sq x]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 19,
+    "column": 8
+   },
+   "endPos": {
+    "line": 19,
+    "column": 82
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 24,
+    "column": 4
+   },
+   "endPos": {
+    "line": 24,
+    "column": 78
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 25,
+    "column": 134
+   },
+   "endPos": {
+    "line": 25,
+    "column": 157
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 25,
+    "column": 160
+   },
+   "endPos": {
+    "line": 25,
+    "column": 181
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 18,
+    "column": 4
+   },
+   "endPos": {
+    "line": 18,
+    "column": 7
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 25,
+    "column": 117
+   },
+   "endPos": {
+    "line": 25,
+    "column": 120
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'lean_workbook_plus_76565' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "seconds": 1.0193989258259535,
+ "limit": 45
+}

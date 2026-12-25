@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1987_p4 (f : ℕ → ℕ) : ∃ n, f (f n) ≠ n + 1987 := by",
+ "body": "  -- Plan: We will find an n such that f(f(n)) ≠ n + 1987.\n  -- We will use a proof by contradiction. Assume that for all n, f(f(n)) = n + 1987.\n  -- We will show that this leads to a contradiction by considering the value of f(0).\n  by_contra! h\n  -- Assume for contradiction that for all n, f(f(n)) = n + 1987.\n  have h₁ := h 0\n  have h₂ := h (f 0)\n  have h₃ := h (f (f 0))\n  -- Specialize the assumption to n = 0, n = f(0), and n = f(f(0)).\n  have h₄ := h (f (f (f 0)))\n  -- Specialize the assumption to n = f(f(f(0))).\n  have h₅ := h (f 0 + 1987)\n  -- Specialize the assumption to n = f(0) + 1987.\n  have h₆ := h (f (f 0) + 1987)\n  -- Specialize the assumption to n = f(f(0)) + 1987.\n  have h₇ := h (f (f (f 0)) + 1987)\n  -- Specialize the assumption to n = f(f(f(0))) + 1987.\n  -- Normalize the numbers to simplify the expressions.\n  norm_num at h₁ h₂ h₃ h₄ h₅ h₆ h₇\n  -- Use the properties of the function f to derive a contradiction.\n  <;>\n  (try omega) <;>\n  (try\n    {\n      have h₈ := h (f (f (f 0)) + 1987)\n      norm_num at h₈\n      <;>\n      (try omega) <;>\n      (try\n        {\n          have h₉ := h (f (f (f 0)) + 1987 + 1987)\n          norm_num at h₉\n          <;>\n          (try omega)\n        })\n    }) <;>\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 40,
+    "column": 161
+   },
+   "endPos": {
+    "line": 40,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 61
+   },
+   "endPos": {
+    "line": 40,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℕ → ℕ\nh : ∀ (n : ℕ), f (f n) = n + 1987\nh₂ : f (f (f 0)) = f 0 + 1987\nh₃ : f (f (f (f 0))) = f (f 0) + 1987\nh₄ : f (f (f (f (f 0)))) = f (f (f 0)) + 1987\nh₅ : f (f (f 0 + 1987)) = f 0 + 1987 + 1987\nh₆ : f (f (f (f 0) + 1987)) = f (f 0) + 1987 + 1987\nh₇ : f (f (f (f (f 0)) + 1987)) = f (f (f 0)) + 1987 + 1987\nh₁ : f (f 0) = 1987\n⊢ False"
+  }
+ ],
+ "error_step": 26,
+ "error_line": 37,
+ "audit": null,
+ "seconds": 2.4880622066557407,
+ "limit": 45
+}

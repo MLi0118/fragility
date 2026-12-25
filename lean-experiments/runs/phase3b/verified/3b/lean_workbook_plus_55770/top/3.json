@@ -1,0 +1,92 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Use the AM-GM inequality and other algebraic manipulations to prove the inequality.\n  have h₁ : 0 < a := by linarith\n  have h₂ : 0 < b := by linarith\n  have h₃ : 0 < c := by linarith\n  have h₄ : 0 < a * b := by positivity\n  have h₅ : 0 < b * c := by positivity\n  have h₆ : 0 < c * a := by positivity\n  have h₇ : 0 < a * b * c := by positivity\n  have h₈ : 0 < a * b * c * a := by positivity\n  have h₉ : 0 < a * b * c * b := by positivity\n  have h₁₀ : 0 < a * b * c * c := by positivity\n  -- Use the fact that the denominators are positive to clear the denominators.\n  have h₁₁ : 1 / a^2 + 1 / b^2 + 1 / c^2 - (1 / (a * b) + 1 / (b * c) + 1 / (c * a)) ≥ 0 := by\n    field_simp\n    rw [le_div_iff (by positivity)]\n    -- Use nlinarith to prove the inequality.\n    nlinarith [sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b),\n      mul_pos h₁ h₂, mul_pos h₂ h₃, mul_pos h₃ h₁,\n      mul_pos (mul_pos h₁ h₂) (mul_pos h₂ h₃), mul_pos (mul_pos h₂ h₃) (mul_pos h₃ h₁),\n      mul_pos (mul_pos h₃ h₁) (mul_pos h₁ h₂)]\n  -- Use the fact that the difference is non-negative to prove the inequality.\n  linarith\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use the AM-GM inequality and other algebraic manipulations to prove the inequality.\n  have h₁ : 0 < a := by linarith\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₂ : 0 < b := by linarith\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₃ : 0 < c := by linarith\n"
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "text": "  have h₄ : 0 < a * b := by positivity\n"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "text": "  have h₅ : 0 < b * c := by positivity\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  have h₆ : 0 < c * a := by positivity\n"
+    },
+    {
+      "start": 8,
+      "end": 8,
+      "text": "  have h₇ : 0 < a * b * c := by positivity\n"
+    },
+    {
+      "start": 9,
+      "end": 9,
+      "text": "  have h₈ : 0 < a * b * c * a := by positivity\n"
+    },
+    {
+      "start": 10,
+      "end": 10,
+      "text": "  have h₉ : 0 < a * b * c * b := by positivity\n"
+    },
+    {
+      "start": 11,
+      "end": 11,
+      "text": "  have h₁₀ : 0 < a * b * c * c := by positivity\n"
+    },
+    {
+      "start": 12,
+      "end": 20,
+      "text": "  -- Use the fact that the denominators are positive to clear the denominators.\n  have h₁₁ : 1 / a^2 + 1 / b^2 + 1 / c^2 - (1 / (a * b) + 1 / (b * c) + 1 / (c * a)) ≥ 0 := by\n    field_simp\n    rw [le_div_iff (by positivity)]\n    -- Use nlinarith to prove the inequality.\n    nlinarith [sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b),\n      mul_pos h₁ h₂, mul_pos h₂ h₃, mul_pos h₃ h₁,\n      mul_pos (mul_pos h₁ h₂) (mul_pos h₂ h₃), mul_pos (mul_pos h₂ h₃) (mul_pos h₃ h₁),\n      mul_pos (mul_pos h₃ h₁) (mul_pos h₁ h₂)]\n"
+    },
+    {
+      "start": 21,
+      "end": 23,
+      "text": "  -- Use the fact that the difference is non-negative to prove the inequality.\n  linarith\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 11,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 4
+        },
+        "endPos": {
+          "line": 25,
+          "column": 46
+        },
+        "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh₀ : 0 < a ∧ 0 < b ∧ 0 < c\nh₁ : 0 < a\nh₂ : 0 < b\nh₃ : 0 < c\nh₄ : 0 < a * b\nh₅ : 0 < b * c\nh₆ : 0 < c * a\nh₇ : 0 < a * b * c\nh₈ : 0 < a * b * c * a\nh₉ : 0 < a * b * c * b\nh₁₀ : 0 < a * b * c * c\na✝ :\n  0 * (a ^ 2 * b ^ 2 * c ^ 2 * (a * b * (b * c) * (c * a))) >\n    ((b ^ 2 + a ^ 2) * c ^ 2 + a ^ 2 * b ^ 2) * (a * b * (b * c) * (c * a)) -\n      a ^ 2 * b ^ 2 * c ^ 2 * ((b * c + a * b) * (c * a) + a * b * (b * c))\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 14,
+    "error_line": 17,
+    "audit": null
+  },
+  "source": "79e9772705898b360e9d1af923e931611181f3b20da341dc7ee1f93cfc1eb388",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 3.6603398444131017
+}

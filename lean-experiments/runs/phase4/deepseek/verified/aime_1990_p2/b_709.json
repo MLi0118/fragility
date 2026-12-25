@@ -1,0 +1,86 @@
+{
+  "status": "failed",
+  "body": "  -- Plan:\n  -- 1. Recognize that 43 is a perfect square, so √43 is irrational.\n  -- 2. Use the property of irrational numbers to show that the terms involving √43 cannot be simplified.\n  -- 3. Use the fact that the difference of the terms is 828 to verify the result.\n  have h₁ : 0 < Real.sqrt 43 := Real.sqrt_pos.mpr (by norm_num)\n  have h₂ : 0 < 52 + 6 * Real.sqrt 43 := by positivity\n  have h₃ : 0 < 52 - 6 * Real.sqrt 43 := by\n    nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num)]\n  have h₄ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by\n    have h₅ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (3 / 2) := by norm_cast\n    have h₆ : (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (3 / 2) := by norm_cast\n    rw [h₅, h₆]\n    have h₇ : (52 + 6 * Real.sqrt 43) ^ (3 / 2) - (52 - 6 * Real.sqrt 43) ^ (3 / 2) = 828 := by\n      -- Use the fact that the difference of the terms is 828 to verify the result.\n      rw [show (52 + 6 * Real.sqrt 43) ^ (3 / 2) = (52 + 6 * Real.sqrt 43) ^ 1 * (52 + 6 * Real.sqrt 43) ^ (1 / 2) by\n        rw [← pow_add] <;> norm_num]\n      rw [show (52 - 6 * Real.sqrt 43) ^ (3 / 2) = (52 - 6 * Real.sqrt 43) ^ 1 * (52 - 6 * Real.sqrt 43) ^ (1 / 2) by\n        rw [← pow_add] <;> norm_num]\n      norm_num\n      nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43,\n        Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43]\n    exact h₇\n  exact h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan:\n  -- 1. Recognize that 43 is a perfect square, so √43 is irrational.\n  -- 2. Use the property of irrational numbers to show that the terms involving √43 cannot be simplified.\n  -- 3. Use the fact that the difference of the terms is 828 to verify the result.\n  have h₁ : 0 < Real.sqrt 43 := Real.sqrt_pos.mpr (by norm_num)\n"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "text": "  have h₂ : 0 < 52 + 6 * Real.sqrt 43 := by positivity\n"
+    },
+    {
+      "start": 7,
+      "end": 8,
+      "text": "  have h₃ : 0 < 52 - 6 * Real.sqrt 43 := by\n    nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num)]\n"
+    },
+    {
+      "start": 9,
+      "end": 22,
+      "text": "  have h₄ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by\n    have h₅ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (3 / 2) := by norm_cast\n    have h₆ : (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (3 / 2) := by norm_cast\n    rw [h₅, h₆]\n    have h₇ : (52 + 6 * Real.sqrt 43) ^ (3 / 2) - (52 - 6 * Real.sqrt 43) ^ (3 / 2) = 828 := by\n      -- Use the fact that the difference of the terms is 828 to verify the result.\n      rw [show (52 + 6 * Real.sqrt 43) ^ (3 / 2) = (52 + 6 * Real.sqrt 43) ^ 1 * (52 + 6 * Real.sqrt 43) ^ (1 / 2) by\n        rw [← pow_add] <;> norm_num]\n      rw [show (52 - 6 * Real.sqrt 43) ^ (3 / 2) = (52 - 6 * Real.sqrt 43) ^ 1 * (52 - 6 * Real.sqrt 43) ^ (1 / 2) by\n        rw [← pow_add] <;> norm_num]\n      norm_num\n      nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43,\n        Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43]\n    exact h₇\n"
+    },
+    {
+      "start": 23,
+      "end": 24,
+      "text": "  exact h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 14,
+          "column": 93
+        },
+        "endPos": {
+          "line": 14,
+          "column": 105
+        },
+        "data": "unsolved goals\nh₁ : 0 < √43\nh₂ : 0 < 52 + 6 * √43\nh₃ : 0 < 52 - 6 * √43\n⊢ (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) ^ (3 / 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 93
+        },
+        "endPos": {
+          "line": 15,
+          "column": 105
+        },
+        "data": "unsolved goals\nh₁ : 0 < √43\nh₂ : 0 < 52 + 6 * √43\nh₃ : 0 < 52 - 6 * √43\nh₅ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) ^ (3 / 2)\n⊢ (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) ^ (3 / 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 6
+        },
+        "endPos": {
+          "line": 25,
+          "column": 68
+        },
+        "data": "linarith failed to find a contradiction\ncase h1.h\nh₁ : 0 < √43\nh₂ : 0 < 52 + 6 * √43\nh₃ : 0 < 52 - 6 * √43\nh₅ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) ^ (3 / 2)\nh₆ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) ^ (3 / 2)\na✝ : 6 * √43 + 6 * √43 < 828\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 6,
+    "error_line": 10,
+    "audit": null
+  },
+  "seconds": 0.5920478384941816,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "f85e958fae7358fb4a14274d48effd0ade5b362e3ebb0aacfb48195d90ff068b",
+  "offset": 4,
+  "pid": "aime_1990_p2",
+  "arm": "b",
+  "end": 709,
+  "source": "bd2289c8b7018eb37ba7b5c3937c2c0a6733013bafd8a74cdb93b9063017a332"
+}

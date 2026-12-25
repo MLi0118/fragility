@@ -1,0 +1,59 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove the inequality by considering the non-negativity of the terms involving square roots and the AM-GM inequality.\n  intro a b c\n  have h₁ : a * b * (a + b) + b * c * (b + c) + c * a * (c + a) + 2 * Real.sqrt (a ^ 2 * b * c * (a + b) * (a + c)) + 2 * Real.sqrt (a * b ^ 2 * c * (b + a) * (b + c)) + 2 * Real.sqrt (a * b * c ^ 2 * (c + a) * (c + b)) ≥ 4 * a * b * c + (a + b) * (b + c) * (c + a) := by\n    have h₂ : Real.sqrt (a ^ 2 * b * c * (a + b) * (a + c)) ≥ 0 := Real.sqrt_nonneg _\n    have h₃ : Real.sqrt (a * b ^ 2 * c * (b + a) * (b + c)) ≥ 0 := Real.sqrt_nonneg _\n    have h₄ : Real.sqrt (a * b * c ^ 2 * (c + a) * (c + b)) ≥ 0 := Real.sqrt_nonneg _\n    -- Use nlinarith to handle the inequality, leveraging the non-negativity of square roots and other terms.\n    nlinarith [sq_nonneg (a * b + b * c + c * a), sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n      Real.sq_sqrt (show 0 ≤ a ^ 2 * b * c * (a + b) * (a + c) by\n        -- Prove the non-negativity of the expression inside the square root.\n        by_cases h₅ : a ^ 2 * b * c * (a + b) * (a + c) ≥ 0\n        · linarith\n        · have h₆ : a ^ 2 * b * c * (a + b) * (a + c) < 0 := by linarith\n          have h₇ : Real.sqrt (a ^ 2 * b * c * (a + b) * (a + c)) = 0 := by\n            rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n          nlinarith\n      ),\n      Real.sq_sqrt (show 0 ≤ a * b ^ 2 * c * (b + a) * (b + c) by\n        -- Prove the non-negativity of the expression inside the square root.\n        by_cases h₅ : a * b ^ 2 * c * (b + a) * (b + c) ≥ 0\n        · linarith\n        · have h₆ : a * b ^ 2 * c * (b + a) * (b + c) < 0 := by linarith\n          have h₇ : Real.sqrt (a * b ^ 2 * c * (b + a) * (b + c)) = 0 := by\n            rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n          nlinarith\n      ),\n      Real.sq_sqrt (show 0 ≤ a * b * c ^ 2 * (c + a) * (c + b) by\n        -- Prove the non-negativity of the expression inside the square root.\n        by",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove the inequality by considering the non-negativity of the terms involving square roots and the AM-GM inequality.\n  intro a b c\n"
+    },
+    {
+      "start": 3,
+      "end": 29,
+      "text": "  have h₁ : a * b * (a + b) + b * c * (b + c) + c * a * (c + a) + 2 * Real.sqrt (a ^ 2 * b * c * (a + b) * (a + c)) + 2 * Real.sqrt (a * b ^ 2 * c * (b + a) * (b + c)) + 2 * Real.sqrt (a * b * c ^ 2 * (c + a) * (c + b)) ≥ 4 * a * b * c + (a + b) * (b + c) * (c + a) := by\n    have h₂ : Real.sqrt (a ^ 2 * b * c * (a + b) * (a + c)) ≥ 0 := Real.sqrt_nonneg _\n    have h₃ : Real.sqrt (a * b ^ 2 * c * (b + a) * (b + c)) ≥ 0 := Real.sqrt_nonneg _\n    have h₄ : Real.sqrt (a * b * c ^ 2 * (c + a) * (c + b)) ≥ 0 := Real.sqrt_nonneg _\n    -- Use nlinarith to handle the inequality, leveraging the non-negativity of square roots and other terms.\n    nlinarith [sq_nonneg (a * b + b * c + c * a), sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n      Real.sq_sqrt (show 0 ≤ a ^ 2 * b * c * (a + b) * (a + c) by\n        -- Prove the non-negativity of the expression inside the square root.\n        by_cases h₅ : a ^ 2 * b * c * (a + b) * (a + c) ≥ 0\n        · linarith\n        · have h₆ : a ^ 2 * b * c * (a + b) * (a + c) < 0 := by linarith\n          have h₇ : Real.sqrt (a ^ 2 * b * c * (a + b) * (a + c)) = 0 := by\n            rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n          nlinarith\n      ),\n      Real.sq_sqrt (show 0 ≤ a * b ^ 2 * c * (b + a) * (b + c) by\n        -- Prove the non-negativity of the expression inside the square root.\n        by_cases h₅ : a * b ^ 2 * c * (b + a) * (b + c) ≥ 0\n        · linarith\n        · have h₆ : a * b ^ 2 * c * (b + a) * (b + c) < 0 := by linarith\n          have h₇ : Real.sqrt (a * b ^ 2 * c * (b + a) * (b + c)) = 0 := by\n            rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n          nlinarith\n      ),\n      Real.sq_sqrt (show 0 ≤ a * b * c ^ 2 * (c + a) * (c + b) by\n        -- Prove the non-negativity of the expression inside the square root.\n        by"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 30,
+          "column": 65
+        },
+        "endPos": {
+          "line": 32,
+          "column": 10
+        },
+        "data": "unexpected token 'by'; expected '{' or tactic"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 305
+        },
+        "endPos": {
+          "line": 30,
+          "column": 65
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ :\n  a * b * (a + b) + b * c * (b + c) + c * a * (c + a) + 2 * √(a ^ 2 * b * c * (a + b) * (a + c)) +\n        2 * √(a * b ^ 2 * c * (b + a) * (b + c)) +\n      2 * √(a * b * c ^ 2 * (c + a) * (c + b)) ≥\n    4 * a * b * c + (a + b) * (b + c) * (c + a)\n⊢ a * b * (a + b) + b * c * (b + c) + c * a * (c + a) + 2 * √(a ^ 2 * b * c * (a + b) * (a + c)) +\n        2 * √(a * b ^ 2 * c * (b + a) * (b + c)) +\n      2 * √(a * b * c ^ 2 * (c + a) * (c + b)) ≥\n    4 * a * b * c + (a + b) * (b + c) * (c + a)"
+      }
+    ],
+    "error_step": 23,
+    "error_line": 27,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.14422652497887611,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "0c902deb851094d18a3fff4c4ce3a5cec6f4efaa7fffa017960594e51d33ac9f",
+  "pid": "lean_workbook_plus_55751",
+  "arm": 1,
+  "end": 768,
+  "source": "4aa2b8397c6757a009b0cb93b14af2d5bd5bdaee86cc83d68eb8e116f78454b9"
+}

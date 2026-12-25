@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_35 (S : Finset ℕ) (h₀ : ∀ n : ℕ, n ∈ S ↔ n ∣ Nat.sqrt 196) :\n    (∑ k ∈ S, k) = 24 := by",
+ "body": "  -- Plan: 1. Determine the set S by finding all divisors of Nat.sqrt 196.\n  --       2. Compute the sum of the elements in S.\n  --       3. Verify that the sum is 24.\n  have h₁ : S = {1, 2, 4, 7, 14, 28, 49, 98, 196} := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  \n  rw [h₁]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 152
+   },
+   "endPos": {
+    "line": 9,
+    "column": 162
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 161
+   },
+   "endPos": {
+    "line": 12,
+    "column": 171
+   },
+   "data": "tactic 'simp' failed, nested error:\n(deterministic) timeout at `simp`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 21
+   },
+   "endPos": {
+    "line": 13,
+    "column": 31
+   },
+   "data": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 5,
+ "audit": null,
+ "seconds": 8.072214703075588
+}

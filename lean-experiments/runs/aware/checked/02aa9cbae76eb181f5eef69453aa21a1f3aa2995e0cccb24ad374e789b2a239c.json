@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_7901 (a b c : ℝ) : (a^2 + b^2)/2 ≥ a * b ∧ (b^2 + c^2)/2 ≥ b * c ∧ (c^2 + a^2)/2 ≥ c * a := by",
+ "body": "  -- Plan: Prove each inequality using the fact that the square of any real number is non-negative.\n  have h₁ : (a^2 + b^2)/2 ≥ a * b := by\n    -- Prove the first inequality: (a^2 + b^2)/2 ≥ a * b\n    have h₁₀ : 0 ≤ (a - b)^2 := by nlinarith\n    have h₁₁ : (a - b)^2 = a^2 - 2 * a * b + b^2 := by ring\n    have h₁₂ : 0 ≤ a^2 - 2 * a * b + b^2 := by linarith\n    have h₁₃ : (a^2 + b^2)/2 ≥ a * b := by\n      nlinarith\n    exact h₁₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 119
+   },
+   "endPos": {
+    "line": 13,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nh₁ : (a ^ 2 + b ^ 2) / 2 ≥ a * b\n⊢ (a ^ 2 + b ^ 2) / 2 ≥ a * b ∧ (b ^ 2 + c ^ 2) / 2 ≥ b * c ∧ (c ^ 2 + a ^ 2) / 2 ≥ c * a"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.7525976244360209,
+ "limit": 45
+}

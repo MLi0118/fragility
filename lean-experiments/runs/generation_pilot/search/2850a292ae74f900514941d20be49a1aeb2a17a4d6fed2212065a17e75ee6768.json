@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_13064 : ∀ n, (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * n + 1)) < (1 / (2 * n + 1)) := by",
+ "body": "  -- Plan: We need to prove that the product of terms (2 * i + 1) / (2 * i)^2 for i from 0 to n multiplied by 1 / (2 * n + 1) is less than 1 / (2 * n + 1).\n  -- This can be simplified to showing that the product is less than 1, since 1 / (2 * n + 1) is a common factor.\n  have h_main : ∀ n, (∏ i in Finset.range (n+1), (2 * i + 1) / (2 * i) ^ 2) * (1 / (2 * n + 1)) < (1 / (2 * n + 1)) := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 152
+   },
+   "endPos": {
+    "line": 7,
+    "column": 162
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 0.6840868489816785
+}

@@ -1,0 +1,83 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_412 (x y : ℤ) (h₀ : x % 19 = 4) (h₁ : y % 19 = 7) :\n  (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = 13 := by",
+ "body": "  -- Plan: Compute the result modulo 19 by reducing x and y modulo 19 first.\n  have h₂ : (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = 13 := by\n    -- Step 1: Reduce x and y modulo 19 using the given congruences.\n    have h₃ : x % 19 = 4 := h₀\n    have h₄ : y % 19 = 7 := h₁\n    -- Step 2: Compute (x + 1)^2 modulo 19.\n    have h₅ : (x + 1) ^ 2 % 19 = 0 := by\n      have h₅₁ : x % 19 = 4 := h₃\n      have h₅₂ : (x + 1) % 19 = 5 := by omega\n      have h₅₃ : (x + 1) ^ 2 % 19 = 0 := by\n        norm_num [pow_two, Int.mul_emod, h₅₂]\n        <;> (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      exact h₅₃\n    -- Step 3: Compute (y + 5)^3 modulo 19.\n    have h₆ : (y + 5) ^ 3 % 19 = 16 := by\n      have h₆₁ : y % 19 = 7 := h₄\n      have h₆₂ : (y + 5) % 19 = 12 := by omega\n      have h₆₃ : (y + 5) ^ 3 % 19 = 16 := by\n        norm_num [pow_three, Int.mul_emod, h₆₂]\n        <;> (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      exact h₆₃\n    -- Step 4: Compute the product modulo 19.\n    have h₇ : (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = 13 := by\n      have h₇₁ : (x + 1) ^ 2 % 19 = 0 := h₅\n      have h₇₂ : (y + 5) ^ 3 % 19 = 16 := h₆\n      have h₇₃ : (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = 13 := by\n        calc\n          (x + 1) ^ 2 * (y + 5) ^ 3 % 19 = ((x + 1) ^ 2 % 19 * ((y + 5) ^ 3 % 19)) % 19 := by\n            simp [Int.mul_emod, pow_two, pow_three]\n          _ = (0 * 16) % 19 := by rw [h₇₁, h₇₂]\n          _ = 0 := by norm_num\n          _ = 13 := by solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n      exact h₇₃\n    exact h₇\n  exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 161
+   },
+   "endPos": {
+    "line": 16,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 41
+   },
+   "endPos": {
+    "line": 16,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℤ\nh₀ : x % 19 = 4\nh₁ : y % 19 = 7\nh₃ : x % 19 = 4\nh₄ : y % 19 = 7\nh₅₁ : x % 19 = 4\nh₅₂ : (x + 1) % 19 = 5\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 161
+   },
+   "endPos": {
+    "line": 24,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 22,
+    "column": 42
+   },
+   "endPos": {
+    "line": 24,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℤ\nh₀ : x % 19 = 4\nh₁ : y % 19 = 7\nh₃ : x % 19 = 4\nh₄ : y % 19 = 7\nh₅ : (x + 1) ^ 2 % 19 = 0\nh₆₁ : y % 19 = 7\nh₆₂ : (y + 5) % 19 = 12\n⊢ False"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 36,
+    "column": 186
+   },
+   "endPos": {
+    "line": 36,
+    "column": 190
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 36,
+    "column": 23
+   },
+   "endPos": {
+    "line": 36,
+    "column": 191
+   },
+   "data": "unsolved goals\nx y : ℤ\nh₀ : x % 19 = 4\nh₁ : y % 19 = 7\nh₃ : x % 19 = 4\nh₄ : y % 19 = 7\nh₅ : (x + 1) ^ 2 % 19 = 0\nh₆ : (y + 5) ^ 3 % 19 = 16\nh₇₁ : (x + 1) ^ 2 % 19 = 0\nh₇₂ : (y + 5) ^ 3 % 19 = 16\n⊢ False"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 12,
+ "audit": null,
+ "seconds": 0.9283860512077808
+}

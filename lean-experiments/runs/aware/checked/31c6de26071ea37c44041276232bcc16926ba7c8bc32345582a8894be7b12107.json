@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_151 : Int.ceil (Real.sqrt 27) - Int.floor (Real.sqrt 26) = 1 := by",
+ "body": "  -- Plan: We need to show that the ceiling of the square root of 27 minus the floor of the square root of 26 equals 1.\n  -- Step 1: Find the integer bounds for the square roots.\n  have h₁ : Int.floor (Real.sqrt 26) = 5 := by\n    -- Prove that the floor of sqrt(26) is 5.\n    have h₁₁ : (5 : ℝ) ≤ Real.sqrt 26 := by\n      -- Show that 5 ≤ sqrt(26).\n      have h₁₁₁ : (5 : ℝ) ^ 2 ≤ 26 := by norm_num\n      apply Real.le_sqrt_of_sq_le\n      <;> norm_num\n    have h₁₂ : Real.sqrt 26 < 6 := by\n      -- Show that sqrt(26) < 6.\n      have h₁₂₁ : (6 : ℝ) ^ 2 > 26 := by norm_num\n      nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show 0 ≤ (26 : ℝ) by norm_num)]\n    -- Combine the inequalities to get the floor value.\n    have h₁₃ : Int.floor (Real.sqrt 26) = 5 := by\n      rw [Int.floor_eq_iff]\n      norm_num at h₁₁ h₁₂ ⊢\n      constructor <;> norm_num <;>\n      (try norm_num) <;>\n      (try linarith) <;>\n      (try nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show 0 ≤ (26 : ℝ) by norm_num)])\n    exact h₁₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 26,
+    "column": 161
+   },
+   "endPos": {
+    "line": 26,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 86
+   },
+   "endPos": {
+    "line": 26,
+    "column": 182
+   },
+   "data": "unsolved goals\nh₁ : ⌊√26⌋ = 5\n⊢ ⌈√27⌉ - ⌊√26⌋ = 1"
+  }
+ ],
+ "error_step": 17,
+ "error_line": 23,
+ "audit": null,
+ "seconds": 0.5175353493541479,
+ "limit": 45
+}

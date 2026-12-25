@@ -1,0 +1,92 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove this by induction on `n`.\n  intro n\n  have h₁ : ((n + 1).choose (n + 1) : ℤ) - ∑ k in Finset.range (n + 1), ((-1 : ℤ)^(k + 1) / (k + 1) * (n + 1).choose k) = 1 / (n + 1) := by\n    -- Base case: n = 0\n    have h₂ : ∀ n : ℕ, ((n + 1).choose (n + 1) : ℤ) - ∑ k in Finset.range (n + 1), ((-1 : ℤ)^(k + 1) / (k + 1) * (n + 1).choose k) = 1 / (n + 1) := by\n      intro n\n      induction n with\n      | zero =>\n        -- Base case: n = 0\n        norm_num [Nat.choose_succ_succ, Finset.sum_range_succ, Finset.sum_range_zero]\n        <;> rfl\n      | succ n ih =>\n        -- Inductive step: assume the statement holds for n, prove for n + 1\n        simp_all [Nat.choose_succ_succ, Finset.sum_range_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n        <;> ring_nf at *\n        <;> norm_num at *\n        <;>\n        (try omega) <;>\n        (try\n          {\n            cases n with\n            | zero => norm_num\n            | succ n =>\n              simp_all [Finset.sum_range_succ, Nat.choose_succ_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n              <;> ring_nf at *\n              <;> norm_num at *\n              <;> omega\n          }) <;>\n        (try\n          {\n            simp_all [Finset.sum_range_succ, Nat.choose_succ_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n            <;> ring_nf at *\n            <;> norm_num at *\n            <;> omega\n          }) <;>\n        (try\n          {\n            simp_all [Finset.sum_range_succ, Nat.choose_succ_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n            <;> ring_nf at *\n            <;> norm_num at *\n            <;>",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will prove this by induction on `n`.\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 41,
+      "text": "  have h₁ : ((n + 1).choose (n + 1) : ℤ) - ∑ k in Finset.range (n + 1), ((-1 : ℤ)^(k + 1) / (k + 1) * (n + 1).choose k) = 1 / (n + 1) := by\n    -- Base case: n = 0\n    have h₂ : ∀ n : ℕ, ((n + 1).choose (n + 1) : ℤ) - ∑ k in Finset.range (n + 1), ((-1 : ℤ)^(k + 1) / (k + 1) * (n + 1).choose k) = 1 / (n + 1) := by\n      intro n\n      induction n with\n      | zero =>\n        -- Base case: n = 0\n        norm_num [Nat.choose_succ_succ, Finset.sum_range_succ, Finset.sum_range_zero]\n        <;> rfl\n      | succ n ih =>\n        -- Inductive step: assume the statement holds for n, prove for n + 1\n        simp_all [Nat.choose_succ_succ, Finset.sum_range_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n        <;> ring_nf at *\n        <;> norm_num at *\n        <;>\n        (try omega) <;>\n        (try\n          {\n            cases n with\n            | zero => norm_num\n            | succ n =>\n              simp_all [Finset.sum_range_succ, Nat.choose_succ_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n              <;> ring_nf at *\n              <;> norm_num at *\n              <;> omega\n          }) <;>\n        (try\n          {\n            simp_all [Finset.sum_range_succ, Nat.choose_succ_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n            <;> ring_nf at *\n            <;> norm_num at *\n            <;> omega\n          }) <;>\n        (try\n          {\n            simp_all [Finset.sum_range_succ, Nat.choose_succ_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt]\n            <;> ring_nf at *\n            <;> norm_num at *\n            <;>"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 44,
+          "column": 15
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '['"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 11,
+          "column": 13
+        },
+        "endPos": {
+          "line": 14,
+          "column": 15
+        },
+        "data": "unsolved goals\ncase zero\nn : ℕ\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 18
+        },
+        "endPos": {
+          "line": 44,
+          "column": 15
+        },
+        "data": "unsolved goals\ncase succ\nn✝ n : ℕ\nih :\n  1 - (∑ x ∈ Finset.range n, (-1) ^ (x + 1) / (↑x + 1) * ↑((n + 1).choose x) + (-1) ^ (n + 1) / (↑n + 1) * (↑n + 1)) =\n    1 / (↑n + 1)\n⊢ 1 -\n      (∑ x ∈ Finset.range n, (-1) ^ (x + 1) / (↑x + 1) * ↑((n + 1 + 1).choose x) +\n          (-1) ^ (n + 1) / (↑n + 1) * ↑((n + 1 + 1).choose n) +\n        (-1) ^ (n + 1 + 1) / (↑n + 1 + 1) * (↑n + 1 + 1)) =\n    1 / (↑n + 1 + 1)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 137
+        },
+        "endPos": {
+          "line": 44,
+          "column": 15
+        },
+        "data": "unsolved goals\nn : ℕ\nh₂ :\n  ∀ (n : ℕ),\n    ↑((n + 1).choose (n + 1)) - ∑ k ∈ Finset.range (n + 1), (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) =\n      1 / (↑n + 1)\n⊢ ↑((n + 1).choose (n + 1)) - ∑ k ∈ Finset.range (n + 1), (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) = 1 / (↑n + 1)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 165
+        },
+        "endPos": {
+          "line": 44,
+          "column": 15
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ :\n  ↑((n + 1).choose (n + 1)) - ∑ k ∈ Finset.range (n + 1), (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) = 1 / (↑n + 1)\n⊢ ↑((n + 1).choose (n + 1)) - ∑ k ∈ Finset.range (n + 1), (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) = 1 / (↑n + 1)"
+      }
+    ],
+    "error_step": 37,
+    "error_line": 41,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 2.005325715057552,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "51a84d52a02c8fb3551294359b2bf7b2e22f3c76a815795564f49aa2cfc4edc5",
+  "pid": "lean_workbook_plus_77641",
+  "arm": 0,
+  "end": 512,
+  "source": "e4238cdaf27ccca61b174c0fde25aafa6f6e759db334734132be912a2777ea8a"
+}

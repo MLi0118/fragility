@@ -1,0 +1,81 @@
+{
+  "status": "censored",
+  "body": "  -- Plan:\n  -- 1. Take the logarithm of both sides to simplify the equation.\n  have h₁ : (10 : ℝ) ^ x * 100 ^ (2 * x) = 1000 ^ 5 := h₀\n  have h₂ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log (1000 ^ 5) := by rw [h₁]\n  have h₃ : Real.log ((10 : ℝ) ^ x) + Real.log (100 ^ (2 * x)) = Real.log (1000 ^ 5) := by\n    rw [Real.log_mul (by positivity) (by positivity)] at h₂\n    exact h₂\n  have h₄ : x * Real.log 10 + (2 * x) * Real.log 100 = 5 * Real.log 1000 := by\n    have h₅ : Real.log ((10 : ℝ) ^ x) = x * Real.log 10 := by\n      simp [Real.log_rpow (by positivity : (10 : ℝ) > 0)]\n    have h₆ : Real.log (100 ^ (2 * x)) = (2 * x) * Real.log 100 := by\n      simp [Real.log_rpow (by positivity : (100 : ℝ) > 0)]\n    have h₇ : Real.log (1000 ^ 5) = 5 * Real.log 1000 := by\n      simp [Real.log_rpow (by positivity : (1000 : ℝ) > 0)]\n    linarith\n  have h₅ : x * Real.log 10 + (2 * x) * Real.log 100 = 5 * Real.log 1000 := by\n    linarith\n  have h₆ : Real.log 1000 = Real.log (10 ^ 3) := by norm_num\n  have h₇ : Real.log (10 ^ 3) =",
+  "steps": [
+    {
+      "start": 1,
+      "end": 3,
+      "text": "  -- Plan:\n  -- 1. Take the logarithm of both sides to simplify the equation.\n  have h₁ : (10 : ℝ) ^ x * 100 ^ (2 * x) = 1000 ^ 5 := h₀\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₂ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log (1000 ^ 5) := by rw [h₁]\n"
+    },
+    {
+      "start": 5,
+      "end": 7,
+      "text": "  have h₃ : Real.log ((10 : ℝ) ^ x) + Real.log (100 ^ (2 * x)) = Real.log (1000 ^ 5) := by\n    rw [Real.log_mul (by positivity) (by positivity)] at h₂\n    exact h₂\n"
+    },
+    {
+      "start": 8,
+      "end": 15,
+      "text": "  have h₄ : x * Real.log 10 + (2 * x) * Real.log 100 = 5 * Real.log 1000 := by\n    have h₅ : Real.log ((10 : ℝ) ^ x) = x * Real.log 10 := by\n      simp [Real.log_rpow (by positivity : (10 : ℝ) > 0)]\n    have h₆ : Real.log (100 ^ (2 * x)) = (2 * x) * Real.log 100 := by\n      simp [Real.log_rpow (by positivity : (100 : ℝ) > 0)]\n    have h₇ : Real.log (1000 ^ 5) = 5 * Real.log 1000 := by\n      simp [Real.log_rpow (by positivity : (1000 : ℝ) > 0)]\n    linarith\n"
+    },
+    {
+      "start": 16,
+      "end": 17,
+      "text": "  have h₅ : x * Real.log 10 + (2 * x) * Real.log 100 = 5 * Real.log 1000 := by\n    linarith\n"
+    },
+    {
+      "start": 18,
+      "end": 18,
+      "text": "  have h₆ : Real.log 1000 = Real.log (10 ^ 3) := by norm_num\n"
+    },
+    {
+      "start": 19,
+      "end": 19,
+      "text": "  have h₇ : Real.log (10 ^ 3) ="
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 7,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 31
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 89
+        },
+        "endPos": {
+          "line": 22,
+          "column": 31
+        },
+        "data": "unsolved goals\ncase h₇\nx : ℝ\nh₀ h₁ : 10 ^ x * 100 ^ (2 * x) = 1000 ^ 5\nh₂ : (10 ^ x * 100 ^ (2 * x)).log = (1000 ^ 5).log\nh₃ : (10 ^ x).log + (100 ^ (2 * x)).log = (1000 ^ 5).log\nh₄ h₅ : x * Real.log 10 + 2 * x * Real.log 100 = 5 * Real.log 1000\nh₆ : Real.log 1000 = (10 ^ 3).log\n⊢ (10 ^ 3).log = sorryAx ℝ true\n\nx : ℝ\nh₀ h₁ : 10 ^ x * 100 ^ (2 * x) = 1000 ^ 5\nh₂ : (10 ^ x * 100 ^ (2 * x)).log = (1000 ^ 5).log\nh₃ : (10 ^ x).log + (100 ^ (2 * x)).log = (1000 ^ 5).log\nh₄ h₅ : x * Real.log 10 + 2 * x * Real.log 100 = 5 * Real.log 1000\nh₆ : Real.log 1000 = (10 ^ 3).log\nh₇ : (10 ^ 3).log = sorryAx ℝ true\n⊢ x = 3"
+      }
+    ],
+    "error_step": 17,
+    "error_line": 19,
+    "audit": null
+  },
+  "seconds": 0.2570048402994871,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "568d1be5a2377507ad3875abd6b6980f1fb579fddf1f0ca187063a9225d6a082",
+  "offset": 3,
+  "pid": "amc12a_2016_p2",
+  "arm": "a",
+  "end": 512,
+  "source": "12aa875db5755e5f15f3979fbf3f6cfec248729c99e703400fee5bcf5b8bca2e"
+}

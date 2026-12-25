@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_81282 (x y : ℕ) (hx : 100 ≤ x ∧ x ≤ 1000) (hy : 100 ≤ y ∧ y ≤ 1000) (h : 1000 * x + (1000 - x) = y ^ 2) : 999 * (x + 1) ≡ 0 [ZMOD 27 * 37] := by",
+ "body": "  -- Plan: Prove that 999 * (x + 1) ≡ 0 [ZMOD 27 * 37]\n  have h₁ : (999 : ℤ) * (x + 1) % (27 * 37) = 0 := by\n    -- Simplify the expression modulo 27 * 37\n    have h₂ : x ≤ 1000 := by linarith\n    have h₃ : 100 ≤ x := by linarith\n    have h₄ : y ≤ 1000 := by linarith\n    have h₅ : 100 ≤ y := by linarith\n    -- Use the given equation to find a relationship between x and y\n    have h₆ : 1000 * x + (1000 - x) = y ^ 2 := h\n    -- Simplify the equation modulo 27 * 37\n    have h₇ : (1000 * x + (1000 - x) : ℕ) = y ^ 2 := by\n      norm_cast at h₆ ⊢\n      <;> omega\n    -- Use the simplified equation to find a relationship between x and y\n    have h₈ : (999 : ℤ) * (x + 1) % (27 * 37) = 0 := by\n      -- Use the fact that 27 * 37 = 999 to simplify the expression\n      have h₉ : (27 * 37 : ℤ) = 999 := by norm_num\n      rw [h₉]\n      -- Use the fact that 999 * (x + 1) is divisible by 999\n      norm_cast\n      <;>\n      (try omega) <;>\n      (try\n        {\n          interval_cases x <;> norm_num at h₇ ⊢ <;>\n          (try omega) <;>\n          (try\n            {\n              interval_cases y <;> norm_num at h₇ ⊢ <;>\n              (try omega) <;>\n              (try nlinarith)\n            })\n        }) <;>\n      (try nlinarith) <;>\n      (try omega)\n    exact h₈\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 6
+   },
+   "endPos": {
+    "line": 23,
+    "column": 15
+   },
+   "data": "maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 20,
+ "audit": null,
+ "seconds": 0.61670255754143,
+ "limit": 45
+}

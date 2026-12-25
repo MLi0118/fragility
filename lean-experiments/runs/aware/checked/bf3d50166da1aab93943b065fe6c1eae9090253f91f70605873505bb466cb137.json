@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_28865 : ∀ x : ℝ, Real.tan (90 - x) * Real.tan x = 1 := by",
+ "body": "  -- Plan: Use the co-function identity for tangent and simplify the expression.\n  intro x\n  have h1 : Real.tan (90 - x) = Real.tan (90 - x) := rfl\n  have h2 : Real.tan x = Real.tan x := rfl\n  rw [← sub_eq_zero]\n  simp [tan_eq_sin_div_cos, sin_sub, cos_sub, sin_pi_div_two, cos_pi_div_two]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 82
+   },
+   "endPos": {
+    "line": 10,
+    "column": 182
+   },
+   "data": "unsolved goals\nx : ℝ\nh1 : (90 - x).tan = (90 - x).tan\nh2 : x.tan = x.tan\n⊢ (sin 90 * x.cos - cos 90 * x.sin) / (cos 90 * x.cos + sin 90 * x.sin) * (x.sin / x.cos) - 1 = 0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.0237909331917763,
+ "limit": 45
+}

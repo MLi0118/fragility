@@ -1,0 +1,113 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Factorize 1296 and use the properties of exponents to deduce x and y.\n  have h₁ : x ≤ 10 := by\n    by_contra h\n    -- If x > 10, then 2^x > 1296, which contradicts h₀.\n    have h₂ : x ≥ 11 := by omega\n    have h₃ : 2 ^ x ≥ 2 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₂\n    have h₄ : 2 ^ x * 3 ^ y > 1296 := by\n      have h₅ : 2 ^ x ≥ 2 ^ 11 := h₃\n      have h₆ : 3 ^ y ≥ 1 := by\n        exact Nat.one_le_pow y 3 (by norm_num)\n      have h₇ : 2 ^ x * 3 ^ y ≥ 2 ^ 11 * 1 := by\n        nlinarith\n      have h₈ : 2 ^ 11 * 1 > 1296 := by norm_num\n      nlinarith\n    linarith\n  have h₂ : y ≤ 10 := by\n    by_contra h\n    -- If y > 10, then 3^y > 1296, which contradicts h₀.\n    have h₃ : y ≥ 11 := by omega\n    have h₄ : 3 ^ y ≥ 3 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₃\n    have h₅ : 2 ^ x * 3 ^ y > 1296 := by\n      have h₆ : 3 ^ y ≥ 3 ^ 11 := h₄\n      have h₇ : 2 ^ x ≥ 1 := by\n        exact Nat.one_le_pow x 2 (by norm_num)\n      have h₈ : 2 ^ x * 3 ^ y ≥ 1 * 3 ^ 11 := by\n        nlinarith\n      have h₉ : 1 * 3 ^ 11 > 1296 := by norm_num\n      nlinarith\n    linarith\n  -- Use the bounds to check all possible values of x and y.\n  interval_cases x <;> interval_cases y <;> norm_num at h₀ ⊢ <;> omega\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 16,
+      "text": "  -- Plan: Factorize 1296 and use the properties of exponents to deduce x and y.\n  have h₁ : x ≤ 10 := by\n    by_contra h\n    -- If x > 10, then 2^x > 1296, which contradicts h₀.\n    have h₂ : x ≥ 11 := by omega\n    have h₃ : 2 ^ x ≥ 2 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₂\n    have h₄ : 2 ^ x * 3 ^ y > 1296 := by\n      have h₅ : 2 ^ x ≥ 2 ^ 11 := h₃\n      have h₆ : 3 ^ y ≥ 1 := by\n        exact Nat.one_le_pow y 3 (by norm_num)\n      have h₇ : 2 ^ x * 3 ^ y ≥ 2 ^ 11 * 1 := by\n        nlinarith\n      have h₈ : 2 ^ 11 * 1 > 1296 := by norm_num\n      nlinarith\n    linarith\n"
+    },
+    {
+      "start": 17,
+      "end": 31,
+      "text": "  have h₂ : y ≤ 10 := by\n    by_contra h\n    -- If y > 10, then 3^y > 1296, which contradicts h₀.\n    have h₃ : y ≥ 11 := by omega\n    have h₄ : 3 ^ y ≥ 3 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₃\n    have h₅ : 2 ^ x * 3 ^ y > 1296 := by\n      have h₆ : 3 ^ y ≥ 3 ^ 11 := h₄\n      have h₇ : 2 ^ x ≥ 1 := by\n        exact Nat.one_le_pow x 2 (by norm_num)\n      have h₈ : 2 ^ x * 3 ^ y ≥ 1 * 3 ^ 11 := by\n        nlinarith\n      have h₉ : 1 * 3 ^ 11 > 1296 := by norm_num\n      nlinarith\n    linarith\n"
+    },
+    {
+      "start": 32,
+      "end": 34,
+      "text": "  -- Use the bounds to check all possible values of x and y.\n  interval_cases x <;> interval_cases y <;> norm_num at h₀ ⊢ <;> omega\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 11
+        },
+        "endPos": {
+          "line": 12,
+          "column": 13
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 11
+        },
+        "endPos": {
+          "line": 17,
+          "column": 13
+        },
+        "data": "unused variable `h₈`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 11
+        },
+        "endPos": {
+          "line": 27,
+          "column": 13
+        },
+        "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 32,
+          "column": 11
+        },
+        "endPos": {
+          "line": 32,
+          "column": 13
+        },
+        "data": "unused variable `h₉`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 36,
+          "column": 65
+        },
+        "endPos": {
+          "line": 36,
+          "column": 70
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'amc12b_2004_p3' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 1.7923011919483542,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "23327f2e0934a5b6ddeb3e22c05729d13a51e4f58783f4b5d698fd54de05b3f4",
+  "offset": 3,
+  "pid": "amc12b_2004_p3",
+  "arm": "a",
+  "end": 547,
+  "source": "bd34e461d1144db8d10c92984086d477833881abebb19b260c19116663e6325d"
+}

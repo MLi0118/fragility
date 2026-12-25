@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_42060 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a + b) * (b + c) * (c + a) ≥ 8 * a * b * c := by",
+ "body": "  -- Plan: Use the AM-GM inequality to prove the inequality.\n  -- First, we prove that (a + b) * (b + c) * (c + a) ≥ 8 * a * b * c.\n  -- We can use the AM-GM inequality on the terms (a + b), (b + c), and (c + a).\n  -- However, a more direct approach is to use the fact that the product of sums is greater than or equal to the product of the sums of the terms.\n  -- We will use the fact that (a + b) ≥ 2 * sqrt(a * b), (b + c) ≥ 2 * sqrt(b * c), and (c + a) ≥ 2 * sqrt(c * a).\n  -- Multiplying these inequalities together gives (a + b) * (b + c) * (c + a) ≥ 8 * a * b * c.\n  -- We will use the AM-GM inequality to prove each of these inequalities.\n  have h₁ : 0 < a * b := mul_pos ha hb\n  have h₂ : 0 < b * c := mul_pos hb hc\n  have h₃ : 0 < c * a := mul_pos hc ha\n  have h₄ : a + b ≥ 2 * Real.sqrt (a * b) := by\n    -- Prove that a + b ≥ 2 * sqrt(a * b)\n    have h₄₁ : 0 < a * b := mul_pos ha hb\n    have h₄₂ : Real.sqrt (a * b) ≤ (a + b) / 2 := by\n      -- Use the AM-GM inequality\n      nlinarith [Real.sq_sqrt (le_of_lt h₄₁), sq_nonneg (a - b)]\n    nlinarith [Real.sq_sqrt (le_of_lt h₄₁), sq_nonneg (a - b)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 133
+   },
+   "endPos": {
+    "line": 21,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nha : 0 < a\nhb : 0 < b\nhc : 0 < c\nh₁ : 0 < a * b\nh₂ : 0 < b * c\nh₃ : 0 < c * a\nh₄ : a + b ≥ 2 * √(a * b)\n⊢ (a + b) * (b + c) * (c + a) ≥ 8 * a * b * c"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.558471760712564
+}

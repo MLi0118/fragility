@@ -1,0 +1,358 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to find all pairs (x, y) of natural numbers such that 2^x * 3^y = 1296 and show that x + y = 8.\n  have h₁ : x ≤ 10 := by\n    by_contra h\n    -- If x > 10, then 2^x > 1296, which contradicts the equation.\n    have h₂ : x ≥ 11 := by omega\n    have h₃ : 2 ^ x ≥ 2 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₂\n    have h₄ : 2 ^ x * 3 ^ y ≥ 2 ^ 11 * 3 ^ y := by\n      exact Nat.mul_le_mul_right (3 ^ y) h₃\n    have h₅ : 2 ^ 11 * 3 ^ y > 1296 := by\n      have h₅₁ : 3 ^ y ≥ 1 := by\n        exact Nat.one_le_pow y 3 (by omega)\n      have h₅₂ : 2 ^ 11 * 3 ^ y ≥ 2 ^ 11 * 1 := by\n        exact Nat.mul_le_mul_left (2 ^ 11) h₅₁\n      have h₅₃ : 2 ^ 11 * 1 = 2048 := by norm_num\n      have h₅₄ : 2 ^ 11 * 3 ^ y ≥ 2048 := by\n        linarith\n      have h₅₅ : 2048 > 1296 := by norm_num\n      linarith\n    linarith\n  \n  have h₂ : y ≤ 10 := by\n    by_contra h\n    -- If y > 10, then 3^y > 1296, which contradicts the equation.\n    have h₃ : y ≥ 11 := by omega\n    have h₄ : 3 ^ y ≥ 3 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₃\n    have h₅ : 2 ^ x * 3 ^ y ≥ 2 ^ x * 3 ^ 11 := by\n      exact Nat.mul_le_mul_left (2 ^ x) h₄\n    have h₆ : 2 ^ x * 3 ^ 11 > 1296 := by\n      have h₆₁ : 2 ^ x ≥ 1 := by\n        exact Nat.one_le_pow x 2 (by omega)\n      have h₆₂ : 2 ^ x * 3 ^ 11 ≥ 1 * 3 ^ 11 := by\n        exact Nat.mul_le_mul_right (3 ^ 11) h₆₁\n      have h₆₃ : 1 * 3 ^ 11 = 177147 := by norm_num\n      have h₆₄ : 2 ^ x * 3 ^ 11 ≥ 177147 := by\n        linarith\n      have h₆₅ : 177147 > 1296 := by norm_num\n      linarith\n    linarith\n  \n  -- We now check all possible values of x and y to find the unique solution.\n  have h₃ : x + y = 8 := by\n    interval_cases x <;> interval_cases y <;> norm_num at h₀ ⊢ <;>\n      (try omega) <;> (try nlinarith) <;> (try\n        {\n          ring_nf at h₀ ⊢\n          omega\n        })\n    <;> (try\n      {\n        norm_num at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        nlinarith\n      })\n    <;> (try\n      {\n        ring_nf at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        norm_num at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        nlinarith\n      })\n    <;> (try\n      {\n        ring_nf at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        norm_num at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        nlinarith\n      })\n    <;> (try\n      {\n        ring_nf at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        norm_num at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        nlinarith\n      })\n    <;> (try\n      {\n        ring_nf at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        norm_num at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        nlinarith\n      })\n  exact h₃\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 20,
+      "text": "  -- Plan: We need to find all pairs (x, y) of natural numbers such that 2^x * 3^y = 1296 and show that x + y = 8.\n  have h₁ : x ≤ 10 := by\n    by_contra h\n    -- If x > 10, then 2^x > 1296, which contradicts the equation.\n    have h₂ : x ≥ 11 := by omega\n    have h₃ : 2 ^ x ≥ 2 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₂\n    have h₄ : 2 ^ x * 3 ^ y ≥ 2 ^ 11 * 3 ^ y := by\n      exact Nat.mul_le_mul_right (3 ^ y) h₃\n    have h₅ : 2 ^ 11 * 3 ^ y > 1296 := by\n      have h₅₁ : 3 ^ y ≥ 1 := by\n        exact Nat.one_le_pow y 3 (by omega)\n      have h₅₂ : 2 ^ 11 * 3 ^ y ≥ 2 ^ 11 * 1 := by\n        exact Nat.mul_le_mul_left (2 ^ 11) h₅₁\n      have h₅₃ : 2 ^ 11 * 1 = 2048 := by norm_num\n      have h₅₄ : 2 ^ 11 * 3 ^ y ≥ 2048 := by\n        linarith\n      have h₅₅ : 2048 > 1296 := by norm_num\n      linarith\n    linarith\n"
+    },
+    {
+      "start": 21,
+      "end": 40,
+      "text": "  \n  have h₂ : y ≤ 10 := by\n    by_contra h\n    -- If y > 10, then 3^y > 1296, which contradicts the equation.\n    have h₃ : y ≥ 11 := by omega\n    have h₄ : 3 ^ y ≥ 3 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₃\n    have h₅ : 2 ^ x * 3 ^ y ≥ 2 ^ x * 3 ^ 11 := by\n      exact Nat.mul_le_mul_left (2 ^ x) h₄\n    have h₆ : 2 ^ x * 3 ^ 11 > 1296 := by\n      have h₆₁ : 2 ^ x ≥ 1 := by\n        exact Nat.one_le_pow x 2 (by omega)\n      have h₆₂ : 2 ^ x * 3 ^ 11 ≥ 1 * 3 ^ 11 := by\n        exact Nat.mul_le_mul_right (3 ^ 11) h₆₁\n      have h₆₃ : 1 * 3 ^ 11 = 177147 := by norm_num\n      have h₆₄ : 2 ^ x * 3 ^ 11 ≥ 177147 := by\n        linarith\n      have h₆₅ : 177147 > 1296 := by norm_num\n      linarith\n    linarith\n"
+    },
+    {
+      "start": 41,
+      "end": 114,
+      "text": "  \n  -- We now check all possible values of x and y to find the unique solution.\n  have h₃ : x + y = 8 := by\n    interval_cases x <;> interval_cases y <;> norm_num at h₀ ⊢ <;>\n      (try omega) <;> (try nlinarith) <;> (try\n        {\n          ring_nf at h₀ ⊢\n          omega\n        })\n    <;> (try\n      {\n        norm_num at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        nlinarith\n      })\n    <;> (try\n      {\n        ring_nf at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        norm_num at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        nlinarith\n      })\n    <;> (try\n      {\n        ring_nf at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        norm_num at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        nlinarith\n      })\n    <;> (try\n      {\n        ring_nf at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        norm_num at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        nlinarith\n      })\n    <;> (try\n      {\n        ring_nf at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        norm_num at h₀ ⊢\n        <;> omega\n      })\n    <;> (try\n      {\n        nlinarith\n      })\n"
+    },
+    {
+      "start": 115,
+      "end": 116,
+      "text": "  exact h₃\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 16,
+          "column": 11
+        },
+        "endPos": {
+          "line": 16,
+          "column": 14
+        },
+        "data": "unused variable `h₅₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 11
+        },
+        "endPos": {
+          "line": 18,
+          "column": 14
+        },
+        "data": "unused variable `h₅₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 11
+        },
+        "endPos": {
+          "line": 19,
+          "column": 14
+        },
+        "data": "unused variable `h₅₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 11
+        },
+        "endPos": {
+          "line": 21,
+          "column": 14
+        },
+        "data": "unused variable `h₅₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 36,
+          "column": 11
+        },
+        "endPos": {
+          "line": 36,
+          "column": 14
+        },
+        "data": "unused variable `h₆₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 38,
+          "column": 11
+        },
+        "endPos": {
+          "line": 38,
+          "column": 14
+        },
+        "data": "unused variable `h₆₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 39,
+          "column": 11
+        },
+        "endPos": {
+          "line": 39,
+          "column": 14
+        },
+        "data": "unused variable `h₆₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 41,
+          "column": 11
+        },
+        "endPos": {
+          "line": 41,
+          "column": 14
+        },
+        "data": "unused variable `h₆₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 48,
+          "column": 6
+        },
+        "endPos": {
+          "line": 48,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 48,
+          "column": 22
+        },
+        "endPos": {
+          "line": 48,
+          "column": 37
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 48,
+          "column": 42
+        },
+        "endPos": {
+          "line": 52,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 53,
+          "column": 8
+        },
+        "endPos": {
+          "line": 57,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 58,
+          "column": 8
+        },
+        "endPos": {
+          "line": 61,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 62,
+          "column": 8
+        },
+        "endPos": {
+          "line": 66,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 67,
+          "column": 8
+        },
+        "endPos": {
+          "line": 71,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 72,
+          "column": 8
+        },
+        "endPos": {
+          "line": 75,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 76,
+          "column": 8
+        },
+        "endPos": {
+          "line": 80,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 81,
+          "column": 8
+        },
+        "endPos": {
+          "line": 85,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 86,
+          "column": 8
+        },
+        "endPos": {
+          "line": 89,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 90,
+          "column": 8
+        },
+        "endPos": {
+          "line": 94,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 95,
+          "column": 8
+        },
+        "endPos": {
+          "line": 99,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 100,
+          "column": 8
+        },
+        "endPos": {
+          "line": 103,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 104,
+          "column": 8
+        },
+        "endPos": {
+          "line": 108,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 109,
+          "column": 8
+        },
+        "endPos": {
+          "line": 113,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 114,
+          "column": 8
+        },
+        "endPos": {
+          "line": 117,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'amc12b_2004_p3' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 1.2637753607705235,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "822a6f6a2224d8212ecb45ab5325923154890217220590b9aff221482eebd915",
+  "offset": 3,
+  "pid": "amc12b_2004_p3",
+  "arm": "a",
+  "end": 1145,
+  "source": "319e790932cece0a41e12875a26e6c8bafa0b138d261a725f7245f063c21058c"
+}

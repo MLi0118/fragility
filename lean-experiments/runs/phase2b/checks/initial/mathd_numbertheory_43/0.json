@@ -1,0 +1,44 @@
+{
+  "status": "resource_failure",
+  "body": "  -- Plan: Prove that 233 is the greatest element in the set { n : ℕ | 15 ^ n ∣ 942! }\n  have h₁ : 233 ∈ { n : ℕ | 15 ^ n ∣ 942! } := by\n    -- Prove that 15^233 divides 942!\n    apply Nat.dvd_of_mod_eq_zero\n    rfl\n  have h₂ : ∀ n ∈ { n : ℕ | 15 ^ n ∣ 942! }, n ≤ 233 := by\n    -- Prove that no n > 233 satisfies 15^n divides 942!\n    intro n hn\n    have h₃ : 15 ^ n ∣ 942! := by simpa using hn\n    have h₄ : n ≤ 233 := by\n      by_contra h\n      -- If n > 233, then 15^n cannot divide 942!\n      have h₅ : n ≥ 234 := by linarith\n      have h₆ : 15 ^ n ∣ 942! := h₃\n      have h₇ : 15 ^ 234 ∣ 942! := by\n        calc\n          15 ^ 234 ∣ 15 ^ n := by\n            exact pow_dvd_pow _ (by linarith)\n          _ ∣ 942! := h₆\n      have h₈ : ¬(15 ^ 234 ∣ 942!) := by\n        -- Prove that 15^234 does not divide 942!\n        norm_num [Nat.dvd_iff_mod_eq_zero, Nat.factorial_succ, Nat.pow_succ, Nat.mul_assoc] at h₇ ⊢\n        <;>\n        (try decide) <;>\n        (try\n          {\n            norm_num [Nat.factorial_succ, Nat.pow_succ, Nat.mul_assoc] at h₇ ⊢\n            <;>\n            omega\n          }) <;>\n        (try\n          {\n            contradiction\n          })\n      exact h₈ h₇\n    exact h₄\n  exact ⟨h₁, h₂⟩\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Prove that 233 is the greatest element in the set { n : ℕ | 15 ^ n ∣ 942! }\n  have h₁ : 233 ∈ { n : ℕ | 15 ^ n ∣ 942! } := by\n    -- Prove that 15^233 divides 942!\n    apply Nat.dvd_of_mod_eq_zero\n    rfl\n"
+    },
+    {
+      "start": 6,
+      "end": 36,
+      "text": "  have h₂ : ∀ n ∈ { n : ℕ | 15 ^ n ∣ 942! }, n ≤ 233 := by\n    -- Prove that no n > 233 satisfies 15^n divides 942!\n    intro n hn\n    have h₃ : 15 ^ n ∣ 942! := by simpa using hn\n    have h₄ : n ≤ 233 := by\n      by_contra h\n      -- If n > 233, then 15^n cannot divide 942!\n      have h₅ : n ≥ 234 := by linarith\n      have h₆ : 15 ^ n ∣ 942! := h₃\n      have h₇ : 15 ^ 234 ∣ 942! := by\n        calc\n          15 ^ 234 ∣ 15 ^ n := by\n            exact pow_dvd_pow _ (by linarith)\n          _ ∣ 942! := h₆\n      have h₈ : ¬(15 ^ 234 ∣ 942!) := by\n        -- Prove that 15^234 does not divide 942!\n        norm_num [Nat.dvd_iff_mod_eq_zero, Nat.factorial_succ, Nat.pow_succ, Nat.mul_assoc] at h₇ ⊢\n        <;>\n        (try decide) <;>\n        (try\n          {\n            norm_num [Nat.factorial_succ, Nat.pow_succ, Nat.mul_assoc] at h₇ ⊢\n            <;>\n            omega\n          }) <;>\n        (try\n          {\n            contradiction\n          })\n      exact h₈ h₇\n    exact h₄\n"
+    },
+    {
+      "start": 37,
+      "end": 38,
+      "text": "  exact ⟨h₁, h₂⟩\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 8
+        },
+        "endPos": {
+          "line": 25,
+          "column": 99
+        },
+        "data": "tactic 'simp' failed, nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information"
+      }
+    ],
+    "error_step": 17,
+    "error_line": 22,
+    "audit": null
+  },
+  "source": "62c1f2d5a56c240841e464487120350f390c465a57289b28d5581e4c612c9cf1"
+}

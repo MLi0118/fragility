@@ -1,0 +1,157 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will prove this by showing that the inequality holds for all integers k > 1.\n  -- First, we will handle the case when k = 2 and k = 3 separately.\n  -- For k ≥ 4, we will use induction or direct algebraic manipulation.\n  have h₁ : (k : ℝ) ≥ 2 := by\n    exact_mod_cast Nat.succ_le_iff.mpr hk\n  have h₂ : (k : ℝ) - 1 ≥ 1 := by\n    have h₃ : (k : ℝ) ≥ 2 := h₁\n    linarith\n  have h₃ : (k : ℝ) ^ 3 > 0 := by positivity\n  have h₄ : (k : ℝ) ^ 2 > 0 := by positivity\n  have h₅ : ((k : ℝ) - 1) ^ 2 > 0 := by\n    have h₅₁ : (k : ℝ) - 1 ≥ 1 := h₂\n    nlinarith\n  -- Use the above inequalities to prove the main inequality.\n  have h₆ : (1 : ℝ) / k ^ 3 < 1 / 2 * (1 / (k - 1) ^ 2 - 1 / k ^ 2) := by\n    have h₆₁ : (1 : ℝ) / k ^ 3 < 1 / 2 * (1 / (k - 1) ^ 2 - 1 / k ^ 2) := by\n      -- Use the fact that k ≥ 2 to prove the inequality.\n      have h₆₂ : (k : ℝ) ≥ 2 := h₁\n      have h₆₃ : (k : ℝ) - 1 ≥ 1 := h₂\n      have h₆₄ : (k : ℝ) ^ 3 > 0 := h₃\n      have h₆₅ : (k : ℝ) ^ 2 > 0 := h₄\n      have h₆₆ : ((k : ℝ) - 1) ^ 2 > 0 := h₅\n      -- Use the above inequalities to prove the main inequality.\n      field_simp\n      rw [div_lt_div_iff (by positivity) (by positivity)]\n      -- Use nlinarith to prove the inequality.\n      nlinarith [sq_nonneg ((k : ℝ) - 2), sq_nonneg ((k : ℝ) ^ 2 - 2 * (k : ℝ)),\n        sq_nonneg ((k : ℝ) ^ 2 - 3 * (k : ℝ) + 2), sq_nonneg ((k : ℝ) ^ 2 - 4 * (k : ℝ) + 3)]\n    exact h₆₁\n  exact h₆\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: We will prove this by showing that the inequality holds for all integers k > 1.\n  -- First, we will handle the case when k = 2 and k = 3 separately.\n  -- For k ≥ 4, we will use induction or direct algebraic manipulation.\n  have h₁ : (k : ℝ) ≥ 2 := by\n    exact_mod_cast Nat.succ_le_iff.mpr hk\n"
+    },
+    {
+      "start": 6,
+      "end": 8,
+      "text": "  have h₂ : (k : ℝ) - 1 ≥ 1 := by\n    have h₃ : (k : ℝ) ≥ 2 := h₁\n    linarith\n"
+    },
+    {
+      "start": 9,
+      "end": 9,
+      "text": "  have h₃ : (k : ℝ) ^ 3 > 0 := by positivity\n"
+    },
+    {
+      "start": 10,
+      "end": 10,
+      "text": "  have h₄ : (k : ℝ) ^ 2 > 0 := by positivity\n"
+    },
+    {
+      "start": 11,
+      "end": 13,
+      "text": "  have h₅ : ((k : ℝ) - 1) ^ 2 > 0 := by\n    have h₅₁ : (k : ℝ) - 1 ≥ 1 := h₂\n    nlinarith\n"
+    },
+    {
+      "start": 14,
+      "end": 29,
+      "text": "  -- Use the above inequalities to prove the main inequality.\n  have h₆ : (1 : ℝ) / k ^ 3 < 1 / 2 * (1 / (k - 1) ^ 2 - 1 / k ^ 2) := by\n    have h₆₁ : (1 : ℝ) / k ^ 3 < 1 / 2 * (1 / (k - 1) ^ 2 - 1 / k ^ 2) := by\n      -- Use the fact that k ≥ 2 to prove the inequality.\n      have h₆₂ : (k : ℝ) ≥ 2 := h₁\n      have h₆₃ : (k : ℝ) - 1 ≥ 1 := h₂\n      have h₆₄ : (k : ℝ) ^ 3 > 0 := h₃\n      have h₆₅ : (k : ℝ) ^ 2 > 0 := h₄\n      have h₆₆ : ((k : ℝ) - 1) ^ 2 > 0 := h₅\n      -- Use the above inequalities to prove the main inequality.\n      field_simp\n      rw [div_lt_div_iff (by positivity) (by positivity)]\n      -- Use nlinarith to prove the inequality.\n      nlinarith [sq_nonneg ((k : ℝ) - 2), sq_nonneg ((k : ℝ) ^ 2 - 2 * (k : ℝ)),\n        sq_nonneg ((k : ℝ) ^ 2 - 3 * (k : ℝ) + 2), sq_nonneg ((k : ℝ) ^ 2 - 4 * (k : ℝ) + 3)]\n    exact h₆₁\n"
+    },
+    {
+      "start": 30,
+      "end": 31,
+      "text": "  exact h₆\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 11,
+          "column": 9
+        },
+        "endPos": {
+          "line": 11,
+          "column": 11
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 16,
+          "column": 9
+        },
+        "endPos": {
+          "line": 16,
+          "column": 12
+        },
+        "data": "unused variable `h₅₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 11
+        },
+        "endPos": {
+          "line": 22,
+          "column": 14
+        },
+        "data": "unused variable `h₆₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 11
+        },
+        "endPos": {
+          "line": 23,
+          "column": 14
+        },
+        "data": "unused variable `h₆₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 24,
+          "column": 11
+        },
+        "endPos": {
+          "line": 24,
+          "column": 14
+        },
+        "data": "unused variable `h₆₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 11
+        },
+        "endPos": {
+          "line": 25,
+          "column": 14
+        },
+        "data": "unused variable `h₆₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 11
+        },
+        "endPos": {
+          "line": 26,
+          "column": 14
+        },
+        "data": "unused variable `h₆₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_34548' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 1.7257417542859912,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "fc8f2654a5ef22ac508bebe179b51bf8e39eec71d02f43a4831ce8ac969f1099",
+  "offset": 4,
+  "pid": "lean_workbook_plus_34548",
+  "arm": "new2",
+  "end": 604,
+  "source": "0b5879273285f22725f3d3a93f19185596822be93b6e46b02ec7903617fc3285"
+}

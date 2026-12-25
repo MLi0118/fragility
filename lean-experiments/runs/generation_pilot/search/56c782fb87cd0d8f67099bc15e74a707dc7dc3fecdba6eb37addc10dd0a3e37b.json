@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_80943 (a b c : ℝ) :\n  Real.sin (a + b - 2 * c) * Real.cos b - Real.sin (a + c - 2 * b) * Real.cos c\n  = Real.sin (b - c) * (Real.cos (b + c - a) + Real.cos (a + c - b) + Real.cos (a + b - c)) := by",
+ "body": "  try\n    have h1 : Real.sin (a + b - 2 * c) = Real.sin (a + b) * Real.cos (2 * c) - Real.cos (a + b) * Real.sin (2 * c) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h2 : Real.sin (a + c - 2 * b) = Real.sin (a + c) * Real.cos (2 * b) - Real.cos (a + c) * Real.sin (2 * b) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h3 : Real.sin (b - c) = Real.sin b * Real.cos c - Real.cos b * Real.sin c := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h4 : Real.cos (b + c - a) = Real.cos (b + c) * Real.cos a + Real.sin (b + c) * Real.sin a := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h4₁ : Real.cos (b + c - a) = Real.cos (b + c - a) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 161
+   },
+   "endPos": {
+    "line": 21,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 95
+   },
+   "endPos": {
+    "line": 21,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nh4₁ : (b + c - a).cos = (b + c - a).cos\n⊢ (a + b - 2 * c).sin * b.cos - (a + c - 2 * b).sin * c.cos =\n    (b - c).sin * ((b + c - a).cos + (a + c - b).cos + (a + b - c).cos)"
+  }
+ ],
+ "error_step": 16,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 2.1950006065890193
+}

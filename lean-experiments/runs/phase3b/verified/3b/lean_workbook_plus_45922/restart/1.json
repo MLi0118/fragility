@@ -1,0 +1,81 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Expand (p / q + q ^ 2) ^ 3 using the binomial theorem and simplify.\n  intro p q\n  have h₁ : (p / q + q ^ 2) ^ 3 = (p / q) ^ 3 + 3 * (p / q) ^ 2 * q ^ 2 + 3 * (p / q) * (q ^ 2) ^ 2 + (q ^ 2) ^ 3 := by\n    ring_nf\n    <;> simp [pow_succ, mul_assoc, mul_comm, mul_left_comm]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n  rw [h₁]\n  have h₂ : (p / q) ^ 3 + 3 * (p / q) ^ 2 * q ^ 2 + 3 * (p / q) * (q ^ 2) ^ 2 + (q ^ 2) ^ 3 = (p / q) ^ 3 + 3 * p ^ 2 + 3 * p * q ^ 3 + q ^ 6 := by\n    have h₃ : (p / q) ^ 2 * q ^ 2 = p ^ 2 := by\n      by_cases h : q = 0\n      · -- If q = 0, the expression simplifies to 0\n        simp [h]\n        <;> ring_nf\n        <;> field_simp [h]\n        <;> ring_nf\n      · -- If q ≠ 0, simplify the expression\n        have h₄ : q ≠ 0 := h\n        field_simp [h₄]\n        <;> ring_nf\n        <;> field_simp [h₄]\n        <;> ring_nf\n    have h₄ : (p / q) * (q ^ 2) ^ 2 = p * q ^ 3 := by\n      by_cases h : q = 0\n      · -- If q = 0, the expression simplifies to 0\n        simp [h]\n        <;> ring_nf\n        <;> field_simp [h]\n        <;> ring_nf\n      · -- If q ≠ 0, simplify the expression\n        have h₅ : q ≠ 0 := h\n        field_simp [h₅]\n        <;> ring_nf\n        <;> field_simp [h₅]\n        <;> ring_nf\n    have h₅ : (q ^ 2) ^ 3 = q ^ 6 := by\n      ring_nf\n    rw [h₃, h₄, h₅]\n    <;> ring_nf\n  rw [h₂]\n  <;> ring_nf\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Expand (p / q + q ^ 2) ^ 3 using the binomial theorem and simplify.\n  intro p q\n"
+    },
+    {
+      "start": 3,
+      "end": 8,
+      "text": "  have h₁ : (p / q + q ^ 2) ^ 3 = (p / q) ^ 3 + 3 * (p / q) ^ 2 * q ^ 2 + 3 * (p / q) * (q ^ 2) ^ 2 + (q ^ 2) ^ 3 := by\n    ring_nf\n    <;> simp [pow_succ, mul_assoc, mul_comm, mul_left_comm]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n"
+    },
+    {
+      "start": 9,
+      "end": 9,
+      "text": "  rw [h₁]\n"
+    },
+    {
+      "start": 10,
+      "end": 40,
+      "text": "  have h₂ : (p / q) ^ 3 + 3 * (p / q) ^ 2 * q ^ 2 + 3 * (p / q) * (q ^ 2) ^ 2 + (q ^ 2) ^ 3 = (p / q) ^ 3 + 3 * p ^ 2 + 3 * p * q ^ 3 + q ^ 6 := by\n    have h₃ : (p / q) ^ 2 * q ^ 2 = p ^ 2 := by\n      by_cases h : q = 0\n      · -- If q = 0, the expression simplifies to 0\n        simp [h]\n        <;> ring_nf\n        <;> field_simp [h]\n        <;> ring_nf\n      · -- If q ≠ 0, simplify the expression\n        have h₄ : q ≠ 0 := h\n        field_simp [h₄]\n        <;> ring_nf\n        <;> field_simp [h₄]\n        <;> ring_nf\n    have h₄ : (p / q) * (q ^ 2) ^ 2 = p * q ^ 3 := by\n      by_cases h : q = 0\n      · -- If q = 0, the expression simplifies to 0\n        simp [h]\n        <;> ring_nf\n        <;> field_simp [h]\n        <;> ring_nf\n      · -- If q ≠ 0, simplify the expression\n        have h₅ : q ≠ 0 := h\n        field_simp [h₅]\n        <;> ring_nf\n        <;> field_simp [h₅]\n        <;> ring_nf\n    have h₅ : (q ^ 2) ^ 3 = q ^ 6 := by\n      ring_nf\n    rw [h₃, h₄, h₅]\n    <;> ring_nf\n"
+    },
+    {
+      "start": 41,
+      "end": 43,
+      "text": "  rw [h₂]\n  <;> ring_nf\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 12
+        },
+        "endPos": {
+          "line": 19,
+          "column": 26
+        },
+        "data": "simp made no progress"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 6
+        },
+        "endPos": {
+          "line": 16,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase pos\np q : ℝ\nh₁ : (p / q + q ^ 2) ^ 3 = (p / q) ^ 3 + 3 * (p / q) ^ 2 * q ^ 2 + 3 * (p / q) * (q ^ 2) ^ 2 + (q ^ 2) ^ 3\nh : q = 0\n⊢ 0 = p ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 42,
+          "column": 8
+        },
+        "endPos": {
+          "line": 42,
+          "column": 10
+        },
+        "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (p / q) ^ 2 * q ^ 2\np q : ℝ\nh₁ : (p / q + q ^ 2) ^ 3 = (p / q) ^ 3 + 3 * (p / q) ^ 2 * q ^ 2 + 3 * (p / q) * (q ^ 2) ^ 2 + (q ^ 2) ^ 3\nh₃ : (p / q) ^ 2 * q ^ 2 = p ^ 2\nh₄ : p / q * (q ^ 2) ^ 2 = p * q ^ 3\nh₅ : (q ^ 2) ^ 3 = q ^ 6\n⊢ (p / q) ^ 3 + 3 * (p / q) ^ 2 * q ^ 2 + 3 * (p / q) * (q ^ 2) ^ 2 + (q ^ 2) ^ 3 =\n    (p / q) ^ 3 + 3 * p ^ 2 + 3 * p * q ^ 3 + q ^ 6"
+      }
+    ],
+    "error_step": 15,
+    "error_line": 16,
+    "audit": null
+  },
+  "source": "c313a036a92d9a8bc0e5c528039dbb839d597af6f8cf477707f113acecd79aef",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 0.4200388500466943
+}

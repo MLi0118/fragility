@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_36620 (θ : ℝ) : sin (2 * θ) = 2 / (tan θ + 1 / tan θ) := by",
+ "body": "  -- Plan: Prove the identity using trigonometric identities and algebraic manipulations.\n  have h₁ : sin (2 * θ) = 2 * sin θ * cos θ := by\n    rw [sin_two_mul]\n    <;> ring\n  have h₂ : tan θ = sin θ / cos θ := by\n    rw [tan_eq_sin_div_cos]\n  have h₃ : 2 / (tan θ + 1 / tan θ) = 2 / ((sin θ / cos θ) + 1 / (sin θ / cos θ)) := by\n    rw [h₂]\n    <;> field_simp [h₂]\n    <;> ring\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 84
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\nθ : ℝ\nh₁ : (2 * θ).sin = 2 * θ.sin * θ.cos\nh₂ : θ.tan = θ.sin / θ.cos\nh₃ : 2 / (θ.tan + 1 / θ.tan) = 2 / (θ.sin / θ.cos + 1 / (θ.sin / θ.cos))\n⊢ (2 * θ).sin = 2 / (θ.tan + 1 / θ.tan)"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 0.5406281184405088
+}

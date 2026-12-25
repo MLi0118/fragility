@@ -1,0 +1,71 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_50763 (x y : ℝ) (hx: x₁ ≥ x₂ ∧ x₂ ≥ x₃) (hy: y₁ ≤ y₂ ∧ y₂ ≤ y₃) : (x₁ + x₂ + x₃) * (y₁ + y₂ + y₃) ≥ 3 * (x₁ * y₁ + x₂ * y₂ + x₃ * y₃) := by",
+ "body": "  -- Plan: We will use the given inequalities to establish the desired inequality.\n  -- Step 1: Expand the left-hand side (LHS) of the inequality.\n  have h1 : (x₁ + x₂ + x₃) * (y₁ + y₂ + y₃) = x₁ * y₁ + x₁ * y₂ + x₁ * y₃ + x₂ * y₁ + x₂ * y₂ + x₂ * y₃ + x₃ * y₁ + x₃ * y₂ + x₃ * y₃ := by\n    ring\n  -- Step 2: Rewrite the inequality using the expanded form.\n  have h2 : (x₁ + x₂ + x₃) * (y₁ + y₂ + y₃) ≥ 3 * (x₁ * y₁ + x₂ * y₂ + x₃ * y₃) := by\n    rw [h1]\n    -- Step 3: Use the given inequalities to prove the inequality.\n    have h3 : x₁ * y₂ + x₂ * y₁ ≥ 2 * x₁ * y₁ := by\n      (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n        mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.2),\n        mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hy.2),\n        mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.1)]\n    have h4 : x₁ * y₃ + x₃ * y₁ ≥ 2 * x₁ * y₁ := by\n      (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n        mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.2),\n        mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hy.2),\n        mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.1)]\n    have h5 : x₂ * y₃ + x₃ * y₂ ≥ 2 * x₂ * y₂ := by\n      (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n        mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.2),\n        mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hy.2),\n        mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.1)]\n    -- Step 4: Combine the inequalities to prove the final result.\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.2),\n      mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hy.2),\n      mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.1)]\n  exact h2\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 13,
+    "column": 170
+   },
+   "endPos": {
+    "line": 13,
+    "column": 174
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 7
+   },
+   "endPos": {
+    "line": 13,
+    "column": 175
+   },
+   "data": "unsolved goals\nx₁ x₂ x₃ y₁ y₂ y₃ : ℕ\nx y : ℝ\nhx : x₁ ≥ x₂ ∧ x₂ ≥ x₃\nhy : y₁ ≤ y₂ ∧ y₂ ≤ y₃\nh1 :\n  (x₁ + x₂ + x₃) * (y₁ + y₂ + y₃) =\n    x₁ * y₁ + x₁ * y₂ + x₁ * y₃ + x₂ * y₁ + x₂ * y₂ + x₂ * y₃ + x₃ * y₁ + x₃ * y₂ + x₃ * y₃\n⊢ x₁ * y₁ * 2 ≤ x₁ * y₂ + y₁ * x₂"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 83
+   },
+   "endPos": {
+    "line": 13,
+    "column": 176
+   },
+   "data": "unsolved goals\nx₁ x₂ x₃ y₁ y₂ y₃ : ℕ\nx y : ℝ\nhx : x₁ ≥ x₂ ∧ x₂ ≥ x₃\nhy : y₁ ≤ y₂ ∧ y₂ ≤ y₃\nh1 :\n  (x₁ + x₂ + x₃) * (y₁ + y₂ + y₃) =\n    x₁ * y₁ + x₁ * y₂ + x₁ * y₃ + x₂ * y₁ + x₂ * y₂ + x₂ * y₃ + x₃ * y₁ + x₃ * y₂ + x₃ * y₃\nh3 : x₁ * y₂ + x₂ * y₁ ≥ 2 * x₁ * y₁\n⊢ x₁ * y₁ + x₁ * y₂ + x₁ * y₃ + x₂ * y₁ + x₂ * y₂ + x₂ * y₃ + x₃ * y₁ + x₃ * y₂ + x₃ * y₃ ≥\n    3 * (x₁ * y₁ + x₂ * y₂ + x₃ * y₃)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 164
+   },
+   "endPos": {
+    "line": 13,
+    "column": 176
+   },
+   "data": "unsolved goals\nx₁ x₂ x₃ y₁ y₂ y₃ : ℕ\nx y : ℝ\nhx : x₁ ≥ x₂ ∧ x₂ ≥ x₃\nhy : y₁ ≤ y₂ ∧ y₂ ≤ y₃\nh1 :\n  (x₁ + x₂ + x₃) * (y₁ + y₂ + y₃) =\n    x₁ * y₁ + x₁ * y₂ + x₁ * y₃ + x₂ * y₁ + x₂ * y₂ + x₂ * y₃ + x₃ * y₁ + x₃ * y₂ + x₃ * y₃\nh2 : (x₁ + x₂ + x₃) * (y₁ + y₂ + y₃) ≥ 3 * (x₁ * y₁ + x₂ * y₂ + x₃ * y₃)\n⊢ (x₁ + x₂ + x₃) * (y₁ + y₂ + y₃) ≥ 3 * (x₁ * y₁ + x₂ * y₂ + x₃ * y₃)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 8
+   },
+   "endPos": {
+    "line": 14,
+    "column": 18
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 1.1952734282240272
+}

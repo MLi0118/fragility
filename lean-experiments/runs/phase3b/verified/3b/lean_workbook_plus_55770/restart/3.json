@@ -1,0 +1,108 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the fact that for positive real numbers, the sum of reciprocals of squares is greater than or equal to the sum of reciprocals of products.\n  have h₁ : 0 < a := by linarith\n  have h₂ : 0 < b := by linarith\n  have h₃ : 0 < c := by linarith\n  have h₄ : 0 < a * b := by positivity\n  have h₅ : 0 < b * c := by positivity\n  have h₆ : 0 < c * a := by positivity\n  have h₇ : 0 < a * b * c := by positivity\n  -- Use the AM-GM inequality to prove the desired inequality.\n  have h₈ : 1 / a^2 + 1 / b^2 ≥ 2 / (a * b) := by\n    -- Prove that 1/a^2 + 1/b^2 ≥ 2/(a*b) using the AM-GM inequality.\n    field_simp [h₁.ne', h₂.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a * b)]\n  have h₉ : 1 / b^2 + 1 / c^2 ≥ 2 / (b * c) := by\n    -- Prove that 1/b^2 + 1/c^2 ≥ 2/(b*c) using the AM-GM inequality.\n    field_simp [h₂.ne', h₃.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (b - c), sq_nonneg (b + c), sq_nonneg (b * c)]\n  have h₁₀ : 1 / c^2 + 1 / a^2 ≥ 2 / (c * a) := by\n    -- Prove that 1/c^2 + 1/a^2 ≥ 2/(c*a) using the AM-GM inequality.\n    field_simp [h₃.ne', h₁.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (c - a), sq_nonneg (c + a), sq_nonneg (c * a)]\n  -- Combine the inequalities to get the final result.\n  have h₁₁ : 1 / a^2 + 1 / b^2 + 1 / c^2 ≥ 1 / (a * b) + 1 / (b * c) + 1 / (c * a) := by\n    calc\n      1 / a^2 + 1 / b^2 + 1 / c^2 = (1 / a^2 + 1 / b^2) / 2 + (1 / b^2 + 1 / c^2) / 2 + (1 / c^2 + 1 / a^2) / 2 := by ring\n      _ ≥ (2 / (a * b)) / 2 + (2 / (b * c)) / 2 + (2 / (c * a)) / 2 := by\n        gcongr <;>\n          (try norm_num) <;>\n          (try linarith) <;>\n          (try assumption) <;>\n          (try nlinarith) <;>\n          (try ring_nf at * <;> nlinarith)\n      _ = 1 / (a * b",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use the fact that for positive real numbers, the sum of reciprocals of squares is greater than or equal to the sum of reciprocals of products.\n  have h₁ : 0 < a := by linarith\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₂ : 0 < b := by linarith\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₃ : 0 < c := by linarith\n"
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "text": "  have h₄ : 0 < a * b := by positivity\n"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "text": "  have h₅ : 0 < b * c := by positivity\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  have h₆ : 0 < c * a := by positivity\n"
+    },
+    {
+      "start": 8,
+      "end": 8,
+      "text": "  have h₇ : 0 < a * b * c := by positivity\n"
+    },
+    {
+      "start": 9,
+      "end": 14,
+      "text": "  -- Use the AM-GM inequality to prove the desired inequality.\n  have h₈ : 1 / a^2 + 1 / b^2 ≥ 2 / (a * b) := by\n    -- Prove that 1/a^2 + 1/b^2 ≥ 2/(a*b) using the AM-GM inequality.\n    field_simp [h₁.ne', h₂.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a * b)]\n"
+    },
+    {
+      "start": 15,
+      "end": 19,
+      "text": "  have h₉ : 1 / b^2 + 1 / c^2 ≥ 2 / (b * c) := by\n    -- Prove that 1/b^2 + 1/c^2 ≥ 2/(b*c) using the AM-GM inequality.\n    field_simp [h₂.ne', h₃.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (b - c), sq_nonneg (b + c), sq_nonneg (b * c)]\n"
+    },
+    {
+      "start": 20,
+      "end": 24,
+      "text": "  have h₁₀ : 1 / c^2 + 1 / a^2 ≥ 2 / (c * a) := by\n    -- Prove that 1/c^2 + 1/a^2 ≥ 2/(c*a) using the AM-GM inequality.\n    field_simp [h₃.ne', h₁.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (c - a), sq_nonneg (c + a), sq_nonneg (c * a)]\n"
+    },
+    {
+      "start": 25,
+      "end": 36,
+      "text": "  -- Combine the inequalities to get the final result.\n  have h₁₁ : 1 / a^2 + 1 / b^2 + 1 / c^2 ≥ 1 / (a * b) + 1 / (b * c) + 1 / (c * a) := by\n    calc\n      1 / a^2 + 1 / b^2 + 1 / c^2 = (1 / a^2 + 1 / b^2) / 2 + (1 / b^2 + 1 / c^2) / 2 + (1 / c^2 + 1 / a^2) / 2 := by ring\n      _ ≥ (2 / (a * b)) / 2 + (2 / (b * c)) / 2 + (2 / (c * a)) / 2 := by\n        gcongr <;>\n          (try norm_num) <;>\n          (try linarith) <;>\n          (try assumption) <;>\n          (try nlinarith) <;>\n          (try ring_nf at * <;> nlinarith)\n      _ = 1 / (a * b"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 11,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 20
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', ',' or ':'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 86
+        },
+        "endPos": {
+          "line": 41,
+          "column": 20
+        },
+        "data": "unsolved goals\ncase calc.step\na b c : ℝ\nh₀ : 0 < a ∧ 0 < b ∧ 0 < c\nh₁ : 0 < a\nh₂ : 0 < b\nh₃ : 0 < c\nh₄ : 0 < a * b\nh₅ : 0 < b * c\nh₆ : 0 < c * a\nh₇ : 0 < a * b * c\nh₈ : 1 / a ^ 2 + 1 / b ^ 2 ≥ 2 / (a * b)\nh₉ : 1 / b ^ 2 + 1 / c ^ 2 ≥ 2 / (b * c)\nh₁₀ : 1 / c ^ 2 + 1 / a ^ 2 ≥ 2 / (c * a)\n⊢ 1 / (a * b) ≥ 1 / (a * b) + 1 / (b * c) + 1 / (c * a)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 75
+        },
+        "endPos": {
+          "line": 41,
+          "column": 20
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₀ : 0 < a ∧ 0 < b ∧ 0 < c\nh₁ : 0 < a\nh₂ : 0 < b\nh₃ : 0 < c\nh₄ : 0 < a * b\nh₅ : 0 < b * c\nh₆ : 0 < c * a\nh₇ : 0 < a * b * c\nh₈ : 1 / a ^ 2 + 1 / b ^ 2 ≥ 2 / (a * b)\nh₉ : 1 / b ^ 2 + 1 / c ^ 2 ≥ 2 / (b * c)\nh₁₀ : 1 / c ^ 2 + 1 / a ^ 2 ≥ 2 / (c * a)\nh₁₁ : 1 / a ^ 2 + 1 / b ^ 2 + 1 / c ^ 2 ≥ 1 / (a * b) + 1 / (b * c) + 1 / (c * a)\n⊢ 1 / a ^ 2 + 1 / b ^ 2 + 1 / c ^ 2 ≥ 1 / (a * b) + 1 / (b * c) + 1 / (c * a)"
+      }
+    ],
+    "error_step": 30,
+    "error_line": 36,
+    "audit": null
+  },
+  "source": "6567df66c2b2cd1546f206edfb8850e80dff1d944c8d5ab44cdd7690ab535029",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 2.922050353139639
+}

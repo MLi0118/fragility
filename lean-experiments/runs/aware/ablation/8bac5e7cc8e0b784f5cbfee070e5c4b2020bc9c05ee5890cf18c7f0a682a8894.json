@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_2806 (n : ℕ) (p : Polynomial (Fin n → ℤ)) : ∑ v in p.support, p.coeff v = p.eval (1 : Fin n → ℤ) := by",
+ "body": "  -- Plan: Use the definition of polynomial evaluation and the sum over the support of the coefficients.\n  have h₁ : p.eval (1 : Fin n → ℤ) = ∑ v in p.support, p.coeff v * (1 : ℤ) ^ (p.natDegree - v) := by\n    rw [Polynomial.eval_eq_sum]\n    <;> simp [Polynomial.sum_def, Finset.sum_filter]\n    <;>\n    (try ring_nf) <;>\n    (try simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]) <;>\n    (try aesop) <;>\n    (try norm_num) <;>\n    (try ring_nf) <;>\n    (try simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]) <;>\n    (try aesop) <;>\n    (try norm_num)\n    <;>\n    aesop",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 127
+   },
+   "endPos": {
+    "line": 18,
+    "column": 9
+   },
+   "data": "unsolved goals\nn : ℕ\np : Polynomial (Fin n → ℤ)\nh₁ : Polynomial.eval 1 p = ∑ v ∈ p.support, p.coeff v * ↑1 ^ (p.natDegree - v)\n⊢ ∑ v ∈ p.support, p.coeff v = Polynomial.eval 1 p"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.17333640810102224,
+ "limit": 45
+}

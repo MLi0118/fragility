@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_34871 : ∀ x : ℕ, ∑ n in Finset.range x, 2^(n-1) = 2^x - 1 := by",
+ "body": "  -- Plan: We will prove the statement by induction on x.\n  intro x\n  have h : ∑ n in Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1 := by\n    -- Base case: When x = 0, the sum is 0 and 2^0 - 1 = 0.\n    have h₁ : ∀ x : ℕ, ∑ n in Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1 := by\n      intro x\n      induction x with\n      | zero => simp\n      | succ x ih =>\n        -- Inductive step: Assume the statement holds for x, prove for x + 1.\n        cases x with\n        | zero => simp [Finset.sum_range_succ]\n        | succ x =>\n          simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n          <;>\n          (try omega) <;>\n          (try ring_nf at * <;> omega) <;>\n          (try omega)\n          <;>\n          (try\n            {\n              simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n              <;> ring_nf at * <;> omega\n            })\n          <;>\n          (try\n            {\n              simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n              <;> ring_nf at * <;> omega\n            })\n          <;>\n          (try\n            {\n              simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n              <;> ring_nf at * <;> omega\n            })\n          <;>\n          (try\n            {\n              simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n              <;> ring_nf at * <;> omega\n            })\n    exact h₁ x\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 17
+   },
+   "endPos": {
+    "line": 45,
+    "column": 14
+   },
+   "data": "unsolved goals\ncase succ.succ\nx✝ x : ℕ\nih : ∑ n ∈ Finset.range x, 2 ^ (n - 1) + 2 ^ (x - 1) = 2 ^ x + 2 ^ x - 1\n⊢ 2 ^ x + 2 ^ x - 1 + 2 ^ x = 2 ^ x + 2 ^ x + (2 ^ x + 2 ^ x) - 1"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 1.573514772579074,
+ "limit": 45
+}

@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_71317 (n : ℤ) : n^2 + 3*n - 2 = 2*n ↔ n = 1 ∨ n = -2 := by",
+ "body": "  -- Plan:\n  -- 1. Start with the equation n^2 + 3n - 2 = 2n\n  -- 2. Move all terms to one side to set the equation to zero: n^2 + 3n - 2 - 2n = 0\n  -- 3. Combine like terms: n^2 + n - 2 = 0\n  -- 4. Factor the quadratic equation: (n + 2)(n - 1) = 0\n  -- 5. Solve for n: n + 2 = 0 or n - 1 = 0\n  -- 6. The solutions are n = -2 and n = 1\n  constructor\n  · intro h\n    have : n^2 + n - 2 = 0 := by linarith\n    have : (n + 2) * (n - 1) = 0 := by linarith\n    have : n + 2 = 0 ∨ n - 1 = 0 := eq_zero_or_eq_zero_of_mul_eq_zero this\n    cases' this with h1 h2\n    · left\n      (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n    · right\n      (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  · rintro (rfl | rfl) <;> linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 155
+   },
+   "endPos": {
+    "line": 18,
+    "column": 165
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 155
+   },
+   "endPos": {
+    "line": 20,
+    "column": 165
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 1.0965825719758868
+}

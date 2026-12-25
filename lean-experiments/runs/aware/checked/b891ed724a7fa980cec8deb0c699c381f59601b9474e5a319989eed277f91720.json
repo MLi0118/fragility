@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_60535 : ∀ a b : ℝ, (a * b) ≥ 0 → a^3 + b^3 = (a + b) * (a^2 - a * b + b^2) ∧ a^3 + b^3 ≤ 64^3 := by",
+ "body": "  -- Plan: Prove the two parts of the conjunction separately.\n  intro a b h\n  have h₁ : a^3 + b^3 = (a + b) * (a^2 - a * b + b^2) := by\n    -- Prove the algebraic identity: a^3 + b^3 = (a + b)(a^2 - ab + b^2)\n    ring\n  have h₂ : a^3 + b^3 ≤ 64^3 := by\n    -- Prove that a^3 + b^3 ≤ 64^3\n    have h₃ : a * b ≥ 0 := h\n    have h₄ : a ^ 3 + b ^ 3 ≤ 64 ^ 3 := by\n      -- Use the fact that a * b ≥ 0 to bound a and b\n      nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a + b - 8), sq_nonneg (a + b + 8),\n        sq_nonneg (a - b - 8), sq_nonneg (a - b + 8), sq_nonneg (a + b - 16), sq_nonneg (a + b + 16),\n        sq_nonneg (a - b - 16), sq_nonneg (a - b + 16)]\n    exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 6
+   },
+   "endPos": {
+    "line": 16,
+    "column": 55
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na b : ℝ\nh : a * b ≥ 0\nh₁ : a ^ 3 + b ^ 3 = (a + b) * (a ^ 2 - a * b + b ^ 2)\nh₃ : a * b ≥ 0\na✝ : a ^ 3 + b ^ 3 > 64 ^ 3\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 1.9852586640045047,
+ "limit": 45
+}

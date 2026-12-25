@@ -1,0 +1,209 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use trigonometric identities to express sin^2((x + y)/2) in terms of x and y.\n  -- We know that sin^2 θ = (1 - cos(2θ)) / 2, so sin^2((x + y)/2) = (1 - cos(x + y)) / 2.\n  -- We need to prove that cos(x + y) = 1.\n  -- Use the cosine addition formula: cos(x + y) = cos x cos y - sin x sin y.\n  -- Substitute h₁ and h₂ into the formula to get cos(x + y) = cos y cos y - (-sin y) sin y = cos^2 y + sin^2 y = 1.\n  -- Therefore, sin^2((x + y)/2) = (1 - 1)/2 = 0.\n  have h₃ : Real.cos (x + y) = 1 := by\n    have h₄ : Real.cos (x + y) = Real.cos x * Real.cos y - Real.sin x * Real.sin y := by\n      rw [Real.cos_add]\n    rw [h₄]\n    rw [h₁, h₂]\n    have h₅ : Real.cos y * Real.cos y - (-Real.sin y) * Real.sin y = Real.cos y ^ 2 + Real.sin y ^ 2 := by\n      ring_nf\n      <;> nlinarith [Real.sin_le_one y, Real.cos_le_one y, Real.sin_sq_add_cos_sq y]\n    rw [h₅]\n    have h₆ : Real.cos y ^ 2 + Real.sin y ^ 2 = 1 := by\n      rw [Real.cos_sq_add_sin_sq]\n    rw [h₆]\n    <;> ring\n    <;> nlinarith [Real.sin_le_one y, Real.cos_le_one y, Real.sin_sq_add_cos_sq y]\n  \n  have h₇ : (Real.sin ((x + y) / 2)) ^ 2 = 0 := by\n    have h₈ : Real.sin ((x + y) / 2) ^ 2 = (1 - Real.cos (x + y)) / 2 := by\n      have h₉ : Real.sin ((x + y) / 2) ^ 2 = (1 - Real.cos (x + y)) / 2 := by\n        have h₁₀ : Real.sin ((x + y) / 2) ^ 2 = (1 - Real.cos (2 * ((x + y) / 2))) / 2 := by\n          have h₁₁ : Real.sin ((x + y) / 2) ^ 2 = (1 - Real.cos (2 * ((x + y) / 2))) / 2 := by\n            rw [Real.sin_sq, Real.cos_sq]\n            <;> ring_nf\n            <;> field_simp [Real.cos_sq, Real.sin_sq]\n            <;> ring_nf\n            <;> nlinarith [Real.sin_le_one ((x + y) / 2), Real.cos_le_one ((x + y) / 2), Real.sin_sq_add_cos_sq ((x + y) / 2)]\n          rw [h₁₁]\n        rw [h₁₀]\n        <;> ring_nf\n        <;> field_simp [Real.cos_sq, Real.sin_sq]\n        <;> ring_nf\n        <;> nlinarith [Real.sin_le_one ((x + y) / 2), Real.cos_le_one ((x + y) / 2), Real.sin_sq_add_cos_sq ((x + y) / 2)]\n      rw [h₉]\n    rw [h₈]\n    rw [h₃]\n    <;> ring_nf\n    <;> nlinarith [Real.sin_le_one ((x + y) / 2), Real.cos_le_one ((x + y) / 2), Real.sin_sq_add_cos_sq ((x + y) / 2)]\n  \n  exact h₇\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 20,
+      "text": "  -- Plan: Use trigonometric identities to express sin^2((x + y)/2) in terms of x and y.\n  -- We know that sin^2 θ = (1 - cos(2θ)) / 2, so sin^2((x + y)/2) = (1 - cos(x + y)) / 2.\n  -- We need to prove that cos(x + y) = 1.\n  -- Use the cosine addition formula: cos(x + y) = cos x cos y - sin x sin y.\n  -- Substitute h₁ and h₂ into the formula to get cos(x + y) = cos y cos y - (-sin y) sin y = cos^2 y + sin^2 y = 1.\n  -- Therefore, sin^2((x + y)/2) = (1 - 1)/2 = 0.\n  have h₃ : Real.cos (x + y) = 1 := by\n    have h₄ : Real.cos (x + y) = Real.cos x * Real.cos y - Real.sin x * Real.sin y := by\n      rw [Real.cos_add]\n    rw [h₄]\n    rw [h₁, h₂]\n    have h₅ : Real.cos y * Real.cos y - (-Real.sin y) * Real.sin y = Real.cos y ^ 2 + Real.sin y ^ 2 := by\n      ring_nf\n      <;> nlinarith [Real.sin_le_one y, Real.cos_le_one y, Real.sin_sq_add_cos_sq y]\n    rw [h₅]\n    have h₆ : Real.cos y ^ 2 + Real.sin y ^ 2 = 1 := by\n      rw [Real.cos_sq_add_sin_sq]\n    rw [h₆]\n    <;> ring\n    <;> nlinarith [Real.sin_le_one y, Real.cos_le_one y, Real.sin_sq_add_cos_sq y]\n"
+    },
+    {
+      "start": 21,
+      "end": 42,
+      "text": "  \n  have h₇ : (Real.sin ((x + y) / 2)) ^ 2 = 0 := by\n    have h₈ : Real.sin ((x + y) / 2) ^ 2 = (1 - Real.cos (x + y)) / 2 := by\n      have h₉ : Real.sin ((x + y) / 2) ^ 2 = (1 - Real.cos (x + y)) / 2 := by\n        have h₁₀ : Real.sin ((x + y) / 2) ^ 2 = (1 - Real.cos (2 * ((x + y) / 2))) / 2 := by\n          have h₁₁ : Real.sin ((x + y) / 2) ^ 2 = (1 - Real.cos (2 * ((x + y) / 2))) / 2 := by\n            rw [Real.sin_sq, Real.cos_sq]\n            <;> ring_nf\n            <;> field_simp [Real.cos_sq, Real.sin_sq]\n            <;> ring_nf\n            <;> nlinarith [Real.sin_le_one ((x + y) / 2), Real.cos_le_one ((x + y) / 2), Real.sin_sq_add_cos_sq ((x + y) / 2)]\n          rw [h₁₁]\n        rw [h₁₀]\n        <;> ring_nf\n        <;> field_simp [Real.cos_sq, Real.sin_sq]\n        <;> ring_nf\n        <;> nlinarith [Real.sin_le_one ((x + y) / 2), Real.cos_le_one ((x + y) / 2), Real.sin_sq_add_cos_sq ((x + y) / 2)]\n      rw [h₉]\n    rw [h₈]\n    rw [h₃]\n    <;> ring_nf\n    <;> nlinarith [Real.sin_le_one ((x + y) / 2), Real.cos_le_one ((x + y) / 2), Real.sin_sq_add_cos_sq ((x + y) / 2)]\n"
+    },
+    {
+      "start": 43,
+      "end": 45,
+      "text": "  \n  exact h₇\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 10
+        },
+        "endPos": {
+          "line": 17,
+          "column": 84
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 8
+        },
+        "endPos": {
+          "line": 22,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 8
+        },
+        "endPos": {
+          "line": 23,
+          "column": 82
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 32,
+          "column": 16
+        },
+        "endPos": {
+          "line": 32,
+          "column": 53
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 33,
+          "column": 16
+        },
+        "endPos": {
+          "line": 33,
+          "column": 23
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 34,
+          "column": 16
+        },
+        "endPos": {
+          "line": 34,
+          "column": 126
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 38,
+          "column": 12
+        },
+        "endPos": {
+          "line": 38,
+          "column": 49
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 39,
+          "column": 12
+        },
+        "endPos": {
+          "line": 39,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 40,
+          "column": 12
+        },
+        "endPos": {
+          "line": 40,
+          "column": 122
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 45,
+          "column": 8
+        },
+        "endPos": {
+          "line": 45,
+          "column": 118
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 31,
+          "column": 12
+        },
+        "endPos": {
+          "line": 31,
+          "column": 15
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 37,
+          "column": 8
+        },
+        "endPos": {
+          "line": 37,
+          "column": 11
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 44,
+          "column": 4
+        },
+        "endPos": {
+          "line": 44,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_71483' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 0.5716660507023335,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "45c23873ad7f943a61b7d2e7026c8f55cc2b702479ef4ad9da29d2b8aef38b14",
+  "offset": 3,
+  "pid": "lean_workbook_plus_71483",
+  "arm": "b",
+  "end": 869,
+  "source": "f5cc351282d749c7cba306d461e1693587660a4eb7c3d4f027efacd97ac0715d"
+}

@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_35878 : ¬ ∃ a : ℚ, a = (2 : ℝ)^(1/3) + (4 : ℝ)^(1/3) := by",
+ "body": "  -- Plan: Prove that no rational number a satisfies a = 2^(1/3) + 4^(1/3)\n  have h_main : ∀ (a : ℚ), a ≠ (2 : ℝ)^(1/3) + (4 : ℝ)^(1/3) := by\n    intro a\n    intro h\n    -- Simplify the expression using norm_num to show that the sum is not rational\n    norm_num [pow_one, pow_zero, add_assoc] at h\n    <;>\n    (try contradiction) <;>\n    (try\n      {\n        -- Use the fact that the sum is not rational to derive a contradiction\n        norm_cast at h\n        <;>\n        simp_all [Rat.cast_add, Rat.cast_one, Rat.cast_zero, Rat.cast_mul, Rat.cast_pow]\n        <;>\n        norm_num at h ⊢ <;>\n        ring_nf at h ⊢ <;>\n        norm_num at h ⊢ <;>\n        (try contradiction) <;>\n        (try\n          {\n            -- Use the fact that the sum is not rational to derive a contradiction\n            field_simp at h ⊢ <;>\n            norm_cast at h ⊢ <;>\n            ring_nf at h ⊢ <;>\n            norm_num at h ⊢ <;>\n            (try omega) <;>\n            (try nlinarith)\n          })\n      }) <;>\n    (try\n      {\n        -- Use the fact that the sum is not rational to derive a contradiction\n        norm_num at h ⊢ <;>\n        ring_nf at h ⊢ <;>\n        norm_num at h ⊢ <;>\n        (try contradiction) <;>\n        (try\n          {\n            -- Use the fact that the sum is not rational to derive a contradiction\n            field_simp at h ⊢ <;>\n            norm_cast at h ⊢ <;>\n            ring_nf at h ⊢ <;>\n            norm_num at h ⊢ <;>\n            (try omega) <;>\n            (try nlinarith)\n          })\n      })\n  -- Use the main result to prove the theorem\n  intro h\n  rcases h with ⟨a, ha⟩\n  have h₁ := h_main a\n  apply h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 31
+   },
+   "endPos": {
+    "line": 5,
+    "column": 60
+   },
+   "data": "type mismatch\n  2 ^ (1 / 3) + 4 ^ (1 / 3)\nhas type\n  ℝ : outParam Type\nbut is expected to have type\n  ℚ : Type"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 64
+   },
+   "endPos": {
+    "line": 51,
+    "column": 8
+   },
+   "data": "unsolved goals\na : ℚ\nh : a = sorryAx ℚ true\n⊢ False"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 2,
+ "audit": null,
+ "seconds": 0.23651052732020617,
+ "limit": 45
+}

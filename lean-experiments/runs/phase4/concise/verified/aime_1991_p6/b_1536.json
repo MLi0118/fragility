@@ -1,0 +1,54 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to prove that the floor of 100 * r is 743 given the sum condition.\n  -- The sum condition involves the floor of r + k / 100 for k from 19 to 91.\n  -- We will use the properties of the floor function and the given sum to derive the result.\n  have h₁ : Int.floor (100 * r) = 743 := by\n    -- Use the given sum to find the value of r.\n    have h₂ := h₀\n    -- Simplify the sum to find the value of r.\n    norm_num [Finset.sum_Icc_succ_top, Int.floor_eq_iff, Nat.cast_add, Nat.cast_one, Nat.cast_mul,\n      Nat.cast_ofNat] at h₂ ⊢\n    <;>\n    (try norm_num at h₂ ⊢) <;>\n    (try ring_nf at h₂ ⊢) <;>\n    (try field_simp at h₂ ⊢) <;>\n    (try norm_cast at h₂ ⊢) <;>\n    (try linarith) <;>\n    (try\n      {\n        -- Use the properties of the floor function to derive the result.\n        have h₃ : Int.floor (r + 19 / 100 : ℝ) ≤ 743 := by\n          by_contra h\n          have h₄ : Int.floor (r + 19 / 100 : ℝ) ≥ 744 := by\n            linarith\n          have h₅ : (r + 19 / 100 : ℝ) ≥ 744 := by\n            have h₅₁ : (Int.floor (r + 19 / 100 : ℝ) : ℝ) ≥ 744 := by\n              exact_mod_cast h₄\n            have h₅₂ : (Int.floor (r + 19 / 100 : ℝ) : ℝ) ≤ (r + 19 / 100 : ℝ) := by\n              exact Int.floor_le (r + 19 / 100)\n            linarith\n          have h₆ : (r + 19 / 100 : ℝ) < 744 + 1 := by\n            have h₆₁ : (r + 19 / 100 : ℝ) < 744 + 1 := by\n              linarith [Int.floor_le (r + 19 / 100), Int.lt_floor_add_one (r + 19 / 100)]\n            exact h₆₁\n          have h₇ : (r : ℝ) < 744 + 1 - 19 / 100 := by linarith\n          norm_num at h₇ ⊢\n          <;> linarith\n        have h₄ : Int.floor (r + 91 / 100 : ℝ) ≥ 743 := by\n          by_contra h\n          have h₅ : Int.floor (r + 91 / 100 : ℝ) ≤ 742 := by\n            linarith\n          have h₆ : (r + 91 / 100 : ℝ) ≤ 742 := by\n            have h₆₁ : (Int.floor (r + 91 / 100 : ℝ) : ℝ) ≤ 742 := by\n              exact_mod_cast h₅\n            have h₆₂ : (Int.floor (r + 91 / 100 : ℝ) : ℝ) ≤ (r + 91 / 100 : ℝ) := by\n              exact Int.floor_le (r + 91 / 100)\n            linarith\n          have h₇ : (r + 91 / 100 : ℝ) > 742 := by\n            have h₇₁ : (r + 91 / 100 : ℝ) > 742 := by\n              by_contra h₇₁\n              have h₇₂ : (r + 91 / 100 : ℝ) ≤ 742 := by linarith\n              have h₇₃ : Int.floor (r + 91 / 100 : ℝ) ≤ 742 := by\n                exact Int.le_of_lt_add_one (by\n                  have h₇₄ : (Int.floor (r + 91 / 100 : ℝ) : ℝ) ≤ (r + 91 / 100 : ℝ) := by\n                    exact Int.floor_le (r + 91 / 100)\n                  have h₇₅ : (r + 91 / 100 : ℝ) < 742 + 1 := by linarith\n                  have h₇₆ : (Int.floor (r + 91 / 100 : ℝ) : ℝ) < 742 + 1 := by linarith\n                  have h₇₇ : Int.floor (r + 91 / 100 : ℝ) < 742 + 1 := by\n                    exact_mod_cast h₇₆\n                  linarith)\n              have h₇₈ : Int.floor (r + 91 / 100 : ℝ) ≤ 742 := by exact h₇₃\n              have h₇₉ : (Int.floor (r + 91 / 100 : ℝ) : ℤ) ≤ 742 := by exact_mod_cast h₇₈\n              have h₇₁₀ : (Int.floor (r + 91 / 100 : ℝ) : ℤ) ≥ 743 := by\n                by_contra h₇₁₀\n                have h₇₁₁ : (Int.floor (r + 91 / 100 : ℝ) : ℤ) ≤ 742 := by\n                  linarith\n                have h₇₁₂ : (Int.floor (r + 91 / 100 : ℝ) : ℤ) ≤ 742 := by exact h₇₁₁\n                norm_num at h₂ ⊢\n                <;> simp_all [Int.floor_eq_iff, Int.cast_add, Int.cast_one, Int.cast_mul, Int.cast_ofNat]\n                <;> norm_num at *\n                <;> linarith\n              linarith\n            exact h₇₁\n          have h₈ : (r : ℝ) > 742 - 91 / 100 := by linarith\n          norm_num at h₈ ⊢\n          <;> linarith\n        have h₅ : Int.floor (100 * r) = 743 := by\n          have h₅₁ : (Int.floor (100 * r) : ℤ) = 743 := by\n            by",
+  "steps": [
+    {
+      "start": 1,
+      "end": 77,
+      "text": "  -- Plan: We need to prove that the floor of 100 * r is 743 given the sum condition.\n  -- The sum condition involves the floor of r + k / 100 for k from 19 to 91.\n  -- We will use the properties of the floor function and the given sum to derive the result.\n  have h₁ : Int.floor (100 * r) = 743 := by\n    -- Use the given sum to find the value of r.\n    have h₂ := h₀\n    -- Simplify the sum to find the value of r.\n    norm_num [Finset.sum_Icc_succ_top, Int.floor_eq_iff, Nat.cast_add, Nat.cast_one, Nat.cast_mul,\n      Nat.cast_ofNat] at h₂ ⊢\n    <;>\n    (try norm_num at h₂ ⊢) <;>\n    (try ring_nf at h₂ ⊢) <;>\n    (try field_simp at h₂ ⊢) <;>\n    (try norm_cast at h₂ ⊢) <;>\n    (try linarith) <;>\n    (try\n      {\n        -- Use the properties of the floor function to derive the result.\n        have h₃ : Int.floor (r + 19 / 100 : ℝ) ≤ 743 := by\n          by_contra h\n          have h₄ : Int.floor (r + 19 / 100 : ℝ) ≥ 744 := by\n            linarith\n          have h₅ : (r + 19 / 100 : ℝ) ≥ 744 := by\n            have h₅₁ : (Int.floor (r + 19 / 100 : ℝ) : ℝ) ≥ 744 := by\n              exact_mod_cast h₄\n            have h₅₂ : (Int.floor (r + 19 / 100 : ℝ) : ℝ) ≤ (r + 19 / 100 : ℝ) := by\n              exact Int.floor_le (r + 19 / 100)\n            linarith\n          have h₆ : (r + 19 / 100 : ℝ) < 744 + 1 := by\n            have h₆₁ : (r + 19 / 100 : ℝ) < 744 + 1 := by\n              linarith [Int.floor_le (r + 19 / 100), Int.lt_floor_add_one (r + 19 / 100)]\n            exact h₆₁\n          have h₇ : (r : ℝ) < 744 + 1 - 19 / 100 := by linarith\n          norm_num at h₇ ⊢\n          <;> linarith\n        have h₄ : Int.floor (r + 91 / 100 : ℝ) ≥ 743 := by\n          by_contra h\n          have h₅ : Int.floor (r + 91 / 100 : ℝ) ≤ 742 := by\n            linarith\n          have h₆ : (r + 91 / 100 : ℝ) ≤ 742 := by\n            have h₆₁ : (Int.floor (r + 91 / 100 : ℝ) : ℝ) ≤ 742 := by\n              exact_mod_cast h₅\n            have h₆₂ : (Int.floor (r + 91 / 100 : ℝ) : ℝ) ≤ (r + 91 / 100 : ℝ) := by\n              exact Int.floor_le (r + 91 / 100)\n            linarith\n          have h₇ : (r + 91 / 100 : ℝ) > 742 := by\n            have h₇₁ : (r + 91 / 100 : ℝ) > 742 := by\n              by_contra h₇₁\n              have h₇₂ : (r + 91 / 100 : ℝ) ≤ 742 := by linarith\n              have h₇₃ : Int.floor (r + 91 / 100 : ℝ) ≤ 742 := by\n                exact Int.le_of_lt_add_one (by\n                  have h₇₄ : (Int.floor (r + 91 / 100 : ℝ) : ℝ) ≤ (r + 91 / 100 : ℝ) := by\n                    exact Int.floor_le (r + 91 / 100)\n                  have h₇₅ : (r + 91 / 100 : ℝ) < 742 + 1 := by linarith\n                  have h₇₆ : (Int.floor (r + 91 / 100 : ℝ) : ℝ) < 742 + 1 := by linarith\n                  have h₇₇ : Int.floor (r + 91 / 100 : ℝ) < 742 + 1 := by\n                    exact_mod_cast h₇₆\n                  linarith)\n              have h₇₈ : Int.floor (r + 91 / 100 : ℝ) ≤ 742 := by exact h₇₃\n              have h₇₉ : (Int.floor (r + 91 / 100 : ℝ) : ℤ) ≤ 742 := by exact_mod_cast h₇₈\n              have h₇₁₀ : (Int.floor (r + 91 / 100 : ℝ) : ℤ) ≥ 743 := by\n                by_contra h₇₁₀\n                have h₇₁₁ : (Int.floor (r + 91 / 100 : ℝ) : ℤ) ≤ 742 := by\n                  linarith\n                have h₇₁₂ : (Int.floor (r + 91 / 100 : ℝ) : ℤ) ≤ 742 := by exact h₇₁₁\n                norm_num at h₂ ⊢\n                <;> simp_all [Int.floor_eq_iff, Int.cast_add, Int.cast_one, Int.cast_mul, Int.cast_ofNat]\n                <;> norm_num at *\n                <;> linarith\n              linarith\n            exact h₇₁\n          have h₈ : (r : ℝ) > 742 - 91 / 100 := by linarith\n          norm_num at h₈ ⊢\n          <;> linarith\n        have h₅ : Int.floor (100 * r) = 743 := by\n          have h₅₁ : (Int.floor (100 * r) : ℤ) = 743 := by\n            by"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 80,
+          "column": 58
+        },
+        "endPos": {
+          "line": 81,
+          "column": 14
+        },
+        "data": "unexpected token 'by'; expected '{' or tactic"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 31
+        },
+        "endPos": {
+          "line": 80,
+          "column": 58
+        },
+        "data": "unsolved goals\nr : ℝ\nh₀ : ∑ k ∈ Finset.Icc 19 91, ⌊r + ↑k / 100⌋ = 546\nh₁ : ⌊100 * r⌋ = 743\n⊢ ⌊100 * r⌋ = 743"
+      }
+    ],
+    "error_step": 70,
+    "error_line": 76,
+    "audit": null
+  },
+  "seconds": 6.709197114221752,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "5c0ad3878b1e4f72a4d87f67501ba65fbeffc06bee1f180babd034378b3f54bc",
+  "offset": 4,
+  "pid": "aime_1991_p6",
+  "arm": "b",
+  "end": 1536,
+  "source": "a4025a9480fb5aba846e9137256aefdf5fc148bbf18838a8e4e6e3c13a43ff87"
+}

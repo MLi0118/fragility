@@ -1,0 +1,71 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_50763 (x y : ℝ) (hx: x₁ ≥ x₂ ∧ x₂ ≥ x₃) (hy: y₁ ≤ y₂ ∧ y₂ ≤ y₃) : (x₁ + x₂ + x₃) * (y₁ + y₂ + y₃) ≥ 3 * (x₁ * y₁ + x₂ * y₂ + x₃ * y₃) := by",
+ "body": "  -- Plan: Expand the left-hand side and use the given inequalities to prove the inequality.\n  have h₁ : (x₁ + x₂ + x₃) * (y₁ + y₂ + y₃) = x₁ * y₁ + x₁ * y₂ + x₁ * y₃ + x₂ * y₁ + x₂ * y₂ + x₂ * y₃ + x₃ * y₁ + x₃ * y₂ + x₃ * y₃ := by\n    ring\n  rw [h₁]\n  have h₂ : x₁ * y₂ + x₂ * y₁ ≥ 2 * x₂ * y₂ := by\n    nlinarith [mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hy.1),\n      mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.2),\n      mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hy.2),\n      mul_nonneg (sub_nonneg.mpr hx.2) (sub_nonneg.mpr hy.1)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 27
+   },
+   "endPos": {
+    "line": 9,
+    "column": 46
+   },
+   "data": "failed to synthesize\n  AddGroup ℕ\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 27
+   },
+   "endPos": {
+    "line": 9,
+    "column": 46
+   },
+   "data": "failed to synthesize\n  CovariantClass ℕ ℕ (Function.swap fun x x_1 => x + x_1) fun x x_1 => x ≤ x_1\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 49
+   },
+   "endPos": {
+    "line": 9,
+    "column": 68
+   },
+   "data": "failed to synthesize\n  AddGroup ℕ\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 49
+   },
+   "endPos": {
+    "line": 9,
+    "column": 68
+   },
+   "data": "failed to synthesize\n  CovariantClass ℕ ℕ (Function.swap fun x x_1 => x + x_1) fun x x_1 => x ≤ x_1\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 48
+   },
+   "endPos": {
+    "line": 9,
+    "column": 69
+   },
+   "data": "application type mismatch\n  mul_nonneg ?m.19199 (sub_nonneg.mpr hy.left)\nargument\n  sub_nonneg.mpr hy.left\nhas type\n  @OfNat.ofNat ℕ 0 (@Zero.toOfNat0 ℕ NegZeroClass.toZero) ≤ y₂ - y₁ : Prop\nbut is expected to have type\n  @OfNat.ofNat ℕ 0 (@Zero.toOfNat0 ℕ MulZeroClass.toZero) ≤ ?m.16201 : Prop"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 6,
+ "audit": null,
+ "seconds": 1.2995520662516356
+}

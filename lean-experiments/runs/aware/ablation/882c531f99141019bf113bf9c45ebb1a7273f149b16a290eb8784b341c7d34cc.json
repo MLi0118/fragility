@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1964_p1_2 (n : ℕ) : ¬7 ∣ 2 ^ n + 1 := by",
+ "body": "  -- Plan: We will show that 2^n modulo 7 cycles through 2, 4, 1, and never reaches 6.\n  rw [Nat.dvd_iff_mod_eq_zero]\n  rw [← Nat.mod_add_div (2 ^ n) 7]\n  have h : 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 1 := by\n    -- We observe the cycle 2, 4, 1 for powers of 2 modulo 7.\n    have : ∀ n : ℕ, 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 1 := by\n      intro n\n      induction n with\n      | zero => simp\n      | succ n ih =>\n        rcases ih with (ih | ih | ih) <;> simp [ih, pow_succ, Nat.mul_mod, Nat.add_mod]\n        <;> omega\n    exact this n",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 50
+   },
+   "endPos": {
+    "line": 16,
+    "column": 16
+   },
+   "data": "unsolved goals\nn : ℕ\nh : 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 1\n⊢ ¬(2 ^ n % 7 + 7 * (2 ^ n / 7) + 1) % 7 = 0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.1896301219239831,
+ "limit": 45
+}

@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_11 (a b : ℝ) (h₀ : a ≠ b) (h₁ : a ≠ 2 * b)\n    (h₂ : (4 * a + 3 * b) / (a - 2 * b) = 5) : (a + 11 * b) / (a - b) = 2 := by",
+ "body": "  -- Plan: 1. Cross-multiply to eliminate denominators. 2. Simplify and solve for a in terms of b. 3. Substitute back to find the target expression.\n  have h₃ : a - 2 * b ≠ 0 := by\n    intro h\n    apply h₁\n    linarith\n  have h₄ : a - b ≠ 0 := by\n    intro h\n    apply h₀\n    linarith\n  -- Cross-multiply to eliminate denominators\n  have h₅ : 4 * a + 3 * b = 5 * (a - 2 * b) := by\n    field_simp [h₃] at h₂\n    linarith\n  -- Simplify the equation to find a relationship between a and b\n  have h₆ : a = 13 * b := by linarith\n  -- Substitute a = 13b into the target expression\n  have h₇ : (a + 11 * b) / (a - b) = 2 := by\n    rw [h₆]\n    field_simp [h₄]\n    <;> ring_nf\n    <;> norm_num\n",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 4
+   },
+   "endPos": {
+    "line": 23,
+    "column": 19
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 77
+   },
+   "endPos": {
+    "line": 25,
+    "column": 16
+   },
+   "data": "unsolved goals\na b : ℝ\nh₀ : a ≠ b\nh₁ : a ≠ 2 * b\nh₂ : (4 * a + 3 * b) / (a - 2 * b) = 5\nh₃ : a - 2 * b ≠ 0\nh₄ : a - b ≠ 0\nh₅ : 4 * a + 3 * b = 5 * (a - 2 * b)\nh₆ : a = 13 * b\nh₇ : (a + 11 * b) / (a - b) = 2\n⊢ (a + 11 * b) / (a - b) = 2"
+  }
+ ],
+ "error_step": 15,
+ "error_line": 19,
+ "audit": null,
+ "seconds": 0.2501967903226614,
+ "limit": 45
+}

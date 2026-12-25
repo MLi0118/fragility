@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_60535 : ∀ a b : ℝ, (a * b) ≥ 0 → a^3 + b^3 = (a + b) * (a^2 - a * b + b^2) ∧ a^3 + b^3 ≤ 64^3 := by",
+ "body": "  -- Plan: Prove the two parts of the conjunction separately.\n  intro a b h\n  have h₁ : a^3 + b^3 = (a + b) * (a^2 - a * b + b^2) := by\n    -- Prove the algebraic identity: a^3 + b^3 = (a + b)(a^2 - ab + b^2)\n    ring\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 161
+   },
+   "endPos": {
+    "line": 9,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 124
+   },
+   "endPos": {
+    "line": 9,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nh : a * b ≥ 0\nh₁ : a ^ 3 + b ^ 3 = (a + b) * (a ^ 2 - a * b + b ^ 2)\n⊢ a ^ 3 + b ^ 3 = (a + b) * (a ^ 2 - a * b + b ^ 2) ∧ a ^ 3 + b ^ 3 ≤ 64 ^ 3"
+  }
+ ],
+ "error_step": 4,
+ "error_line": 6,
+ "audit": null,
+ "seconds": 0.6982014765962958
+}

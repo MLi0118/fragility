@@ -1,0 +1,219 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will compute the difference of the sums of u and v over the range [0, 2002] and show it equals 2003.\n  -- Step 1: Compute the sum of u over the range [0, 2002]\n  have h₂ : ∑ k in Finset.range 2003, u k = ∑ k in Finset.range 2003, (2 * k + 2) := by\n    apply Finset.sum_congr rfl\n    intro k hk\n    rw [h₀]\n    <;> simp_all [Finset.mem_range]\n    <;> ring_nf\n    <;> omega\n  \n  -- Step 2: Compute the sum of v over the range [0, 2002]\n  have h₃ : ∑ k in Finset.range 2003, v k = ∑ k in Finset.range 2003, (2 * k + 1) := by\n    apply Finset.sum_congr rfl\n    intro k hk\n    rw [h₁]\n    <;> simp_all [Finset.mem_range]\n    <;> ring_nf\n    <;> omega\n  \n  -- Step 3: Compute the difference of the sums\n  have h₄ : (∑ k in Finset.range 2003, u k) - ∑ k in Finset.range 2003, v k = 2003 := by\n    rw [h₂, h₃]\n    -- We need to compute the difference of the sums and show it equals 2003.\n    -- The sum of u is the sum of (2 * k + 2) for k from 0 to 2002.\n    -- The sum of v is the sum of (2 * k + 1) for k from 0 to 2002.\n    -- The difference is the sum of ((2 * k + 2) - (2 * k + 1)) = 1 for k from 0 to 2002, which is 2003.\n    rfl\n    <;> simp [Finset.sum_range_succ, mul_add, add_mul, mul_one, mul_comm, mul_left_comm, mul_assoc]\n    <;> ring_nf\n    <;> norm_num\n    <;> rfl\n  \n  -- Step 4: Use the result to conclude the proof\n  rw [h₄]\n  <;> simp_all\n  <;> norm_num\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 9,
+      "text": "  -- Plan: We will compute the difference of the sums of u and v over the range [0, 2002] and show it equals 2003.\n  -- Step 1: Compute the sum of u over the range [0, 2002]\n  have h₂ : ∑ k in Finset.range 2003, u k = ∑ k in Finset.range 2003, (2 * k + 2) := by\n    apply Finset.sum_congr rfl\n    intro k hk\n    rw [h₀]\n    <;> simp_all [Finset.mem_range]\n    <;> ring_nf\n    <;> omega\n"
+    },
+    {
+      "start": 10,
+      "end": 18,
+      "text": "  \n  -- Step 2: Compute the sum of v over the range [0, 2002]\n  have h₃ : ∑ k in Finset.range 2003, v k = ∑ k in Finset.range 2003, (2 * k + 1) := by\n    apply Finset.sum_congr rfl\n    intro k hk\n    rw [h₁]\n    <;> simp_all [Finset.mem_range]\n    <;> ring_nf\n    <;> omega\n"
+    },
+    {
+      "start": 19,
+      "end": 31,
+      "text": "  \n  -- Step 3: Compute the difference of the sums\n  have h₄ : (∑ k in Finset.range 2003, u k) - ∑ k in Finset.range 2003, v k = 2003 := by\n    rw [h₂, h₃]\n    -- We need to compute the difference of the sums and show it equals 2003.\n    -- The sum of u is the sum of (2 * k + 2) for k from 0 to 2002.\n    -- The sum of v is the sum of (2 * k + 1) for k from 0 to 2002.\n    -- The difference is the sum of ((2 * k + 2) - (2 * k + 1)) = 1 for k from 0 to 2002, which is 2003.\n    rfl\n    <;> simp [Finset.sum_range_succ, mul_add, add_mul, mul_one, mul_comm, mul_left_comm, mul_assoc]\n    <;> ring_nf\n    <;> norm_num\n    <;> rfl\n"
+    },
+    {
+      "start": 32,
+      "end": 37,
+      "text": "  \n  -- Step 4: Use the result to conclude the proof\n  rw [h₄]\n  <;> simp_all\n  <;> norm_num\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 9,
+          "column": 12
+        },
+        "endPos": {
+          "line": 9,
+          "column": 14
+        },
+        "data": "unused variable `hk`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 12
+        },
+        "endPos": {
+          "line": 18,
+          "column": 14
+        },
+        "data": "unused variable `hk`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 11,
+          "column": 8
+        },
+        "endPos": {
+          "line": 11,
+          "column": 35
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 8
+        },
+        "endPos": {
+          "line": 12,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 8
+        },
+        "endPos": {
+          "line": 13,
+          "column": 13
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 8
+        },
+        "endPos": {
+          "line": 20,
+          "column": 35
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 8
+        },
+        "endPos": {
+          "line": 21,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 8
+        },
+        "endPos": {
+          "line": 22,
+          "column": 13
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 32,
+          "column": 8
+        },
+        "endPos": {
+          "line": 32,
+          "column": 99
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 33,
+          "column": 8
+        },
+        "endPos": {
+          "line": 33,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 34,
+          "column": 8
+        },
+        "endPos": {
+          "line": 34,
+          "column": 16
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 35,
+          "column": 8
+        },
+        "endPos": {
+          "line": 35,
+          "column": 11
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 39,
+          "column": 6
+        },
+        "endPos": {
+          "line": 39,
+          "column": 14
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 40,
+          "column": 6
+        },
+        "endPos": {
+          "line": 40,
+          "column": 14
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'amc12a_2003_p1' depends on axioms: [propext, Quot.sound]"
+      }
+    ]
+  },
+  "source": "0ce914d0a45912d6579b5f051ea9bc4b55e0889d213fa6853bbedf095abeb2c1",
+  "timeout": 45
+}

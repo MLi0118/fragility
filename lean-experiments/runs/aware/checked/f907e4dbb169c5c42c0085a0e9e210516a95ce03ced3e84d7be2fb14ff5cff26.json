@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_21953 (a : ℝ)\n  (h₀ : 0 < a)\n  (h₁ : Real.sqrt (a * (a + 8)) = 15 / 2) :\n  (a + (a + 8)) / 2 = 17 / 2 := by",
+ "body": "  -- Plan: 1. Square both sides of the equation to eliminate the square root.\n  have h₂ : a * (a + 8) = (15 / 2) ^ 2 := by\n    have h₂₁ : Real.sqrt (a * (a + 8)) = 15 / 2 := h₁\n    have h₂₂ : a * (a + 8) = (15 / 2) ^ 2 := by\n      have h₂₃ : Real.sqrt (a * (a + 8)) = 15 / 2 := h₁\n      have h₂₄ : a * (a + 8) = (15 / 2) ^ 2 := by\n        have h₂₅ : 0 ≤ a * (a + 8) := by\n          nlinarith [sq_nonneg a, sq_nonneg (a + 8)]\n        have h₂₆ : Real.sqrt (a * (a + 8)) = 15 / 2 := h₁\n        have h₂₇ : Real.sqrt (a * (a + 8)) ^ 2 = (15 / 2) ^ 2 := by rw [h₂₆]\n        have h₂₈ : Real.sqrt (a * (a + 8)) ^ 2 = a * (a + 8) := by\n          rw [Real.sq_sqrt] <;> nlinarith\n        nlinarith\n      exact h₂₄\n    exact h₂₂\n  \n  -- 2. Simplify the equation to find a relationship between a and a + 8.\n  have h₃ : a ^ 2 + 8 * a - 225 / 4 = 0 := by\n    nlinarith\n  \n  -- 3. Solve the quadratic equation to find a.\n  have h₄ : a = 15 / 2 ∨ a = -15 / 2 := by\n    have h₄₁ : a ^ 2 + 8 * a - 225 / 4 = 0 := h₃\n    have h₄₂ : a = 15 / 2 ∨ a = -15 / 2 := by\n      apply or_iff_not_imp_left.mpr\n      intro h₄₃\n      apply eq_of_sub_eq_zero\n      apply mul_left_cancel₀ (sub_ne_zero.mpr h₄₃)\n      nlinarith\n    exact h₄₂\n  \n  -- 4. Since a > 0, a = -15 / 2 is not possible.\n  have h₅ : a = 15 / 2 := by\n    cases h₄ with\n    | inl h₄ =>\n      exact h₄\n    | inr h₄ =>\n      exfalso\n      nlinarith\n  \n  -- 5. Substitute a = 15 / 2 into the expression to verify the result.\n  have h₆ : (a + (a + 8)) / 2 = 17 / 2 := by\n    rw [h₅]\n    <;> ring_nf\n    <;> norm_num\n    <;> linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 35,
+    "column": 6
+   },
+   "endPos": {
+    "line": 35,
+    "column": 15
+   },
+   "data": "linarith failed to find a contradiction\ncase h.h1.h\na : ℝ\nh₀ : 0 < a\nh₁ : √(a * (a + 8)) = 15 / 2\nh₂ : a * (a + 8) = (15 / 2) ^ 2\nh₃ h₄₁ : a ^ 2 + 8 * a - 225 / 4 = 0\nh₄₃ : ¬a = 15 / 2\na✝ : (a - 15 / 2) * (a - -15 / 2) < (a - 15 / 2) * 0\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 52,
+    "column": 8
+   },
+   "endPos": {
+    "line": 52,
+    "column": 16
+   },
+   "data": "linarith failed to find a contradiction\na : ℝ\nh₀ : 0 < a\nh₁ : √(a * (a + 8)) = 15 / 2\nh₂ : a * (a + 8) = (15 / 2) ^ 2\nh₃ : a ^ 2 + 8 * a - 225 / 4 = 0\nh₄ : a = 15 / 2 ∨ a = -15 / 2\nh₅ : a = 15 / 2\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 48,
+    "column": 42
+   },
+   "endPos": {
+    "line": 52,
+    "column": 16
+   },
+   "data": "unsolved goals\na : ℝ\nh₀ : 0 < a\nh₁ : √(a * (a + 8)) = 15 / 2\nh₂ : a * (a + 8) = (15 / 2) ^ 2\nh₃ : a ^ 2 + 8 * a - 225 / 4 = 0\nh₄ : a = 15 / 2 ∨ a = -15 / 2\nh₅ : a = 15 / 2\n⊢ False"
+  }
+ ],
+ "error_step": 24,
+ "error_line": 29,
+ "audit": null,
+ "seconds": 1.6600751504302025,
+ "limit": 45
+}

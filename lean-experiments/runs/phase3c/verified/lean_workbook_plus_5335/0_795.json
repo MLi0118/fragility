@@ -1,0 +1,179 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will use the fact that the square of any real number is non-negative to bound the numerator and denominator.\n  have h₁ : 0 ≤ (x - 1) ^ 2 := by nlinarith\n  have h₂ : 0 ≤ (y - 1) ^ 2 := by nlinarith\n  have h₃ : 0 ≤ (x + 1) ^ 2 := by nlinarith\n  have h₄ : 0 ≤ (y + 1) ^ 2 := by nlinarith\n  have h₅ : 0 ≤ x ^ 2 + 1 := by nlinarith\n  have h₆ : 0 ≤ y ^ 2 + 1 := by nlinarith\n  have h₇ : 0 ≤ (x ^ 2 + 1) * (y ^ 2 + 1) := by positivity\n  -- Use the bounds to prove the inequality.\n  have h₈ : (x + 1) * (y + 1) * (x * y + 1) / (x ^ 2 + 1) / (y ^ 2 + 1) ≤ 2 := by\n    have h₉ : (x + 1) * (y + 1) * (x * y + 1) ≤ 2 * (x ^ 2 + 1) * (y ^ 2 + 1) := by\n      nlinarith [sq_nonneg (x - y), sq_nonneg (x + y), sq_nonneg (x * y - 1),\n        sq_nonneg (x * y + 1), sq_nonneg (x - 1), sq_nonneg (y - 1), sq_nonneg (x + 1),\n        sq_nonneg (y + 1), sq_nonneg (x * y - x), sq_nonneg (x * y - y),\n        sq_nonneg (x * y + x), sq_nonneg (x * y + y)]\n    have h₁₀ : 0 ≤ (x ^ 2 + 1) * (y ^ 2 + 1) := by positivity\n    -- Use the division inequality to prove the final result.\n    have h₁₁ : (x + 1) * (y + 1) * (x * y + 1) / (x ^ 2 + 1) / (y ^ 2 + 1) ≤ 2 := by\n      calc\n        (x + 1) * (y + 1) * (x * y + 1) / (x ^ 2 + 1) / (y ^ 2 + 1) = (x + 1) * (y + 1) * (x * y + 1) / ((x ^ 2 + 1) * (y ^ 2 + 1)) := by\n          field_simp [h₅, h₆]\n          <;> ring\n        _ ≤ 2 := by\n          rw [div_le_iff (by positivity)]\n          nlinarith [sq_nonneg (x - y), sq_nonneg (x + y), sq_nonneg (x * y - 1),\n            sq_nonneg (x * y + 1), sq_nonneg (x - 1), sq_nonneg (y - 1), sq_nonneg (x + 1),\n            sq_nonneg (y + 1), sq_nonneg (x * y - x), sq_nonneg (x * y - y),\n            sq_nonneg (x * y + x), sq_nonneg (x * y + y)]\n    exact h₁₁\n  exact h₈\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will use the fact that the square of any real number is non-negative to bound the numerator and denominator.\n  have h₁ : 0 ≤ (x - 1) ^ 2 := by nlinarith\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₂ : 0 ≤ (y - 1) ^ 2 := by nlinarith\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₃ : 0 ≤ (x + 1) ^ 2 := by nlinarith\n"
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "text": "  have h₄ : 0 ≤ (y + 1) ^ 2 := by nlinarith\n"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "text": "  have h₅ : 0 ≤ x ^ 2 + 1 := by nlinarith\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  have h₆ : 0 ≤ y ^ 2 + 1 := by nlinarith\n"
+    },
+    {
+      "start": 8,
+      "end": 8,
+      "text": "  have h₇ : 0 ≤ (x ^ 2 + 1) * (y ^ 2 + 1) := by positivity\n"
+    },
+    {
+      "start": 9,
+      "end": 29,
+      "text": "  -- Use the bounds to prove the inequality.\n  have h₈ : (x + 1) * (y + 1) * (x * y + 1) / (x ^ 2 + 1) / (y ^ 2 + 1) ≤ 2 := by\n    have h₉ : (x + 1) * (y + 1) * (x * y + 1) ≤ 2 * (x ^ 2 + 1) * (y ^ 2 + 1) := by\n      nlinarith [sq_nonneg (x - y), sq_nonneg (x + y), sq_nonneg (x * y - 1),\n        sq_nonneg (x * y + 1), sq_nonneg (x - 1), sq_nonneg (y - 1), sq_nonneg (x + 1),\n        sq_nonneg (y + 1), sq_nonneg (x * y - x), sq_nonneg (x * y - y),\n        sq_nonneg (x * y + x), sq_nonneg (x * y + y)]\n    have h₁₀ : 0 ≤ (x ^ 2 + 1) * (y ^ 2 + 1) := by positivity\n    -- Use the division inequality to prove the final result.\n    have h₁₁ : (x + 1) * (y + 1) * (x * y + 1) / (x ^ 2 + 1) / (y ^ 2 + 1) ≤ 2 := by\n      calc\n        (x + 1) * (y + 1) * (x * y + 1) / (x ^ 2 + 1) / (y ^ 2 + 1) = (x + 1) * (y + 1) * (x * y + 1) / ((x ^ 2 + 1) * (y ^ 2 + 1)) := by\n          field_simp [h₅, h₆]\n          <;> ring\n        _ ≤ 2 := by\n          rw [div_le_iff (by positivity)]\n          nlinarith [sq_nonneg (x - y), sq_nonneg (x + y), sq_nonneg (x * y - 1),\n            sq_nonneg (x * y + 1), sq_nonneg (x - 1), sq_nonneg (y - 1), sq_nonneg (x + 1),\n            sq_nonneg (y + 1), sq_nonneg (x * y - x), sq_nonneg (x * y - y),\n            sq_nonneg (x * y + x), sq_nonneg (x * y + y)]\n    exact h₁₁\n"
+    },
+    {
+      "start": 30,
+      "end": 31,
+      "text": "  exact h₈\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 5,
+          "column": 7
+        },
+        "endPos": {
+          "line": 5,
+          "column": 9
+        },
+        "data": "unused variable `h₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 6,
+          "column": 7
+        },
+        "endPos": {
+          "line": 6,
+          "column": 9
+        },
+        "data": "unused variable `h₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 7,
+          "column": 7
+        },
+        "endPos": {
+          "line": 7,
+          "column": 9
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 7
+        },
+        "endPos": {
+          "line": 8,
+          "column": 9
+        },
+        "data": "unused variable `h₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 11,
+          "column": 7
+        },
+        "endPos": {
+          "line": 11,
+          "column": 9
+        },
+        "data": "unused variable `h₇`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 9
+        },
+        "endPos": {
+          "line": 14,
+          "column": 11
+        },
+        "data": "unused variable `h₉`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 9
+        },
+        "endPos": {
+          "line": 19,
+          "column": 12
+        },
+        "data": "unused variable `h₁₀`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 14
+        },
+        "endPos": {
+          "line": 25,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_5335' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 5.428566299378872,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "e0fb396e6ce3d50426c714e7c26b1271ead6d23b4c39fe499ee115c445a25613",
+  "pid": "lean_workbook_plus_5335",
+  "arm": 0,
+  "end": 795,
+  "source": "e51e5ad7dd2378c129bf437e462592781ddd6c0c0aa550105abb197cb0971f4d"
+}

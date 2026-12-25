@@ -1,0 +1,185 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will use the prime factorization of 1296 to find the possible values of x and y.\n  -- First, factorize 1296 into primes: 1296 = 2^4 * 3^4.\n  -- We need to find non-negative integers x and y such that 2^x * 3^y = 1296.\n  -- The only solution is x = 4 and y = 4, because the exponents in the prime factorization are unique.\n  have h₁ : x ≤ 10 := by\n    by_contra h\n    -- If x > 10, then 2^x ≥ 2^11 = 2048, which is greater than 1296.\n    have h₂ : x ≥ 11 := by omega\n    have h₃ : 2 ^ x ≥ 2 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₂\n    have h₄ : 2 ^ x * 3 ^ y ≥ 2 ^ 11 * 3 ^ y := by\n      exact Nat.mul_le_mul_right (3 ^ y) h₃\n    have h₅ : 2 ^ 11 * 3 ^ y > 1296 := by\n      have h₅₁ : y ≥ 0 := by omega\n      have h₅₂ : 3 ^ y ≥ 1 := by\n        exact Nat.one_le_pow y 3 (by omega)\n      have h₅₃ : 2 ^ 11 * 3 ^ y ≥ 2 ^ 11 * 1 := by\n        exact Nat.mul_le_mul_left (2 ^ 11) h₅₂\n      have h₅₄ : 2 ^ 11 * 1 = 2048 := by norm_num\n      have h₅₅ : 2 ^ 11 * 3 ^ y ≥ 2048 := by\n        linarith\n      omega\n    omega\n  \n  have h₂ : y ≤ 10 := by\n    by_contra h\n    have h₃ : y ≥ 11 := by omega\n    have h₄ : 3 ^ y ≥ 3 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₃\n    have h₅ : 2 ^ x * 3 ^ y ≥ 2 ^ x * 3 ^ 11 := by\n      exact Nat.mul_le_mul_left (2 ^ x) h₄\n    have h₆ : 2 ^ x * 3 ^ 11 > 1296 := by\n      have h₆₁ : x ≥ 0 := by omega\n      have h₆₂ : 2 ^ x ≥ 1 := by\n        exact Nat.one_le_pow x 2 (by omega)\n      have h₆₃ : 2 ^ x * 3 ^ 11 ≥ 1 * 3 ^ 11 := by\n        exact Nat.mul_le_mul_right (3 ^ 11) h₆₂\n      have h₆₄ : 1 * 3 ^ 11 = 3 ^ 11 := by norm_num\n      have h₆₅ : 2 ^ x * 3 ^ 11 ≥ 3 ^ 11 := by\n        linarith\n      have h₆₆ : 3 ^ 11 = 177147 := by norm_num\n      have h₆₇ : 2 ^ x * 3 ^ 11 ≥ 177147 := by\n        linarith\n      omega\n    omega\n  \n  -- We now check all possible values of x and y to find the unique solution.\n  interval_cases x <;> interval_cases y <;> norm_num at h₀ ⊢ <;> try omega\n  <;> try norm_num at h₀ ⊢ <;> try omega\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 23,
+      "text": "  -- Plan: We will use the prime factorization of 1296 to find the possible values of x and y.\n  -- First, factorize 1296 into primes: 1296 = 2^4 * 3^4.\n  -- We need to find non-negative integers x and y such that 2^x * 3^y = 1296.\n  -- The only solution is x = 4 and y = 4, because the exponents in the prime factorization are unique.\n  have h₁ : x ≤ 10 := by\n    by_contra h\n    -- If x > 10, then 2^x ≥ 2^11 = 2048, which is greater than 1296.\n    have h₂ : x ≥ 11 := by omega\n    have h₃ : 2 ^ x ≥ 2 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₂\n    have h₄ : 2 ^ x * 3 ^ y ≥ 2 ^ 11 * 3 ^ y := by\n      exact Nat.mul_le_mul_right (3 ^ y) h₃\n    have h₅ : 2 ^ 11 * 3 ^ y > 1296 := by\n      have h₅₁ : y ≥ 0 := by omega\n      have h₅₂ : 3 ^ y ≥ 1 := by\n        exact Nat.one_le_pow y 3 (by omega)\n      have h₅₃ : 2 ^ 11 * 3 ^ y ≥ 2 ^ 11 * 1 := by\n        exact Nat.mul_le_mul_left (2 ^ 11) h₅₂\n      have h₅₄ : 2 ^ 11 * 1 = 2048 := by norm_num\n      have h₅₅ : 2 ^ 11 * 3 ^ y ≥ 2048 := by\n        linarith\n      omega\n    omega\n"
+    },
+    {
+      "start": 24,
+      "end": 45,
+      "text": "  \n  have h₂ : y ≤ 10 := by\n    by_contra h\n    have h₃ : y ≥ 11 := by omega\n    have h₄ : 3 ^ y ≥ 3 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₃\n    have h₅ : 2 ^ x * 3 ^ y ≥ 2 ^ x * 3 ^ 11 := by\n      exact Nat.mul_le_mul_left (2 ^ x) h₄\n    have h₆ : 2 ^ x * 3 ^ 11 > 1296 := by\n      have h₆₁ : x ≥ 0 := by omega\n      have h₆₂ : 2 ^ x ≥ 1 := by\n        exact Nat.one_le_pow x 2 (by omega)\n      have h₆₃ : 2 ^ x * 3 ^ 11 ≥ 1 * 3 ^ 11 := by\n        exact Nat.mul_le_mul_right (3 ^ 11) h₆₂\n      have h₆₄ : 1 * 3 ^ 11 = 3 ^ 11 := by norm_num\n      have h₆₅ : 2 ^ x * 3 ^ 11 ≥ 3 ^ 11 := by\n        linarith\n      have h₆₆ : 3 ^ 11 = 177147 := by norm_num\n      have h₆₇ : 2 ^ x * 3 ^ 11 ≥ 177147 := by\n        linarith\n      omega\n    omega\n"
+    },
+    {
+      "start": 46,
+      "end": 50,
+      "text": "  \n  -- We now check all possible values of x and y to find the unique solution.\n  interval_cases x <;> interval_cases y <;> norm_num at h₀ ⊢ <;> try omega\n  <;> try norm_num at h₀ ⊢ <;> try omega\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 11
+        },
+        "endPos": {
+          "line": 17,
+          "column": 14
+        },
+        "data": "unused variable `h₅₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 11
+        },
+        "endPos": {
+          "line": 20,
+          "column": 14
+        },
+        "data": "unused variable `h₅₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 11
+        },
+        "endPos": {
+          "line": 22,
+          "column": 14
+        },
+        "data": "unused variable `h₅₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 11
+        },
+        "endPos": {
+          "line": 23,
+          "column": 14
+        },
+        "data": "unused variable `h₅₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 36,
+          "column": 11
+        },
+        "endPos": {
+          "line": 36,
+          "column": 14
+        },
+        "data": "unused variable `h₆₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 39,
+          "column": 11
+        },
+        "endPos": {
+          "line": 39,
+          "column": 14
+        },
+        "data": "unused variable `h₆₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 41,
+          "column": 11
+        },
+        "endPos": {
+          "line": 41,
+          "column": 14
+        },
+        "data": "unused variable `h₆₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 42,
+          "column": 11
+        },
+        "endPos": {
+          "line": 42,
+          "column": 14
+        },
+        "data": "unused variable `h₆₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 44,
+          "column": 11
+        },
+        "endPos": {
+          "line": 44,
+          "column": 14
+        },
+        "data": "unused variable `h₆₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 45,
+          "column": 11
+        },
+        "endPos": {
+          "line": 45,
+          "column": 14
+        },
+        "data": "unused variable `h₆₇`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 51,
+          "column": 65
+        },
+        "endPos": {
+          "line": 52,
+          "column": 40
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'amc12b_2004_p3' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 1.0990069163963199,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "56cfb4821e2edd18b7d3a24770ae662c2928e5cd3bba25580bf3711a06b4849f",
+  "offset": 3,
+  "pid": "amc12b_2004_p3",
+  "arm": "b",
+  "end": 885,
+  "source": "13dfbd231ce87abe1343a457b56283d1c72aaa2ad364ecb2c8153a6817065615"
+}

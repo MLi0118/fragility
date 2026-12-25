@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem numbertheory_aneqprodakp4_anmsqrtanp1eq2 (a : ℕ → ℝ) (h₀ : a 0 = 1)\n  (h₁ : ∀ n, a (n + 1) = (∏ k ∈ Finset.range (n + 1), a k) + 4) :\n  ∀ n ≥ 1, a n - Real.sqrt (a (n + 1)) = 2 := by",
+ "body": "  -- Plan: 1. Compute initial terms to find a pattern.\n  -- 2. Prove by induction that aₙ = 4 for all n ≥ 1.\n  -- 3. Use the pattern to prove the main statement.\n\n  have h₂ : ∀ n ≥ 1, a n = 4 := by\n    intro n hn\n    induction' hn with n hn IH\n    · -- Base case: n = 1\n      norm_num [h₀, h₁, Finset.prod_range_succ] at *\n      <;> simp_all [h₀, h₁, Finset.prod_range_succ]\n      <;> norm_num\n    · -- Inductive step: assume aₙ = 4, prove a_{n+1} = 4\n      cases n with\n      | zero =>\n        norm_num [h₀, h₁, Finset.prod_range_succ] at *\n        <;> simp_all [h₀, h₁, Finset.prod_range_succ]\n        <;> norm_num\n      | succ n =>\n        simp_all [h₁, Finset.prod_range_succ, Nat.succ_eq_add_one]\n        <;> ring_nf at *\n        <;> norm_num at *\n        <;> nlinarith\n  \n  have h₃ : ∀ n ≥ 1, a n - Real.sqrt (a (n + 1)) = 2 := by\n    intro n hn\n    have h₄ : a n = 4 := h₂ n hn\n    have h₅ : a (n + 1) = 4 := h₂ (n + 1) (by linarith)\n    rw [h₄, h₅]\n    have h₆ : Real.sqrt (4 : ℝ) = 2 := by\n      rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n    rw [h₆]\n    <;> ring_nf\n    <;> norm_num\n    <;> linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 4
+   },
+   "endPos": {
+    "line": 13,
+    "column": 5
+   },
+   "data": "unsolved goals\ncase refl\na : ℕ → ℝ\nn : ℕ\n⊢ False"
+  }
+ ],
+ "error_step": 4,
+ "error_line": 8,
+ "audit": null,
+ "seconds": 0.40003933385014534,
+ "limit": 45
+}

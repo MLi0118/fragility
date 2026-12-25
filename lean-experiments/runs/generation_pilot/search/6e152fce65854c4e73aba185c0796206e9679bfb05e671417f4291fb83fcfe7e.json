@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_42484 (a b c : ℝ) (h : a + b + c = 1) : 1 - (a ^ 2 + b ^ 2 + c ^ 2) ≤ 3 / 4 := by",
+ "body": "  -- Plan: Use the identity (a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca) to relate a, b, c to a^2 + b^2 + c^2.\n  have h1 : a ^ 2 + b ^ 2 + c ^ 2 = (a + b + c) ^ 2 - 2 * (a * b + b * c + c * a) := by\n    ring\n  rw [h1]\n  -- Substitute a + b + c = 1 into the identity to simplify the expression.\n  rw [h]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 106
+   },
+   "endPos": {
+    "line": 10,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nh : a + b + c = 1\nh1 : a ^ 2 + b ^ 2 + c ^ 2 = (a + b + c) ^ 2 - 2 * (a * b + b * c + c * a)\n⊢ 1 - (1 ^ 2 - 2 * (a * b + b * c + c * a)) ≤ 3 / 4"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.1662573488429189
+}

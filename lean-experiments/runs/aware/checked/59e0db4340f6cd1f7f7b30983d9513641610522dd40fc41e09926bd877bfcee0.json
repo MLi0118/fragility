@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_76386 (a b c : ℤ) (h : Even a ∧ Even b ∧ Even c): 4 ∣ a ^ 2 + b ^ 2 + c ^ 2 := by",
+ "body": "  -- Plan:\n  -- 1. Express each even number in terms of an integer k, m, and n.\n  -- 2. Substitute these expressions into the sum of squares.\n  -- 3. Simplify the sum of squares modulo 4.\n  -- 4. Recognize that the sum of squares is divisible by 4.\n  rw [Int.dvd_iff_emod_eq_zero]\n  have h₁ : a % 4 = 0 ∨ a % 4 = 2 := by\n    cases' h.1 with k hk\n    have : a % 4 = 0 ∨ a % 4 = 2 := by\n      omega\n    exact this\n  have h₂ : b % 4 = 0 ∨ b % 4 = 2 := by\n    cases' h.2.1 with m hm\n    have : b % 4 = 0 ∨ b % 4 = 2 := by\n      omega\n    exact this\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 106
+   },
+   "endPos": {
+    "line": 20,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℤ\nh : Even a ∧ Even b ∧ Even c\nh₁ : a % 4 = 0 ∨ a % 4 = 2\nh₂ : b % 4 = 0 ∨ b % 4 = 2\n⊢ (a ^ 2 + b ^ 2 + c ^ 2) % 4 = 0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.5674898773431778,
+ "limit": 45
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_3326 :  ∀ a b c : ℝ, a^2 * b^2 + a^2 * c^2 + b^2 * c^2 ≥ 2 * (a^2 * b * c + a * b^2 * c + a * b * c^2) := by",
+ "body": "  -- Plan: Use the non-negativity of squares to prove the inequality.\n  have h_main : ∀ a b c : ℝ, a^2 * b^2 + a^2 * c^2 + b^2 * c^2 ≥ 2 * (a^2 * b * c + a * b^2 * c + a * b * c^2) := by\n    intro a b c\n    have h1 : 0 ≤ (a * b - b * c)^2 := by nlinarith\n    have h2 : 0 ≤ (a * c - b * c)^2 := by nlinarith\n    have h3 : 0 ≤ (a * b - a * c)^2 := by nlinarith\n    nlinarith [sq_nonneg (a * b + b * c), sq_nonneg (a * c + b * c), sq_nonneg (a * b + a * c),\n      sq_nonneg (a * b - a * c), sq_nonneg (a * c - b * c), sq_nonneg (b * c - a * b)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 4
+   },
+   "endPos": {
+    "line": 11,
+    "column": 86
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh1 : 0 ≤ (a * b - b * c) ^ 2\nh2 : 0 ≤ (a * c - b * c) ^ 2\nh3 : 0 ≤ (a * b - a * c) ^ 2\na✝ : 2 * (a ^ 2 * b * c + a * b ^ 2 * c + a * b * c ^ 2) > a ^ 2 * b ^ 2 + a ^ 2 * c ^ 2 + b ^ 2 * c ^ 2\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 1.2210416477173567,
+ "limit": 45
+}

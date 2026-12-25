@@ -1,0 +1,71 @@
+{
+  "status": "resource_failure",
+  "body": "  -- Plan: Expand the left-hand side and simplify to match the right-hand side.\n  have h₀ : (3 / 4) * (1 - a * d + b * c) ^ 2 = (3 / 4) * (a ^ 2 * d ^ 2 - 2 * a * b * c * d - 2 * a * d + b ^ 2 * c ^ 2 + 2 * b * c + 1) := by\n    -- Simplify the left-hand side using the `norm_num` tactic and algebraic manipulation.\n    rcases a with (_ | _ | a) <;> rcases b with (_ | _ | b) <;> rcases c with (_ | _ | c) <;> rcases d with (_ | _ | d) <;>\n      norm_num [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.add_assoc, Nat.add_sub_assoc, Nat.add_sub_cancel,\n        Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] at * <;>\n      ring_nf at * <;>\n      norm_num at * <;>\n      omega\n  -- The final result follows from the established equality.\n  exact h₀\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 9,
+      "text": "  -- Plan: Expand the left-hand side and simplify to match the right-hand side.\n  have h₀ : (3 / 4) * (1 - a * d + b * c) ^ 2 = (3 / 4) * (a ^ 2 * d ^ 2 - 2 * a * b * c * d - 2 * a * d + b ^ 2 * c ^ 2 + 2 * b * c + 1) := by\n    -- Simplify the left-hand side using the `norm_num` tactic and algebraic manipulation.\n    rcases a with (_ | _ | a) <;> rcases b with (_ | _ | b) <;> rcases c with (_ | _ | c) <;> rcases d with (_ | _ | d) <;>\n      norm_num [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.add_assoc, Nat.add_sub_assoc, Nat.add_sub_cancel,\n        Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] at * <;>\n      ring_nf at * <;>\n      norm_num at * <;>\n      omega\n"
+    },
+    {
+      "start": 10,
+      "end": 12,
+      "text": "  -- The final result follows from the established equality.\n  exact h₀\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 8,
+          "column": 6
+        },
+        "endPos": {
+          "line": 9,
+          "column": 60
+        },
+        "data": "tactic 'simp' failed, nested error:\n(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 8,
+          "column": 6
+        },
+        "endPos": {
+          "line": 9,
+          "column": 60
+        },
+        "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 14,
+          "column": 8
+        },
+        "endPos": {
+          "line": 14,
+          "column": 10
+        },
+        "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      }
+    ],
+    "error_step": 3,
+    "error_line": 5,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 7.208801221102476,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "5841da3453f9fefe06e32c4e067a92d68552618edbb03c7694679574e3f77486",
+  "pid": "lean_workbook_plus_31659",
+  "arm": 0,
+  "end": 261,
+  "source": "bf854ca43a90d3219493cc04a73467e690000d728472155807512c7b597e53d9"
+}

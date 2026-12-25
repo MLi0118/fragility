@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_15342 (x : ℝ) (hx : x ≠ 37) : (x - 67) / (x - 37) = (x - 37 + 30) / (x - 37) := by",
+ "body": "  -- Plan: We need to show that (x - 67) / (x - 37) = (x - 37 + 30) / (x - 37). \n  -- This can be simplified by observing that x - 67 = (x - 37) + (-30) and using the fact that x ≠ 37.\n  have h₁ : x - 67 = (x - 37) + (-30) := by ring\n  -- Using the above identity, we can rewrite the left-hand side.\n  have h₂ : (x - 67) / (x - 37) = ((x - 37) + (-30)) / (x - 37) := by rw [h₁]\n  -- Simplifying the right-hand side, we get (x - 37 + 30) / (x - 37).\n  have h₃ : ((x - 37) + (-30)) / (x - 37) = (x - 37 + 30) / (x - 37) := by\n    ring_nf\n    <;> field_simp [sub_ne_zero.mpr hx]\n    <;> ring\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 13,
+    "column": 8
+   },
+   "endPos": {
+    "line": 13,
+    "column": 12
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 72
+   },
+   "endPos": {
+    "line": 13,
+    "column": 12
+   },
+   "data": "unsolved goals\nx : ℝ\nhx : x ≠ 37\nh₁ : x - 67 = x - 37 + -30\nh₂ : (x - 67) / (x - 37) = (x - 37 + -30) / (x - 37)\n⊢ (-37 + x)⁻¹ * 67 = (-37 + x)⁻¹ * 7"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 1.0842148149386048,
+ "limit": 45
+}

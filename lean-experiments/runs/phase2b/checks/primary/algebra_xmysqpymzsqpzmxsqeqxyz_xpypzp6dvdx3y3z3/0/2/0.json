@@ -1,0 +1,226 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to show that x + y + z + 6 divides x^3 + y^3 + z^3.\n  -- Step 1: Expand and simplify the given equation to find a relationship between x, y, z.\n  have h₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    ring\n    <;> simp [mul_assoc, mul_comm, mul_left_comm]\n    <;> ring_nf\n    <;> nlinarith\n  \n  -- Step 2: Use the given equation to express x^3 + y^3 + z^3 in terms of x + y + z and x * y * z.\n  have h₂ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    rw [h₁]\n  \n  -- Step 3: Relate the given equation to the expression for x^3 + y^3 + z^3.\n  have h₃ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = 2 * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) := by\n    ring_nf\n    <;> simp [mul_assoc, mul_comm, mul_left_comm]\n    <;> ring_nf\n    <;> nlinarith\n  \n  -- Step 4: Use the given equation to find a relationship involving x * y * z.\n  have h₄ : x * y * z = 2 * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) := by\n    linarith\n  \n  -- Step 5: Substitute x * y * z into the expression for x^3 + y^3 + z^3.\n  have h₅ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (2 * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x)) := by\n    rw [h₂, h₄]\n    <;> ring_nf\n    <;> nlinarith\n  \n  -- Step 6: Factor out (x + y + z + 6) from the expression for x^3 + y^3 + z^3.\n  have h₆ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z + 6) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) := by\n    rw [h₅]\n    ring_nf\n    <;> nlinarith\n  \n  -- Step 7: Conclude that x + y + z + 6 divides x^3 + y^3 + z^3.\n  have h₇ : x + y + z + 6 ∣ x ^ 3 + y ^ 3 + z ^ 3 := by\n    rw [h₆]\n    <;> use (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x)\n    <;> ring_nf\n    <;> nlinarith\n  \n  exact h₇\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 7,
+      "text": "  -- Plan: We need to show that x + y + z + 6 divides x^3 + y^3 + z^3.\n  -- Step 1: Expand and simplify the given equation to find a relationship between x, y, z.\n  have h₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    ring\n    <;> simp [mul_assoc, mul_comm, mul_left_comm]\n    <;> ring_nf\n    <;> nlinarith\n"
+    },
+    {
+      "start": 8,
+      "end": 11,
+      "text": "  \n  -- Step 2: Use the given equation to express x^3 + y^3 + z^3 in terms of x + y + z and x * y * z.\n  have h₂ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (x * y * z) := by\n    rw [h₁]\n"
+    },
+    {
+      "start": 12,
+      "end": 18,
+      "text": "  \n  -- Step 3: Relate the given equation to the expression for x^3 + y^3 + z^3.\n  have h₃ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = 2 * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) := by\n    ring_nf\n    <;> simp [mul_assoc, mul_comm, mul_left_comm]\n    <;> ring_nf\n    <;> nlinarith\n"
+    },
+    {
+      "start": 19,
+      "end": 22,
+      "text": "  \n  -- Step 4: Use the given equation to find a relationship involving x * y * z.\n  have h₄ : x * y * z = 2 * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) := by\n    linarith\n"
+    },
+    {
+      "start": 23,
+      "end": 28,
+      "text": "  \n  -- Step 5: Substitute x * y * z into the expression for x^3 + y^3 + z^3.\n  have h₅ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * (2 * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x)) := by\n    rw [h₂, h₄]\n    <;> ring_nf\n    <;> nlinarith\n"
+    },
+    {
+      "start": 29,
+      "end": 34,
+      "text": "  \n  -- Step 6: Factor out (x + y + z + 6) from the expression for x^3 + y^3 + z^3.\n  have h₆ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z + 6) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) := by\n    rw [h₅]\n    ring_nf\n    <;> nlinarith\n"
+    },
+    {
+      "start": 35,
+      "end": 41,
+      "text": "  \n  -- Step 7: Conclude that x + y + z + 6 divides x^3 + y^3 + z^3.\n  have h₇ : x + y + z + 6 ∣ x ^ 3 + y ^ 3 + z ^ 3 := by\n    rw [h₆]\n    <;> use (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x)\n    <;> ring_nf\n    <;> nlinarith\n"
+    },
+    {
+      "start": 42,
+      "end": 44,
+      "text": "  \n  exact h₇\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 7
+        },
+        "endPos": {
+          "line": 19,
+          "column": 9
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 8
+        },
+        "endPos": {
+          "line": 10,
+          "column": 49
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 11,
+          "column": 8
+        },
+        "endPos": {
+          "line": 11,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 8
+        },
+        "endPos": {
+          "line": 12,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 8
+        },
+        "endPos": {
+          "line": 21,
+          "column": 49
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 8
+        },
+        "endPos": {
+          "line": 22,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 8
+        },
+        "endPos": {
+          "line": 23,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 32,
+          "column": 8
+        },
+        "endPos": {
+          "line": 32,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 33,
+          "column": 8
+        },
+        "endPos": {
+          "line": 33,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 39,
+          "column": 8
+        },
+        "endPos": {
+          "line": 39,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 45,
+          "column": 8
+        },
+        "endPos": {
+          "line": 45,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 46,
+          "column": 8
+        },
+        "endPos": {
+          "line": 46,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 44,
+          "column": 4
+        },
+        "endPos": {
+          "line": 44,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'algebra_xmysqpymzsqpzmxsqeqxyz_xpypzp6dvdx3y3z3' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "source": "b7e1ea9d49d485290fe4e40cf1174a5ae91e910fe44d9ae1314bbb4302f859bd"
+}

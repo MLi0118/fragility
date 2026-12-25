@@ -1,0 +1,76 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Use induction on n to prove the statement.\n  intro n\n  have h : ∑ i in Finset.range n, 2 ^ i = 2 ^ (n + 1) - 1 := by\n    -- Base case: When n = 0, the sum is 0 and 2^(0+1) - 1 = 1 - 1 = 0.\n    have h₁ : ∀ n : ℕ, ∑ i in Finset.range n, 2 ^ i = 2 ^ (n + 1) - 1 := by\n      intro n\n      -- Use the formula for the sum of a geometric series.\n      rw [Nat.sub_eq_of_eq_add]\n      induction n with\n      | zero => simp\n      | succ n ih =>\n        -- Inductive step: Assume the statement holds for n, prove for n+1.\n        simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_add, Nat.add_mul]\n        <;> ring_nf at *\n        <;> omega\n    -- Apply the general result to the specific n.\n    exact h₁ n\n  -- The result follows from the established fact.\n  exact h\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use induction on n to prove the statement.\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 17,
+      "text": "  have h : ∑ i in Finset.range n, 2 ^ i = 2 ^ (n + 1) - 1 := by\n    -- Base case: When n = 0, the sum is 0 and 2^(0+1) - 1 = 1 - 1 = 0.\n    have h₁ : ∀ n : ℕ, ∑ i in Finset.range n, 2 ^ i = 2 ^ (n + 1) - 1 := by\n      intro n\n      -- Use the formula for the sum of a geometric series.\n      rw [Nat.sub_eq_of_eq_add]\n      induction n with\n      | zero => simp\n      | succ n ih =>\n        -- Inductive step: Assume the statement holds for n, prove for n+1.\n        simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_add, Nat.add_mul]\n        <;> ring_nf at *\n        <;> omega\n    -- Apply the general result to the specific n.\n    exact h₁ n\n"
+    },
+    {
+      "start": 18,
+      "end": 20,
+      "text": "  -- The result follows from the established fact.\n  exact h\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 13,
+          "column": 13
+        },
+        "endPos": {
+          "line": 13,
+          "column": 20
+        },
+        "data": "unsolved goals\ncase zero\nn : ℕ\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 18,
+          "column": 12
+        },
+        "endPos": {
+          "line": 18,
+          "column": 17
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 1\nwhere\n a := ↑2 ^ n"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 14,
+          "column": 18
+        },
+        "endPos": {
+          "line": 18,
+          "column": 17
+        },
+        "data": "unsolved goals\ncase succ\nn✝ n : ℕ\nih : 2 ^ n * 2 = ∑ x ∈ Finset.range n, 2 ^ x + 1\n⊢ (∑ x ∈ Finset.range n, 2 ^ x) * 2 + 1 = ∑ x ∈ Finset.range n, 2 ^ x + 2 ^ n"
+      }
+    ],
+    "error_step": 7,
+    "error_line": 10,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.2688324246555567,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "8ef894aedf1222c99713c384bf4455d5cb30585aba15c02e4f13abdf083fd24b",
+  "pid": "lean_workbook_plus_23618",
+  "arm": 1,
+  "end": 253,
+  "source": "a4922b96d72b47688600b38c3a5b232a54e316320c0d373f00c199d78c410251"
+}

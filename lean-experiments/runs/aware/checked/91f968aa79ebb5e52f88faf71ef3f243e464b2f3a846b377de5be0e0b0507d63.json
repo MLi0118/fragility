@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12_2000_p15 (f : ℂ → ℂ) (h₀ : ∀ x, f (x / 3) = x ^ 2 + x + 1)\n  (h₁ : Fintype (f ⁻¹' {7})) : (∑ y ∈ (f ⁻¹' {7}).toFinset, y / 3) = -1 / 9 := by",
+ "body": "  -- Plan:\n  -- 1. Find all complex numbers x such that f(x) = 7.\n  -- 2. For each solution x, compute y = x / 3.\n  -- 3. Sum all y and simplify to get the final result.\n  have h₂ := h₀ 0\n  have h₃ := h₀ 1\n  have h₄ := h₀ (-1)\n  have h₅ := h₀ 2\n  have h₆ := h₀ (-2)\n  have h₇ := h₀ 3\n  have h₈ := h₀ (-3)\n  norm_num at h₂ h₃ h₄ h₅ h₆ h₇ h₈\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 79
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℂ → ℂ\nh₀ : ∀ (x : ℂ), f (x / 3) = x ^ 2 + x + 1\nh₁ : Fintype ↑(f ⁻¹' {7})\nh₂ : f 0 = 1\nh₃ : f (1 / 3) = 3\nh₄ : f (-(1 / 3)) = 1\nh₅ : f (2 / 3) = 7\nh₆ : f (-(2 / 3)) = 3\nh₇ : f 1 = 13\nh₈ : f (-1) = 7\n⊢ ∑ y ∈ (f ⁻¹' {7}).toFinset, y / 3 = -1 / 9"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.6076677804812789,
+ "limit": 45
+}

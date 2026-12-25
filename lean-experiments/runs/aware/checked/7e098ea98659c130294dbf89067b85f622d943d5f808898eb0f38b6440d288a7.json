@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2003_p9 (a b : ℝ) (f : ℝ → ℝ) (h₀ : ∀ x, f x = a * x + b) (h₁ : f 6 - f 2 = 12) :\n    f 12 - f 2 = 30 := by",
+ "body": "  -- Plan: \n  -- 1. Expand the given condition f 6 - f 2 = 12 using the definition of f.\n  -- 2. Simplify the expanded form to find a relationship between a and b.\n  -- 3. Use the simplified relationship to find f 12 - f 2.\n  \n  have h₂ : a * 6 + b - (a * 2 + b) = 12 := by\n    have h₂₁ : f 6 = a * 6 + b := by rw [h₀]\n    have h₂₂ : f 2 = a * 2 + b := by rw [h₀]\n    rw [h₂₁, h₂₂] at h₁\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 161
+   },
+   "endPos": {
+    "line": 15,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 23
+   },
+   "endPos": {
+    "line": 15,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = a * x + b\nh₁ : f 6 - f 2 = 12\nh₂ : a * 6 + b - (a * 2 + b) = 12\n⊢ f 12 - f 2 = 30"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 0.6094286311417818,
+ "limit": 45
+}

@@ -1,0 +1,118 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove this by considering different cases for `n`.\n  have h_main : ∀ n : ℕ, (∑ i in Finset.range n, i) / n > (∏ i in Finset.range n, i) ^ (1 / n) := by\n    intro n\n    have h₁ : (∑ i in Finset.range n, i) / n > (∏ i in Finset.range n, i) ^ (1 / n) := by\n      -- We handle the cases for `n` separately.\n      by_cases h : n = 0\n      · -- Case `n = 0`\n        subst h\n        norm_num\n      · -- Case `n ≠ 0`\n        have h₂ : n ≥ 1 := by\n          by_contra h₂\n          have h₃ : n = 0 := by omega\n          contradiction\n        have h₃ : (∑ i in Finset.range n, i) / n ≥ 0 := by\n          -- The sum of the first `n` natural numbers is non-negative.\n          apply Nat.zero_le\n        have h₄ : (∏ i in Finset.range n, i) ^ (1 / n) = 0 := by\n          -- The product of the first `n` natural numbers is zero when `n ≥ 2` or `n = 1`.\n          have h₅ : n ≥ 1 := h₂\n          have h₆ : 1 / n = 0 ∨ 1 / n = 1 := by\n            cases n with\n            | zero => contradiction\n            | succ n =>\n              cases n with\n              | zero => simp\n              | succ n =>\n                simp [Nat.div_eq_of_lt, Nat.div_eq_of_lt]\n                <;> omega\n          cases h₆ with\n          | inl h₆ =>\n            -- Case `1 / n = 0`\n            have h₇ : (∏ i in Finset.range n, i) ^ (1 / n) = 0 := by\n              simp [h₆]\n            exact h₇\n          | inr h₆ =>\n            -- Case `1 / n = 1`\n            have h₇ : n = 1 := by\n              have h₈ : 1 / n = 1 := h₆\n              have h₉ : n = 1 := by\n                by_contra h₉\n                have h₁₀ : n ≥ 2 := by\n                  omega\n                have h₁₁ : 1 / n = 0 := by\n                  have h₁₂ : n ≥ 2 := h₁₀\n                  have h₁₃ : 1 / n = 0 := by\n                    apply Nat.div_eq_of_lt\n                    <;> omega\n                  exact h₁₃\n                omega\n              exact h₉\n            subst h₇\n            norm_num\n            <;> simp_all [Finset.prod_range_succ]\n            <;> norm_num\n            <;> simp_all [Finset.prod_range_succ]\n            <;> norm_num\n        have h₅ : (∑ i in Finset.range n, i) / n > (∏ i in Finset.range n, i) ^ (1 / n) := by\n          rw [h₄]\n          have h₆ : (∑ i in Finset.range n, i) / n ≥ 0 := by\n            apply Nat.zero_le\n          have h₇ : (∑ i in Finset.range n, i) / n > 0 := by\n           ",
+  "steps": [
+    {
+      "start": 1,
+      "end": 63,
+      "text": "  -- Plan: We will prove this by considering different cases for `n`.\n  have h_main : ∀ n : ℕ, (∑ i in Finset.range n, i) / n > (∏ i in Finset.range n, i) ^ (1 / n) := by\n    intro n\n    have h₁ : (∑ i in Finset.range n, i) / n > (∏ i in Finset.range n, i) ^ (1 / n) := by\n      -- We handle the cases for `n` separately.\n      by_cases h : n = 0\n      · -- Case `n = 0`\n        subst h\n        norm_num\n      · -- Case `n ≠ 0`\n        have h₂ : n ≥ 1 := by\n          by_contra h₂\n          have h₃ : n = 0 := by omega\n          contradiction\n        have h₃ : (∑ i in Finset.range n, i) / n ≥ 0 := by\n          -- The sum of the first `n` natural numbers is non-negative.\n          apply Nat.zero_le\n        have h₄ : (∏ i in Finset.range n, i) ^ (1 / n) = 0 := by\n          -- The product of the first `n` natural numbers is zero when `n ≥ 2` or `n = 1`.\n          have h₅ : n ≥ 1 := h₂\n          have h₆ : 1 / n = 0 ∨ 1 / n = 1 := by\n            cases n with\n            | zero => contradiction\n            | succ n =>\n              cases n with\n              | zero => simp\n              | succ n =>\n                simp [Nat.div_eq_of_lt, Nat.div_eq_of_lt]\n                <;> omega\n          cases h₆ with\n          | inl h₆ =>\n            -- Case `1 / n = 0`\n            have h₇ : (∏ i in Finset.range n, i) ^ (1 / n) = 0 := by\n              simp [h₆]\n            exact h₇\n          | inr h₆ =>\n            -- Case `1 / n = 1`\n            have h₇ : n = 1 := by\n              have h₈ : 1 / n = 1 := h₆\n              have h₉ : n = 1 := by\n                by_contra h₉\n                have h₁₀ : n ≥ 2 := by\n                  omega\n                have h₁₁ : 1 / n = 0 := by\n                  have h₁₂ : n ≥ 2 := h₁₀\n                  have h₁₃ : 1 / n = 0 := by\n                    apply Nat.div_eq_of_lt\n                    <;> omega\n                  exact h₁₃\n                omega\n              exact h₉\n            subst h₇\n            norm_num\n            <;> simp_all [Finset.prod_range_succ]\n            <;> norm_num\n            <;> simp_all [Finset.prod_range_succ]\n            <;> norm_num\n        have h₅ : (∑ i in Finset.range n, i) / n > (∏ i in Finset.range n, i) ^ (1 / n) := by\n          rw [h₄]\n          have h₆ : (∑ i in Finset.range n, i) / n ≥ 0 := by\n            apply Nat.zero_le\n          have h₇ : (∑ i in Finset.range n, i) / n > 0 := by\n           "
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 66,
+          "column": 11
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '{'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 10,
+          "column": 6
+        },
+        "endPos": {
+          "line": 10,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase pos\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 66
+        },
+        "endPos": {
+          "line": 37,
+          "column": 23
+        },
+        "data": "unsolved goals\nn : ℕ\nh : ¬n = 0\nh₂ : n ≥ 1\nh₃ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₅ : n ≥ 1\nh₆ : 1 / n = 0\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 65,
+          "column": 58
+        },
+        "endPos": {
+          "line": 65,
+          "column": 60
+        },
+        "data": "unsolved goals\nn : ℕ\nh : ¬n = 0\nh₂ : n ≥ 1\nh₃ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₄ : (∏ i ∈ Finset.range n, i) ^ (1 / n) = 0\nh₆ : (∑ i ∈ Finset.range n, i) / n ≥ 0\n⊢ (∑ i ∈ Finset.range n, i) / n > 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 61,
+          "column": 91
+        },
+        "endPos": {
+          "line": 65,
+          "column": 60
+        },
+        "data": "unsolved goals\nn : ℕ\nh : ¬n = 0\nh₂ : n ≥ 1\nh₃ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₄ : (∏ i ∈ Finset.range n, i) ^ (1 / n) = 0\nh₆ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₇ : (∑ i ∈ Finset.range n, i) / n > 0\n⊢ (∑ i ∈ Finset.range n, i) / n > 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 13,
+          "column": 6
+        },
+        "endPos": {
+          "line": 13,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase neg\nn : ℕ\nh : ¬n = 0\nh₂ : n ≥ 1\nh₃ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₄ : (∏ i ∈ Finset.range n, i) ^ (1 / n) = 0\nh₅ : (∑ i ∈ Finset.range n, i) / n > (∏ i ∈ Finset.range n, i) ^ (1 / n)\n⊢ (∑ i ∈ Finset.range n, i) / n > (∏ i ∈ Finset.range n, i) ^ (1 / n)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 98
+        },
+        "endPos": {
+          "line": 65,
+          "column": 60
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : (∑ i ∈ Finset.range n, i) / n > (∏ i ∈ Finset.range n, i) ^ (1 / n)\n⊢ (∑ i ∈ Finset.range n, i) / n > (∏ i ∈ Finset.range n, i) ^ (1 / n)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 117
+        },
+        "endPos": {
+          "line": 65,
+          "column": 60
+        },
+        "data": "unsolved goals\nh_main : ∀ (n : ℕ), (∑ i ∈ Finset.range n, i) / n > (∏ i ∈ Finset.range n, i) ^ (1 / n)\n⊢ ∀ (n : ℕ), (∑ i ∈ Finset.range n, i) / n > (∏ i ∈ Finset.range n, i) ^ (1 / n)"
+      }
+    ],
+    "error_step": null,
+    "error_line": 63,
+    "audit": null
+  },
+  "source": "98a1fc0fe248e078e5dc09f8211d5bf7f0aabba7487574ae7905d5e3f9ac8334",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 0.21100840158760548
+}

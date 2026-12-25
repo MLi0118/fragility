@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_52216 : ∀ a b : ℝ, cos a + cos b = 2 * cos (a + b) / 2 * cos (a - b) / 2 := by",
+ "body": "  try intro a b\n  try\n    have h1 : cos a + cos b = 2 * cos ((a + b) / 2) * cos ((a - b) / 2) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h1 : cos a = cos (((a + b) / 2) + ((a - b) / 2)) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h2 : cos b = cos (((a + b) / 2) - ((a - b) / 2)) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h3 : cos (((a + b) / 2) + ((a - b) / 2)) = cos ((a + b) / 2) * cos ((a - b) / 2) - sin ((a + b) / 2) * sin ((a - b) / 2) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h4 : cos (((a + b) / 2) - ((a - b) / 2)) = cos ((a + b) / 2) * cos ((a - b) / 2) + sin ((a + b) / 2) * sin ((a - b) / 2) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h2 : 2 * cos (a + b) / 2 * cos (a - b) / 2 = cos (a + b) / 2 * cos (a - b) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 10,
+    "column": 46
+   },
+   "endPos": {
+    "line": 10,
+    "column": 50
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 13,
+    "column": 46
+   },
+   "endPos": {
+    "line": 13,
+    "column": 50
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 103
+   },
+   "endPos": {
+    "line": 23,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nh1 : a.cos = ((a + b) / 2 + (a - b) / 2).cos\nh2✝ : b.cos = ((a + b) / 2 - (a - b) / 2).cos\nh2 : 2 * (a + b).cos / 2 * (a - b).cos / 2 = (a + b).cos / 2 * (a - b).cos\n⊢ a.cos + b.cos = 2 * (a + b).cos / 2 * (a - b).cos / 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 2.4465925730764866
+}

@@ -1,0 +1,113 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: 1. Prove `x i ^ 2 * y i ≤ y i ^ 2`\n  -- 2. Prove `y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2`\n  have h₃ : x i ^ 2 * y i ≤ y i ^ 2 := by\n    have h₄ : x i ^ 2 ≤ y i := by\n      linarith\n    have h₅ : x i ^ 2 * y i ≤ y i * y i := by\n      have h₅₁ : x i ^ 2 ≤ y i := h₄\n      have h₅₂ : x i ^ 2 * y i ≤ y i * y i := by\n        calc\n          x i ^ 2 * y i ≤ y i * y i := by\n            -- Use the fact that `x i ^ 2 ≤ y i` to bound `x i ^ 2 * y i`\n            have h₅₃ : x i ^ 2 ≤ y i := h₄\n            have h₅₄ : x i ^ 2 * y i ≤ y i * y i := by\n              calc\n                x i ^ 2 * y i ≤ y i * y i := by\n                  -- Use `nlinarith` to handle the inequality\n                  nlinarith\n                _ = y i * y i := by rfl\n            exact h₅₄\n          _ = y i * y i := by rfl\n      exact h₅₂\n    have h₆ : y i * y i = y i ^ 2 := by\n      ring\n    rw [h₆] at h₅\n    exact h₅\n  have h₄ : y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n    have h₅ : y i ≤ ∑ i in Finset.range n, x i := by\n      linarith\n    have h₆ : y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n      have h₇ : y i ≤ ∑ i in Finset.range n, x i := h₅\n      have h₈ : y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n        calc\n          y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n            -- Use the fact that `y i ≤ ∑ i in Finset.range n, x i` to bound `y i ^ 2`\n            exact pow_le_pow_of_le_left (by\n              -- Prove that `y i` is non-negative\n              have h₉ : 0 ≤ y i := by\n                -- Prove that `y i` is non-negative\n                have h₁₀ : y i ≥ x i ^ 2 := h₂\n                have h₁₁ : 0 ≤ x i ^ 2 := by\n                  exact Nat.zero_le _\n                linarith\n              exact h₉\n            ) h₇ 2\n          _ = (∑ i in Finset.range n, x i) ^ 2 := by rfl\n      exact h₈\n    exact h₆\n  exact ⟨h₃, h₄⟩\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 25,
+      "text": "  -- Plan: 1. Prove `x i ^ 2 * y i ≤ y i ^ 2`\n  -- 2. Prove `y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2`\n  have h₃ : x i ^ 2 * y i ≤ y i ^ 2 := by\n    have h₄ : x i ^ 2 ≤ y i := by\n      linarith\n    have h₅ : x i ^ 2 * y i ≤ y i * y i := by\n      have h₅₁ : x i ^ 2 ≤ y i := h₄\n      have h₅₂ : x i ^ 2 * y i ≤ y i * y i := by\n        calc\n          x i ^ 2 * y i ≤ y i * y i := by\n            -- Use the fact that `x i ^ 2 ≤ y i` to bound `x i ^ 2 * y i`\n            have h₅₃ : x i ^ 2 ≤ y i := h₄\n            have h₅₄ : x i ^ 2 * y i ≤ y i * y i := by\n              calc\n                x i ^ 2 * y i ≤ y i * y i := by\n                  -- Use `nlinarith` to handle the inequality\n                  nlinarith\n                _ = y i * y i := by rfl\n            exact h₅₄\n          _ = y i * y i := by rfl\n      exact h₅₂\n    have h₆ : y i * y i = y i ^ 2 := by\n      ring\n    rw [h₆] at h₅\n    exact h₅\n"
+    },
+    {
+      "start": 26,
+      "end": 47,
+      "text": "  have h₄ : y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n    have h₅ : y i ≤ ∑ i in Finset.range n, x i := by\n      linarith\n    have h₆ : y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n      have h₇ : y i ≤ ∑ i in Finset.range n, x i := h₅\n      have h₈ : y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n        calc\n          y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n            -- Use the fact that `y i ≤ ∑ i in Finset.range n, x i` to bound `y i ^ 2`\n            exact pow_le_pow_of_le_left (by\n              -- Prove that `y i` is non-negative\n              have h₉ : 0 ≤ y i := by\n                -- Prove that `y i` is non-negative\n                have h₁₀ : y i ≥ x i ^ 2 := h₂\n                have h₁₁ : 0 ≤ x i ^ 2 := by\n                  exact Nat.zero_le _\n                linarith\n              exact h₉\n            ) h₇ 2\n          _ = (∑ i in Finset.range n, x i) ^ 2 := by rfl\n      exact h₈\n    exact h₆\n"
+    },
+    {
+      "start": 48,
+      "end": 49,
+      "text": "  exact ⟨h₃, h₄⟩\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 38,
+          "column": 18
+        },
+        "endPos": {
+          "line": 38,
+          "column": 39
+        },
+        "data": "`pow_le_pow_of_le_left` has been deprecated, use `pow_le_pow_left` instead"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 11
+        },
+        "endPos": {
+          "line": 10,
+          "column": 14
+        },
+        "data": "unused variable `h₅₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 17
+        },
+        "endPos": {
+          "line": 15,
+          "column": 20
+        },
+        "data": "unused variable `h₅₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 42,
+          "column": 21
+        },
+        "endPos": {
+          "line": 42,
+          "column": 24
+        },
+        "data": "unused variable `h₁₀`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 43,
+          "column": 21
+        },
+        "endPos": {
+          "line": 43,
+          "column": 24
+        },
+        "data": "unused variable `h₁₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_50748' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 0.8269413588568568,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "52a82604b7571fdaefbe774f99b3b36c03d7be58b9741cbbe758b71275dc763f",
+  "offset": 3,
+  "pid": "lean_workbook_plus_50748",
+  "arm": "b",
+  "end": 735,
+  "source": "aad8bc1dd92ce29370fd6e21c3c553f0f3e9081254e95156ac1676a70c8e5397"
+}

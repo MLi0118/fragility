@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_66511 : ∀ a b c : ℝ, (1 - a) * (1 - b) * (1 - c) + (1 + a) * (1 + b) * (1 + c) ≥ 0 := by",
+ "body": "  -- Plan: Expand and simplify the expression to show it is always non-negative.\n  intro a b c\n  have h₁ : (1 - a) * (1 - b) * (1 - c) + (1 + a) * (1 + b) * (1 + c) ≥ 0 := by\n    -- Expand the expression using `ring_nf` to simplify it.\n    ring_nf\n    -- Use `nlinarith` to prove the inequality.\n    nlinarith [sq_nonneg (a + b + c), sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c),\n      sq_nonneg (a * b + b * c + c * a), sq_nonneg (a * b - b * c), sq_nonneg (a * b - c * a),\n      sq_nonneg (b * c - c * a), sq_nonneg (a * b + b * c - c * a), sq_nonneg (a * b - b * c + c * a),\n      sq_nonneg (a * b + b * c + c * a - 1)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 4
+   },
+   "endPos": {
+    "line": 13,
+    "column": 44
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\na✝ : 0 > 2 + a * b * 2 + a * c * 2 + b * c * 2\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 4,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 2.7327161356806755,
+ "limit": 45
+}

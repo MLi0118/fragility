@@ -1,0 +1,72 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_63929 (a b c : ℕ) (h₁ : 1 ≤ a ∧ a ≤ 9) (h₂ : 0 ≤ b ∧ b ≤ 9) (h₃ : 0 ≤ c ∧ c ≤ 9) : 100*a + 10*b + c = 6*(a + b + c) := by",
+ "body": "  -- Plan: We will check all possible values of a, b, and c within the given ranges to find the unique solution.\n  have h₄ : a = 1 := by\n    -- We know 1 ≤ a ≤ 9, so we can check each case individually.\n    interval_cases a <;> norm_num at h₁ ⊢ <;>\n      (try omega) <;>\n      (try {\n        interval_cases b <;> norm_num at h₂ ⊢ <;>\n          (try omega) <;>\n          (try {\n            interval_cases c <;> norm_num at h₃ ⊢ <;>\n              omega\n          })\n      }) <;>\n      omega\n  have h₅ : b = 0 := by\n    -- Substitute a = 1 and check possible values of b.\n    subst_vars\n    interval_cases b <;> norm_num at h₂ ⊢ <;>\n      (try omega) <;>\n      (try {\n        interval_cases c <;> norm_num at h₃ ⊢ <;>\n          omega\n      }) <;>\n      omega\n  have h₆ : c = 0 := by\n    -- Substitute a = 1 and b = 0, then check possible values of c.\n    subst_vars\n    interval_cases c <;> norm_num at h₃ ⊢ <;>\n      (try omega) <;>\n      (try {\n        omega\n      }) <;>\n      omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 4
+   },
+   "endPos": {
+    "line": 7,
+    "column": 20
+   },
+   "data": "interval_cases failed: could not find upper bound on a"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 4
+   },
+   "endPos": {
+    "line": 21,
+    "column": 20
+   },
+   "data": "interval_cases failed: could not find upper bound on b"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 31,
+    "column": 4
+   },
+   "endPos": {
+    "line": 31,
+    "column": 20
+   },
+   "data": "interval_cases failed: could not find upper bound on c"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 37,
+    "column": 161
+   },
+   "endPos": {
+    "line": 37,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 146
+   },
+   "endPos": {
+    "line": 37,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℕ\nh₁ : 1 ≤ a ∧ a ≤ 9\nh₂ : 0 ≤ b ∧ b ≤ 9\nh₃ : 0 ≤ c ∧ c ≤ 9\nh₄ : a = 1\nh₅ : b = 0\nh₆ : c = 0\n⊢ 100 * a + 10 * b + c = 6 * (a + b + c)"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 1.4684968711808324,
+ "limit": 45
+}

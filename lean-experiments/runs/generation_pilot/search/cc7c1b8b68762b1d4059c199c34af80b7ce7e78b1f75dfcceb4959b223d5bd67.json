@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_50688 {a d g a_i : ℕ} (hg : g = Nat.gcd a d) (ha : a = p * g) (hd : d = q * g) (hpq : Nat.gcd p q = 1) (hii : a_i = a + d * i) : a_i = g * (p + q * i) := by",
+ "body": "  -- Plan: We will use the given hypotheses to simplify and prove the goal step by step.\n  have h1 : a_i = g * (p + q * i) := by\n    -- Substitute the given expressions for `a` and `d` into the expression for `a_i`.\n    rw [hii, ha, hd]\n    -- Simplify the expression `g * p + (q * g) * i` to `g * (p + q * i)`.\n    have h2 : g * p + (q * g) * i = g * (p + q * i) := by\n      -- Use the distributive property to factor out `g`.\n      have h3 : g * p + (q * g) * i = g * p + q * g * i := by ring\n      rw [h3]\n      have h4 : g * p + q * g * i = g * (p + q * i) := by\n        -- Use the distributive property to factor out `g`.\n        ring\n      rw [h4]\n    -- Use the simplified expression to conclude the proof.\n    try rw [h2]\n  -- The goal follows directly from the established equality.\n  exact h1\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 37
+   },
+   "endPos": {
+    "line": 18,
+    "column": 15
+   },
+   "data": "unsolved goals\np q i a d g a_i : ℕ\nhg : g = a.gcd d\nha : a = p * g\nhd : d = q * g\nhpq : p.gcd q = 1\nhii : a_i = a + d * i\nh2 : g * p + q * g * i = g * (p + q * i)\n⊢ p * g + q * g * i = g * (p + q * i)"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 2,
+ "audit": null,
+ "seconds": 0.11357457377016544
+}

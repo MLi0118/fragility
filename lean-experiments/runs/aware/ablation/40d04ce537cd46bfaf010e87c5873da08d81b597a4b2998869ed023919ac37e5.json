@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_35818 (n : ℕ) : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by",
+ "body": "  -- Plan: Use the fact that the sum of a/b is 1/6 for each term and simplify the general term.\n  have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n    intro k hk\n    have hk' : k ≥ 1 := by simp_all [Finset.mem_Icc]\n    have hk'' : k ≤ n := by simp_all [Finset.mem_Icc]\n    have h₁ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      apply Nat.div_eq_of_lt\n      have : k * (k + 1) * (k + 3) ≥ k * (k + 1) * (k + 3) := by nlinarith\n      have : 3 + k < k * (k + 1) * (k + 3) := by\n        nlinarith [mul_pos (by nlinarith : 0 < k) (by nlinarith : 0 < k + 1),\n          mul_pos (by nlinarith : 0 < k + 1) (by nlinarith : 0 < k + 3)]\n      nlinarith\n    simp_all\n  have h₂ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n    apply Finset.sum_eq_zero\n    intro k hk\n    exact h₁ k hk",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 164
+   },
+   "endPos": {
+    "line": 20,
+    "column": 17
+   },
+   "data": "unsolved goals\nn : ℕ\nh₁ : ∀ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₂ : ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\n⊢ ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3))"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.0816863430663943,
+ "limit": 45
+}

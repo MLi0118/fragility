@@ -1,0 +1,59 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_51508 {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) (hAB : A * B = A) (hBA : B * A = B) : (A - B) ^ 2 = 0 := by",
+ "body": "  -- Plan: Use the given equations to show that (A - B)^2 = 0\n  try rw [sub_sq]\n  -- Expand (A - B)^2 to A^2 - 2AB + B^2\n  simp_all [sub_eq_add_neg, add_assoc, add_comm, add_left_comm]\n  -- Simplify using the given equations A * B = A and B * A = B\n  <;>\n    simp_all [Matrix.mul_eq_zero, Matrix.ext_iff]\n  -- Use the fact that A * B = A and B * A = B to show that AB and BA are zero matrices\n  <;>\n    aesop\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 4
+   },
+   "endPos": {
+    "line": 10,
+    "column": 49
+   },
+   "data": "simp_all made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 4
+   },
+   "endPos": {
+    "line": 13,
+    "column": 9
+   },
+   "data": "tactic 'aesop' failed, made no progress\nInitial goal:\n  n : ℕ\n  A B : Matrix (Fin n) (Fin n) ℂ\n  hAB : A * B = A\n  hBA : B * A = B\n  ⊢ (A + -B) ^ 2 = 0"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 131
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\n⊢ (A + -B) ^ 2 = 0"
+  }
+ ],
+ "error_step": 4,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 0.9395904038101435
+}

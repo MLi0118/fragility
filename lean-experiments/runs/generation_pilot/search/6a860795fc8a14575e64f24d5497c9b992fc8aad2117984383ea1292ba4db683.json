@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1987_p4 (f : ℕ → ℕ) : ∃ n, f (f n) ≠ n + 1987 := by",
+ "body": "  -- Plan: We will find an n such that f(f(n)) ≠ n + 1987.\n  -- We will use a proof by contradiction. Assume that for all n, f(f(n)) = n + 1987.\n  -- We will show that this leads to a contradiction by considering the value of f(0).\n  by_contra! h\n  -- Assume for contradiction that for all n, f(f(n)) = n + 1987.\n  have h₁ := h 0\n  have h₂ := h (f 0)\n  have h₃ := h (f (f 0))\n  -- Specialize the assumption to n = 0, n = f(0), and n = f(f(0)).\n  have h₄ := h (f (f (f 0)))\n  -- Specialize the assumption to n = f(f(f(0))).\n  have h₅ := h (f 0 + 1987)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 161
+   },
+   "endPos": {
+    "line": 16,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 61
+   },
+   "endPos": {
+    "line": 16,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℕ → ℕ\nh : ∀ (n : ℕ), f (f n) = n + 1987\nh₁ : f (f 0) = 0 + 1987\nh₂ : f (f (f 0)) = f 0 + 1987\nh₃ : f (f (f (f 0))) = f (f 0) + 1987\nh₄ : f (f (f (f (f 0)))) = f (f (f 0)) + 1987\nh₅ : f (f (f 0 + 1987)) = f 0 + 1987 + 1987\n⊢ False"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 1.3284288803115487
+}

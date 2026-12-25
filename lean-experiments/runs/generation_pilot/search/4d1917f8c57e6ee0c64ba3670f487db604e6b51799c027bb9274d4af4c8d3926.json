@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_3153 (x : ℝ) (hx : 0 < x) : (2 * x / (x ^ 2 + 4) + 1 / (3 * x ^ 2 + 2)) ≤ 3 / 5 := by",
+ "body": "  -- Plan: We will show that the expression is bounded above by 3/5 using algebraic manipulation and inequalities.\n  have h₁ : 0 < x ^ 2 + 4 := by nlinarith\n  have h₂ : 0 < 3 * x ^ 2 + 2 := by nlinarith\n  have h₃ : 0 < x * (x ^ 2 + 4) := by positivity\n  have h₄ : 0 < x * (3 * x ^ 2 + 2) := by positivity\n  -- Use the fact that the denominator is positive to simplify the inequality.\n  have h₅ : 0 < (x ^ 2 + 4) * (3 * x ^ 2 + 2) := by positivity\n  -- Use the fact that the denominator is positive to simplify the inequality.\n  field_simp\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 161
+   },
+   "endPos": {
+    "line": 13,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 110
+   },
+   "endPos": {
+    "line": 13,
+    "column": 182
+   },
+   "data": "unsolved goals\nx : ℝ\nhx : 0 < x\nh₁ : 0 < x ^ 2 + 4\nh₂ : 0 < 3 * x ^ 2 + 2\nh₃ : 0 < x * (x ^ 2 + 4)\nh₄ : 0 < x * (3 * x ^ 2 + 2)\nh₅ : 0 < (x ^ 2 + 4) * (3 * x ^ 2 + 2)\n⊢ (2 * x * (3 * x ^ 2 + 2) + (x ^ 2 + 4)) / ((x ^ 2 + 4) * (3 * x ^ 2 + 2)) ≤ 3 / 5"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 1.3740482134744525
+}

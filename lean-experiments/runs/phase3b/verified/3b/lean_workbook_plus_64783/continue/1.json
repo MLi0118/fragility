@@ -1,0 +1,117 @@
+{
+  "status": "resource_failure",
+  "body": "  -- Plan: We will prove that no natural numbers x, y, z satisfy the equation x^7 + y^7 = 1998^z.\n  have h_main : ∀ (x y z : ℕ), x^7 + y^7 ≠ 1998^z := by\n    intro x y z\n    have h₁ : x^7 + y^7 ≠ 1998^z := by\n      intro h\n      -- We will show that x^7 + y^7 cannot be a power of 1998.\n      have h₂ : z ≤ 1 := by\n        by_contra h₂\n        -- If z ≥ 2, then 1998^z is too large.\n        have h₃ : z ≥ 2 := by omega\n        have h₄ : 1998^z ≥ 1998^2 := by\n          exact Nat.pow_le_pow_of_le_right (by norm_num) h₃\n        have h₅ : 1998^2 > 0 := by norm_num\n        have h₆ : x^7 + y^7 ≥ 1998^z := by\n          omega\n        have h₇ : x^7 + y^7 ≥ 1998^2 := by\n          linarith\n        have h₈ : x ≤ 1998 := by\n          by_contra h₈\n          have h₉ : x ≥ 1999 := by omega\n          have h₁₀ : x^7 ≥ 1999^7 := by\n            exact Nat.pow_le_pow_of_le_left (by omega) 7\n          have h₁₁ : 1999^7 > 1998^2 := by\n            norm_num\n          have h₁₂ : x^7 + y^7 > 1998^2 := by\n            have h₁₃ : y^7 ≥ 0 := by positivity\n            have h₁₄ : x^7 ≥ 1999^7 := by omega\n            have h₁₅ : 1999^7 > 1998^2 := by norm_num\n            omega\n          omega\n        have h₉ : y ≤ 1998 := by\n          by_contra h₉\n          have h₁₀ : y ≥ 1999 := by omega\n          have h₁₁ : y^7 ≥ 1999^7 := by\n            exact Nat.pow_le_pow_of_le_left (by omega) 7\n          have h₁₂ : 1999^7 > 1998^2 := by\n            norm_num\n          have h₁₃ : x^7 + y^7 > 1998^2 := by\n            have h₁₄ : x^7 ≥ 0 := by positivity\n            have h₁₅ : y^7 ≥ 1999^7 := by omega\n            have h₁₆ : 1999^7 > 1998^2 := by norm_num\n            omega\n          omega\n        -- We have x ≤ 1998 and y ≤ 1998, so we can check all possibilities.\n        interval_cases x <;> interval_cases y <;> norm_num at h ⊢ <;>\n          (try omega) <;>\n          (try\n            {\n              rcases z with (_ | _ | z) <;>\n                norm_num at h ⊢ <;>\n                (try omega) <;>\n                (try\n                  {\n                    ring_nf at h ⊢ <;>\n                    omega\n                  })\n            }) <;>\n          (try\n            {\n              omega\n            })\n      -- If z ≤ 1, we can check all possibilities for z = 0 and z = 1.\n      interval_cases z <;> norm_num at h ⊢ <;>\n        (try omega) <;>\n        (try\n          {\n            rcases x with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | x) <;>\n            rcases y with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | y) <;>\n            norm_num at h ⊢ <;>\n            (try omega) <;>\n            (try\n              {\n                ring_nf at h ⊢ <;>\n                omega\n              })\n          }) <;>\n        (try\n          {\n            omega\n          })\n    exact h₁\n  -- Using the main result, we conclude that no such x, y, z exist.\n  intro h\n  rcases h with ⟨x, y, z, h⟩\n  have h₁ := h_main x y z\n  exact h₁ h\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 81,
+      "text": "  -- Plan: We will prove that no natural numbers x, y, z satisfy the equation x^7 + y^7 = 1998^z.\n  have h_main : ∀ (x y z : ℕ), x^7 + y^7 ≠ 1998^z := by\n    intro x y z\n    have h₁ : x^7 + y^7 ≠ 1998^z := by\n      intro h\n      -- We will show that x^7 + y^7 cannot be a power of 1998.\n      have h₂ : z ≤ 1 := by\n        by_contra h₂\n        -- If z ≥ 2, then 1998^z is too large.\n        have h₃ : z ≥ 2 := by omega\n        have h₄ : 1998^z ≥ 1998^2 := by\n          exact Nat.pow_le_pow_of_le_right (by norm_num) h₃\n        have h₅ : 1998^2 > 0 := by norm_num\n        have h₆ : x^7 + y^7 ≥ 1998^z := by\n          omega\n        have h₇ : x^7 + y^7 ≥ 1998^2 := by\n          linarith\n        have h₈ : x ≤ 1998 := by\n          by_contra h₈\n          have h₉ : x ≥ 1999 := by omega\n          have h₁₀ : x^7 ≥ 1999^7 := by\n            exact Nat.pow_le_pow_of_le_left (by omega) 7\n          have h₁₁ : 1999^7 > 1998^2 := by\n            norm_num\n          have h₁₂ : x^7 + y^7 > 1998^2 := by\n            have h₁₃ : y^7 ≥ 0 := by positivity\n            have h₁₄ : x^7 ≥ 1999^7 := by omega\n            have h₁₅ : 1999^7 > 1998^2 := by norm_num\n            omega\n          omega\n        have h₉ : y ≤ 1998 := by\n          by_contra h₉\n          have h₁₀ : y ≥ 1999 := by omega\n          have h₁₁ : y^7 ≥ 1999^7 := by\n            exact Nat.pow_le_pow_of_le_left (by omega) 7\n          have h₁₂ : 1999^7 > 1998^2 := by\n            norm_num\n          have h₁₃ : x^7 + y^7 > 1998^2 := by\n            have h₁₄ : x^7 ≥ 0 := by positivity\n            have h₁₅ : y^7 ≥ 1999^7 := by omega\n            have h₁₆ : 1999^7 > 1998^2 := by norm_num\n            omega\n          omega\n        -- We have x ≤ 1998 and y ≤ 1998, so we can check all possibilities.\n        interval_cases x <;> interval_cases y <;> norm_num at h ⊢ <;>\n          (try omega) <;>\n          (try\n            {\n              rcases z with (_ | _ | z) <;>\n                norm_num at h ⊢ <;>\n                (try omega) <;>\n                (try\n                  {\n                    ring_nf at h ⊢ <;>\n                    omega\n                  })\n            }) <;>\n          (try\n            {\n              omega\n            })\n      -- If z ≤ 1, we can check all possibilities for z = 0 and z = 1.\n      interval_cases z <;> norm_num at h ⊢ <;>\n        (try omega) <;>\n        (try\n          {\n            rcases x with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | x) <;>\n            rcases y with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | y) <;>\n            norm_num at h ⊢ <;>\n            (try omega) <;>\n            (try\n              {\n                ring_nf at h ⊢ <;>\n                omega\n              })\n          }) <;>\n        (try\n          {\n            omega\n          })\n    exact h₁\n"
+    },
+    {
+      "start": 82,
+      "end": 83,
+      "text": "  -- Using the main result, we conclude that no such x, y, z exist.\n  intro h\n"
+    },
+    {
+      "start": 84,
+      "end": 84,
+      "text": "  rcases h with ⟨x, y, z, h⟩\n"
+    },
+    {
+      "start": 85,
+      "end": 85,
+      "text": "  have h₁ := h_main x y z\n"
+    },
+    {
+      "start": 86,
+      "end": 87,
+      "text": "  exact h₁ h\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 33,
+          "column": 10
+        },
+        "endPos": {
+          "line": 33,
+          "column": 15
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 3992005\n  d ≥ 1999\n  c ≥ 2\n  a ≥ 0\n  a - b ≤ -127552671440279916013999\nwhere\n a := ↑(y ^ 7)\n b := ↑1998 ^ z\n c := ↑z\n d := ↑x"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 10
+        },
+        "endPos": {
+          "line": 46,
+          "column": 15
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 3992005\n  e ≥ 1999\n  0 ≤ d ≤ 1998\n  c ≥ 2\n  a ≥ 127552671440279916013999\n  a - b ≤ 0\nwhere\n a := ↑(y ^ 7)\n b := ↑1998 ^ z\n c := ↑z\n d := ↑x\n e := ↑y"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 48,
+          "column": 29
+        },
+        "endPos": {
+          "line": 48,
+          "column": 45
+        },
+        "data": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 66,
+          "column": 21
+        },
+        "endPos": {
+          "line": 66,
+          "column": 22
+        },
+        "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 84,
+          "column": 10
+        },
+        "endPos": {
+          "line": 84,
+          "column": 12
+        },
+        "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 74
+        },
+        "endPos": {
+          "line": 89,
+          "column": 12
+        },
+        "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      }
+    ],
+    "error_step": 27,
+    "error_line": 30,
+    "audit": null
+  },
+  "source": "8280945734029940c05068f47748bcad9f610f2a29237d4865242864c905981b",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 6.900636287406087
+}

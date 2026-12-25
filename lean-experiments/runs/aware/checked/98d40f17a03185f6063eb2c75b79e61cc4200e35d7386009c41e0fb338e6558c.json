@@ -1,0 +1,45 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_40787 : ∀ x : ℝ, (x^(1/4) + (1-x)^(1/4) = 1 ↔ x = 0 ∨ x = 1) := by",
+ "body": "  -- Plan: Simplify the equation by evaluating the powers and checking the cases.\n  have h_main : ∀ x : ℝ, (x^(1/4) + (1-x)^(1/4) = 1 ↔ x = 0 ∨ x = 1) := by\n    intro x\n    constructor\n    · -- Prove the forward direction: if x^(1/4) + (1-x)^(1/4) = 1, then x = 0 or x = 1.\n      intro h\n      norm_num at h ⊢\n      <;>\n      (try contradiction) <;>\n      (try\n        {\n          by_cases hx : x = 0 <;> by_cases hx' : x = 1 <;>\n          simp_all [hx, hx'] <;>\n          norm_num at * <;>\n          (try contradiction) <;>\n          (try linarith)\n        }) <;>\n      (try\n        {\n          by_cases hx : x = 0 <;> by_cases hx' : x = 1 <;>\n          simp_all [hx, hx'] <;>\n          norm_num at * <;>\n          (try contradiction) <;>\n         \n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 28,
+    "column": 182
+   },
+   "endPos": null,
+   "data": "unexpected end of input; expected '}'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 72
+   },
+   "endPos": {
+    "line": 28,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase mpr\nx : ℝ\n⊢ x = 0 ∨ x = 1 → x ^ (1 / 4) + (1 - x) ^ (1 / 4) = 1"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 91
+   },
+   "endPos": {
+    "line": 28,
+    "column": 182
+   },
+   "data": "unsolved goals\nh_main : ∀ (x : ℝ), x ^ (1 / 4) + (1 - x) ^ (1 / 4) = 1 ↔ x = 0 ∨ x = 1\n⊢ ∀ (x : ℝ), x ^ (1 / 4) + (1 - x) ^ (1 / 4) = 1 ↔ x = 0 ∨ x = 1"
+  }
+ ],
+ "error_step": 23,
+ "error_line": 25,
+ "audit": null,
+ "seconds": 0.10939950868487358,
+ "limit": 45
+}

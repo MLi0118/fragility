@@ -1,0 +1,62 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Use the identity (a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca) to relate a, b, c to a^2 + b^2 + c^2.\n  have h1 : a ^ 2 + b ^ 2 + c ^ 2 = (a + b + c) ^ 2 - 2 * (a * b + b * c + c * a) := by\n    ring\n  rw [h1]\n  -- Substitute a + b + c = 1 into the identity to simplify the expression.\n  rw [h]\n  -- Simplify the expression to get 1 - (1 - 2(ab + bc + ca)) ≤ 3/4.\n  have h2 : 1 - (1 - 2 * (a * b + b * c + c * a)) ≤ 3 / 4 := by\n    -- Prove that 1 - (1 - 2(ab + bc + ca)) ≤ 3/4, which is equivalent to 2(ab + bc + ca) ≤ 3/4.\n    have h3 : a * b + b * c + c * a ≤ 3 / 4 := by\n      -- Use the inequality (a - b)^2 + (b - c)^2 + (c - a)^2 ≥ 0 to bound ab + bc + ca.\n      nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n        sq_nonneg (a + b + c), sq_nonneg (a + b + c - 2 * a), sq_nonneg (a + b + c - 2 * b),\n        sq_nonneg (a + b + c - 2 * c)]\n    -- Use the bound on ab + bc + ca to prove the inequality.\n    linarith\n  -- Conclude the proof by using the established inequality.\n  linarith\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 3,
+      "text": "  -- Plan: Use the identity (a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca) to relate a, b, c to a^2 + b^2 + c^2.\n  have h1 : a ^ 2 + b ^ 2 + c ^ 2 = (a + b + c) ^ 2 - 2 * (a * b + b * c + c * a) := by\n    ring\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  rw [h1]\n"
+    },
+    {
+      "start": 5,
+      "end": 6,
+      "text": "  -- Substitute a + b + c = 1 into the identity to simplify the expression.\n  rw [h]\n"
+    },
+    {
+      "start": 7,
+      "end": 16,
+      "text": "  -- Simplify the expression to get 1 - (1 - 2(ab + bc + ca)) ≤ 3/4.\n  have h2 : 1 - (1 - 2 * (a * b + b * c + c * a)) ≤ 3 / 4 := by\n    -- Prove that 1 - (1 - 2(ab + bc + ca)) ≤ 3/4, which is equivalent to 2(ab + bc + ca) ≤ 3/4.\n    have h3 : a * b + b * c + c * a ≤ 3 / 4 := by\n      -- Use the inequality (a - b)^2 + (b - c)^2 + (c - a)^2 ≥ 0 to bound ab + bc + ca.\n      nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n        sq_nonneg (a + b + c), sq_nonneg (a + b + c - 2 * a), sq_nonneg (a + b + c - 2 * b),\n        sq_nonneg (a + b + c - 2 * c)]\n    -- Use the bound on ab + bc + ca to prove the inequality.\n    linarith\n"
+    },
+    {
+      "start": 17,
+      "end": 19,
+      "text": "  -- Conclude the proof by using the established inequality.\n  linarith\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 4
+        },
+        "endPos": {
+          "line": 19,
+          "column": 12
+        },
+        "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh : a + b + c = 1\nh1 : a ^ 2 + b ^ 2 + c ^ 2 = (a + b + c) ^ 2 - 2 * (a * b + b * c + c * a)\nh3 : a * b + b * c + c * a ≤ 3 / 4\na✝ : 1 - (1 - 2 * (a * b + b * c + c * a)) > 3 / 4\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 16,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 1.6939668832346797,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "02ed1f1ca49a618268f19d318ff185165fac987be5961d3c965a69537edac003",
+  "pid": "lean_workbook_plus_42484",
+  "arm": 0,
+  "end": 427,
+  "source": "fe6d50e3d5f2fb61c18071fd718150e5dd04b68923ff0df31101b123b3e2f400"
+}

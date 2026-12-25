@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_206 (a b : ℝ) (f : ℝ → ℝ) (h₀ : ∀ x, f x = x ^ 2 + a * x + b) (h₁ : 2 * a ≠ b)\n  (h₂ : f (2 * a) = 0) (h₃ : f b = 0) : a + b = -1 := by",
+ "body": "  -- Plan: Use the given conditions to derive a contradiction or solve for a + b = -1\n  have h₄ : (2 * a) ^ 2 + a * (2 * a) + b = 0 := by\n    have h₄₁ : f (2 * a) = 0 := h₂\n    have h₄₂ : f (2 * a) = (2 * a) ^ 2 + a * (2 * a) + b := by\n      rw [h₀]\n      <;> ring_nf\n    linarith\n  have h₅ : b ^ 2 + a * b + b = 0 := by\n    have h₅₁ : f b = 0 := h₃\n    have h₅₂ : f b = b ^ 2 + a * b + b := by\n      rw [h₀]\n      <;> ring_nf\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 161
+   },
+   "endPos": {
+    "line": 18,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 54
+   },
+   "endPos": {
+    "line": 18,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 + a * x + b\nh₁ : 2 * a ≠ b\nh₂ : f (2 * a) = 0\nh₃ : f b = 0\nh₄ : (2 * a) ^ 2 + a * (2 * a) + b = 0\nh₅ : b ^ 2 + a * b + b = 0\n⊢ a + b = -1"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 0.6212138701230288,
+ "limit": 45
+}

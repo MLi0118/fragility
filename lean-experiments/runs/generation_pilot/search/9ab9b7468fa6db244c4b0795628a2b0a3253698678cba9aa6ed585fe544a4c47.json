@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1993_p5 : ∃ f : ℕ → ℕ, f 1 = 2 ∧ ∀ n, f (f n) = f n + n ∧ ∀ n, f n < f (n + 1) := by",
+ "body": "  -- Plan: Define a function f that satisfies the required conditions.\n  -- 1. Define f(n) = n + 1 for all n.\n  -- 2. Verify that f(1) = 2.\n  -- 3. Verify that f(f(n)) = f(n) + n.\n  -- 4. Verify that f is strictly increasing.\n  use fun n => n + 1\n  constructor\n  · -- Prove f(1) = 2\n    simp\n  · -- Prove the main condition\n    intro n\n    constructor\n    · -- Prove f(f(n)) = f(n) + n\n      simp [Nat.add_assoc]\n      <;> ring_nf\n\n    · -- Prove f is strictly increasing\n      intro n\n      simp [Nat.add_assoc]\n      <;> ring_nf\n      <;> omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 4
+   },
+   "endPos": {
+    "line": 16,
+    "column": 5
+   },
+   "data": "unsolved goals\ncase h.right.left\nn : ℕ\n⊢ 2 = 1 + n"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 0.20828555338084698
+}

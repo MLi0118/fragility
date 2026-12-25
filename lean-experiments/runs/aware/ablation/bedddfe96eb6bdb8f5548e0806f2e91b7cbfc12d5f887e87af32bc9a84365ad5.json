@@ -1,0 +1,22 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2011_p18 (x y : ℝ) (h₀ : abs (x + y) + abs (x - y) = 2) :\n  x ^ 2 - 6 * x + y ^ 2 ≤ 8 := by",
+ "body": "  -- Plan: Use the given condition to bound x and y, then use inequalities to prove the goal.\n  cases' le_total 0 (x + y) with h₁ h₁ <;> cases' le_total 0 (x - y) with h₂ h₂ <;>\n    simp_all only [abs_of_nonneg, abs_of_nonpos, add_nonneg, add_nonpos, sub_nonneg, sub_nonpos] <;>\n    nlinarith [sq_nonneg (x - 1), sq_nonneg (y - 1), sq_nonneg (x + 1), sq_nonneg (y + 1),\n      sq_nonneg (x - y + 1), sq_nonneg (x + y - 1), sq_nonneg (x - y - 1), sq_nonneg (x + y + 1)]\n  <;>",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 5
+   },
+   "endPos": null,
+   "data": "unexpected end of input; expected '['"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 6,
+ "audit": null,
+ "seconds": 6.07287431973964,
+ "limit": 45
+}

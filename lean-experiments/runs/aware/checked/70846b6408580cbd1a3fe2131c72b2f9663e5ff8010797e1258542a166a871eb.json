@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_78040 {m : ℤ} {x y : ℤ} (h : x ≡ y [ZMOD m]) (Q : Polynomial ℤ) : Q.eval x ≡ Q.eval y [ZMOD m] := by",
+ "body": "  -- Plan: Use the property of polynomial evaluation modulo m\n  have h₁ : Q.eval x ≡ Q.eval y [ZMOD m] := by\n    -- Use the fact that if x ≡ y (mod m), then Q(x) ≡ Q(y) (mod m)\n    have h₂ : ∀ (n : ℕ), Q.eval x ^ n ≡ Q.eval y ^ n [ZMOD m] := by\n      intro n\n      -- Use the property of powers of congruent numbers\n      have h₃ : Q.eval x ≡ Q.eval y [ZMOD m] := by\n        -- Use the given congruence\n        exact h\n      -- Use the property of powers of congruent numbers\n      exact h₃.pow n\n    -- Use the property of polynomials\n    have h₃ : Q.eval x ≡ Q.eval y [ZMOD m] := by\n      -- Use the given congruence\n      exact h\n    -- Use the property of polynomials\n    simpa [Int.ModEq] using h₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 8
+   },
+   "endPos": {
+    "line": 12,
+    "column": 15
+   },
+   "data": "type mismatch\n  h\nhas type\n  x ≡ y [ZMOD m] : Prop\nbut is expected to have type\n  Polynomial.eval x Q ≡ Polynomial.eval y Q [ZMOD m] : Prop"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 6
+   },
+   "endPos": {
+    "line": 18,
+    "column": 13
+   },
+   "data": "type mismatch\n  h\nhas type\n  x ≡ y [ZMOD m] : Prop\nbut is expected to have type\n  Polynomial.eval x Q ≡ Polynomial.eval y Q [ZMOD m] : Prop"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 0.11249063443392515,
+ "limit": 45
+}

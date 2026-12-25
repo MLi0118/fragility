@@ -1,0 +1,22 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_31376 x y : cos (arcsin x) - Real.sqrt (1 - x ^ 2) = cos (arcsin y) - Real.sqrt (1 - y ^ 2) := by",
+ "body": "  -- Plan: Use the Pythagorean identity and properties of trigonometric functions to simplify the expressions.\n  have h1 : cos (arcsin x) = Real.sqrt (1 - x ^ 2) := by\n    rw [Real.cos_arcsin]\n    <;>\n    ring_nf\n    <;>\n    field_simp [Real.sqrt_eq_iff_sq_eq]\n    <;>\n    ring_nf\n    <;>\n    nlinarith [Real.sqrt_nonneg (1 - x ^ 2), Real.sq_sqrt (show 0 ≤ 1 - x ^ 2 by nlinarith [Real.sqrt_nonneg (1 - x ^ 2), Real.sq_sqrt (show 0 ≤ 1 - x ^ 2 by nlinarith)]),\n      Real.sqrt_nonneg (1 - x ^ 2)]\n  have h2 : cos (arcsin y) = Real.sqrt (1 - y ^ 2) := by\n    rw [Real.cos_arcsin]\n    <;>\n    ring_nf\n    <;>\n    field_simp [Real.sqrt_eq_iff_sq_eq]\n    <;>\n    ring_nf\n    <;>\n    nlinarith [Real.sqrt_nonneg (1 - y ^ 2), Real.sq_sqrt (show 0 ≤ 1 - y ^ 2 by nlinarith [Real.sqrt_nonneg (1 - y ^ 2), Real.sq_sqrt (show 0 ≤ 1 - y ^ 2 by nlinarith)]),\n      Real.sqrt_nonneg (1 - y ^ 2)]\n  -- Substitute the simplified expressions back into the original equation.\n  rw [h1, h2]\n  <;>\n  ring_nf\n  <;>\n  field_simp [Real.sqrt_eq_iff_sq_eq]\n  <;>\n  ring_nf\n  <;>",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 35,
+    "column": 5
+   },
+   "endPos": null,
+   "data": "unexpected end of input; expected '['"
+  }
+ ],
+ "error_step": 30,
+ "error_line": 32,
+ "audit": null,
+ "seconds": 0.16782387159764767,
+ "limit": 45
+}

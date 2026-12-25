@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_2806 (n : ℕ) (p : Polynomial (Fin n → ℤ)) : ∑ v in p.support, p.coeff v = p.eval (1 : Fin n → ℤ) := by",
+ "body": "  -- Plan: Use the fact that the sum of the coefficients of a polynomial p is equal to p evaluated at 1.\n  have h : ∑ v in p.support, p.coeff v = p.eval (1 : Fin n → ℤ) := by\n    try rw [Polynomial.eval_eq_sum_support]\n    <;> simp [Finset.sum_congr]\n  -- The result follows directly from the lemma.\n  exact h\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 67
+   },
+   "endPos": {
+    "line": 7,
+    "column": 31
+   },
+   "data": "unsolved goals\nn : ℕ\np : Polynomial (Fin n → ℤ)\n⊢ ∑ v ∈ p.support, p.coeff v = Polynomial.eval 1 p"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 2,
+ "audit": null,
+ "seconds": 0.08535866811871529
+}

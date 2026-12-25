@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_629 : IsLeast { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } 18 := by",
+ "body": "  -- Plan: Prove that 18 is the least element in the set { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 }\n  have h₁ : 18 ∈ { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } := by\n    -- Prove that 18 satisfies the condition\n    constructor\n    · -- Prove 0 < 18\n      norm_num\n    · -- Prove Nat.lcm 12 18 ^ 3 = (12 * 18) ^ 2\n      norm_num [Nat.lcm, Nat.gcd_eq_right, Nat.pow_succ, Nat.mul_assoc]\n      <;> decide\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 161
+   },
+   "endPos": {
+    "line": 13,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 99
+   },
+   "endPos": {
+    "line": 13,
+    "column": 182
+   },
+   "data": "unsolved goals\nh₁ : 18 ∈ {t | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2}\n⊢ IsLeast {t | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2} 18"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 0.29682435374706984,
+ "limit": 45
+}

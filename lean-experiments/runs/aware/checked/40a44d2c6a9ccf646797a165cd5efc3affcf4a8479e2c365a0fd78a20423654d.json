@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1984_p5 (a b : ℝ) (h₀ : Real.logb 8 a + Real.logb 4 (b ^ 2) = 5)\n  (h₁ : Real.logb 8 b + Real.logb 4 (a ^ 2) = 7) : a * b = 512 := by",
+ "body": "  -- Plan: Simplify the logarithms using their definitions and properties, then solve the system of equations.\n  have h₂ : Real.logb 8 a = Real.log a / Real.log 8 := by\n    rw [Real.logb]\n    <;> ring_nf\n  have h₃ : Real.logb 4 (b ^ 2) = Real.log (b ^ 2) / Real.log 4 := by\n    rw [Real.logb]\n    <;> ring_nf\n  have h₄ : Real.logb 8 b = Real.log b / Real.log 8 := by\n    rw [Real.logb]\n    <;> ring_nf\n  have h₅ : Real.logb 4 (a ^ 2) = Real.log (a ^ 2) / Real.log 4 := by\n    rw [Real.logb]\n    <;> ring_nf\n  have h₆ : Real.log 8 = Real.log (2 ^ 3) := by norm_num\n  have h₇ : Real.log 4 = Real.log (2 ^ 2) := by norm_num\n  have h₈ : Real.log (2 ^ 3) = 3 * Real.log 2 := by\n    rw [Real.log_pow] <;> norm_num\n  have h₉ : Real.log (2 ^ 2) = 2 * Real.log 2 := by\n    rw [Real.log_pow] <;> norm_num\n  have h₁₀ : Real.logb 8 a = Real.log a / (3 * Real.log 2) := by\n    rw [h₂, h₆, h₈]\n    <;> ring_nf\n  have h₁₁ : Real.logb 4 (b ^ 2) = (2 * Real.log b) / (2 * Real.log 2) := by\n    rw [h₃, h₇, h₉]\n    <;> field_simp [Real.log_pow]\n    <;> ring_nf\n    <;> field_simp [Real.log_pow]\n    <;> ring_nf\n  have h₁₂ : Real.logb 8 b = Real.log b / (3 * Real.log 2) := by\n    rw [h₄, h₆, h₈]\n    <;> ring_nf\n  have h₁₃ : Real.logb 4 (a ^ 2) = (2 * Real.log a) / (2 * Real.log 2) := by\n    rw [h₅, h₇, h₉]\n    <;> field_simp [Real.log_pow]\n    <;> ring_nf\n    <;> field_simp [Real.log_pow]\n    <;> ring_nf\n  rw [h₁₀, h₁₁] at h₀\n  rw [h₁₂, h₁₃] at h₁\n  have h₁₄ : Real.log a / (3 * Real.log 2) + (2 * Real.log b) / (2 * Real.log 2) = 5 := by\n    linarith\n  have h₁₅ : Real.log b / (3 * Real.log 2) + (2 * Real.log a) / (2 * Real.log 2) = 7 := by\n    linarith\n  have h₁₆ : Real.log 2 ≠ 0 := by\n    exact Real.log_ne_zero_of_pos_of_ne_one (by norm_num) (by norm_num)\n  have h₁₇ : Real.log a + 3 * Real.log b = 15 * Real.log 2 := by\n    field_simp at h₁₄ h₁₅ ⊢\n    ring_nf at h₁₄ h₁₅ ⊢\n    nlinarith [Real.log_pos (by norm_num : (1 : ℝ) < 2), Real.log_pos (by norm_num : (1 : ℝ) < 2)]\n  have h₁₈ : 3 * Real.log a + Real.log b = 21 * Real.log 2 := by\n    field_simp at h₁₄ h₁₅ ⊢\n    ring_nf at h₁₄ h₁₅ ⊢\n    nlinarith [Real.log_pos (by norm_num : (1 : ℝ) < 2), Real.log_pos (by norm_num : (1 : ℝ) < 2)]\n  have h₁₉ : Real.log a = 6 * Real.log 2 := by\n    linarith\n  have h₂₀ : Real.log b = 3 * Real.log 2 := by\n    linarith\n  have h₂₁ : Real.log (a * b) = 9 * Real.log 2 := by\n    have h₂₂ : Real.log (a * b) = Real.log a + Real.log b := by\n      rw [Real.log_mul (by\n        -- Prove that a ≠ 0\n        by_contra h\n        have h₂₃ : a = 0 := by linarith\n        rw [h₂₃] at h₁₇ h₁₈ h₁₉ h₂₀\n        norm_num at h₁₇ h₁₈ h₁₉ h₂₀ <;>\n        (try contradiction) <;>\n        (try linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2)]) <;>\n        (try ring_nf at h₁₇ h₁₈ h₁₉ h₂₀ ⊢ <;> nlinarith [Real.log_pos (by norm_num : (1 : ℝ) < 2)])\n        ) (by\n        -- Prove that b ≠ 0\n        by_contra h\n        have h₂₃ : b = 0 := by linarith\n        rw [h₂₃] at h₁₇ h₁₈ h₁₉ h₂₀\n        norm_num at h₁₇ h₁₈ h₁₉ h₂₀ <;>\n        (try contradiction) <;>\n        (try linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2)]) <;>\n        (try ring_nf at h₁₇ h₁₈ h₁₉ h₂₀ ⊢ <;> nlinarith [Real.log_pos (by norm_num : (1 : ℝ) < 2)])\n        )\n    rw [h₂₂, h₁₉, h₂₀]\n    <;> ring_nf\n    <;> linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 83,
+    "column": 22
+   },
+   "endPos": {
+    "line": 84,
+    "column": 7
+   },
+   "data": "unexpected token '<;>'; expected ']'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 62,
+    "column": 50
+   },
+   "endPos": {
+    "line": 83,
+    "column": 22
+   },
+   "data": "unsolved goals\na b : ℝ\nh₀ : a.log / (3 * Real.log 2) + 2 * b.log / (2 * Real.log 2) = 5\nh₁ : b.log / (3 * Real.log 2) + 2 * a.log / (2 * Real.log 2) = 7\nh₂ : logb 8 a = a.log / Real.log 8\nh₃ : logb 4 (b ^ 2) = (b ^ 2).log / Real.log 4\nh₄ : logb 8 b = b.log / Real.log 8\nh₅ : logb 4 (a ^ 2) = (a ^ 2).log / Real.log 4\nh₆ : Real.log 8 = (2 ^ 3).log\nh₇ : Real.log 4 = (2 ^ 2).log\nh₈ : (2 ^ 3).log = 3 * Real.log 2\nh₉ : (2 ^ 2).log = 2 * Real.log 2\nh₁₀ : logb 8 a = a.log / (3 * Real.log 2)\nh₁₁ : logb 4 (b ^ 2) = 2 * b.log / (2 * Real.log 2)\nh₁₂ : logb 8 b = b.log / (3 * Real.log 2)\nh₁₃ : logb 4 (a ^ 2) = 2 * a.log / (2 * Real.log 2)\nh₁₄ : a.log / (3 * Real.log 2) + 2 * b.log / (2 * Real.log 2) = 5\nh₁₅ : b.log / (3 * Real.log 2) + 2 * a.log / (2 * Real.log 2) = 7\nh₁₆ : Real.log 2 ≠ 0\nh₁₇ : a.log + 3 * b.log = 15 * Real.log 2\nh₁₈ : 3 * a.log + b.log = 21 * Real.log 2\nh₁₉ : a.log = 6 * Real.log 2\nh₂₀ : b.log = 3 * Real.log 2\nh₂₂ : (a * b).log = a.log + b.log\n⊢ (a * b).log = 9 * Real.log 2"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 66
+   },
+   "endPos": {
+    "line": 83,
+    "column": 22
+   },
+   "data": "unsolved goals\na b : ℝ\nh₀ : a.log / (3 * Real.log 2) + 2 * b.log / (2 * Real.log 2) = 5\nh₁ : b.log / (3 * Real.log 2) + 2 * a.log / (2 * Real.log 2) = 7\nh₂ : logb 8 a = a.log / Real.log 8\nh₃ : logb 4 (b ^ 2) = (b ^ 2).log / Real.log 4\nh₄ : logb 8 b = b.log / Real.log 8\nh₅ : logb 4 (a ^ 2) = (a ^ 2).log / Real.log 4\nh₆ : Real.log 8 = (2 ^ 3).log\nh₇ : Real.log 4 = (2 ^ 2).log\nh₈ : (2 ^ 3).log = 3 * Real.log 2\nh₉ : (2 ^ 2).log = 2 * Real.log 2\nh₁₀ : logb 8 a = a.log / (3 * Real.log 2)\nh₁₁ : logb 4 (b ^ 2) = 2 * b.log / (2 * Real.log 2)\nh₁₂ : logb 8 b = b.log / (3 * Real.log 2)\nh₁₃ : logb 4 (a ^ 2) = 2 * a.log / (2 * Real.log 2)\nh₁₄ : a.log / (3 * Real.log 2) + 2 * b.log / (2 * Real.log 2) = 5\nh₁₅ : b.log / (3 * Real.log 2) + 2 * a.log / (2 * Real.log 2) = 7\nh₁₆ : Real.log 2 ≠ 0\nh₁₇ : a.log + 3 * b.log = 15 * Real.log 2\nh₁₈ : 3 * a.log + b.log = 21 * Real.log 2\nh₁₉ : a.log = 6 * Real.log 2\nh₂₀ : b.log = 3 * Real.log 2\nh₂₁ : (a * b).log = 9 * Real.log 2\n⊢ a * b = 512"
+  }
+ ],
+ "error_step": 76,
+ "error_line": 79,
+ "audit": null,
+ "seconds": 15.752258154563606,
+ "limit": 45
+}

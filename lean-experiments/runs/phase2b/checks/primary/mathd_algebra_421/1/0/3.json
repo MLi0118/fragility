@@ -1,0 +1,64 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: We need to prove that c - a = 6. We will use the given equations to derive this.\n  have h₅ : a ^ 2 + 4 * a + 6 = 1 / 2 * a ^ 2 + a + 6 := by linarith\n  have h₆ : a ^ 2 + 4 * a + 6 = 1 / 2 * a ^ 2 + a + 6 := by linarith\n  have h₇ : c ^ 2 + 4 * c + 6 = 1 / 2 * c ^ 2 + c + 6 := by linarith\n  have h₈ : a = -2 := by\n    -- Solve the equation a^2 + 4a + 6 = 1/2a^2 + a + 6 for a\n    have h₈₁ : a ^ 2 + 4 * a + 6 = 1 / 2 * a ^ 2 + a + 6 := by linarith\n    ring_nf at h₈₁ ⊢\n    nlinarith\n  have h₉ : c = 4 := by\n    -- Solve the equation c^2 + 4c + 6 = 1/2c^2 + c + 6 for c\n    have h₉₁ : c ^ 2 + 4 * c + 6 = 1 / 2 * c ^ 2 + c + 6 := by linarith\n    ring_nf at h₉₁ ⊢\n    nlinarith [sq_nonneg (c - 4), sq_nonneg (c + 4)]\n  -- Substitute a = -2 and c = 4 into c - a to get 6\n  have h₁₀ : c - a = 6 := by\n    rw [h₈, h₉]\n    <;> norm_num\n  exact h₁₀\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We need to prove that c - a = 6. We will use the given equations to derive this.\n  have h₅ : a ^ 2 + 4 * a + 6 = 1 / 2 * a ^ 2 + a + 6 := by linarith\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₆ : a ^ 2 + 4 * a + 6 = 1 / 2 * a ^ 2 + a + 6 := by linarith\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₇ : c ^ 2 + 4 * c + 6 = 1 / 2 * c ^ 2 + c + 6 := by linarith\n"
+    },
+    {
+      "start": 5,
+      "end": 9,
+      "text": "  have h₈ : a = -2 := by\n    -- Solve the equation a^2 + 4a + 6 = 1/2a^2 + a + 6 for a\n    have h₈₁ : a ^ 2 + 4 * a + 6 = 1 / 2 * a ^ 2 + a + 6 := by linarith\n    ring_nf at h₈₁ ⊢\n    nlinarith\n"
+    },
+    {
+      "start": 10,
+      "end": 14,
+      "text": "  have h₉ : c = 4 := by\n    -- Solve the equation c^2 + 4c + 6 = 1/2c^2 + c + 6 for c\n    have h₉₁ : c ^ 2 + 4 * c + 6 = 1 / 2 * c ^ 2 + c + 6 := by linarith\n    ring_nf at h₉₁ ⊢\n    nlinarith [sq_nonneg (c - 4), sq_nonneg (c + 4)]\n"
+    },
+    {
+      "start": 15,
+      "end": 18,
+      "text": "  -- Substitute a = -2 and c = 4 into c - a to get 6\n  have h₁₀ : c - a = 6 := by\n    rw [h₈, h₉]\n    <;> norm_num\n"
+    },
+    {
+      "start": 19,
+      "end": 20,
+      "text": "  exact h₁₀\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 14,
+          "column": 4
+        },
+        "endPos": {
+          "line": 14,
+          "column": 13
+        },
+        "data": "linarith failed to find a contradiction\ncase h1.h\na b c d : ℝ\nh₀ : b = a ^ 2 + 4 * a + 6\nh₁ : b = 1 / 2 * a ^ 2 + a + 6\nh₂ : d = c ^ 2 + 4 * c + 6\nh₃ : d = 1 / 2 * c ^ 2 + c + 6\nh₄ : a < c\nh₅ h₆ : a ^ 2 + 4 * a + 6 = 1 / 2 * a ^ 2 + a + 6\nh₇ : c ^ 2 + 4 * c + 6 = 1 / 2 * c ^ 2 + c + 6\nh₈₁ : 6 + a * 4 + a ^ 2 = 6 + a + a ^ 2 * (1 / 2)\na✝ : a < -2\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 7,
+    "error_line": 9,
+    "audit": null
+  },
+  "source": "492aee696bb4db83f1a7ad5358a2e23ea611bb16432f83147db59dab8b85907b"
+}

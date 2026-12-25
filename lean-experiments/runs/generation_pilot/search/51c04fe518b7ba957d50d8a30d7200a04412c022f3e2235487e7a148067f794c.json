@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_46977 (x : ℝ) (t : ℝ) (ht : t = sin x + cos x) : sin x * cos x = (t^2 - 1) / 2 ∧ |t| ≤ Real.sqrt 2 := by",
+ "body": "  -- Plan: Prove two parts: 1) sin x * cos x = (t^2 - 1) / 2, and 2) |t| ≤ Real.sqrt 2\n  have h1 : sin x * cos x = (t^2 - 1) / 2 := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  \n  have h2 : |t| ≤ Real.sqrt 2 := by\n    rw [ht]\n    have h3 : (sin x + cos x) ^ 2 ≤ 2 := by\n      nlinarith [sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x),\n        sq_nonneg (sin x - cos x + sin x + cos x), sq_nonneg (sin x - cos x - sin x - cos x)]\n    have h4 : |sin x + cos x| ≤ Real.sqrt 2 := by\n      rw [abs_le]\n      constructor <;> nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n        Real.sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x)]\n    exact h4\n  exact ⟨h1, h2⟩\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 6,
+    "column": 167
+   },
+   "endPos": {
+    "line": 6,
+    "column": 171
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 4
+   },
+   "endPos": {
+    "line": 6,
+    "column": 172
+   },
+   "data": "unsolved goals\nx t : ℝ\nht : t = x.sin + x.cos\n⊢ x.sin * x.cos * 2 = -1 + t ^ 2"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 2.543540052138269
+}

@@ -1,0 +1,74 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Assume the contrary and derive a contradiction modulo 4.\n  have h₁ : p % 4 = 3 := by\n    rw [Int.ModEq] at hp_mod_4_eq_3\n    norm_cast at hp_mod_4_eq_3 ⊢\n    <;> omega\n  \n  intro h\n  rcases h with ⟨x, y, z, h⟩\n  have h₂ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4 := by\n    omega\n  have h₃ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1 := by\n    have : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n    rcases this with (h₄ | h₄ | h₄ | h₄) <;>\n    simp [h₄, pow_succ, Nat.mul_mod, Nat.add_mod, Nat.pow_mod]\n    <;>\n    (try omega) <;>\n    (try ring_nf at * <;",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Assume the contrary and derive a contradiction modulo 4.\n  have h₁ : p % 4 = 3 := by\n    rw [Int.ModEq] at hp_mod_4_eq_3\n    norm_cast at hp_mod_4_eq_3 ⊢\n    <;> omega\n"
+    },
+    {
+      "start": 6,
+      "end": 7,
+      "text": "  \n  intro h\n"
+    },
+    {
+      "start": 8,
+      "end": 8,
+      "text": "  rcases h with ⟨x, y, z, h⟩\n"
+    },
+    {
+      "start": 9,
+      "end": 10,
+      "text": "  have h₂ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4 := by\n    omega\n"
+    },
+    {
+      "start": 11,
+      "end": 17,
+      "text": "  have h₃ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1 := by\n    have : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n    rcases this with (h₄ | h₄ | h₄ | h₄) <;>\n    simp [h₄, pow_succ, Nat.mul_mod, Nat.add_mod, Nat.pow_mod]\n    <;>\n    (try omega) <;>\n    (try ring_nf at * <;"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 5,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 21
+        },
+        "endPos": {
+          "line": 20,
+          "column": 23
+        },
+        "data": "unexpected token '<'; expected ')'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 138
+        },
+        "endPos": {
+          "line": 20,
+          "column": 21
+        },
+        "data": "unsolved goals\ncase intro.intro.intro\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nh₁ : p % 4 = 3\nx y z : ℕ\nh : x ^ 4 + p * y ^ 4 = z ^ 4\nh₂ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₃ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1\n⊢ False"
+      }
+    ],
+    "error_step": 15,
+    "error_line": 17,
+    "audit": null
+  },
+  "seconds": 0.38994527887552977,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "053200268d402f1db17f1d57617a2cd3c924a3b4eeb9dc554c3a3e4a690aa3a6",
+  "offset": 3,
+  "pid": "lean_workbook_plus_24342",
+  "arm": "b",
+  "end": 256,
+  "source": "634d5e083d7938feb1ce8292b9e284b78fa12672783b23d002012c7bfe41f44e"
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_9810 : ∀ x y z : ℝ, x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 = -(x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) := by",
+ "body": "  -- Plan: Expand both sides to show they are equal.\n  intro x y z\n  have h₁ : x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 = -(x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) := by\n    -- Expand the right-hand side using the difference of squares and other algebraic identities.\n    have h₂ : (x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) = (x + y + z) * (y + z - x) * ((z + x - y) * (x + y - z)) := by ring\n    rw [h₂]\n    have h₃ : (z + x - y) * (x + y - z) = (x + y - z) * (z + x - y) := by ring\n    rw [h₃]\n    -- Expand the product using the difference of squares and other algebraic identities.\n    have h₄ : (x + y + z) * (y + z - x) * ((x + y - z) * (z + x - y)) = (x + y + z) * (y + z - x) * (x + y - z) * (z + x - y) := by ring\n    rw [h₄]\n    -- Expand the product using the difference of squares and other algebraic identities.\n    have h₅ : (x + y + z) * (y + z - x) * (x + y - z) * (z + x - y) = (x + y + z) * (y + z - x) * (x + y - z) * (z + x - y) := by rfl\n    rw [h₅]\n    -- Expand the product using the difference of squares and other algebraic identities.\n    have h₆ : x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 = -(x + y + z) * (y + z - x) * (x + y - z) * (z + x - y) := by\n      -- Use the difference of squares and other algebraic identities to simplify the expression.\n      nlinarith [sq_nonneg (x + y + z), sq_nonneg (y + z - x), sq_nonneg (z + x - y), sq_nonneg (x + y - z), sq_nonneg (x - y), sq_nonneg (y - z), sq_nonneg (z - x), sq_nonneg (x + y + z - 2 * x), sq_nonneg (x + y + z - 2 * y), sq_nonneg (x + y + z - 2 * z), sq_nonneg (2 * x - y - z), sq_nonneg (2 * y - x - z), sq_nonneg (2 * z - x - y)]\n    -- Use the difference of squares and other algebraic identities to simplify the expression.\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 8
+   },
+   "endPos": {
+    "line": 9,
+    "column": 10
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (x + y + z) * (y + z - x) * (z + x - y) * (x + y - z)\nx y z : ℝ\nh₂ : (x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) = (x + y + z) * (y + z - x) * ((z + x - y) * (x + y - z))\n⊢ x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 =\n    -(x + y + z) * (y + z - x) * (z + x - y) * (x + y - z)"
+  }
+ ],
+ "error_step": 4,
+ "error_line": 6,
+ "audit": null,
+ "seconds": 0.20705113466829062,
+ "limit": 45
+}

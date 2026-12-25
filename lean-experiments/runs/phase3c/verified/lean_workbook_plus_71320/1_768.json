@@ -1,0 +1,76 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: For any integer x, consider its possible residues modulo 4 and check the square of each residue.\n  intro x\n  have h : x ^ 2 % 4 = 0 ∨ x ^ 2 % 4 = 1 := by\n    have h₁ : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by\n      omega\n    rcases h₁ with (h₁ | h₁ | h₁ | h₁)\n    · -- Case x ≡ 0 mod 4\n      have h₂ : x ^ 2 % 4 = 0 := by\n        have h₃ : x % 4 = 0 := h₁\n        have h₄ : x ^ 2 % 4 = 0 := by\n          have h₅ : x % 4 = 0 := h₃\n          have h₆ : x ^ 2 % 4 = 0 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inl h₂\n    · -- Case x ≡ 1 mod 4\n      have h₂ : x ^ 2 % 4 = 1 := by\n        have h₃ : x % 4 = 1 := h₁\n        have h₄ : x ^ 2 % 4 = 1 := by\n          have h₅ : x % 4 = 1 := h₃\n          have h₆ : x ^ 2 % 4 = 1 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inr h₂\n    · -- Case x ≡ 2 mod 4\n      have h₂ : x ^ 2 % 4 = 0 := by\n        have h₃ : x % 4 = 2 := h₁\n        have h₄ : x ^ 2 % 4 = 0 := by\n          have h₅ : x % 4 = 2 := h₃\n          have h₆ : x ^ 2 % 4 = 0 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inl h₂\n    · -- Case x ≡ 3 mod 4\n      have h₂ : x ^ 2 % 4 = 1 := by\n        have h₃ : x % 4 = 3 := h₁\n        have h₄ : x ^ 2 % 4 = 1 := by\n          have h₅ : x % 4 = 3 := h₃\n          have h₆ : x ^ 2 % 4 = 1 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inr h₂\n  -- Convert the result to the desired form\n  have h₂ : x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4] := by\n    cases h with\n    | inl h =>\n      -- Case x^2 % 4 = 0\n      have h",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: For any integer x, consider its possible residues modulo 4 and check the square of each residue.\n  intro x\n"
+    },
+    {
+      "start": 3,
+      "end": 46,
+      "text": "  have h : x ^ 2 % 4 = 0 ∨ x ^ 2 % 4 = 1 := by\n    have h₁ : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by\n      omega\n    rcases h₁ with (h₁ | h₁ | h₁ | h₁)\n    · -- Case x ≡ 0 mod 4\n      have h₂ : x ^ 2 % 4 = 0 := by\n        have h₃ : x % 4 = 0 := h₁\n        have h₄ : x ^ 2 % 4 = 0 := by\n          have h₅ : x % 4 = 0 := h₃\n          have h₆ : x ^ 2 % 4 = 0 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inl h₂\n    · -- Case x ≡ 1 mod 4\n      have h₂ : x ^ 2 % 4 = 1 := by\n        have h₃ : x % 4 = 1 := h₁\n        have h₄ : x ^ 2 % 4 = 1 := by\n          have h₅ : x % 4 = 1 := h₃\n          have h₆ : x ^ 2 % 4 = 1 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inr h₂\n    · -- Case x ≡ 2 mod 4\n      have h₂ : x ^ 2 % 4 = 0 := by\n        have h₃ : x % 4 = 2 := h₁\n        have h₄ : x ^ 2 % 4 = 0 := by\n          have h₅ : x % 4 = 2 := h₃\n          have h₆ : x ^ 2 % 4 = 0 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inl h₂\n    · -- Case x ≡ 3 mod 4\n      have h₂ : x ^ 2 % 4 = 1 := by\n        have h₃ : x % 4 = 3 := h₁\n        have h₄ : x ^ 2 % 4 = 1 := by\n          have h₅ : x % 4 = 3 := h₃\n          have h₆ : x ^ 2 % 4 = 1 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inr h₂\n"
+    },
+    {
+      "start": 47,
+      "end": 52,
+      "text": "  -- Convert the result to the desired form\n  have h₂ : x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4] := by\n    cases h with\n    | inl h =>\n      -- Case x^2 % 4 = 0\n      have h"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 53,
+          "column": 12
+        },
+        "endPos": {
+          "line": 55,
+          "column": 12
+        },
+        "data": "unsolved goals\ncase h\nx : ℤ\nh : x ^ 2 % 4 = 0\n⊢ ?m.9015\n\ncase inl\nx : ℤ\nh✝ : x ^ 2 % 4 = 0\nh : ?m.9015\n⊢ x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 53,
+          "column": 4
+        },
+        "endPos": {
+          "line": 55,
+          "column": 12
+        },
+        "data": "alternative 'inr' has not been provided"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 93
+        },
+        "endPos": {
+          "line": 55,
+          "column": 12
+        },
+        "data": "unsolved goals\nx : ℤ\nh : x ^ 2 % 4 = 0 ∨ x ^ 2 % 4 = 1\nh₂ : x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4]\n⊢ x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4]"
+      }
+    ],
+    "error_step": 48,
+    "error_line": 50,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.17900190223008394,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "1bbbafca2a2339e9f2a98569f62c2a1f76b12c8b8b7f34b24ad46f70f5338058",
+  "pid": "lean_workbook_plus_71320",
+  "arm": 1,
+  "end": 768,
+  "source": "3987a5db17930a6dccfc8bc549c6a1d6abf77b557010523ac87aecffcb241482"
+}

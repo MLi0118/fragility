@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_71483 (x y : ℝ) (h₁ : Real.cos x = Real.cos y) (h₂ : Real.sin x = -Real.sin y) : (Real.sin ((x + y) / 2))^2 = 0 := by",
+ "body": "  -- Plan: Use trigonometric identities and given conditions to show that sin^2((x + y)/2) = 0.\n  have h₃ : Real.sin ((x + y) / 2) = 0 := by\n    -- Use the sine addition formula and given conditions to show that sin((x + y)/2) = 0.\n    have h₃ := Real.cos_add x y\n    have h₄ := Real.sin_add x y\n    have h₅ := Real.cos_sub x y\n    have h₆ := Real.sin_sub x y\n    field_simp at h₃ h₄ h₅ h₆ ⊢\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  -- Since sin((x + y)/2) = 0, then sin^2((x + y)/2) = 0.\n  rw [h₃]\n  simp\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 153
+   },
+   "endPos": {
+    "line": 12,
+    "column": 163
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 1.388051938265562
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_11 (a b : ℝ) (h₀ : a ≠ b) (h₁ : a ≠ 2 * b)\n    (h₂ : (4 * a + 3 * b) / (a - 2 * b) = 5) : (a + 11 * b) / (a - b) = 2 := by",
+ "body": "  -- Plan: 1. Cross-multiply to eliminate denominators. 2. Simplify and solve for a in terms of b. 3. Substitute back to find the target expression.\n  have h₃ : a - 2 * b ≠ 0 := by\n    intro h\n    apply h₁\n    linarith\n  have h₄ : a - b ≠ 0 := by\n    intro h\n    apply h₀\n    linarith\n  -- Cross-multiply to eliminate denominators\n  have h₅ : 4 * a + 3 * b = 5 * (a - 2 * b) := by\n    field_simp [h₃] at h₂\n    linarith\n  -- Simplify the equation to find a relationship between a and b\n  have h₆ : a = 13 * b := by linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 77
+   },
+   "endPos": {
+    "line": 20,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nh₀ : a ≠ b\nh₁ : a ≠ 2 * b\nh₂ : (4 * a + 3 * b) / (a - 2 * b) = 5\nh₃ : a - 2 * b ≠ 0\nh₄ : a - b ≠ 0\nh₅ : 4 * a + 3 * b = 5 * (a - 2 * b)\nh₆ : a = 13 * b\n⊢ (a + 11 * b) / (a - b) = 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.772718807682395,
+ "limit": 45
+}

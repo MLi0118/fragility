@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_34548 (k : ℕ) (hk : 1 < k) :\n  (1 : ℝ) / k^3 < 1 / 2 * (1 / (k - 1)^2 - 1 / k^2) := by",
+ "body": "  -- Plan: We need to prove that 1 / k^3 < 1 / 2 * (1 / (k - 1)^2 - 1 / k^2) for k > 1.\n  have h₁ : (k : ℝ) ≥ 2 := by\n    -- Since k is a natural number and k > 1, we have k ≥ 2.\n    have h₁ : k ≥ 2 := by linarith\n    exact_mod_cast h₁\n  \n  have h₂ : (k : ℝ) - 1 ≥ 1 := by\n    -- Prove that k - 1 ≥ 1, which follows from k ≥ 2.\n    linarith\n  \n  have h₃ : (k : ℝ) ^ 3 > 0 := by\n    -- Prove that k^3 > 0, which is trivial since k ≥ 2.\n    positivity\n  \n  have h₄ : (k : ℝ) ^ 2 > 0 := by\n    -- Prove that k^2 > 0, which is trivial since k ≥ 2.\n    positivity\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 55
+   },
+   "endPos": {
+    "line": 22,
+    "column": 182
+   },
+   "data": "unsolved goals\nk : ℕ\nhk : 1 < k\nh₁ : ↑k ≥ 2\nh₂ : ↑k - 1 ≥ 1\nh₃ : ↑k ^ 3 > 0\nh₄ : ↑k ^ 2 > 0\n⊢ 1 / ↑k ^ 3 < 1 / 2 * (1 / (↑k - 1) ^ 2 - 1 / ↑k ^ 2)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.9438350638374686
+}

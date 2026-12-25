@@ -1,0 +1,56 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove that the square of the sum is at least the sum of the weighted squares\n  have h₁ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n    -- Use the Cauchy-Schwarz inequality to establish the desired inequality\n    have h₂ : (∑ i in Finset.range n, x i)^2 = ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j := by\n      -- Expand the square of the sum using double sum\n      have h₃ : (∑ i in Finset.range n, x i)^2 = (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by ring\n      rw [h₃]\n      have h₄ : (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) = ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j := by\n        -- Use the distributive property of multiplication over addition\n        rw [Finset.sum_mul]\n        <;> simp [Finset.mul_sum, mul_comm, mul_assoc, mul_left_comm]\n        <;>\n        rw [Finset.sum_comm]\n        <;>\n        simp [Finset.mul_sum, mul_comm, mul_assoc, mul_left_comm]\n      rw [h₄]\n    rw [h₂]\n    -- Use the fact that the sum of products is greater than or equal to the sum of weighted squares\n    have h₃ : ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n      -- Prove that the double sum is greater than or equal to the sum of weighted squares\n      have h₄ : ∀ i ∈ Finset.range n, ∑ j in Finset.range n, x i * x j ≥ (2 * i - 1) * x i ^ 2 := by\n        intro i hi\n        have h₅ : ∑ j in Finset.range n, x i * x j = x i * ∑ j in Finset.range n, x j := by\n          simp [Finset.mul_sum, mul_comm]\n          <;>\n          ring\n        rw [h₅]\n        have h₆ : x i * ∑ j in Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2 := by\n          have h₇ : x i * ∑ j in Finset.range n, x j = x i * ∑ j in Finset.range n, x j := rfl\n          rw [h₇]\n          have h₈ : x i * ∑ j in Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2 := by\n            -- Use the fact that the sum of x_j is greater than or equal to x_i\n            have h₉ : x i ≤ ∑ j in Finset.range n, x j := by\n              apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n            have h₁₀ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n              have h₁₁ : x i ≤ ∑ j in Finset.range n, x j := h₉\n              have h₁₂ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n                have h₁₃ : x i ≤ ∑ j in Finset.range n, x j := h₉\n                have h₁₄ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n                  nlinarith\n                exact h₁₄\n              exact h₁₂\n            have h₁₁ : (2 * i - 1) * x i ^ 2 ≤ x i * x i := by\n              have h₁₂ : (2 * i - 1) ≤ 1 := by\n                have h₁₃ : i < n := Finset.mem_range.mp hi\n                have h₁₄ : 2 * i ≤ 2 * n := by\n                  omega\n                have h₁₅ : 2 * i - 1 ≤ 1 := by\n                  have h₁₆ : 2 * i ≤ 2 * n := by omega\n                  have h₁₇ : 2 * i - 1 ≤ 1 := by\n                    omega\n                  exact h₁₇\n                exact h₁₅\n              have h₁₃ : (2 * i - 1) * x i ^ 2 ≤ 1 * x i ^ 2 := by\n                have h₁₄ : (2 * i - 1) ≤ 1 := h₁₂\n                have h₁₅ : (2 * i - 1) * x i ^ 2 ≤ 1 * x i ^ 2 := by\n                  have h₁₆ : x i ^ 2 ≥ 0 := by positivity\n                  have h₁₇ : (2 * i - 1) * x i ^ 2 ≤ 1 * x i ^ 2 := by\n                    nlinarith\n                  exact h₁₇\n                exact h₁₅\n              have h₁₄ : 1 * x i ^ 2 = x i ^ 2 := by ring\n              have h₁₅ : (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 := by\n                linarith\n              have h₁₆ : x i * x i = x i ^ 2 := by ring\n              have h₁₇ : (2 * i - 1) * x i ^ 2 ≤ x i * x i := by\n                nlinarith\n              exact h₁₇\n            nlinarith\n          exact h₈\n        exact h₆\n      -- Sum the inequalities over i\n      calc\n        ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j ≥ ∑ i in Finset.range n, ((2 * i - 1) * x i ^ 2) := by\n          exact Finset.sum_le_sum h₄\n        _ = ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by rfl\n    exact h₃\n  -- The main result follows from the established inequality\n  have h₂ : (∑ i in Finset.range n, x i)^2 - ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0 := by\n    have h₃ : (∑",
+  "steps": [
+    {
+      "start": 1,
+      "end": 77,
+      "text": "  -- Plan: Prove that the square of the sum is at least the sum of the weighted squares\n  have h₁ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n    -- Use the Cauchy-Schwarz inequality to establish the desired inequality\n    have h₂ : (∑ i in Finset.range n, x i)^2 = ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j := by\n      -- Expand the square of the sum using double sum\n      have h₃ : (∑ i in Finset.range n, x i)^2 = (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by ring\n      rw [h₃]\n      have h₄ : (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) = ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j := by\n        -- Use the distributive property of multiplication over addition\n        rw [Finset.sum_mul]\n        <;> simp [Finset.mul_sum, mul_comm, mul_assoc, mul_left_comm]\n        <;>\n        rw [Finset.sum_comm]\n        <;>\n        simp [Finset.mul_sum, mul_comm, mul_assoc, mul_left_comm]\n      rw [h₄]\n    rw [h₂]\n    -- Use the fact that the sum of products is greater than or equal to the sum of weighted squares\n    have h₃ : ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n      -- Prove that the double sum is greater than or equal to the sum of weighted squares\n      have h₄ : ∀ i ∈ Finset.range n, ∑ j in Finset.range n, x i * x j ≥ (2 * i - 1) * x i ^ 2 := by\n        intro i hi\n        have h₅ : ∑ j in Finset.range n, x i * x j = x i * ∑ j in Finset.range n, x j := by\n          simp [Finset.mul_sum, mul_comm]\n          <;>\n          ring\n        rw [h₅]\n        have h₆ : x i * ∑ j in Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2 := by\n          have h₇ : x i * ∑ j in Finset.range n, x j = x i * ∑ j in Finset.range n, x j := rfl\n          rw [h₇]\n          have h₈ : x i * ∑ j in Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2 := by\n            -- Use the fact that the sum of x_j is greater than or equal to x_i\n            have h₉ : x i ≤ ∑ j in Finset.range n, x j := by\n              apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n            have h₁₀ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n              have h₁₁ : x i ≤ ∑ j in Finset.range n, x j := h₉\n              have h₁₂ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n                have h₁₃ : x i ≤ ∑ j in Finset.range n, x j := h₉\n                have h₁₄ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n                  nlinarith\n                exact h₁₄\n              exact h₁₂\n            have h₁₁ : (2 * i - 1) * x i ^ 2 ≤ x i * x i := by\n              have h₁₂ : (2 * i - 1) ≤ 1 := by\n                have h₁₃ : i < n := Finset.mem_range.mp hi\n                have h₁₄ : 2 * i ≤ 2 * n := by\n                  omega\n                have h₁₅ : 2 * i - 1 ≤ 1 := by\n                  have h₁₆ : 2 * i ≤ 2 * n := by omega\n                  have h₁₇ : 2 * i - 1 ≤ 1 := by\n                    omega\n                  exact h₁₇\n                exact h₁₅\n              have h₁₃ : (2 * i - 1) * x i ^ 2 ≤ 1 * x i ^ 2 := by\n                have h₁₄ : (2 * i - 1) ≤ 1 := h₁₂\n                have h₁₅ : (2 * i - 1) * x i ^ 2 ≤ 1 * x i ^ 2 := by\n                  have h₁₆ : x i ^ 2 ≥ 0 := by positivity\n                  have h₁₇ : (2 * i - 1) * x i ^ 2 ≤ 1 * x i ^ 2 := by\n                    nlinarith\n                  exact h₁₇\n                exact h₁₅\n              have h₁₄ : 1 * x i ^ 2 = x i ^ 2 := by ring\n              have h₁₅ : (2 * i - 1) * x i ^ 2 ≤ x i ^ 2 := by\n                linarith\n              have h₁₆ : x i * x i = x i ^ 2 := by ring\n              have h₁₇ : (2 * i - 1) * x i ^ 2 ≤ x i * x i := by\n                nlinarith\n              exact h₁₇\n            nlinarith\n          exact h₈\n        exact h₆\n      -- Sum the inequalities over i\n      calc\n        ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j ≥ ∑ i in Finset.range n, ((2 * i - 1) * x i ^ 2) := by\n          exact Finset.sum_le_sum h₄\n        _ = ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by rfl\n    exact h₃\n"
+    },
+    {
+      "start": 78,
+      "end": 80,
+      "text": "  -- The main result follows from the established inequality\n  have h₂ : (∑ i in Finset.range n, x i)^2 - ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0 := by\n    have h₃ : (∑"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 83,
+          "column": 16
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '(', '_' or identifier"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 140
+        },
+        "endPos": {
+          "line": 83,
+          "column": 16
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₁ : (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 - ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 - ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0"
+      }
+    ],
+    "error_step": 71,
+    "error_line": 80,
+    "audit": null
+  },
+  "seconds": 2.007982950657606,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "abfe009b2f478bff173368e4c0d90afbc745dd07c21d0563f53a50f37e18ffc2",
+  "offset": 3,
+  "pid": "lean_workbook_plus_33758",
+  "arm": "a",
+  "end": 1536,
+  "source": "af670860ab3e2f7e4ae0774f1631f8f95fc1f248c19afc5f6518139a08b01895"
+}

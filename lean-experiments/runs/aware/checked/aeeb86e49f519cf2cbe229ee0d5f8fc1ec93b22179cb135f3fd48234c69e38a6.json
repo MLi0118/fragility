@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_28865 : ∀ x : ℝ, Real.tan (90 - x) * Real.tan x = 1 := by",
+ "body": "  -- Plan: Use the angle subtraction formula for tangent and trigonometric identities to simplify the expression.\n  intro x\n  have h₁ : Real.tan (90 - x) = Real.tan (Real.pi / 2 - x) := by\n    rw [show (90 : ℝ) = Real.pi / 2 by\n      have h₂ : Real.pi > 0 := Real.pi_pos\n      have h₃ : Real.pi > 0 := Real.pi_pos\n      have h₄ : (90 : ℝ) = Real.pi / 2 := by\n        -- Prove that 90 degrees is π/2 radians\n        have h₅ : Real.pi > 3 := by\n          have := Real.pi_gt_31415\n          norm_num at this ⊢\n          <;> linarith\n        have h₆ : Real.pi < 4 := by\n          have := Real.pi_lt_31416\n          norm_num at this ⊢\n          <;> linarith\n        -- Use the above inequalities to prove the desired equality\n        have h₇ : (90 : ℝ) = Real.pi / 2 := by\n          -- Use the fact that π > 3 and π < 4 to prove the equality\n          have h₈ : Real.pi > 3 := by linarith\n          have h₉ : Real.pi < 4 := by linarith\n          have h₁₀ : (90 : ℝ) = Real.pi / 2 := by\n            -- Use the fact that π > 3 and π < 4 to prove the equality\n            have h₁₁ : Real.pi > 0 := Real.pi_pos\n            have h₁₂ : Real.pi > 0 := Real.pi_pos\n            -- Use the fact that π > 3 and π < 4 to prove the equality\n            have h₁₃ : (90 : ℝ) = Real.pi / 2 := by\n              -- Use the fact that π > 3 and π < 4 to prove the equality\n              have h₁₄ : Real.pi > 3 := by linarith\n              have h₁₅ : Real.pi < 4 := by linarith\n              -- Use the fact that π > 3 and π < 4 to prove the equality\n              have h₁₆ : (90 : ℝ) = Real.pi / 2 := by\n                -- Use the fact that π > 3 and π < 4 to prove the equality\n                field_simp at h₁₄ h₁₅ ⊢\n                <;> nlinarith [Real.pi_gt_three, Real.pi_le_four]\n              exact h₁₆\n            exact h₁₃\n          exact h₁₀\n        exact h₇\n      exact h₄\n    ]\n    <;> simp [Real.tan_eq_sin_div_cos]\n    <;> field_simp [Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add]\n    <;> field_simp [Real.sin_sq, Real.cos_sq]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add]\n    <;> field_simp [Real.sin_sq, Real.cos_sq]\n    <;> ring_nf\n  rw [h₁]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 38,
+    "column": 20
+   },
+   "endPos": {
+    "line": 38,
+    "column": 65
+   },
+   "data": "linarith failed to find a contradiction\ncase h2.h\nx : ℝ\nh₂ h₃ : π > 0\nh₅ : π > 3\nh₆ : π < 4\nh₈ : π > 3\nh₉ : π < 4\nh₁₁ h₁₂ : π > 0\nh₁₅ : π < 4\nh₁₄ : 3 < π\na✝ : π < 90 * 2\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 35,
+    "column": 51
+   },
+   "endPos": {
+    "line": 38,
+    "column": 65
+   },
+   "data": "unsolved goals\nx : ℝ\nh₂ h₃ : π > 0\nh₅ : π > 3\nh₆ : π < 4\nh₈ : π > 3\nh₉ : π < 4\nh₁₁ h₁₂ : π > 0\nh₁₅ : π < 4\nh₁₄ : 3 < π\n⊢ 90 * 2 = π"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 82
+   },
+   "endPos": {
+    "line": 55,
+    "column": 182
+   },
+   "data": "unsolved goals\nx : ℝ\nh₁ : (90 - x).tan = (π / 2 - x).tan\n⊢ (π / 2 - x).tan * x.tan = 1"
+  }
+ ],
+ "error_step": 26,
+ "error_line": 35,
+ "audit": null,
+ "seconds": 1.1264386670663953,
+ "limit": 45
+}

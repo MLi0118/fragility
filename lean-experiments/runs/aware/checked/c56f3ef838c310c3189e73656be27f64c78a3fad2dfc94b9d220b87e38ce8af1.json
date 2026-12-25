@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_151 : Int.ceil (Real.sqrt 27) - Int.floor (Real.sqrt 26) = 1 := by",
+ "body": "  -- Plan:\n  -- 1. Show that the ceiling of the square root of 27 is 6.\n  have h₁ : Int.ceil (Real.sqrt 27) = 6 := by\n    norm_num\n    rw [Int.ceil_eq_iff]\n    constructor <;> norm_num [Real.sqrt_le_iff, Real.lt_sqrt, Int.lt_iff_add_one_le]\n    <;> nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 27)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 161
+   },
+   "endPos": {
+    "line": 11,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 86
+   },
+   "endPos": {
+    "line": 11,
+    "column": 182
+   },
+   "data": "unsolved goals\nh₁ : ⌈√27⌉ = 6\n⊢ ⌈√27⌉ - ⌊√26⌋ = 1"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 8,
+ "audit": null,
+ "seconds": 0.34182285889983177,
+ "limit": 45
+}

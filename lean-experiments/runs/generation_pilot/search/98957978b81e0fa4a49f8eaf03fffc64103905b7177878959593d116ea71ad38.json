@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_323 (σ : Equiv ℝ ℝ) (h : ∀ x, σ.1 x = x ^ 3 - 8) : σ.2 (σ.1 (σ.2 19)) = 3 := by",
+ "body": "  -- Plan: We will compute σ.2 (σ.1 (σ.2 19)) step by step using the given property h.\n  have h₁ : σ.1 (σ.2 19) = (σ.2 19) ^ 3 - 8 := by\n    -- Apply h to σ.2 19\n    have h₂ := h (σ.2 19)\n    -- Simplify the expression using the definition of σ.1\n    simpa using h₂\n  have h₂ : σ.2 (σ.1 (σ.2 19)) = σ.2 ((σ.2 19) ^ 3 - 8) := by\n    -- Substitute h₁ into the expression\n    rw [h₁]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 99
+   },
+   "endPos": {
+    "line": 13,
+    "column": 182
+   },
+   "data": "unsolved goals\nσ : ℝ ≃ ℝ\nh : ∀ (x : ℝ), σ.toFun x = x ^ 3 - 8\nh₁ : σ.toFun (σ.invFun 19) = σ.invFun 19 ^ 3 - 8\nh₂ : σ.invFun (σ.toFun (σ.invFun 19)) = σ.invFun (σ.invFun 19 ^ 3 - 8)\n⊢ σ.invFun (σ.toFun (σ.invFun 19)) = 3"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.8861258449032903
+}

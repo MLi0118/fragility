@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1964_p1_2 (n : ℕ) : ¬7 ∣ 2 ^ n + 1 := by",
+ "body": "  -- Plan: We will use modular arithmetic to show that 2^n + 1 is never divisible by 7.\n  have h_main : ∀ n : ℕ, 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 := by\n    intro n\n    have h : 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 := by\n      -- We will use the fact that the powers of 2 modulo 7 cycle every 3 steps.\n      have h₁ : ∀ n : ℕ, 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 := by\n        intro n\n        induction n with\n        | zero => simp\n        | succ n ih =>\n          rcases ih with (h₂ | h₂ | h₂) <;> simp [h₂, pow_succ, Nat.mul_mod, Nat.add_mod]\n          <;> norm_num <;> omega\n      exact h₁ n\n    rcases h with (h | h | h) <;> simp [h, Nat.dvd_iff_mod_eq_zero]\n    <;> norm_num <;> omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 161
+   },
+   "endPos": {
+    "line": 19,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 50
+   },
+   "endPos": {
+    "line": 19,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nh_main : ∀ (n : ℕ), 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4\n⊢ ¬7 ∣ 2 ^ n + 1"
+  }
+ ],
+ "error_step": 14,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 0.32077518198639154,
+ "limit": 45
+}

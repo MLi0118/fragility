@@ -1,0 +1,59 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_28865 : ∀ x : ℝ, Real.tan (90 - x) * Real.tan x = 1 := by",
+ "body": "  try\n    intro x\n  try\n    rw [show 90 - x = 90 - x by rfl]\n  try\n    simp [tan_eq_sin_div_cos, sub_eq_add_neg, sin_add, cos_add, sin_neg, cos_neg,\n      mul_comm]\n  try\n    field_simp [sin_sq, cos_sq, mul_comm]\n  try\n    ring\n    <;> simp [sin_sq, cos_sq]\n    <;> ring\n    <;> field_simp [sin_sq, cos_sq]\n    <;> ring\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 14,
+    "column": 4
+   },
+   "endPos": {
+    "line": 14,
+    "column": 8
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 16,
+    "column": 8
+   },
+   "endPos": {
+    "line": 16,
+    "column": 12
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 18,
+    "column": 8
+   },
+   "endPos": {
+    "line": 18,
+    "column": 12
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 82
+   },
+   "endPos": {
+    "line": 19,
+    "column": 182
+   },
+   "data": "unsolved goals\nx : ℝ\n⊢ x.sin * x.cos * sin 90 * (x.sin * x.cos * sin 90 * 2 + (x * 2).cos * cos 90 + cos 90)⁻¹ * 2 +\n      ((x * 2).cos * cos 90 * (x.sin * x.cos * sin 90 * 4 + (x * 2).cos * cos 90 * 2 + cos 90 * 2)⁻¹ * 2 -\n        cos 90 * (x.sin * x.cos * sin 90 * 4 + (x * 2).cos * cos 90 * 2 + cos 90 * 2)⁻¹ * 2) =\n    1"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 4.034631193615496
+}

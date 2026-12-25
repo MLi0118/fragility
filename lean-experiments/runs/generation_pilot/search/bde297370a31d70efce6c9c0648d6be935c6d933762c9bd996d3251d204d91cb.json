@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_48665 (x z : ℝ) : Real.logb 2 x = z → Real.logb x 2 = 1 / z := by",
+ "body": "  -- Plan: Use the definition of `logb` and properties of logarithms to derive the result.\n  have h_main : Real.logb 2 x = z → Real.logb x 2 = 1 / z := by\n    intro h\n    have h₁ : Real.logb 2 x = Real.log x / Real.log 2 := by\n      rw [Real.logb]\n    have h₂ : Real.logb x 2 = Real.log 2 / Real.log x := by\n      rw [Real.logb]\n      <;>\n      by_cases h₃ : x = 0 <;>\n      by_cases h₄ : Real.log x = 0 <;>\n      field_simp [h₃, h₄, Real.log_eq_zero] <;>\n      ring_nf <;>\n      simp_all [Real.logb, Real.log_mul, Real.log_rpow, Real.log_pow] <;>\n      field_simp [h₃, h₄, Real.log_eq_zero] <;>\n      ring_nf <;>\n      simp_all [Real.logb, Real.log_mul, Real.log_rpow, Real.log_pow] <;>\n      linarith\n    have h₃ : Real.logb 2 x = z := h\n    have h₄ : Real.logb x 2 = 1 / z := by\n      rw [h₂]\n      have h₅ : Real.logb 2 x = Real.log x / Real.log 2 := by rw [h₁]\n      have h₆ : Real.logb 2 x = z := h₃\n      have h₇ : Real.log x / Real.log 2 = z := by linarith\n      have h₈ : Real.log x = z * Real.log 2 := by\n        have h₉ : Real.log 2 ≠ 0 := by\n          exact Real.log_ne_zero_of_pos_of_ne_one (by norm_num) (by norm_num)\n        field_simp at h₇ ⊢\n        <;> nlinarith\n      rw [h₈]\n      have h₉ : Real.log 2 ≠ 0 := by\n        exact Real.log_ne_zero_of_pos_of_ne_one (by norm_num) (by norm_num)\n\n      <;> ring_nf\n      <;> field_simp [h₉]\n      <;> nlinarith\n    exact h₄\n  exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 22,
+    "column": 39
+   },
+   "endPos": {
+    "line": 38,
+    "column": 19
+   },
+   "data": "unsolved goals\nx z : ℝ\nh : logb 2 x = z\nh₁ : logb 2 x = x.log / Real.log 2\nh₂ : x.logb 2 = Real.log 2 / x.log\nh₃ : logb 2 x = z\nh₅ : logb 2 x = x.log / Real.log 2\nh₆ : logb 2 x = z\nh₇ : x.log / Real.log 2 = z\nh₈ : x.log = z * Real.log 2\nh₉ : Real.log 2 ≠ 0\n⊢ Real.log 2 / (z * Real.log 2) = 1 / z"
+  }
+ ],
+ "error_step": 18,
+ "error_line": 19,
+ "audit": null,
+ "seconds": 0.48281816579401493
+}

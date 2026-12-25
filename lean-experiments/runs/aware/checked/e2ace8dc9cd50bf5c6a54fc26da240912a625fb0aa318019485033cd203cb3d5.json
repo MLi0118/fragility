@@ -1,0 +1,108 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_405 (a b c : ℕ) (t : ℕ → ℕ) (h₀ : t 0 = 0) (h₁ : t 1 = 1)\n  (h₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)) (h₃ : a ≡ 5 [MOD 16]) (h₄ : b ≡ 10 [MOD 16])\n  (h₅ : c ≡ 15 [MOD 16]) : (t a + t b + t c) % 7 = 5 := by",
+ "body": "  -- Plan: Compute t n mod 7 for small n and find a pattern.\n  -- Compute t 0, t 1, t 2, ..., t 8, t 9, t 10, t 11, t 12, t 13, t 14, t 15, t 16.\n  have h₆ : ∀ n, t n % 7 = (Fib (n + 1) - 1) % 7 := by\n    intro n\n    have h₆₁ : ∀ n, t n % 7 = (Fib (n + 1) - 1) % 7 := by\n      intro n\n      induction n using Nat.strong_induction_on with\n      | h n ih =>\n        match n with\n        | 0 =>\n          norm_num [h₀, Nat.fib_one, Nat.fib_two] at *\n          <;> simp_all [Nat.ModEq, Nat.mod_eq_of_lt]\n          <;> omega\n        | 1 =>\n          norm_num [h₀, h₁, Nat.fib_one, Nat.fib_two] at *\n          <;> simp_all [Nat.ModEq, Nat.mod_eq_of_lt]\n          <;> omega\n        | 2 =>\n          norm_num [h₀, h₁, h₂, Nat.fib_one, Nat.fib_two, Nat.fib_add_two] at *\n          <;> simp_all [Nat.ModEq, Nat.mod_eq_of_lt]\n          <;> omega\n        | n + 3 =>\n          have h₆₂ := h₂ (n + 3) (by omega)\n          have h₆₃ := ih (n + 1) (by omega)\n          have h₆₄ := ih (n + 2) (by omega)\n          simp [h₆₂, h₆₃, h₆₄, Nat.fib_add_two, Nat.add_assoc] at *\n          <;>\n          (try omega) <;>\n          (try ring_nf at *) <;>\n          (try omega) <;>\n          (try simp_all [Nat.ModEq, Nat.mod_eq_of_lt]) <;>\n          (try omega)\n          <;>\n          (try ring_nf at *) <;>\n          (try omega) <;>\n          (try simp_all [Nat.ModEq, Nat.mod_eq_of_lt]) <;>\n          (try omega)\n          <;>\n          (try omega)\n    exact h₆₁ n\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 28
+   },
+   "endPos": {
+    "line": 8,
+    "column": 31
+   },
+   "data": "unknown identifier 'Fib'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 31
+   },
+   "endPos": {
+    "line": 10,
+    "column": 34
+   },
+   "data": "unknown identifier 'Fib'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 12
+   },
+   "endPos": {
+    "line": 44,
+    "column": 21
+   },
+   "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nh₁ : t 1 = 1\nn✝ n : ℕ\nh₃ : a % 16 = 5\nh₄ : b % 16 = 10\nh₅ : c % 16 = 15\nh₂ : ∀ (n : ℕ), 1 < n → t n = t (n - 2) + t (n - 1)\n⊢ 0 = (sorryAx ℕ true - 1) % 7"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 12
+   },
+   "endPos": {
+    "line": 44,
+    "column": 21
+   },
+   "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nn✝ n : ℕ\nh₃ : a % 16 = 5\nh₄ : b % 16 = 10\nh₅ : c % 16 = 15\nh₂ : ∀ (n : ℕ), 1 < n → t n = t (n - 2) + t (n - 1)\nih : 0 = (sorryAx ℕ true - 1) % 7\n⊢ 1 = (sorryAx ℕ true - 1) % 7"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 12
+   },
+   "endPos": {
+    "line": 44,
+    "column": 21
+   },
+   "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nn✝ n : ℕ\nh₃ : a % 16 = 5\nh₄ : b % 16 = 10\nh₅ : c % 16 = 15\nih : ∀ m < 2, t m % 7 = (sorryAx ℕ true - 1) % 7\nh₂ : ∀ (n : ℕ), 1 < n → t n = t (n - 2) + t (n - 1)\n⊢ 1 = (sorryAx ℕ true - 1) % 7"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 27,
+    "column": 16
+   },
+   "endPos": {
+    "line": 44,
+    "column": 21
+   },
+   "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nn✝¹ n✝ n : ℕ\nh₃ : a % 16 = 5\nh₄ : b % 16 = 10\nh₅ : c % 16 = 15\nh₂ : ∀ (n : ℕ), 1 < n → t n = t (n - 2) + t (n - 1)\nih : ∀ m < 3 + n, t m % 7 = (sorryAx ℕ true - 1) % 7\n⊢ (t (1 + n) + t (2 + n)) % 7 = (sorryAx ℕ true - 1) % 7"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 46,
+    "column": 161
+   },
+   "endPos": {
+    "line": 46,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 56
+   },
+   "endPos": {
+    "line": 46,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℕ\nt : ℕ → ℕ\nh₀ : t 0 = 0\nh₁ : t 1 = 1\nh₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)\nh₃ : a ≡ 5 [MOD 16]\nh₄ : b ≡ 10 [MOD 16]\nh₅ : c ≡ 15 [MOD 16]\nh₆ : ∀ (n : ℕ), t n % 7 = (sorryAx ℕ true - 1) % 7\n⊢ (t a + t b + t c) % 7 = 5"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 3.4495544098317623,
+ "limit": 45
+}

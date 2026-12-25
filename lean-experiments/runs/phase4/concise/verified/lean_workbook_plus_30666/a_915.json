@@ -1,0 +1,274 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Prove that f(x) = -f(-x) for all integers x using the given conditions.\n  have h₂ : f 1 = 0 := by\n    have h₂₁ := h₀ 0 0\n    have h₂₂ := h₀ 0 1\n    have h₂₃ := h₀ 1 0\n    have h₂₄ := h₀ 1 1\n    have h₂₅ := h₁ 0 0\n    have h₂₆ := h₁ 0 1\n    have h₂₇ := h₁ 1 0\n    have h₂₈ := h₁ 1 1\n    have h₂₉ := h₀ (-1) 0\n    have h₃₀ := h₀ (-1) 1\n    have h₃₁ := h₁ (-1) 0\n    have h₃₂ := h₁ (-1) 1\n    have h₃₃ := h₀ 0 (-1)\n    have h₃₄ := h₀ 1 (-1)\n    have h₃₅ := h₁ 0 (-1)\n    have h₃₆ := h₁ 1 (-1)\n    -- Normalize the expressions to simplify the equations.\n    norm_num at h₂₁ h₂₂ h₂₃ h₂₄ h₂₅ h₂₆ h₂₇ h₂₈ h₂₉ h₃₀ h₃₁ h₃₂ h₃₃ h₃₄ h₃₅ h₃₆\n    -- Solve the resulting system of equations to find f(1) = 0.\n    <;>\n    (try omega) <;>\n    (try nlinarith) <;>\n    (try ring_nf at * <;> nlinarith) <;>\n    (try omega) <;>\n    (try nlinarith)\n    <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n  \n  have h₃ : ∀ x, f x = 0 := by\n    intro x\n    have h₃₁ := h₀ x 0\n    have h₃₂ := h₀ x 1\n    have h₃₃ := h₀ x (-1)\n    have h₃₄ := h₁ x 0\n    have h₃₅ := h₁ x 1\n    have h₃₆ := h₁ x (-1)\n    have h₃₇ := h₀ 0 x\n    have h₃₈ := h₀ 1 x\n    have h₃₉ := h₀ (-1) x\n    have h₄₀ := h₁ 0 x\n    have h₄₁ := h₁ 1 x\n    have h₄₂ := h₁ (-1) x\n    simp [h₂] at h₃₁ h₃₂ h₃₃ h₃₄ h₃₅ h₃₆ h₃₇ h₃₈ h₃₉ h₄₀ h₄₁ h₄₂\n    <;>\n    (try ring_nf at * <;> omega) <;>\n    (try nlinarith) <;>\n    (try omega)\n    <;>\n    (try ring_nf at * <;> nlinarith)\n    <;>\n    (try omega)\n    <;>\n    (try nlinarith)\n    <;>\n    (try omega)\n    <;>\n    (try ring_nf at * <;> nlinarith)\n    <;>\n    (try omega)\n  \n  have h₄ : ∀ x, f x = -f (-x) := by\n    intro x\n    have h₄₁ : f x = 0 := h₃ x\n    have h₄₂ : f (-x) = 0 := h₃ (-x)\n    have h₄₃ : f x = -f (-x) := by\n      rw [h₄₁, h₄₂]\n      <;> ring\n    exact h₄₃\n  \n  exact h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 31,
+      "text": "  -- Plan: Prove that f(x) = -f(-x) for all integers x using the given conditions.\n  have h₂ : f 1 = 0 := by\n    have h₂₁ := h₀ 0 0\n    have h₂₂ := h₀ 0 1\n    have h₂₃ := h₀ 1 0\n    have h₂₄ := h₀ 1 1\n    have h₂₅ := h₁ 0 0\n    have h₂₆ := h₁ 0 1\n    have h₂₇ := h₁ 1 0\n    have h₂₈ := h₁ 1 1\n    have h₂₉ := h₀ (-1) 0\n    have h₃₀ := h₀ (-1) 1\n    have h₃₁ := h₁ (-1) 0\n    have h₃₂ := h₁ (-1) 1\n    have h₃₃ := h₀ 0 (-1)\n    have h₃₄ := h₀ 1 (-1)\n    have h₃₅ := h₁ 0 (-1)\n    have h₃₆ := h₁ 1 (-1)\n    -- Normalize the expressions to simplify the equations.\n    norm_num at h₂₁ h₂₂ h₂₃ h₂₄ h₂₅ h₂₆ h₂₇ h₂₈ h₂₉ h₃₀ h₃₁ h₃₂ h₃₃ h₃₄ h₃₅ h₃₆\n    -- Solve the resulting system of equations to find f(1) = 0.\n    <;>\n    (try omega) <;>\n    (try nlinarith) <;>\n    (try ring_nf at * <;> nlinarith) <;>\n    (try omega) <;>\n    (try nlinarith)\n    <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n"
+    },
+    {
+      "start": 32,
+      "end": 63,
+      "text": "  \n  have h₃ : ∀ x, f x = 0 := by\n    intro x\n    have h₃₁ := h₀ x 0\n    have h₃₂ := h₀ x 1\n    have h₃₃ := h₀ x (-1)\n    have h₃₄ := h₁ x 0\n    have h₃₅ := h₁ x 1\n    have h₃₆ := h₁ x (-1)\n    have h₃₇ := h₀ 0 x\n    have h₃₈ := h₀ 1 x\n    have h₃₉ := h₀ (-1) x\n    have h₄₀ := h₁ 0 x\n    have h₄₁ := h₁ 1 x\n    have h₄₂ := h₁ (-1) x\n    simp [h₂] at h₃₁ h₃₂ h₃₃ h₃₄ h₃₅ h₃₆ h₃₇ h₃₈ h₃₉ h₄₀ h₄₁ h₄₂\n    <;>\n    (try ring_nf at * <;> omega) <;>\n    (try nlinarith) <;>\n    (try omega)\n    <;>\n    (try ring_nf at * <;> nlinarith)\n    <;>\n    (try omega)\n    <;>\n    (try nlinarith)\n    <;>\n    (try omega)\n    <;>\n    (try ring_nf at * <;> nlinarith)\n    <;>\n    (try omega)\n"
+    },
+    {
+      "start": 64,
+      "end": 72,
+      "text": "  \n  have h₄ : ∀ x, f x = -f (-x) := by\n    intro x\n    have h₄₁ : f x = 0 := h₃ x\n    have h₄₂ : f (-x) = 0 := h₃ (-x)\n    have h₄₃ : f x = -f (-x) := by\n      rw [h₄₁, h₄₂]\n      <;> ring\n    exact h₄₃\n"
+    },
+    {
+      "start": 73,
+      "end": 75,
+      "text": "  \n  exact h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 30,
+          "column": 4
+        },
+        "endPos": {
+          "line": 30,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 31,
+          "column": 4
+        },
+        "endPos": {
+          "line": 31,
+          "column": 36
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 32,
+          "column": 4
+        },
+        "endPos": {
+          "line": 32,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 33,
+          "column": 4
+        },
+        "endPos": {
+          "line": 33,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 35,
+          "column": 4
+        },
+        "endPos": {
+          "line": 35,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 37,
+          "column": 4
+        },
+        "endPos": {
+          "line": 37,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 56,
+          "column": 4
+        },
+        "endPos": {
+          "line": 56,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 57,
+          "column": 4
+        },
+        "endPos": {
+          "line": 57,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 59,
+          "column": 4
+        },
+        "endPos": {
+          "line": 59,
+          "column": 36
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 61,
+          "column": 4
+        },
+        "endPos": {
+          "line": 61,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 63,
+          "column": 4
+        },
+        "endPos": {
+          "line": 63,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 65,
+          "column": 4
+        },
+        "endPos": {
+          "line": 65,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 67,
+          "column": 4
+        },
+        "endPos": {
+          "line": 67,
+          "column": 36
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 69,
+          "column": 4
+        },
+        "endPos": {
+          "line": 69,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 4
+        },
+        "endPos": {
+          "line": 28,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 54,
+          "column": 4
+        },
+        "endPos": {
+          "line": 54,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 55,
+          "column": 22
+        },
+        "endPos": {
+          "line": 55,
+          "column": 25
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 77,
+          "column": 6
+        },
+        "endPos": {
+          "line": 77,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_30666' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 1.53990731947124,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "c30aaf321b312261fd798a7aed004204bc150a5ae77f12cdccb7f51194b8e88b",
+  "offset": 6,
+  "pid": "lean_workbook_plus_30666",
+  "arm": "a",
+  "end": 915,
+  "source": "bc7510c94805bb46b5f4657fa05aa74b378a05a43625f6c0e6bf6c95d30e6472"
+}

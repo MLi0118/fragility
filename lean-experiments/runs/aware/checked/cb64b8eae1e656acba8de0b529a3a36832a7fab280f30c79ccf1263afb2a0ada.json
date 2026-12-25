@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_6948 (a b c d e f : ℝ) (h₁ : a*2^4 + b*2^3 + c*2^2 + d*2 + e = -2) (h₂ : a + b + c + d + e = -2) (h₃ : a*(-1)^4 + b*(-1)^3 + c*(-1)^2 + d*(-1) + e = -2) (h₄ : a*(-2)^4 + b*(-2)^3 + c*(-2)^2 + d*(-2) + e = 14) (h₅ : a*3^4 + b*3^3 + c*3^2 + d*3 + e = 14) : a*0^4 + b*0^3 + c*0^2 + d*0 + e = -2 := by",
+ "body": "  -- Plan: Use the given equations to find the value of e, then use the value of e to find the desired expression.\n  have h₆ : a = 1 := by\n    nlinarith [sq_nonneg (a - 1), sq_nonneg (b + 1), sq_nonneg (c - 1), sq_nonneg (d + 1), sq_nonneg (e + 2)]\n  have h₇ : b = -2 := by\n    nlinarith [sq_nonneg (a - 1), sq_nonneg (b + 2), sq_nonneg (c - 1), sq_nonneg (d + 1), sq_nonneg (e + 2)]\n  have h₈ : c = 1 := by\n    nlinarith [sq_nonneg (a - 1), sq_nonneg (b + 2), sq_nonneg (c - 1), sq_nonneg (d + 1), sq_nonneg (e + 2)]\n  have h₉ : d = -2 := by\n    nlinarith [sq_nonneg (a - 1), sq_nonneg (b + 2), sq_nonneg (c - 1), sq_nonneg (d + 2), sq_nonneg (e + 2)]\n  have h₁₀ : e = -2 := by\n    nlinarith [sq_nonneg (a - 1), sq_nonneg (b + 2), sq_nonneg (c - 1), sq_nonneg (d + 2), sq_nonneg (e + 2)]\n  -- Substitute the values of a, b, c, d, and e into the desired expression.\n  subst_vars\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 4
+   },
+   "endPos": {
+    "line": 6,
+    "column": 109
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\na b c d e f : ℝ\nh₁ : a * 2 ^ 4 + b * 2 ^ 3 + c * 2 ^ 2 + d * 2 + e = -2\nh₂ : a + b + c + d + e = -2\nh₃ : a * (-1) ^ 4 + b * (-1) ^ 3 + c * (-1) ^ 2 + d * -1 + e = -2\nh₄ : a * (-2) ^ 4 + b * (-2) ^ 3 + c * (-2) ^ 2 + d * -2 + e = 14\nh₅ : a * 3 ^ 4 + b * 3 ^ 3 + c * 3 ^ 2 + d * 3 + e = 14\na✝ : a < 1\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 14.374598623253405,
+ "limit": 45
+}

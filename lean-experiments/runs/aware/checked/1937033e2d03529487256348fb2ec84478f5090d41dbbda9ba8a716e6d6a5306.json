@@ -1,0 +1,84 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_16066 : ∀ a b : ℝ, ∀ n : ℕ, (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2) - (∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) = (b - a) / n * (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2 - ∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) := by",
+ "body": "  -- Plan: We will prove the statement by factoring out the common term (b - a)/n from both sums.\n  intro a b n\n  have h₁ : (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2) - (∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) = (b - a) / n * (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2 - ∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) := by\n    -- We will prove this by factoring out (b - a)/n from both sums.\n    have h₂ : (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2) - (∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) = (b - a) / n * (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2 - ∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) := by\n      -- We will use the fact that the difference of the sums is equal to (b - a)/n times the difference of the sums.\n      have h₃ : (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2) - (∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) = (b - a) / n * (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2 - ∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) := by\n        -- We will use the fact that the difference of the sums is equal to (b - a)/n times the difference of the sums.\n        cases n with\n        | zero =>\n          -- If n = 0, the sums are empty and the statement is trivially true.\n          simp [Finset.sum_range_zero, Finset.Icc_self]\n          <;> ring_nf\n          <;> field_simp\n          <;> ring_nf\n        | succ n =>\n          -- For n = succ n, we will use the fact that the difference of the sums is equal to (b - a)/n times the difference of the sums.\n          simp [Finset.sum_Icc_succ_top, Nat.cast_add, Nat.cast_one, add_assoc]\n          <;> ring_nf\n          <;> field_simp\n          <;> ring_nf\n          <;> simp_all [Finset.sum_Icc_succ_top, Nat.cast_add, Nat.cast_one, add_assoc]\n          <;> ring_nf\n          <;> field_simp\n          <;> ring_nf\n      exact h₃\n    exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 26,
+    "column": 14
+   },
+   "endPos": {
+    "line": 26,
+    "column": 21
+   },
+   "data": "tactic 'simp' failed, nested error:\n(deterministic) timeout at `simp`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 27,
+    "column": 14
+   },
+   "endPos": {
+    "line": 27,
+    "column": 24
+   },
+   "data": "tactic 'simp' failed, nested error:\n(deterministic) timeout at `simp`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 28,
+    "column": 14
+   },
+   "endPos": {
+    "line": 28,
+    "column": 21
+   },
+   "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 29,
+    "column": 12
+   },
+   "endPos": {
+    "line": 29,
+    "column": 14
+   },
+   "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 30,
+    "column": 10
+   },
+   "endPos": {
+    "line": 30,
+    "column": 12
+   },
+   "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 31,
+    "column": 21
+   },
+   "endPos": {
+    "line": 31,
+    "column": 31
+   },
+   "data": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  }
+ ],
+ "error_step": 17,
+ "error_line": 23,
+ "audit": null,
+ "seconds": 7.462651954963803,
+ "limit": 45
+}

@@ -1,0 +1,49 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to show that the ceiling of the square root of 27 minus the floor of the square root of 26 equals 1.\n  -- Step 1: Find the integer bounds for the square roots.\n  have h₁ : Int.floor (Real.sqrt 26) = 5 := by\n    -- Prove that the floor of sqrt(26) is 5.\n    have h₁₁ : (5 : ℝ) ≤ Real.sqrt 26 := by\n      -- Show that 5 ≤ sqrt(26).\n      have h₁₁₁ : (5 : ℝ) ^ 2 ≤ 26 := by norm_num\n      apply Real.le_sqrt_of_sq_le\n      <;> norm_num\n    have h₁₂ : Real.sqrt 26 < 6 := by\n      -- Show that sqrt(26) < 6.\n      have h₁₂₁ : (6 : ℝ) ^ 2 > 26 := by norm_num\n      nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show 0 ≤ (26 : ℝ) by norm_num)]\n    -- Combine the inequalities to get the floor value.\n    have h₁₃ : Int.floor (Real.sqrt 26) = 5 := by\n      rw [Int.floor_eq_iff]\n      norm_num at h₁₁ h₁₂ ⊢\n      constructor <;> norm_num <;>\n      (try norm_num) <;>\n      (try linarith) <;>\n      (try nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show 0 ≤ (26 : ℝ) by norm_num)])\n    exact h₁₃\n  have h₂ : Int.ceil (Real.sqrt 27) = 6 := by\n    -- Prove that the ceiling of sqrt(27) is 6.\n    have h₂₁ : (6 : ℝ) - 1 < Real.sqrt 27 := by\n      -- Show that 5 < sqrt(27).\n      have h₂₁₁ : (5 : ℝ) ^ 2 < 27 := by norm_num\n      have h₂₁₂ : Real.sqrt 27 > 5 := by\n        nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num)]\n      linarith\n    have h₂₂ : Real.sqrt 27 ≤ (6 : ℝ) := by\n      -- Show that sqrt(27) ≤ 6.\n      have h₂₂₁ : (6 : ℝ) ^ 2 ≥ 27 := by norm_num\n      nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num)]\n    -- Combine the inequalities to get the ceiling value.\n    have h₂₃ : Int.ceil (Real.sqrt 27) = 6 := by\n      rw [Int.ceil_eq_iff]\n      norm_num at h₂₁ h₂₂ ⊢\n      constructor <;> norm_num <;>\n      (try norm_num) <;>\n      (try linarith) <;>\n      (try nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num)])\n    exact h₂₃\n  -- Step 2: Substitute the values and simplify.\n  rw [h₁, h₂]\n  <;> norm_num\n  <;> simp_all [Int.ceil_eq_iff, Int.floor_eq",
+  "steps": [
+    {
+      "start": 1,
+      "end": 22,
+      "text": "  -- Plan: We need to show that the ceiling of the square root of 27 minus the floor of the square root of 26 equals 1.\n  -- Step 1: Find the integer bounds for the square roots.\n  have h₁ : Int.floor (Real.sqrt 26) = 5 := by\n    -- Prove that the floor of sqrt(26) is 5.\n    have h₁₁ : (5 : ℝ) ≤ Real.sqrt 26 := by\n      -- Show that 5 ≤ sqrt(26).\n      have h₁₁₁ : (5 : ℝ) ^ 2 ≤ 26 := by norm_num\n      apply Real.le_sqrt_of_sq_le\n      <;> norm_num\n    have h₁₂ : Real.sqrt 26 < 6 := by\n      -- Show that sqrt(26) < 6.\n      have h₁₂₁ : (6 : ℝ) ^ 2 > 26 := by norm_num\n      nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show 0 ≤ (26 : ℝ) by norm_num)]\n    -- Combine the inequalities to get the floor value.\n    have h₁₃ : Int.floor (Real.sqrt 26) = 5 := by\n      rw [Int.floor_eq_iff]\n      norm_num at h₁₁ h₁₂ ⊢\n      constructor <;> norm_num <;>\n      (try norm_num) <;>\n      (try linarith) <;>\n      (try nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show 0 ≤ (26 : ℝ) by norm_num)])\n    exact h₁₃\n"
+    },
+    {
+      "start": 23,
+      "end": 43,
+      "text": "  have h₂ : Int.ceil (Real.sqrt 27) = 6 := by\n    -- Prove that the ceiling of sqrt(27) is 6.\n    have h₂₁ : (6 : ℝ) - 1 < Real.sqrt 27 := by\n      -- Show that 5 < sqrt(27).\n      have h₂₁₁ : (5 : ℝ) ^ 2 < 27 := by norm_num\n      have h₂₁₂ : Real.sqrt 27 > 5 := by\n        nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num)]\n      linarith\n    have h₂₂ : Real.sqrt 27 ≤ (6 : ℝ) := by\n      -- Show that sqrt(27) ≤ 6.\n      have h₂₂₁ : (6 : ℝ) ^ 2 ≥ 27 := by norm_num\n      nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num)]\n    -- Combine the inequalities to get the ceiling value.\n    have h₂₃ : Int.ceil (Real.sqrt 27) = 6 := by\n      rw [Int.ceil_eq_iff]\n      norm_num at h₂₁ h₂₂ ⊢\n      constructor <;> norm_num <;>\n      (try norm_num) <;>\n      (try linarith) <;>\n      (try nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num)])\n    exact h₂₃\n"
+    },
+    {
+      "start": 44,
+      "end": 47,
+      "text": "  -- Step 2: Substitute the values and simplify.\n  rw [h₁, h₂]\n  <;> norm_num\n  <;> simp_all [Int.ceil_eq_iff, Int.floor_eq"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 50,
+          "column": 45
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      }
+    ],
+    "error_step": 36,
+    "error_line": 47,
+    "audit": null
+  },
+  "seconds": 0.5275364285334945,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "3f858adb8eba38955b6b5553e86ff8615830a34bafe9cd516e31ed0438472761",
+  "offset": 3,
+  "pid": "mathd_algebra_151",
+  "arm": "b",
+  "end": 768,
+  "source": "909a62485dd842772d5acb7b77f6b0e1391a4d857a1d639b767388965a9dbc00"
+}

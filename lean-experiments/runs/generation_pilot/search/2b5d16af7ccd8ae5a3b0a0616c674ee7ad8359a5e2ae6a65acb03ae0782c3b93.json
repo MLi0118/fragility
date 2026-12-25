@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_30651 : ∀ a b c : ℝ, a^2 + b^2 + c^2 + 2*a*b*c ≥ 2*(a*b + b*c + c*a) - 1 := by",
+ "body": "  try\n    have h_main : ∀ (a b c : ℝ), a^2 + b^2 + c^2 + 2*a*b*c ≥ 2*(a*b + b*c + c*a) - 1 := by\n      intro a b c\n      nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a), sq_nonneg (a + b - c), sq_nonneg (b + c - a), sq_nonneg (c + a - b), sq_nonneg (a - b + c), sq_nonneg (b - c + a), sq_nonneg (c - a + b), sq_nonneg (a + b + c - 1), sq_nonneg (a + b + c + 1)]\n  try\n    exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 103
+   },
+   "endPos": {
+    "line": 10,
+    "column": 182
+   },
+   "data": "unsolved goals\n⊢ ∀ (a b c : ℝ), a ^ 2 + b ^ 2 + c ^ 2 + 2 * a * b * c ≥ 2 * (a * b + b * c + c * a) - 1"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 4.779526405036449
+}

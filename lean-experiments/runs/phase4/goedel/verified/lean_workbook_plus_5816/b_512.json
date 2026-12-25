@@ -1,0 +1,97 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove the identity using trigonometric identities and simplifications.\n  intro a b c\n  have h₁ : sin (a + b + c) = sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c := by\n    -- Expand sin(a + b + c) using the sine addition formula\n    have h₁₁ : sin (a + b + c) = sin (a + b) * cos c + cos (a + b) * sin c := by\n      rw [sin_add]\n      <;> ring\n    rw [h₁₁]\n    have h₁₂ : sin (a + b) = sin a * cos b + cos a * sin b := by\n      rw [sin_add]\n    have h₁₃ : cos (a + b) = cos a * cos b - sin a * sin b := by\n      rw [cos_add]\n    rw [h₁₂, h₁₃]\n    ring_nf\n    <;>\n    nlinarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c,\n      sin_sq_add_cos_sq a, sin_sq_add_cos_sq b, sin_sq_add_cos_sq c]\n  have h₂ : cos a * cos b * cos c ≠ 0 → (sin (a + b + c)) / (cos a * cos b * cos c) = tan a + tan b + tan c - tan a * tan b * tan c := by\n    intro h₂\n    rw [h₁]\n    have h₃ : tan a = sin a / cos a := by\n      rw [tan_eq_sin_div_cos]\n    have h₄ : tan b = sin b / cos b := by\n      rw [tan_eq_sin_div_cos]\n    have h₅ : tan c = sin c / cos c := by\n      rw [tan_eq_sin_div_cos]\n    rw [h₃, h₄, h₅]\n    have h₆ : cos a ≠ 0 := by\n      by_contra h₆\n      have h₇ : cos a = 0 := by\n        linarith\n      have h₈ : cos a * cos b * cos c = 0 := by\n        rw [",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove the identity using trigonometric identities and simplifications.\n  intro a b c\n"
+    },
+    {
+      "start": 3,
+      "end": 17,
+      "text": "  have h₁ : sin (a + b + c) = sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c := by\n    -- Expand sin(a + b + c) using the sine addition formula\n    have h₁₁ : sin (a + b + c) = sin (a + b) * cos c + cos (a + b) * sin c := by\n      rw [sin_add]\n      <;> ring\n    rw [h₁₁]\n    have h₁₂ : sin (a + b) = sin a * cos b + cos a * sin b := by\n      rw [sin_add]\n    have h₁₃ : cos (a + b) = cos a * cos b - sin a * sin b := by\n      rw [cos_add]\n    rw [h₁₂, h₁₃]\n    ring_nf\n    <;>\n    nlinarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c,\n      sin_sq_add_cos_sq a, sin_sq_add_cos_sq b, sin_sq_add_cos_sq c]\n"
+    },
+    {
+      "start": 18,
+      "end": 33,
+      "text": "  have h₂ : cos a * cos b * cos c ≠ 0 → (sin (a + b + c)) / (cos a * cos b * cos c) = tan a + tan b + tan c - tan a * tan b * tan c := by\n    intro h₂\n    rw [h₁]\n    have h₃ : tan a = sin a / cos a := by\n      rw [tan_eq_sin_div_cos]\n    have h₄ : tan b = sin b / cos b := by\n      rw [tan_eq_sin_div_cos]\n    have h₅ : tan c = sin c / cos c := by\n      rw [tan_eq_sin_div_cos]\n    rw [h₃, h₄, h₅]\n    have h₆ : cos a ≠ 0 := by\n      by_contra h₆\n      have h₇ : cos a = 0 := by\n        linarith\n      have h₈ : cos a * cos b * cos c = 0 := by\n        rw ["
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 12
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 35,
+          "column": 45
+        },
+        "endPos": {
+          "line": 36,
+          "column": 12
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ : a.cos * b.cos * c.cos ≠ 0\nh₃ : a.tan = a.sin / a.cos\nh₄ : b.tan = b.sin / b.cos\nh₅ : c.tan = c.sin / c.cos\nh₆ h₇ : a.cos = 0\n⊢ a.cos * b.cos * c.cos = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 27
+        },
+        "endPos": {
+          "line": 36,
+          "column": 12
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ : a.cos * b.cos * c.cos ≠ 0\nh₃ : a.tan = a.sin / a.cos\nh₄ : b.tan = b.sin / b.cos\nh₅ : c.tan = c.sin / c.cos\nh₆ h₇ : a.cos = 0\nh₈ : a.cos * b.cos * c.cos = 0\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 21,
+          "column": 135
+        },
+        "endPos": {
+          "line": 36,
+          "column": 12
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ : a.cos * b.cos * c.cos ≠ 0\nh₃ : a.tan = a.sin / a.cos\nh₄ : b.tan = b.sin / b.cos\nh₅ : c.tan = c.sin / c.cos\nh₆ : a.cos ≠ 0\n⊢ (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n      (a.cos * b.cos * c.cos) =\n    a.sin / a.cos + b.sin / b.cos + c.sin / c.cos - a.sin / a.cos * (b.sin / b.cos) * (c.sin / c.cos)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 142
+        },
+        "endPos": {
+          "line": 36,
+          "column": 12
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ :\n  a.cos * b.cos * c.cos ≠ 0 → (a + b + c).sin / (a.cos * b.cos * c.cos) = a.tan + b.tan + c.tan - a.tan * b.tan * c.tan\n⊢ (a + b + c).sin / (a.cos * b.cos * c.cos) = a.tan + b.tan + c.tan - a.tan * b.tan * c.tan"
+      }
+    ],
+    "error_step": 31,
+    "error_line": 33,
+    "audit": null
+  },
+  "seconds": 0.2570527149364352,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "851a2e757a67259e56db9ab2d28f2e90a3e68af72741a8979b880fe9a1b80137",
+  "offset": 3,
+  "pid": "lean_workbook_plus_5816",
+  "arm": "b",
+  "end": 512,
+  "source": "1a4a7e13c7cb178b082f2b1ebb81383c297a343127ff31fa75c5331f52841b7c"
+}

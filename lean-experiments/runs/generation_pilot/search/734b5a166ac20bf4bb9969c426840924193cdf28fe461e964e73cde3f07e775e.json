@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_536 : ↑3! * ((2 : ℝ) ^ 3 + Real.sqrt 9) / 2 = (33 : ℝ) := by",
+ "body": "  -- Plan:\n  -- 1. Calculate the factorial of 3!\n  -- 2. Calculate the cube of 2\n  -- 3. Calculate the square root of 9\n  -- 4. Add the results from steps 2 and 3\n  -- 5. Multiply the results from steps 1 and 4\n  -- 6. Divide the result from step 5 by 2\n  -- 7. Verify that the final result equals 33\n  have h1 : (3 : ℝ)! = 6 := by norm_num [factorial]\n  have h2 : (2 : ℝ) ^ 3 = 8 := by norm_num\n  have h3 : Real.sqrt 9 = 3 := by norm_num [Real.sqrt_eq_iff_sq_eq]\n  rw [h1, h2, h3]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 12
+   },
+   "endPos": {
+    "line": 12,
+    "column": 19
+   },
+   "data": "application type mismatch\n  3!\nargument\n  3\nhas type\n  ℝ : Type\nbut is expected to have type\n  ℕ : Type"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 28
+   },
+   "endPos": {
+    "line": 12,
+    "column": 51
+   },
+   "data": "unsolved goals\n⊢ (sorryAx ℕ true)! = 6"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 0.1232448173686862
+}

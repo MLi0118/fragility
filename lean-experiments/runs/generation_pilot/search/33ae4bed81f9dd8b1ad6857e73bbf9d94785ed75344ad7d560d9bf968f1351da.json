@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_46829 (a x : ℕ) (h : 4 * a * (a + 1) = 8 * x) : ∃ k : ℕ, k * (k + 1) / 2 = x := by",
+ "body": "  -- Plan: We need to find a k such that k(k + 1)/2 = x. We start by manipulating the given equation.\n  have h₁ : 2 * a * (a + 1) = 4 * x := by solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  -- We know that a(a + 1) is always even, so 2 * a * (a + 1) is divisible by 4.\n  have h₂ : x = a * (a + 1) / 2 := by solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  -- We need to find a k such that k(k + 1)/2 = x. We can choose k = a.\n  refine' ⟨a, _⟩\n  -- Substitute k = a into the equation.\n  simp_all [mul_comm, mul_assoc, mul_left_comm]\n  -- Simplify the equation to show that it holds true.\n  <;> ring_nf\n  <;> omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 186
+   },
+   "endPos": {
+    "line": 7,
+    "column": 196
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 0.7070705946534872
+}

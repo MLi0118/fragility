@@ -1,0 +1,47 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: We need to prove that 1/a + 1/b + 1/c ≥ 2/(a + b) + 2/(b + c) + 2/(c + a) under the given conditions.\n  -- This is a known inequality that can be proven using the Cauchy-Schwarz inequality or by direct manipulation of the denominators.\n  -- We will use the fact that the denominators are positive to simplify the inequality.\n  have h₁ : 1 / a + 1 / b + 1 / c ≥ 2 / (a + b) + 2 / (b + c) + 2 / (c + a) := by\n    have h₂ : 0 < a * b := mul_pos ha hb\n    have h₃ : 0 < b * c := mul_pos hb hc\n    have h₄ : 0 < c * a := mul_pos hc ha\n    have h₅ : 0 < a * b * c := by positivity\n    field_simp\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n      sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b)]\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 12,
+      "text": "  -- Plan: We need to prove that 1/a + 1/b + 1/c ≥ 2/(a + b) + 2/(b + c) + 2/(c + a) under the given conditions.\n  -- This is a known inequality that can be proven using the Cauchy-Schwarz inequality or by direct manipulation of the denominators.\n  -- We will use the fact that the denominators are positive to simplify the inequality.\n  have h₁ : 1 / a + 1 / b + 1 / c ≥ 2 / (a + b) + 2 / (b + c) + 2 / (c + a) := by\n    have h₂ : 0 < a * b := mul_pos ha hb\n    have h₃ : 0 < b * c := mul_pos hb hc\n    have h₄ : 0 < c * a := mul_pos hc ha\n    have h₅ : 0 < a * b * c := by positivity\n    field_simp\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n      sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b)]\n"
+    },
+    {
+      "start": 13,
+      "end": 14,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 2
+        },
+        "endPos": {
+          "line": 16,
+          "column": 10
+        },
+        "data": "type mismatch\n  h₁\nhas type\n  1 / a + 1 / b + 1 / c ≥ 2 / (a + b) + 2 / (b + c) + 2 / (c + a) : Prop\nbut is expected to have type\n  (f a + f b) / 2 + (f b + f c) / 2 + (f c + f a) / 2 ≥ f (a + b) / 2 + f (b + c) / 2 + f (c + a) / 2 →\n    1 / a + 1 / b + 1 / c ≥ 2 / (a + b) + 2 / (b + c) + 2 / (c + a) : Prop"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 13,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 1.4516622824594378,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "98aa7ed03734b79e5986f00071c9100e1a91b0eef8ff8526b579f4a4a225a5f5",
+  "pid": "lean_workbook_plus_14201",
+  "arm": 1,
+  "end": 305,
+  "source": "e861b822adf8b1e19752baea74f64bd1bb77f12ddbbc87cc8da7d8b636f47488"
+}

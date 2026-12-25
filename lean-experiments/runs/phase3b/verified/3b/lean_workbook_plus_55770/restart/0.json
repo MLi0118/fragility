@@ -1,0 +1,64 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the fact that for positive real numbers, the sum of reciprocals of squares is greater than or equal to the sum of reciprocals of products.\n  have h₁ : 1 / a^2 + 1 / b^2 ≥ 2 / (a * b) := by\n    -- Prove that 1/a^2 + 1/b^2 ≥ 2/(a*b)\n    have h₁ : 0 < a := by linarith\n    have h₂ : 0 < b := by linarith\n    have h₃ : 0 < a * b := by positivity\n    have h₄ : 0 < a * b * a := by positivity\n    have h₅ : 0 < a * b * b := by positivity\n    field_simp [h₁.ne', h₂.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a * b - a ^ 2), sq_nonneg (a * b - b ^ 2)]\n  have h₂ : 1 / b^2 + 1 / c^2 ≥ 2 / (b * c) := by\n    -- Prove that 1/b^2 + 1/c^2 ≥ 2/(b*c)\n    have h₁ : 0 < b := by linarith\n    have h₂ : 0 < c := by linarith\n    have h₃ : 0 < b * c := by positivity\n    have h₄ : 0 < b * c * b := by positivity\n    have h₅ : 0 < b * c * c := by positivity\n    field_simp [h₁.ne', h₂.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (b - c), sq_nonneg (b + c), sq_nonneg (b * c - b ^ 2), sq_nonneg (b * c - c ^ 2)]\n  have h₃ : 1 / c^2 + 1 / a^2 ≥ 2 / (c * a) := by\n    -- Prove that 1/c^2 + 1/a^2 ≥ 2/(c*a)\n    have h₁ : 0 < c := by linarith\n    have h₂ : 0 < a := by linarith\n    have h₃ : 0 < c * a := by positivity\n    have h₄ : 0 < c * a * c := by positivity\n    have h₅ : 0 < c * a * a := by positivity\n    field_simp [h₁.ne', h₂.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (c - a), sq_nonneg (c + a), sq_nonneg (c * a - c ^ 2), sq_nonneg (c * a - a ^ 2)]\n  -- Combine the inequalities to get the final result\n  have h₄ : 1 / a^2 + 1 / b^2 + 1 / c^2 ≥ 1 / (a * b) + 1 / (b * c) + 1 / (c * a) := by\n    have h₅ : 1 / a^2 + 1 / b^2 + 1 / c^2 = (1 / a^2 + 1 / b^2) / 2",
+  "steps": [
+    {
+      "start": 1,
+      "end": 11,
+      "text": "  -- Plan: Use the fact that for positive real numbers, the sum of reciprocals of squares is greater than or equal to the sum of reciprocals of products.\n  have h₁ : 1 / a^2 + 1 / b^2 ≥ 2 / (a * b) := by\n    -- Prove that 1/a^2 + 1/b^2 ≥ 2/(a*b)\n    have h₁ : 0 < a := by linarith\n    have h₂ : 0 < b := by linarith\n    have h₃ : 0 < a * b := by positivity\n    have h₄ : 0 < a * b * a := by positivity\n    have h₅ : 0 < a * b * b := by positivity\n    field_simp [h₁.ne', h₂.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a * b - a ^ 2), sq_nonneg (a * b - b ^ 2)]\n"
+    },
+    {
+      "start": 12,
+      "end": 21,
+      "text": "  have h₂ : 1 / b^2 + 1 / c^2 ≥ 2 / (b * c) := by\n    -- Prove that 1/b^2 + 1/c^2 ≥ 2/(b*c)\n    have h₁ : 0 < b := by linarith\n    have h₂ : 0 < c := by linarith\n    have h₃ : 0 < b * c := by positivity\n    have h₄ : 0 < b * c * b := by positivity\n    have h₅ : 0 < b * c * c := by positivity\n    field_simp [h₁.ne', h₂.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (b - c), sq_nonneg (b + c), sq_nonneg (b * c - b ^ 2), sq_nonneg (b * c - c ^ 2)]\n"
+    },
+    {
+      "start": 22,
+      "end": 31,
+      "text": "  have h₃ : 1 / c^2 + 1 / a^2 ≥ 2 / (c * a) := by\n    -- Prove that 1/c^2 + 1/a^2 ≥ 2/(c*a)\n    have h₁ : 0 < c := by linarith\n    have h₂ : 0 < a := by linarith\n    have h₃ : 0 < c * a := by positivity\n    have h₄ : 0 < c * a * c := by positivity\n    have h₅ : 0 < c * a * a := by positivity\n    field_simp [h₁.ne', h₂.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (c - a), sq_nonneg (c + a), sq_nonneg (c * a - c ^ 2), sq_nonneg (c * a - a ^ 2)]\n"
+    },
+    {
+      "start": 32,
+      "end": 34,
+      "text": "  -- Combine the inequalities to get the final result\n  have h₄ : 1 / a^2 + 1 / b^2 + 1 / c^2 ≥ 1 / (a * b) + 1 / (b * c) + 1 / (c * a) := by\n    have h₅ : 1 / a^2 + 1 / b^2 + 1 / c^2 = (1 / a^2 + 1 / b^2) / 2"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 85
+        },
+        "endPos": {
+          "line": 39,
+          "column": 67
+        },
+        "data": "unsolved goals\ncase h₅\na b c : ℝ\nh₀ : 0 < a ∧ 0 < b ∧ 0 < c\nh₁ : 1 / a ^ 2 + 1 / b ^ 2 ≥ 2 / (a * b)\nh₂ : 1 / b ^ 2 + 1 / c ^ 2 ≥ 2 / (b * c)\nh₃ : 1 / c ^ 2 + 1 / a ^ 2 ≥ 2 / (c * a)\n⊢ 1 / a ^ 2 + 1 / b ^ 2 + 1 / c ^ 2 = (1 / a ^ 2 + 1 / b ^ 2) / 2\n\na b c : ℝ\nh₀ : 0 < a ∧ 0 < b ∧ 0 < c\nh₁ : 1 / a ^ 2 + 1 / b ^ 2 ≥ 2 / (a * b)\nh₂ : 1 / b ^ 2 + 1 / c ^ 2 ≥ 2 / (b * c)\nh₃ : 1 / c ^ 2 + 1 / a ^ 2 ≥ 2 / (c * a)\nh₅ : 1 / a ^ 2 + 1 / b ^ 2 + 1 / c ^ 2 = (1 / a ^ 2 + 1 / b ^ 2) / 2\n⊢ 1 / a ^ 2 + 1 / b ^ 2 + 1 / c ^ 2 ≥ 1 / (a * b) + 1 / (b * c) + 1 / (c * a)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 75
+        },
+        "endPos": {
+          "line": 39,
+          "column": 67
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₀ : 0 < a ∧ 0 < b ∧ 0 < c\nh₁ : 1 / a ^ 2 + 1 / b ^ 2 ≥ 2 / (a * b)\nh₂ : 1 / b ^ 2 + 1 / c ^ 2 ≥ 2 / (b * c)\nh₃ : 1 / c ^ 2 + 1 / a ^ 2 ≥ 2 / (c * a)\nh₄ : 1 / a ^ 2 + 1 / b ^ 2 + 1 / c ^ 2 ≥ 1 / (a * b) + 1 / (b * c) + 1 / (c * a)\n⊢ 1 / a ^ 2 + 1 / b ^ 2 + 1 / c ^ 2 ≥ 1 / (a * b) + 1 / (b * c) + 1 / (c * a)"
+      }
+    ],
+    "error_step": 28,
+    "error_line": 33,
+    "audit": null
+  },
+  "source": "0c6fb7a6450769dd9f03d256c523fa1e174f2febbc41c991570af877b2fe4d21",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 3.1059335889294744
+}

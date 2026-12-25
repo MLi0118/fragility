@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_2006_p3 (a b c : ℝ) :\n  a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤\n  9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 := by",
+ "body": "  -- Plan: Use the Cauchy-Schwarz inequality and AM-GM inequality to bound the expression.\n  -- Step 1: Use the inequality x^2 + y^2 + z^2 ≥ xy + yz + zx to bound the left-hand side.\n  have h₁ : (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 ≤ (a ^ 2 + b ^ 2 + c ^ 2) ^ 4 := by\n    nlinarith [sq_nonneg (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)),\n      sq_nonneg (a * b * (a ^ 2 - b ^ 2) - b * c * (b ^ 2 - c ^ 2)),\n      sq_nonneg (b * c * (b ^ 2 - c ^ 2) - c * a * (c ^ 2 - a ^ 2)),\n      sq_nonneg (c * a * (c ^ 2 - a ^ 2) - a * b * (a ^ 2 - b ^ 2)),\n      sq_nonneg (a ^ 2 - b ^ 2),\n      sq_nonneg (b ^ 2 - c ^ 2),\n      sq_nonneg (c ^ 2 - a ^ 2),\n      sq_nonneg (a * b + b * c + c * a),\n      sq_nonneg (a * b - b * c),\n      sq_nonneg (b * c - c * a),\n      sq_nonneg (c * a - a * b),\n      sq_nonneg (a ^ 2 + b ^ 2 + c ^ 2),\n      sq_nonneg (a ^ 2 - b ^ 2 + b ^ 2 - c ^ 2 + c ^ 2 - a ^ 2)]\n  -- Step 2: Use the AM-GM inequality to relate (a^2 + b^2 + c^2)^2 to the right-hand side.\n  have h₂ : 9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≥ 0 := by positivity\n  -- Step 3: Use the fact that the square of the left-hand side is bounded by (a^2 + b^2 + c^2)^4.\n  have h₃ : (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 ≤ (a ^ 2 + b ^ 2 + c ^ 2) ^ 4 := by\n    linarith\n  -- Step 4: Use the inequality (a^2 + b^2 + c^2)^2 ≥ 0 to conclude the proof.\n  have h₄ : a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) ≤ 9 * Real.sqrt 2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 := by\n    nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n      Real.sqrt_nonneg 2,\n      sq_nonneg (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)),\n      sq_nonneg (a ^ 2 + b ^ 2 + c ^ 2),\n      sq_nonneg (a ^ 2 - b ^ 2),\n      sq_nonneg (b ^ 2 - c ^ 2),\n      sq_nonneg (c ^ 2 - a ^ 2),\n      sq_nonneg (a * b + b * c + c * a),\n      sq_nonneg (a * b - b * c),\n      sq_nonneg (b * c - c * a),\n      sq_nonneg (c * a - a * b)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 29,
+    "column": 4
+   },
+   "endPos": {
+    "line": 39,
+    "column": 32
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh₁ : (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 ≤ (a ^ 2 + b ^ 2 + c ^ 2) ^ 4\nh₂ : 9 * √2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≥ 0\nh₃ : (a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)) ^ 2 ≤ (a ^ 2 + b ^ 2 + c ^ 2) ^ 4\na✝ :\n  a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2) >\n    9 * √2 / 32 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 19,
+ "error_line": 24,
+ "audit": null,
+ "seconds": 22.174798699095845,
+ "limit": 45
+}

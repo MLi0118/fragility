@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_29928 {x y z : ℝ} (hx : x > 0 ∧ y > 0 ∧ z > 0) (hxy : x + y > z) (hxz : x + z > y) (hyz : y + z > x) :  (y - z) ^ 2 * (13 * x ^ 3 + 34 * x ^ 2 * y + 36 * x ^ 2 * z + y * z ^ 2) + (x - z) ^ 2 * (x ^ 2 * y + 3 * x ^ 2 * z + 5 * y ^ 2 * z + 9 * x * z ^ 2) + (x - y) ^ 4 * z + (x - y) ^ 2 * (9 * x * y ^ 2 + 3 * x ^ 2 * y) + 2 * (x * y - 2 * x * z + y * z) ^ 2 * y ≥ 0 := by",
+ "body": "  -- Plan: Break down the expression into smaller parts and prove non-negativity of each part.\n  have h₁ : (y - z) ^ 2 * (13 * x ^ 3 + 34 * x ^ 2 * y + 36 * x ^ 2 * z + y * z ^ 2) ≥ 0 := by\n    have h₁₁ : (y - z) ^ 2 ≥ 0 := by nlinarith\n    have h₁₂ : 13 * x ^ 3 + 34 * x ^ 2 * y + 36 * x ^ 2 * z + y * z ^ 2 ≥ 0 := by\n      nlinarith [mul_pos hx.1 hx.2.1, mul_pos hx.1 hx.2.2, mul_pos hx.2.1 hx.2.2,\n        mul_pos (sub_pos.mpr hxy) hx.1, mul_pos (sub_pos.mpr hxz) hx.1,\n        mul_pos (sub_pos.mpr hyz) hx.1, mul_pos (sub_pos.mpr hxy) hx.2.1,\n        mul_pos (sub_pos.mpr hxz) hx.2.1, mul_pos (sub_pos.mpr hyz) hx.2.1,\n        mul_pos (sub_pos.mpr hxy) hx.2.2, mul_pos (sub_pos.mpr hxz) hx.2.2,\n        mul_pos (sub_pos.mpr hyz) hx.2.2]\n    nlinarith\n  \n  have h₂ : (x - z) ^ 2 * (x ^ 2 * y + 3 * x ^ 2 * z + 5 * y ^ 2 * z + 9 * x * z ^ 2) ≥ 0 := by\n    have h₂₁ : (x - z) ^ 2 ≥ 0 := by nlinarith\n    have h₂₂ : x ^ 2 * y + 3 * x ^ 2 * z + 5 * y ^ 2 * z + 9 * x * z ^ 2 ≥ 0 := by\n      nlinarith [mul_pos hx.1 hx.2.1, mul_pos hx.1 hx.2.2, mul_pos hx.2.1 hx.2.2,\n        mul_pos (sub_pos.mpr hxy) hx.1, mul_pos (sub_pos.mpr hxz) hx.1,\n        mul_pos (sub_pos.mpr hyz) hx.1, mul_pos (sub_pos.mpr hxy) hx.2.1,\n        mul_pos (sub_pos.mpr hxz) hx.2.1, mul_pos (sub_pos.mpr hyz) hx.2.1,\n        mul_pos (sub_pos.mpr hxy) hx.2.2, mul_pos (sub_pos.mpr hxz) hx.2.2,\n        mul_pos (sub_pos.mpr hyz) hx.2.2]\n    nlinarith\n  \n  have h₃ : (x - y) ^ 4 * z ≥ 0 := by\n    have h₃₁ : (x - y) ^ 4 ≥ 0 := by positivity\n    have h₃₂ : z > 0 := hx.2.2\n    have h₃₃ : (x - y) ^ 4 * z ≥ 0 := by\n      nlinarith\n    exact h₃₃\n  \n  have h₄ : (x - y) ^ 2 * (9 * x * y ^ 2 + 3 * x ^ 2 * y) ≥ 0 := by\n    have h₄₁ : (x - y) ^ 2 ≥ 0 := by nlinarith\n    have h₄₂ : 9 * x * y ^ 2 + 3 * x ^ 2 * y ≥ 0 := by\n      nlinarith [mul_pos hx.1 hx.2.1, mul_pos hx.1 hx.2.2, mul_pos hx.2.1 hx.2.2,\n        mul_pos (sub_pos.mpr hxy) hx.1, mul_pos (sub_pos.mpr hxz) hx.1,\n        mul_pos (sub_pos.mpr hyz) hx.1, mul_pos (sub_pos.mpr hxy) hx.2.1,\n        mul_pos (sub_pos.mpr hxz) hx.2.1, mul_pos (sub_pos.mpr hyz) hx.2.1,\n        mul_pos (sub_pos.mpr hxy) hx.2.2, mul_pos (sub_pos.mpr hxz) hx.2.2,\n        mul_pos (sub_pos.mpr hyz) hx.2.2]\n    nlinarith\n  \n  have h₅ : 2 * (x * y - 2 * x * z + y * z) ^ 2 * y ≥ 0 := by\n    have h₅₁ : 2 * (x * y - 2 * x * z + y * z) ^ 2 * y ≥ 0 := by\n      have h₅₂ : y > 0 := hx.2.1\n      have h₅₃ : (x * y - 2 * x * z + y * z) ^ 2 ≥ 0 := by nlinarith\n      have h₅₄ : 2 * (x * y - 2 * x * z + y * z) ^ 2 * y ≥ 0 := by\n        nlinarith\n      exact h₅₄\n    exact h₅₁",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 395
+   },
+   "endPos": {
+    "line": 52,
+    "column": 13
+   },
+   "data": "unsolved goals\nx y z : ℝ\nhx : x > 0 ∧ y > 0 ∧ z > 0\nhxy : x + y > z\nhxz : x + z > y\nhyz : y + z > x\nh₁ : (y - z) ^ 2 * (13 * x ^ 3 + 34 * x ^ 2 * y + 36 * x ^ 2 * z + y * z ^ 2) ≥ 0\nh₂ : (x - z) ^ 2 * (x ^ 2 * y + 3 * x ^ 2 * z + 5 * y ^ 2 * z + 9 * x * z ^ 2) ≥ 0\nh₃ : (x - y) ^ 4 * z ≥ 0\nh₄ : (x - y) ^ 2 * (9 * x * y ^ 2 + 3 * x ^ 2 * y) ≥ 0\nh₅ : 2 * (x * y - 2 * x * z + y * z) ^ 2 * y ≥ 0\n⊢ (y - z) ^ 2 * (13 * x ^ 3 + 34 * x ^ 2 * y + 36 * x ^ 2 * z + y * z ^ 2) +\n            (x - z) ^ 2 * (x ^ 2 * y + 3 * x ^ 2 * z + 5 * y ^ 2 * z + 9 * x * z ^ 2) +\n          (x - y) ^ 4 * z +\n        (x - y) ^ 2 * (9 * x * y ^ 2 + 3 * x ^ 2 * y) +\n      2 * (x * y - 2 * x * z + y * z) ^ 2 * y ≥\n    0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 14.090914509259164,
+ "limit": 45
+}

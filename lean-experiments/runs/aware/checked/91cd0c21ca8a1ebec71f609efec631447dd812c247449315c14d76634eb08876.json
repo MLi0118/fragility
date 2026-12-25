@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1991_p1 (x y : ℕ) (h₀ : 0 < x ∧ 0 < y) (h₁ : x * y + (x + y) = 71)\n  (h₂ : x ^ 2 * y + x * y ^ 2 = 880) : x ^ 2 + y ^ 2 = 146 := by",
+ "body": "  -- Plan: Solve for x and y using the given equations and then compute x^2 + y^2.\n  have h₃ : x ≤ 71 := by\n    nlinarith [mul_pos h₀.1 h₀.2, mul_pos h₀.1 h₀.1, mul_pos h₀.2 h₀.2]\n  \n  have h₄ : y ≤ 71 := by\n    nlinarith [mul_pos h₀.1 h₀.2, mul_pos h₀.1 h₀.1, mul_pos h₀.2 h₀.2]\n  \n  -- Use the fact that x and y are positive integers and the constraints to find the solution.\n  have h₅ : x = 8 := by\n    have h₅₁ : x ≤ 71 := h₃\n    have h₅₂ : y ≤ 71 := h₄\n    interval_cases x <;> norm_num at h₁ h₂ ⊢ <;>\n    (try omega) <;>\n    (try {\n      have h₅₃ : y ≤ 71 := h₄\n      interval_cases y <;> norm_num at h₁ h₂ ⊢ <;> omega\n    }) <;>\n    (try {\n      nlinarith\n    })\n    <;>\n    omega\n  \n  have h₆ : y = 11 := by\n    have h₆₁ : x ≤ 71 := h₃\n    have h₆₂ : y ≤ 71 := h₄\n    have h₆₃ : x = 8 := h₅\n    subst_vars\n    interval_cases y <;> norm_num at h₁ h₂ ⊢ <;>\n    (try omega) <;>\n    (try {\n      nlinarith\n    }) <;>\n    (try {\n      omega\n    })\n    <;>\n    omega\n  \n  subst_vars\n  <;> norm_num at h₁ h₂ ⊢ <;>\n  (try omega) <;>\n  (try {\n    nlinarith\n  }) <;>\n  (try {\n    omega\n  })\n  <;>\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 26,
+    "column": 4
+   },
+   "endPos": {
+    "line": 26,
+    "column": 9
+   },
+   "data": "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants."
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 26,
+    "column": 4
+   },
+   "endPos": {
+    "line": 26,
+    "column": 9
+   },
+   "data": "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants."
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 21
+   },
+   "endPos": {
+    "line": 26,
+    "column": 9
+   },
+   "data": "unsolved goals\ncase «5»\nx y : ℕ\nh₄ h₅₂ : y ≤ 71\nh₀ : 0 < 5 ∧ 0 < y\nh₁ : 5 * y + (5 + y) = 71\nh₃ h₅₁ : 5 ≤ 71\nh₂ : 25 * y + 5 * y ^ 2 = 880\n⊢ False\n\ncase «11»\nx y : ℕ\nh₄ h₅₂ : y ≤ 71\nh₀ : 0 < 11 ∧ 0 < y\nh₁ : 11 * y + (11 + y) = 71\nh₃ h₅₁ : 11 ≤ 71\nh₂ : 121 * y + 11 * y ^ 2 = 880\n⊢ False"
+  }
+ ],
+ "error_step": 18,
+ "error_line": 22,
+ "audit": null,
+ "seconds": 3.7903598695993423,
+ "limit": 45
+}

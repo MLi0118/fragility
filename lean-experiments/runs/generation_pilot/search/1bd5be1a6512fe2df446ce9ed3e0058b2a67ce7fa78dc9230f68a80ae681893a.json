@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_34871 : ∀ x : ℕ, ∑ n in Finset.range x, 2^(n-1) = 2^x - 1 := by",
+ "body": "  try\n    intro x\n  try\n    have h : ∑ n in Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1 := by\n      have h₁ : ∀ x : ℕ, ∑ n in Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1 := by\n        intro x\n        induction x with\n        | zero => simp\n        | succ x ih =>\n          cases x with\n          | zero => simp [Finset.sum_range_succ]\n          | succ x =>\n            simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n            <;>\n            (try omega) <;>\n            (try ring_nf at * <;> omega) <;>\n            (try omega)\n            <;>\n            (try\n              {\n                simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n                <;> ring_nf at * <;> omega\n              })\n            <;>\n            (try\n              {\n                simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n                <;> ring_nf at * <;> omega\n              })\n            <;>\n            (try\n              {\n                simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n                <;> ring_nf at * <;> omega\n              })\n            <;>\n            (try\n              {\n                simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_succ]\n                <;> ring_nf at * <;> omega\n              })\n      exact h₁ x\n  try\n    exact h\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 48,
+    "column": 161
+   },
+   "endPos": {
+    "line": 48,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 88
+   },
+   "endPos": {
+    "line": 48,
+    "column": 182
+   },
+   "data": "unsolved goals\nx : ℕ\n⊢ ∑ n ∈ Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1"
+  }
+ ],
+ "error_step": 45,
+ "error_line": 45,
+ "audit": null,
+ "seconds": 1.9273951025679708
+}

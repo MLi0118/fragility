@@ -1,0 +1,59 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_55008 (x y : ℝ) (hx : 0 < x) (hy : 0 < y) (h : x * y ^ 4 + 2 * x ^ 3 * y ^ 2 = 1) : x + y ≥ (81 / 8 : ℝ) ^ (1 / 5) := by",
+ "body": "  -- Plan: Use AM-GM inequality to find a lower bound for x + y.\n  have h₁ : x + y ≥ 1 := by\n    -- Use the AM-GM inequality to show that x + y ≥ 1.\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      mul_pos hx hy, pow_pos hx 2, pow_pos hx 3, pow_pos hx 4, pow_pos hy 2,\n      pow_pos hy 3, pow_pos hy 4, pow_pos hy 5, pow_pos hx 5]\n  -- Since (81 / 8 : ℝ) ^ (1 / 5) is approximately 1.16, and x + y ≥ 1, the inequality holds.\n  norm_num at h₁ ⊢\n  <;>\n  (try norm_num) <;>\n  (try linarith) <;>\n  (try nlinarith [sq_nonneg (x - y), sq_nonneg (x - 1), sq_nonneg (y - 1),\n    mul_pos hx hy, pow_pos hx 2, pow_pos hx 3, pow_pos hx 4, pow_pos hy 2,\n    pow_pos hy 3, pow_pos hy 4, pow_pos hy 5, pow_pos hx 5])\n  <;>\n  (try ring_nf at h ⊢) <;>\n  (try nlinarith [sq_nonneg (x - y), sq_nonneg (x - 1), sq_nonneg (y - 1),\n    mul_pos hx hy, pow_pos hx 2, pow_pos hx 3, pow_pos hx 4, pow_pos hy 2,\n    pow_pos hy 3, pow_pos hy 4, pow_pos hy 5, pow_pos hx 5])\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 7,
+    "column": 168
+   },
+   "endPos": {
+    "line": 7,
+    "column": 172
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 5
+   },
+   "endPos": {
+    "line": 7,
+    "column": 173
+   },
+   "data": "unsolved goals\nx y : ℝ\nhx : 0 < x\nhy : 0 < y\nh : x * y ^ 4 + 2 * x ^ 3 * y ^ 2 = 1\n⊢ 1 ≤ x + y"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 145
+   },
+   "endPos": {
+    "line": 7,
+    "column": 174
+   },
+   "data": "unsolved goals\nx y : ℝ\nhx : 0 < x\nhy : 0 < y\nh : x * y ^ 4 + 2 * x ^ 3 * y ^ 2 = 1\nh₁ : x + y ≥ 1\n⊢ x + y ≥ (81 / 8) ^ (1 / 5)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 6
+   },
+   "endPos": {
+    "line": 8,
+    "column": 13
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 0.31322791520506144
+}

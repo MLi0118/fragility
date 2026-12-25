@@ -1,0 +1,71 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will use the fact that any integer modulo 3 is congruent to 0, 1, or 2, and check each case.\n  have h : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega\n  rcases h with (h | h | h)\n  · -- Case 1: n ≡ 0 mod 3\n    have h₁ : 3 ∣ n ^ 3 + 2 * n := by\n      rw [Nat.dvd_iff_mod_eq_zero]\n      have h₂ : n % 3 = 0 := h\n      have h₃ : (n ^ 3 + 2 * n) % 3 = 0 := by\n        have h₄ : n % 3 = 0 := h₂\n        have h₅ : (n ^ 3 + 2 * n) % 3 = 0 := by\n          simp [h₄, Nat.pow_mod, Nat.mul_mod, Nat.add_mod, Nat.mod_mod]\n          <;> norm_num <;> ring_nf at * <;> omega\n        exact h₅\n      exact h₃\n    exact h₁\n  · -- Case 2: n ≡ 1 mod 3\n    have h₁ : 3 ∣ n ^ 3 + 2 * n := by\n      rw [Nat.dvd_iff_mod_eq_zero]\n      have h₂ : n % 3 = 1 := h\n      have h₃ : (n ^ 3 + 2 * n) % 3 = 0 := by\n        have h₄ : n % 3 = 1 := h₂\n        have h₅ : (n ^ 3 + 2 * n) % 3 = 0 := by\n          simp [h₄, Nat.pow_mod, Nat.mul_mod, Nat.add_mod, Nat.mod_mod]\n          <;> norm_num <;> ring_nf at * <;> omega\n        exact h₅\n      exact h₃\n    exact h₁\n  · -- Case 3: n ≡ 2 mod 3\n    have h₁ : 3 ∣ n ^ 3 + 2 * n := by\n      rw [Nat.dvd_iff_mod_eq_zero]\n      have h₂ : n % 3",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will use the fact that any integer modulo 3 is congruent to 0, 1, or 2, and check each case.\n  have h : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega\n"
+    },
+    {
+      "start": 3,
+      "end": 31,
+      "text": "  rcases h with (h | h | h)\n  · -- Case 1: n ≡ 0 mod 3\n    have h₁ : 3 ∣ n ^ 3 + 2 * n := by\n      rw [Nat.dvd_iff_mod_eq_zero]\n      have h₂ : n % 3 = 0 := h\n      have h₃ : (n ^ 3 + 2 * n) % 3 = 0 := by\n        have h₄ : n % 3 = 0 := h₂\n        have h₅ : (n ^ 3 + 2 * n) % 3 = 0 := by\n          simp [h₄, Nat.pow_mod, Nat.mul_mod, Nat.add_mod, Nat.mod_mod]\n          <;> norm_num <;> ring_nf at * <;> omega\n        exact h₅\n      exact h₃\n    exact h₁\n  · -- Case 2: n ≡ 1 mod 3\n    have h₁ : 3 ∣ n ^ 3 + 2 * n := by\n      rw [Nat.dvd_iff_mod_eq_zero]\n      have h₂ : n % 3 = 1 := h\n      have h₃ : (n ^ 3 + 2 * n) % 3 = 0 := by\n        have h₄ : n % 3 = 1 := h₂\n        have h₅ : (n ^ 3 + 2 * n) % 3 = 0 := by\n          simp [h₄, Nat.pow_mod, Nat.mul_mod, Nat.add_mod, Nat.mod_mod]\n          <;> norm_num <;> ring_nf at * <;> omega\n        exact h₅\n      exact h₃\n    exact h₁\n  · -- Case 3: n ≡ 2 mod 3\n    have h₁ : 3 ∣ n ^ 3 + 2 * n := by\n      rw [Nat.dvd_iff_mod_eq_zero]\n      have h₂ : n % 3"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 34,
+          "column": 16
+        },
+        "endPos": {
+          "line": 34,
+          "column": 21
+        },
+        "data": "failed to synthesize\n  HMod ℕ ℕ (Sort ?u.8370)\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 35
+        },
+        "endPos": {
+          "line": 34,
+          "column": 21
+        },
+        "data": "unsolved goals\ncase h₂\nn : ℕ\nh : n % 3 = 2\n⊢ n % 3\n\nn : ℕ\nh : n % 3 = 2\nh₂ : n % 3\n⊢ (n ^ 3 + 2 * n) % 3 = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 2
+        },
+        "endPos": {
+          "line": 31,
+          "column": 3
+        },
+        "data": "unsolved goals\ncase inr.inr\nn : ℕ\nh : n % 3 = 2\nh₁ : 3 ∣ n ^ 3 + 2 * n\n⊢ 3 ∣ n ^ 3 + 2 * n"
+      }
+    ],
+    "error_step": 30,
+    "error_line": 31,
+    "audit": null
+  },
+  "seconds": 0.22708571143448353,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "ee3a44db88ceaf5ff5cc8c1913f54d0d7f7bb694fbd62e173e72aa98eb1d1a6d",
+  "offset": 3,
+  "pid": "induction_divisibility_3divnto3m2n",
+  "arm": "b",
+  "end": 512,
+  "source": "4f41ce0e1dd0f6edfaf52139a2e6f31819871109e7e84e4dc6632b8b92d00827"
+}

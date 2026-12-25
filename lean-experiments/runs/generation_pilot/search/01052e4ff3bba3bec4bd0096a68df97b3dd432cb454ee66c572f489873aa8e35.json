@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_530 (n k : ℕ) (h₀ : 0 < n ∧ 0 < k) (h₀ : (n : ℝ) / k < 6)\n  (h₁ : (5 : ℝ) < n / k) : 22 ≤ Nat.lcm n k / Nat.gcd n k := by",
+ "body": "  try\n    have h₂ : 0 < n := by linarith\n  try\n    have h₃ : 0 < k := by linarith\n  try\n    have h₄ : 0 < n * k := by positivity\n  try\n    have h₅ : (n : ℝ) / k < 6 := by assumption\n  try\n    have h₆ : (5 : ℝ) < n / k := by assumption\n  try\n    field_simp at h₅ h₆\n  try\n    rw [div_lt_iff (by positivity)] at h₅\n  try\n    rw [lt_div_iff (by positivity)] at h₆\n  try\n    norm_cast at h₅ h₆\n  try\n    have h₇ : n < 6 * k := by linarith\n  try\n    have h₈ : 5 * k < n := by linarith\n  try\n    have h₉ : n ≥ 5 * k := by linarith\n  try\n    have h₁₀ : k ≤ n := by linarith\n  try\n    have h₁₁ : n < 6 * k := by linarith\n  try\n    have h₁₂ : n ≥ 5 * k := by linarith\n  try\n    have h₁₃ : Nat.lcm n k / Nat.gcd n k ≥ 22 := by\n      rw [Nat.lcm, Nat.gcd_comm]\n      norm_num\n      apply Nat.le_div_iff_mul_le (by positivity) |>.mpr\n      norm_num\n      nlinarith\n  try\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 61
+   },
+   "endPos": {
+    "line": 44,
+    "column": 182
+   },
+   "data": "unsolved goals\nn k : ℕ\nh₀✝ : 0 < n ∧ 0 < k\nh₀ : ↑n / ↑k < 6\nh₁ : 5 < ↑n / ↑k\nh₂ : 0 < n\nh₃ : 0 < k\nh₄ : 0 < n * k\nh₅ : n < 6 * k\nh₆ : 5 * k < n\nh₇ : n < 6 * k\nh₈ : 5 * k < n\nh₉ : n ≥ 5 * k\nh₁₀ : k ≤ n\nh₁₁ : n < 6 * k\nh₁₂ : n ≥ 5 * k\n⊢ 22 ≤ n.lcm k / n.gcd k"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 4.880682306364179
+}

@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_29928 {x y z : ℝ} (hx : x > 0 ∧ y > 0 ∧ z > 0) (hxy : x + y > z) (hxz : x + z > y) (hyz : y + z > x) :  (y - z) ^ 2 * (13 * x ^ 3 + 34 * x ^ 2 * y + 36 * x ^ 2 * z + y * z ^ 2) + (x - z) ^ 2 * (x ^ 2 * y + 3 * x ^ 2 * z + 5 * y ^ 2 * z + 9 * x * z ^ 2) + (x - y) ^ 4 * z + (x - y) ^ 2 * (9 * x * y ^ 2 + 3 * x ^ 2 * y) + 2 * (x * y - 2 * x * z + y * z) ^ 2 * y ≥ 0 := by",
+ "body": "  -- Plan: Each term in the expression is non-negative, and the sum of non-negative terms is non-negative.\n  have h₁ : (y - z) ^ 2 * (13 * x ^ 3 + 34 * x ^ 2 * y + 36 * x ^ 2 * z + y * z ^ 2) ≥ 0 := by\n    have h₁₁ : (y - z) ^ 2 ≥ 0 := by nlinarith\n    have h₁₂ : 13 * x ^ 3 + 34 * x ^ 2 * y + 36 * x ^ 2 * z + y * z ^ 2 ≥ 0 := by\n      nlinarith [mul_pos hx.1 hx.2.1, mul_pos hx.1 hx.2.2, mul_pos hx.2.1 hx.2.2,\n        mul_pos (mul_pos hx.1 hx.1) hx.2.1, mul_pos (mul_pos hx.1 hx.1) hx.2.2,\n        mul_pos (mul_pos hx.1 hx.2.1) hx.2.2, mul_pos (mul_pos hx.2.1 hx.2.1) hx.2.2]\n    nlinarith\n  have h₂ : (x - z) ^ 2 * (x ^ 2 * y + 3 * x ^ 2 * z + 5 * y ^ 2 * z + 9 * x * z ^ 2) ≥ 0 := by\n    have h₂₁ : (x - z) ^ 2 ≥ 0 := by nlinarith\n    have h₂₂ : x ^ 2 * y + 3 * x ^ 2 * z + 5 * y ^ 2 * z + 9 * x * z ^ 2 ≥ 0 := by\n      nlinarith [mul_pos hx.1 hx.2.1, mul_pos hx.1 hx.2.2, mul_pos hx.2.1 hx.2.2,\n        mul_pos (mul_pos hx.1 hx.1) hx.2.1, mul_pos (mul_pos hx.1 hx.1) hx.2.2,\n        mul_pos (mul_pos hx.1 hx.2.1) hx.2.2, mul_pos (mul_pos hx.2.1 hx.2.1) hx.2.2]\n    nlinarith\n  have h₃ : (x - y) ^ 4 * z ≥ 0 := by\n    have h₃₁ : (x - y) ^ 4 ≥ 0 := by\n      have h₃₂ : (x - y) ^ 2 ≥ 0 := by nlinarith\n      nlinarith [sq_nonneg ((x - y) ^ 2)]\n    have h₃₃ : z > 0 := hx.2.2\n    nlinarith\n  have h₄ : (x - y) ^ 2 * (9 * x * y ^ 2 + 3 * x ^ 2 * y) ≥ 0 := by\n    have h₄₁ : (x - y) ^ 2 ≥ 0 := by nlinarith\n    have h₄₂ : 9 * x * y ^ 2 + 3 * x ^ 2 * y ≥ 0 := by\n      nlinarith [mul_pos hx.1 hx.2.1, mul_pos hx.1 hx.2.2, mul_pos hx.2.1 hx.2.2,\n        mul_pos (mul_pos hx.1 hx.1) hx.2.1, mul_pos (mul_pos hx.1 hx.1) hx.2.2,\n        mul_pos (mul_pos hx.1 hx.2.1) hx.2.2, mul_pos (mul_pos hx.2.1 hx.2.1) hx.2.2]\n    nlinarith\n  have h₅ : 2 * (x * y - 2 * x * z + y * z) ^ 2 * y ≥ 0 := by\n    have h₅₁ : (x * y - 2 * x * z + y * z) ^ 2 ≥ 0 := by nlinarith\n    have h₅₂ : y > 0 := hx.2.1\n    nlinarith",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 395
+   },
+   "endPos": {
+    "line": 35,
+    "column": 13
+   },
+   "data": "unsolved goals\nx y z : ℝ\nhx : x > 0 ∧ y > 0 ∧ z > 0\nhxy : x + y > z\nhxz : x + z > y\nhyz : y + z > x\nh₁ : (y - z) ^ 2 * (13 * x ^ 3 + 34 * x ^ 2 * y + 36 * x ^ 2 * z + y * z ^ 2) ≥ 0\nh₂ : (x - z) ^ 2 * (x ^ 2 * y + 3 * x ^ 2 * z + 5 * y ^ 2 * z + 9 * x * z ^ 2) ≥ 0\nh₃ : (x - y) ^ 4 * z ≥ 0\nh₄ : (x - y) ^ 2 * (9 * x * y ^ 2 + 3 * x ^ 2 * y) ≥ 0\nh₅ : 2 * (x * y - 2 * x * z + y * z) ^ 2 * y ≥ 0\n⊢ (y - z) ^ 2 * (13 * x ^ 3 + 34 * x ^ 2 * y + 36 * x ^ 2 * z + y * z ^ 2) +\n            (x - z) ^ 2 * (x ^ 2 * y + 3 * x ^ 2 * z + 5 * y ^ 2 * z + 9 * x * z ^ 2) +\n          (x - y) ^ 4 * z +\n        (x - y) ^ 2 * (9 * x * y ^ 2 + 3 * x ^ 2 * y) +\n      2 * (x * y - 2 * x * z + y * z) ^ 2 * y ≥\n    0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 14.562259738333523,
+ "limit": 45
+}

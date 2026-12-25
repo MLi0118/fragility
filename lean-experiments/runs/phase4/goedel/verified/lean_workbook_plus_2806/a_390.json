@@ -1,0 +1,57 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Use the definition of polynomial evaluation and the sum over the support of the coefficients.\n  have h₁ : p.eval (1 : Fin n → ℤ) = ∑ v in p.support, p.coeff v * (1 : ℤ) ^ (p.natDegree - v) := by\n    rw [Polynomial.eval_eq_sum]\n    <;> simp [Polynomial.sum_def, Finset.sum_filter]\n    <;>\n    (try ring_nf) <;>\n    (try simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]) <;>\n    (try aesop) <;>\n    (try norm_num) <;>\n    (try ring_nf) <;>\n    (try simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]) <;>\n    (try aesop) <;>\n    (try norm_num)\n    <;>\n    aesop\n  \n  have h₂ : ∑ v in p.support, p.coeff v * (1 : ℤ) ^ (p.natDegree - v) = ∑ v in p.support, p.coeff v := by\n    apply Finset.sum_congr rfl\n    intro v hv\n    have h₃ : (1 : ℤ) ^ (p.natDegree - v) = 1 := by\n      simp\n    rw [h₃]\n    <;> ring_nf\n    <;> simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]\n    <;> aesop\n  \n  have h₃ : ∑ v in p.support, p.coeff v = p.eval (1 : Fin n → ℤ) := by\n    rw [h₁]\n    rw [h₂]\n    <;> simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]\n    <;> aesop\n  \n  exact h₃\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 15,
+      "text": "  -- Plan: Use the definition of polynomial evaluation and the sum over the support of the coefficients.\n  have h₁ : p.eval (1 : Fin n → ℤ) = ∑ v in p.support, p.coeff v * (1 : ℤ) ^ (p.natDegree - v) := by\n    rw [Polynomial.eval_eq_sum]\n    <;> simp [Polynomial.sum_def, Finset.sum_filter]\n    <;>\n    (try ring_nf) <;>\n    (try simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]) <;>\n    (try aesop) <;>\n    (try norm_num) <;>\n    (try ring_nf) <;>\n    (try simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]) <;>\n    (try aesop) <;>\n    (try norm_num)\n    <;>\n    aesop\n"
+    },
+    {
+      "start": 16,
+      "end": 25,
+      "text": "  \n  have h₂ : ∑ v in p.support, p.coeff v * (1 : ℤ) ^ (p.natDegree - v) = ∑ v in p.support, p.coeff v := by\n    apply Finset.sum_congr rfl\n    intro v hv\n    have h₃ : (1 : ℤ) ^ (p.natDegree - v) = 1 := by\n      simp\n    rw [h₃]\n    <;> ring_nf\n    <;> simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]\n    <;> aesop\n"
+    },
+    {
+      "start": 26,
+      "end": 31,
+      "text": "  \n  have h₃ : ∑ v in p.support, p.coeff v = p.eval (1 : Fin n → ℤ) := by\n    rw [h₁]\n    rw [h₂]\n    <;> simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]\n    <;> aesop\n"
+    },
+    {
+      "start": 32,
+      "end": 34,
+      "text": "  \n  exact h₃\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 8
+        },
+        "endPos": {
+          "line": 25,
+          "column": 10
+        },
+        "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  1 ^ (p.natDegree - v)\nn : ℕ\np : Polynomial (Fin n → ℤ)\nh₁ : Polynomial.eval 1 p = ∑ v ∈ p.support, p.coeff v * ↑1 ^ (p.natDegree - v)\nv : ℕ\nhv : v ∈ p.support\nh₃ : 1 ^ (p.natDegree - v) = 1\n⊢ p.coeff v * ↑1 ^ (p.natDegree - v) = p.coeff v"
+      }
+    ],
+    "error_step": 20,
+    "error_line": 22,
+    "audit": null
+  },
+  "seconds": 0.15645899530500174,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "e2789eebeec78be78d5624ac848ecc1c4cfe535e7827e844750ebe81f11cb5fd",
+  "offset": 3,
+  "pid": "lean_workbook_plus_2806",
+  "arm": "a",
+  "end": 390,
+  "source": "0b81044ae74250b7f38ae38bc26afc3158d9a13deb372879fe1bf17f785e1d83"
+}

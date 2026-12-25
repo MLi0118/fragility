@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_64976 : ∀ a b c : ℝ, (a^2 / b^2 + b^2 / c^2 + c^2 / a^2 + 2 * a * b * c / (a^3 + b^3 + c^3) ≥ 11 / 3) := by",
+ "body": "  -- Plan: Use the AM-GM inequality to show that the sum of the first three terms is at least 3.\n  -- Then, handle the fourth term by considering cases where the denominator is positive or negative.\n  -- Finally, combine the inequalities to get the desired result.\n  intro a b c\n  have h₁ : a^2 / b^2 + b^2 / c^2 + c^2 / a^2 ≥ 3 := by\n    -- Prove that the sum of the first three terms is at least 3.\n    by_cases h₁ : a = 0\n    · -- If a = 0, the expression is undefined, so we need to handle this case.\n      simp [h₁]\n      <;> norm_num\n      <;>\n      (try\n        {\n          by_cases h₂ : b = 0 <;> by_cases h₃ : c = 0 <;> simp [h₂, h₃] <;> norm_num <;>\n            (try\n              {\n                ring_nf at *\n                <;>\n                nlinarith [sq_nonneg (b ^ 2), sq_nonneg (c ^ 2)]\n              })\n        })\n      <;",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 7
+   },
+   "endPos": {
+    "line": 25,
+    "column": 8
+   },
+   "data": "unexpected token ';'; expected term"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 53
+   },
+   "endPos": {
+    "line": 24,
+    "column": 10
+   },
+   "data": "unsolved goals\na b c : ℝ\n⊢ ?m.8780"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 132
+   },
+   "endPos": {
+    "line": 25,
+    "column": 7
+   },
+   "data": "unsolved goals\na b c : ℝ\nh₁ : a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2 ≥ 3\n⊢ a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2 + 2 * a * b * c / (a ^ 3 + b ^ 3 + c ^ 3) ≥ 11 / 3"
+  }
+ ],
+ "error_step": 18,
+ "error_line": 22,
+ "audit": null,
+ "seconds": 0.11543071828782558,
+ "limit": 45
+}

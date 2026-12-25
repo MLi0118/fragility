@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_19487 (x y z : ℝ) (h1 : x + y + z = 0) (h2 : x*y + y*z + z*x = -3) : x^3*y + y^3*z + z^3*x = -9 := by",
+ "body": "  -- Plan: Use the given equations to find a relationship between the variables and simplify the expression.\n  have h3 : z = -x - y := by\n    have h3₁ : x + y + z = 0 := h1\n    have h3₂ : z = -x - y := by linarith\n    exact h3₂\n  have h4 : x^3*y + y^3*z + z^3*x = -9 := by\n    rw [h3]\n    -- Substitute z = -x - y into the expression and simplify.\n    ring_nf at h2 ⊢\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      sq_nonneg (x + 2 * y), sq_nonneg (2 * x + y), sq_nonneg (x^2 + y^2 + x * y),\n      sq_nonneg (x^2 - y^2), sq_nonneg (x^2 + 2 * x * y + y^2)]\n  exact h4\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 153
+   },
+   "endPos": {
+    "line": 13,
+    "column": 163
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 126
+   },
+   "endPos": {
+    "line": 13,
+    "column": 174
+   },
+   "data": "unsolved goals\nx y z : ℝ\nh1 : x + y + z = 0\nh2 : x * y + y * z + z * x = -3\nh3 : z = -x - y\nh4 : x ^ 3 * y + y ^ 3 * z + z ^ 3 * x = -9\n⊢ x ^ 3 * y + y ^ 3 * z + z ^ 3 * x = -9"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 6
+   },
+   "endPos": {
+    "line": 14,
+    "column": 15
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 1.072944276034832
+}

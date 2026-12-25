@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_59343 (f : ℝ → ℝ) (hf : ∀ x ≠ 0, f x + (1/x) * f (-1/x) = 3) : f 2 = 3/4 := by",
+ "body": "  -- Plan: Use the given condition to derive f(2) = 3/4\n  have h1 : f 2 + (1/2) * f (-1/2) = 3 := by\n    have h1 := hf 2 (by norm_num)\n    norm_num at h1 ⊢\n    <;> linarith\n  \n  have h2 : f (-1/2) + (1/(-1/2)) * f (2) = 3 := by\n    have h2 := hf (-1/2) (by norm_num)\n    norm_num at h2 ⊢\n    <;> linarith\n  \n  have h3 : f 2 = 3 / 4 := by\n    have h3 : f (-1/2) = 3 - f 2 := by solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n    have h4 : f (-1/2) + (1/(-1/2)) * f 2 = 3 := h2\n    rw [h3] at h4\n    norm_num at h4 ⊢\n    <;> linarith\n  \n  exact h3\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 187
+   },
+   "endPos": {
+    "line": 16,
+    "column": 197
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 1.7075042426586151
+}

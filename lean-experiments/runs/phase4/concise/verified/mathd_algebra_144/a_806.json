@@ -1,0 +1,83 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Use the given equations to derive bounds on d and prove d < 10.\n  have h₄ : d < 10 := by\n    -- Use the given equations to derive bounds on d.\n    have h₅ : (c : ℤ) - b = d := h₀\n    have h₆ : (b : ℤ) - a = d := h₁\n    have h₇ : a + b + c = 60 := h₂\n    have h₈ : a + b > c := h₃\n    have h₉ : 0 < a := h₀.1\n    have h₁₀ : 0 < b := h₀.2.1\n    have h₁₁ : 0 < c := h₀.2.2.1\n    have h₁₂ : 0 < d := h₀.2.2.2\n    -- Convert all variables to integers to simplify the equations.\n    have h₁₃ : (c : ℤ) = (b : ℤ) + d := by linarith\n    have h₁₄ : (b : ℤ) = (a : ℤ) + d := by linarith\n    -- Substitute back into the original equation to find bounds.\n    have h₁₅ : (a : ℤ) + ((a : ℤ) + d) + ((a : ℤ) + d + d) = 60 := by\n      have h₁₅₁ : (c : ℤ) = (b : ℤ) + d := h₁₃\n      have h₁₅₂ : (b : ℤ) = (a : ℤ) + d := h₁₄\n      have h₁₅₃ : (a : ℤ) + b + c = 60 := by exact_mod_cast h₇\n      have h₁₅₄ : (a : ℤ) + b + c = 60 := by exact_mod_cast h₇\n      -- Substitute b and c in terms of a and d.\n      rw [h₁₅₁, h₁₅₂] at h₁₅₃\n      ring_nf at h₁₅₃ ⊢\n      <;> linarith\n    -- Solve the equation to find bounds on d.\n    have h₁₆ : (a : ℤ) ≥ 1 := by exact_mod_cast h₉\n    have h₁₇ : (d : ℤ) ≥ 1 := by exact_mod_cast h₁₂\n    have h₁₈ : (a : ℤ) + ((a : ℤ) + d) + ((a : ℤ) + d + d) = 60 := h₁₅\n    have h₁₉ : (a : ℤ) + ((a : ℤ) + d) + ((a : ℤ) + d + d) = 60 := h₁₅\n    -- Use the bounds to prove d < 10.\n    have h₂₀ : d < 10 := by\n      by_contra h\n      have h₂₁ : d ≥ 10 := by linarith\n      have h₂₂ : (a : ℤ) + ((a : ℤ) + d) + ((a : ℤ) + d + d) = 60 := h₁₅\n      have h₂₃ : (a : ℤ) ≥ 1 := by exact_mod_cast h₉\n      have h₂₄ : (d : ℤ) ≥ 10 := by exact_mod_cast h₂₁\n      nlinarith\n    exact_mod_cast h₂₀\n  exact h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 38,
+      "text": "  -- Plan: Use the given equations to derive bounds on d and prove d < 10.\n  have h₄ : d < 10 := by\n    -- Use the given equations to derive bounds on d.\n    have h₅ : (c : ℤ) - b = d := h₀\n    have h₆ : (b : ℤ) - a = d := h₁\n    have h₇ : a + b + c = 60 := h₂\n    have h₈ : a + b > c := h₃\n    have h₉ : 0 < a := h₀.1\n    have h₁₀ : 0 < b := h₀.2.1\n    have h₁₁ : 0 < c := h₀.2.2.1\n    have h₁₂ : 0 < d := h₀.2.2.2\n    -- Convert all variables to integers to simplify the equations.\n    have h₁₃ : (c : ℤ) = (b : ℤ) + d := by linarith\n    have h₁₄ : (b : ℤ) = (a : ℤ) + d := by linarith\n    -- Substitute back into the original equation to find bounds.\n    have h₁₅ : (a : ℤ) + ((a : ℤ) + d) + ((a : ℤ) + d + d) = 60 := by\n      have h₁₅₁ : (c : ℤ) = (b : ℤ) + d := h₁₃\n      have h₁₅₂ : (b : ℤ) = (a : ℤ) + d := h₁₄\n      have h₁₅₃ : (a : ℤ) + b + c = 60 := by exact_mod_cast h₇\n      have h₁₅₄ : (a : ℤ) + b + c = 60 := by exact_mod_cast h₇\n      -- Substitute b and c in terms of a and d.\n      rw [h₁₅₁, h₁₅₂] at h₁₅₃\n      ring_nf at h₁₅₃ ⊢\n      <;> linarith\n    -- Solve the equation to find bounds on d.\n    have h₁₆ : (a : ℤ) ≥ 1 := by exact_mod_cast h₉\n    have h₁₇ : (d : ℤ) ≥ 1 := by exact_mod_cast h₁₂\n    have h₁₈ : (a : ℤ) + ((a : ℤ) + d) + ((a : ℤ) + d + d) = 60 := h₁₅\n    have h₁₉ : (a : ℤ) + ((a : ℤ) + d) + ((a : ℤ) + d + d) = 60 := h₁₅\n    -- Use the bounds to prove d < 10.\n    have h₂₀ : d < 10 := by\n      by_contra h\n      have h₂₁ : d ≥ 10 := by linarith\n      have h₂₂ : (a : ℤ) + ((a : ℤ) + d) + ((a : ℤ) + d + d) = 60 := h₁₅\n      have h₂₃ : (a : ℤ) ≥ 1 := by exact_mod_cast h₉\n      have h₂₄ : (d : ℤ) ≥ 10 := by exact_mod_cast h₂₁\n      nlinarith\n    exact_mod_cast h₂₀\n"
+    },
+    {
+      "start": 39,
+      "end": 40,
+      "text": "  exact h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 12,
+          "column": 23
+        },
+        "endPos": {
+          "line": 12,
+          "column": 27
+        },
+        "data": "invalid projection, structure expected\n  h₀\nhas type\n  ↑c - ↑b = ↑d"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 13,
+          "column": 24
+        },
+        "endPos": {
+          "line": 13,
+          "column": 30
+        },
+        "data": "invalid projection, structure expected\n  h₀\nhas type\n  ↑c - ↑b = ↑d"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 14,
+          "column": 24
+        },
+        "endPos": {
+          "line": 14,
+          "column": 32
+        },
+        "data": "invalid projection, structure expected\n  h₀\nhas type\n  ↑c - ↑b = ↑d"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 24
+        },
+        "endPos": {
+          "line": 15,
+          "column": 32
+        },
+        "data": "invalid projection, structure expected\n  h₀\nhas type\n  ↑c - ↑b = ↑d"
+      }
+    ],
+    "error_step": 6,
+    "error_line": 8,
+    "audit": null
+  },
+  "seconds": 2.5494649996981025,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "b1ff53e4401d70b6e343595a7ca973de8d4ba5d43b48375dbd016173ec8612d5",
+  "offset": 4,
+  "pid": "mathd_algebra_144",
+  "arm": "a",
+  "end": 806,
+  "source": "ba623497136f550e8309734151ca868f519ab85e325bbcf444afa8215c1cd4d7"
+}

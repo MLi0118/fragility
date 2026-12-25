@@ -1,0 +1,152 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Understand the problem and simplify the set S\n  have h₁ : S = { x : ℝ | Real.cos x ^ 2 + Real.cos (2 * x) ^ 2 + Real.cos (3 * x) ^ 2 = 1 } := h₀\n  have h₂ : S = { x : ℝ | ∃ m : ℤ, x = Real.pi / 2 + m * Real.pi ∨ x = Real.pi / 4 + m * Real.pi / 2 ∨ x = Real.pi / 6 + m * Real.pi / 6 ∨ x = 5 * Real.pi / 6 + m * Real.pi / 6 } := by\n    apply Set.ext\n    intro x\n    simp only [h₁, Set.mem_setOf_eq, Set.mem_setOf_eq]\n    constructor\n    · -- Prove the forward direction: if x is in S, then x is in the right-hand side set\n      intro h\n      have h₃ : Real.cos x ^ 2 + Real.cos (2 * x) ^ 2 + Real.cos (3 * x) ^ 2 = 1 := h\n      have h₄ : ∃ m : ℤ, x = Real.pi / 2 + m * Real.pi ∨ x = Real.pi / 4 + m * Real.pi / 2 ∨ x = Real.pi / 6 + m * Real.pi / 6 ∨ x = 5 * Real.pi / 6 + m * Real.pi / 6 := by\n        -- Use the given condition to find m\n        have h₅ : Real.cos x ^ 2 + Real.cos (2 * x) ^ 2 + Real.cos (3 * x) ^ 2 = 1 := h₃\n        have h₆ : Real.cos x ^ 2 + Real.cos (2 * x) ^ 2 + Real.cos (3 * x) ^ 2 = 1 := h₅\n        -- Use trigonometric identities to simplify the equation\n        have h₇ : Real.cos (3 * x) = 4 * Real.cos x ^ 3 - 3 * Real.cos x := by\n          rw [Real.cos_three_mul]\n        have h₈ : Real.cos (2 * x) = 2 * Real.cos x ^ 2 - 1 := by\n          rw [Real.cos_two_mul]\n        rw [h₇, h₈] at h₆\n        have h₉ : Real.cos x ^ 2 + (2 * Real.cos x ^ 2 - 1) ^ 2 + (4 * Real.cos x ^ 3 - 3 * Real.cos x) ^ 2 = 1 := by\n          linarith\n        have h₁₀ : Real.cos x ^ 2 + (2 * Real.cos x ^ 2 - 1) ^ 2 + (4 * Real.cos x ^ 3 - 3 * Real.cos x) ^ 2 = 1 := h₉\n        -- Solve the equation to find m\n        have h₁₁ : Real.cos x = 0 ∨ Real.cos x = 1 / 2 ∨ Real.cos x = -1 / 2 ∨ Real.cos x = 1 ∨ Real.cos x = -1 := by\n          -- Use the fact that cos x is bounded to find possible values\n          apply or_iff_not_imp_left.mpr\n          intro h₁₂\n          apply or_iff_not_imp_left.mpr\n          intro h₁₃\n          apply or_iff_not_imp_left.mpr\n          intro h₁₄\n          apply or_iff_not_imp_left.mpr\n          intro h₁₅\n          -- Use the fact that cos x is bounded to find possible values\n          apply eq_of_sub_eq_zero\n          apply mul_left_cancel₀ (sub_ne_zero.mpr h₁₂)\n          apply mul_left_cancel₀ (sub_ne_zero.mpr h₁₃)\n          apply mul_left_cancel₀ (sub_ne_zero.mpr h₁₄)\n          apply mul_left_cancel₀ (sub_ne_zero.mpr h₁₅)\n          nlinarith [Real.cos_le_one x, Real.neg_one_le_cos x, sq_nonneg (Real.cos x - 1 / 2), sq_nonneg (Real.cos x + 1 / 2),\n            sq_nonneg (Real.cos x - 1), sq_nonneg (Real.cos x + 1)]\n        -- Consider each case of cos x\n        rcases h₁₁ with (h₁₁ | h₁₁ | h₁₁ | h₁₁ | h₁₁)\n        · -- Case: cos x = 0\n          have h₁₂ : Real.cos x = 0 := h₁₁\n          have h₁₃ : x = Real.pi / 2 + Real.pi * ↑(⌊(x - Real.pi / 2) / Real.pi⌋) := by\n            have h₁₄ : Real.cos x = 0 := h₁₂\n            have h₁₅ : x = Real.pi / 2 + Real.pi * ↑(⌊(x - Real.pi / 2) / Real.pi⌋) := by\n              -- Use the fact that cos x = 0 to find m\n              have h₁₆ : Real.cos x = 0 := h₁₄\n              have h₁₇ : x = Real.pi / 2 + Real.pi * ↑(⌊(x - Real.pi / 2) / Real.pi⌋) := by\n                -- Use the fact that cos x = 0 to find m\n                have h₁₈ : Real.cos x = 0 := h₁₆\n                have h₁₉ : x = Real.pi / 2 + Real.pi * ↑(⌊(x - Real.pi / 2) / Real.pi⌋) := by\n                  -- Use the fact that cos x = 0 to find m\n                  have h₂₀ : Real.cos x = 0 :=",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Understand the problem and simplify the set S\n  have h₁ : S = { x : ℝ | Real.cos x ^ 2 + Real.cos (2 * x) ^ 2 + Real.cos (3 * x) ^ 2 = 1 } := h₀\n"
+    },
+    {
+      "start": 3,
+      "end": 57,
+      "text": "  have h₂ : S = { x : ℝ | ∃ m : ℤ, x = Real.pi / 2 + m * Real.pi ∨ x = Real.pi / 4 + m * Real.pi / 2 ∨ x = Real.pi / 6 + m * Real.pi / 6 ∨ x = 5 * Real.pi / 6 + m * Real.pi / 6 } := by\n    apply Set.ext\n    intro x\n    simp only [h₁, Set.mem_setOf_eq, Set.mem_setOf_eq]\n    constructor\n    · -- Prove the forward direction: if x is in S, then x is in the right-hand side set\n      intro h\n      have h₃ : Real.cos x ^ 2 + Real.cos (2 * x) ^ 2 + Real.cos (3 * x) ^ 2 = 1 := h\n      have h₄ : ∃ m : ℤ, x = Real.pi / 2 + m * Real.pi ∨ x = Real.pi / 4 + m * Real.pi / 2 ∨ x = Real.pi / 6 + m * Real.pi / 6 ∨ x = 5 * Real.pi / 6 + m * Real.pi / 6 := by\n        -- Use the given condition to find m\n        have h₅ : Real.cos x ^ 2 + Real.cos (2 * x) ^ 2 + Real.cos (3 * x) ^ 2 = 1 := h₃\n        have h₆ : Real.cos x ^ 2 + Real.cos (2 * x) ^ 2 + Real.cos (3 * x) ^ 2 = 1 := h₅\n        -- Use trigonometric identities to simplify the equation\n        have h₇ : Real.cos (3 * x) = 4 * Real.cos x ^ 3 - 3 * Real.cos x := by\n          rw [Real.cos_three_mul]\n        have h₈ : Real.cos (2 * x) = 2 * Real.cos x ^ 2 - 1 := by\n          rw [Real.cos_two_mul]\n        rw [h₇, h₈] at h₆\n        have h₉ : Real.cos x ^ 2 + (2 * Real.cos x ^ 2 - 1) ^ 2 + (4 * Real.cos x ^ 3 - 3 * Real.cos x) ^ 2 = 1 := by\n          linarith\n        have h₁₀ : Real.cos x ^ 2 + (2 * Real.cos x ^ 2 - 1) ^ 2 + (4 * Real.cos x ^ 3 - 3 * Real.cos x) ^ 2 = 1 := h₉\n        -- Solve the equation to find m\n        have h₁₁ : Real.cos x = 0 ∨ Real.cos x = 1 / 2 ∨ Real.cos x = -1 / 2 ∨ Real.cos x = 1 ∨ Real.cos x = -1 := by\n          -- Use the fact that cos x is bounded to find possible values\n          apply or_iff_not_imp_left.mpr\n          intro h₁₂\n          apply or_iff_not_imp_left.mpr\n          intro h₁₃\n          apply or_iff_not_imp_left.mpr\n          intro h₁₄\n          apply or_iff_not_imp_left.mpr\n          intro h₁₅\n          -- Use the fact that cos x is bounded to find possible values\n          apply eq_of_sub_eq_zero\n          apply mul_left_cancel₀ (sub_ne_zero.mpr h₁₂)\n          apply mul_left_cancel₀ (sub_ne_zero.mpr h₁₃)\n          apply mul_left_cancel₀ (sub_ne_zero.mpr h₁₄)\n          apply mul_left_cancel₀ (sub_ne_zero.mpr h₁₅)\n          nlinarith [Real.cos_le_one x, Real.neg_one_le_cos x, sq_nonneg (Real.cos x - 1 / 2), sq_nonneg (Real.cos x + 1 / 2),\n            sq_nonneg (Real.cos x - 1), sq_nonneg (Real.cos x + 1)]\n        -- Consider each case of cos x\n        rcases h₁₁ with (h₁₁ | h₁₁ | h₁₁ | h₁₁ | h₁₁)\n        · -- Case: cos x = 0\n          have h₁₂ : Real.cos x = 0 := h₁₁\n          have h₁₃ : x = Real.pi / 2 + Real.pi * ↑(⌊(x - Real.pi / 2) / Real.pi⌋) := by\n            have h₁₄ : Real.cos x = 0 := h₁₂\n            have h₁₅ : x = Real.pi / 2 + Real.pi * ↑(⌊(x - Real.pi / 2) / Real.pi⌋) := by\n              -- Use the fact that cos x = 0 to find m\n              have h₁₆ : Real.cos x = 0 := h₁₄\n              have h₁₇ : x = Real.pi / 2 + Real.pi * ↑(⌊(x - Real.pi / 2) / Real.pi⌋) := by\n                -- Use the fact that cos x = 0 to find m\n                have h₁₈ : Real.cos x = 0 := h₁₆\n                have h₁₉ : x = Real.pi / 2 + Real.pi * ↑(⌊(x - Real.pi / 2) / Real.pi⌋) := by\n                  -- Use the fact that cos x = 0 to find m\n                  have h₂₀ : Real.cos x = 0 :="
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 66,
+          "column": 46
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 64,
+          "column": 91
+        },
+        "endPos": {
+          "line": 66,
+          "column": 46
+        },
+        "data": "unsolved goals\nS : Set ℝ\nh₀ h₁ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh h₃ h₅ : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₆ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₇ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₈ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₉ h₁₀ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₁₁ h₁₂ h₁₄ h₁₆ h₁₈ h₂₀ : x.cos = 0\n⊢ x = π / 2 + π * ↑⌊(x - π / 2) / π⌋"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 61,
+          "column": 89
+        },
+        "endPos": {
+          "line": 66,
+          "column": 46
+        },
+        "data": "unsolved goals\nS : Set ℝ\nh₀ h₁ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh h₃ h₅ : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₆ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₇ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₈ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₉ h₁₀ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₁₁ h₁₂ h₁₄ h₁₆ h₁₈ : x.cos = 0\nh₁₉ : x = π / 2 + π * ↑⌊(x - π / 2) / π⌋\n⊢ x = π / 2 + π * ↑⌊(x - π / 2) / π⌋"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 58,
+          "column": 87
+        },
+        "endPos": {
+          "line": 66,
+          "column": 46
+        },
+        "data": "unsolved goals\nS : Set ℝ\nh₀ h₁ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh h₃ h₅ : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₆ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₇ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₈ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₉ h₁₀ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₁₁ h₁₂ h₁₄ h₁₆ : x.cos = 0\nh₁₇ : x = π / 2 + π * ↑⌊(x - π / 2) / π⌋\n⊢ x = π / 2 + π * ↑⌊(x - π / 2) / π⌋"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 56,
+          "column": 85
+        },
+        "endPos": {
+          "line": 66,
+          "column": 46
+        },
+        "data": "unsolved goals\nS : Set ℝ\nh₀ h₁ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh h₃ h₅ : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₆ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₇ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₈ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₉ h₁₀ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₁₁ h₁₂ h₁₄ : x.cos = 0\nh₁₅ : x = π / 2 + π * ↑⌊(x - π / 2) / π⌋\n⊢ x = π / 2 + π * ↑⌊(x - π / 2) / π⌋"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 54,
+          "column": 8
+        },
+        "endPos": {
+          "line": 54,
+          "column": 9
+        },
+        "data": "unsolved goals\ncase inl\nS : Set ℝ\nh₀ h₁ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh h₃ h₅ : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₆ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₇ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₈ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₉ h₁₀ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₁₁ h₁₂ : x.cos = 0\nh₁₃ : x = π / 2 + π * ↑⌊(x - π / 2) / π⌋\n⊢ ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 170
+        },
+        "endPos": {
+          "line": 66,
+          "column": 46
+        },
+        "data": "unsolved goals\ncase inr.inl\nS : Set ℝ\nh₀ h₁ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh h₃ h₅ : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₆ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₇ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₈ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₉ h₁₀ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₁₁ : x.cos = 1 / 2\n⊢ ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6\n\ncase inr.inr.inl\nS : Set ℝ\nh₀ h₁ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh h₃ h₅ : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₆ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₇ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₈ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₉ h₁₀ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₁₁ : x.cos = -1 / 2\n⊢ ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6\n\ncase inr.inr.inr.inl\nS : Set ℝ\nh₀ h₁ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh h₃ h₅ : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₆ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₇ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₈ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₉ h₁₀ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₁₁ : x.cos = 1\n⊢ ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6\n\ncase inr.inr.inr.inr\nS : Set ℝ\nh₀ h₁ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh h₃ h₅ : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₆ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₇ : (3 * x).cos = 4 * x.cos ^ 3 - 3 * x.cos\nh₈ : (2 * x).cos = 2 * x.cos ^ 2 - 1\nh₉ h₁₀ : x.cos ^ 2 + (2 * x.cos ^ 2 - 1) ^ 2 + (4 * x.cos ^ 3 - 3 * x.cos) ^ 2 = 1\nh₁₁ : x.cos = -1\n⊢ ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 4
+        },
+        "endPos": {
+          "line": 17,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase h.mp\nS : Set ℝ\nh₀ h₁ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh h₃ : x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1\nh₄ : ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6\n⊢ ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 12,
+          "column": 182
+        },
+        "endPos": {
+          "line": 66,
+          "column": 46
+        },
+        "data": "unsolved goals\ncase h.mpr\nS : Set ℝ\nh₀ h₁ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\n⊢ (∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6) →\n    x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 9,
+          "column": 127
+        },
+        "endPos": {
+          "line": 66,
+          "column": 46
+        },
+        "data": "unsolved goals\nS : Set ℝ\nh₀ h₁ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nh₂ : S = {x | ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6}\n⊢ S = {x | ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6}"
+      }
+    ],
+    "error_step": 47,
+    "error_line": 57,
+    "audit": null
+  },
+  "seconds": 5.179051688872278,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "eff5134be76c3c361b85873ccf6fe40a0b85364841f628ad71c23fb27e7ab00b",
+  "offset": 9,
+  "pid": "imo_1962_p4",
+  "arm": "a",
+  "end": 1280,
+  "source": "90e0066693f00799ab1873ac930012766b099f8c576ffe26147a389f7c739f97"
+}

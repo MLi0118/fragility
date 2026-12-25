@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_18262 (a b n : ℕ)\n  (h₀ : 0 < a ∧ 0 < b ∧ 0 < n)\n  (h₁ : a + b = n)\n  (h₂ : (32 - 4) * a + (32 - 8) * b = 256) :\n  n = 10 := by",
+ "body": "  -- Plan: Simplify the equation and solve for n\n  have h₃ : a = 8 := by\n    -- Simplify the given equation to find the value of a\n    have h₄ : (32 - 4) * a + (32 - 8) * b = 256 := h₂\n    have h₅ : 28 * a + 24 * b = 256 := by\n      norm_num at h₄ ⊢\n      <;> ring_nf at h₄ ⊢ <;> omega\n    have h₆ : a ≤ 9 := by\n      by_contra h\n      have h₇ : a ≥ 10 := by omega\n      have h₈ : 28 * a + 24 * b ≥ 28 * 10 + 24 * b := by\n        nlinarith\n      have h₉ : 28 * a + 24 * b > 256 := by\n        nlinarith\n      omega\n    interval_cases a <;> norm_num at h₅ ⊢ <;>\n      (try omega) <;>\n      (try\n        {\n          have h₇ : b ≤ 10 := by\n            by_contra h\n            have h₈ : b ≥ 11 := by omega\n            have h₉ : 28 * a + 24 * b ≥ 28 * a + 24 * 11 := by\n              nlinarith\n            omega\n          interval_cases b <;> norm_num at h₅ ⊢ <;> omega\n        }) <;>\n      omega\n  \n  have h₄ : b = 2 := by\n    have h₅ : (32 - 4) * a + (32 - 8) * b = 256 := h₂\n    have h₆ : 28 * a + 24 * b = 256 := by\n      norm_num at h₅ ⊢\n      <;> ring_nf at h₅ ⊢ <;> omega\n    have h₇ : a = 8 := h₃\n    subst_vars\n    <;> ring_nf at h₆ ⊢ <;> omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 35,
+    "column": 6
+   },
+   "endPos": {
+    "line": 35,
+    "column": 11
+   },
+   "data": "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants."
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 21
+   },
+   "endPos": {
+    "line": 35,
+    "column": 11
+   },
+   "data": "unsolved goals\ncase «4»\na b n : ℕ\nh₀ : 0 < 4 ∧ 0 < b ∧ 0 < n\nh₁ : 4 + b = n\nh₂ h₄ : (32 - 4) * 4 + (32 - 8) * b = 256\nh₆ : 4 ≤ 9\nh₅ : 112 + 24 * b = 256\n⊢ False"
+  }
+ ],
+ "error_step": 26,
+ "error_line": 28,
+ "audit": null,
+ "seconds": 1.6777400253340602,
+ "limit": 45
+}

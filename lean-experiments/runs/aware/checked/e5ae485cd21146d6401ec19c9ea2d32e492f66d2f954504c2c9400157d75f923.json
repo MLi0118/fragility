@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_76386 (a b c : ℤ) (h : Even a ∧ Even b ∧ Even c): 4 ∣ a ^ 2 + b ^ 2 + c ^ 2 := by",
+ "body": "  -- Plan: Use the fact that the square of an even number is divisible by 4 to show that the sum of three squares is divisible by 4.\n  have h₁ : a ^ 2 % 4 = 0 := by\n    -- Prove that the square of an even number is divisible by 4.\n    have h₂ : a % 4 = 0 ∨ a % 4 = 2 := by\n      -- Since `a` is even, `a % 2 = 0`, so `a % 4` can be 0 or 2.\n      cases' h.1 with k hk\n      have h₃ : a % 4 = 0 ∨ a % 4 = 2 := by\n        have h₄ : a % 4 = 0 ∨ a % 4 = 2 := by\n          omega\n        exact h₄\n      exact h₃\n    rcases h₂ with (h₂ | h₂) <;> simp [h₂, pow_two, Int.mul_emod, Int.add_emod]\n    <;> norm_num <;> omega\n  \n  have h₂ : b ^ 2 % 4 = 0 := by\n    -- Prove that the square of an even number is divisible by 4.\n    have h₃ : b % 4 = 0 ∨ b % 4 = 2 := by\n      -- Since `b` is even, `b % 2 = 0`, so `b % 4` can be 0 or 2.\n      cases' h.2.1 with k hk\n      have h₄ : b % 4 = 0 ∨ b % 4 = 2 := by\n        have h₅ : b % 4 = 0 ∨ b % 4 = 2 := by\n          omega\n        exact h₅\n      exact h₄\n    rcases h₃ with (h₃ | h₃) <;> simp [h₃, pow_two, Int.mul_emod, Int.add_emod]\n    <;> norm_num <;> omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 30,
+    "column": 161
+   },
+   "endPos": {
+    "line": 30,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 106
+   },
+   "endPos": {
+    "line": 30,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℤ\nh : Even a ∧ Even b ∧ Even c\nh₁ : a ^ 2 % 4 = 0\nh₂ : b ^ 2 % 4 = 0\n⊢ 4 ∣ a ^ 2 + b ^ 2 + c ^ 2"
+  }
+ ],
+ "error_step": 21,
+ "error_line": 27,
+ "audit": null,
+ "seconds": 0.575897035188973,
+ "limit": 45
+}

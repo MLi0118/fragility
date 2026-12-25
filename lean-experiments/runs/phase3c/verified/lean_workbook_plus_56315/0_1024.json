@@ -1,0 +1,140 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will consider different cases based on the signs of the denominators and the sum a + b + c.\n  intro a b c\n  have h₁ : (a + b + c) * (a / (a ^ 2 + 3 * b * c) + b / (b ^ 2 + 3 * c * a) + c / (c ^ 2 + 3 * a * b)) ≤ (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2) := by\n    by_cases h : (a + b + c) = 0\n    · -- Case: a + b + c = 0\n      rw [h]\n      simp\n      <;>\n      (try ring_nf) <;>\n      (try norm_num) <;>\n      (try positivity) <;>\n      (try linarith)\n    · -- Case: a + b + c ≠ 0\n      have h₂ : 0 < (a + b + c) ^ 2 := by\n        positivity\n      have h₃ : 0 < 4 * (a * b + b * c + c * a) ^ 2 := by\n        by_cases h₄ : a * b + b * c + c * a = 0\n        · -- Subcase: a * b + b * c + c * a = 0\n          have h₅ : 4 * (a * b + b * c + c * a) ^ 2 = 0 := by\n            rw [h₄]\n            <;> ring_nf <;> norm_num\n          have h₆ : (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2) = 0 := by\n            rw [h₅]\n            <;> simp [h]\n            <;> ring_nf\n            <;> field_simp [h]\n            <;> linarith\n          have h₇ : (a + b + c) * (a / (a ^ 2 + 3 * b * c) + b / (b ^ 2 + 3 * c * a) + c / (c ^ 2 + 3 * a * b)) ≤ 0 := by\n            have h₈ : a / (a ^ 2 + 3 * b * c) + b / (b ^ 2 + 3 * c * a) + c / (c ^ 2 + 3 * a * b) ≤ 0 := by\n              -- Use the fact that the sum of the fractions is non-positive when a + b + c = 0\n              have h₉ : a + b + c = 0 := by linarith\n              have h₁₀ : c = -a - b := by linarith\n              rw [h₁₀]\n              have h₁₁ : a / (a ^ 2 + 3 * b * (-a - b)) + b / (b ^ 2 + 3 * (-a - b) * a) + (-a - b) / ((-a - b) ^ 2 + 3 * a * b) ≤ 0 := by\n                -- Prove that the sum of the fractions is non-positive\n                have h₁₂ : a / (a ^ 2 + 3 * b * (-a - b)) + b / (b ^ 2 + 3 * (-a - b) * a) + (-a - b) / ((-a - b) ^ 2 + 3 * a * b) = a / (a ^ 2 - 3 * a * b - 3 * b ^ 2) + b / (b ^ 2 - 3 * a * b - 3 * a ^ 2) + (-a - b) / (a ^ 2 + 2 * a * b + b ^ 2 + 3 * a * b) := by\n                  ring_nf\n                  <;> field_simp\n                  <;> ring_nf\n                rw [h₁₂]\n                by_cases h₁₃ : a ^ 2 - 3 * a * b - 3 * b ^ 2 = 0\n                · -- Subcase: a^2 - 3ab - 3b^2 = 0\n                  have h₁₄ : a / (a ^ 2 - 3 * a * b - 3 * b ^ 2) = 0 := by\n                    rw [h₁₃]\n                    <;> simp\n                  have h₁₅ : b / (b ^ 2 - 3 * a",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will consider different cases based on the signs of the denominators and the sum a + b + c.\n  intro a b c\n"
+    },
+    {
+      "start": 3,
+      "end": 46,
+      "text": "  have h₁ : (a + b + c) * (a / (a ^ 2 + 3 * b * c) + b / (b ^ 2 + 3 * c * a) + c / (c ^ 2 + 3 * a * b)) ≤ (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2) := by\n    by_cases h : (a + b + c) = 0\n    · -- Case: a + b + c = 0\n      rw [h]\n      simp\n      <;>\n      (try ring_nf) <;>\n      (try norm_num) <;>\n      (try positivity) <;>\n      (try linarith)\n    · -- Case: a + b + c ≠ 0\n      have h₂ : 0 < (a + b + c) ^ 2 := by\n        positivity\n      have h₃ : 0 < 4 * (a * b + b * c + c * a) ^ 2 := by\n        by_cases h₄ : a * b + b * c + c * a = 0\n        · -- Subcase: a * b + b * c + c * a = 0\n          have h₅ : 4 * (a * b + b * c + c * a) ^ 2 = 0 := by\n            rw [h₄]\n            <;> ring_nf <;> norm_num\n          have h₆ : (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2) = 0 := by\n            rw [h₅]\n            <;> simp [h]\n            <;> ring_nf\n            <;> field_simp [h]\n            <;> linarith\n          have h₇ : (a + b + c) * (a / (a ^ 2 + 3 * b * c) + b / (b ^ 2 + 3 * c * a) + c / (c ^ 2 + 3 * a * b)) ≤ 0 := by\n            have h₈ : a / (a ^ 2 + 3 * b * c) + b / (b ^ 2 + 3 * c * a) + c / (c ^ 2 + 3 * a * b) ≤ 0 := by\n              -- Use the fact that the sum of the fractions is non-positive when a + b + c = 0\n              have h₉ : a + b + c = 0 := by linarith\n              have h₁₀ : c = -a - b := by linarith\n              rw [h₁₀]\n              have h₁₁ : a / (a ^ 2 + 3 * b * (-a - b)) + b / (b ^ 2 + 3 * (-a - b) * a) + (-a - b) / ((-a - b) ^ 2 + 3 * a * b) ≤ 0 := by\n                -- Prove that the sum of the fractions is non-positive\n                have h₁₂ : a / (a ^ 2 + 3 * b * (-a - b)) + b / (b ^ 2 + 3 * (-a - b) * a) + (-a - b) / ((-a - b) ^ 2 + 3 * a * b) = a / (a ^ 2 - 3 * a * b - 3 * b ^ 2) + b / (b ^ 2 - 3 * a * b - 3 * a ^ 2) + (-a - b) / (a ^ 2 + 2 * a * b + b ^ 2 + 3 * a * b) := by\n                  ring_nf\n                  <;> field_simp\n                  <;> ring_nf\n                rw [h₁₂]\n                by_cases h₁₃ : a ^ 2 - 3 * a * b - 3 * b ^ 2 = 0\n                · -- Subcase: a^2 - 3ab - 3b^2 = 0\n                  have h₁₄ : a / (a ^ 2 - 3 * a * b - 3 * b ^ 2) = 0 := by\n                    rw [h₁₃]\n                    <;> simp\n                  have h₁₅ : b / (b ^ 2 - 3 * a"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 50,
+          "column": 47
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', ',' or ':'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 16
+        },
+        "endPos": {
+          "line": 46,
+          "column": 17
+        },
+        "data": "unsolved goals\ncase h₁₅\na b c : ℝ\nh : ¬a + b + c = 0\nh₂ : 0 < (a + b + c) ^ 2\nh₄ : a * b + b * c + c * a = 0\nh₅ : 4 * (a * b + b * c + c * a) ^ 2 = 0\nh₆ : (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2) = 0\nh₉ : a + b + c = 0\nh₁₀ : c = -a - b\nh₁₂ :\n  a / (a ^ 2 + 3 * b * (-a - b)) + b / (b ^ 2 + 3 * (-a - b) * a) + (-a - b) / ((-a - b) ^ 2 + 3 * a * b) =\n    a / (a ^ 2 - 3 * a * b - 3 * b ^ 2) + b / (b ^ 2 - 3 * a * b - 3 * a ^ 2) +\n      (-a - b) / (a ^ 2 + 2 * a * b + b ^ 2 + 3 * a * b)\nh₁₃ : a ^ 2 - 3 * a * b - 3 * b ^ 2 = 0\nh₁₄ : a / (a ^ 2 - 3 * a * b - 3 * b ^ 2) = 0\n⊢ b / (b ^ 2 - 3 * a)\n\ncase pos\na b c : ℝ\nh : ¬a + b + c = 0\nh₂ : 0 < (a + b + c) ^ 2\nh₄ : a * b + b * c + c * a = 0\nh₅ : 4 * (a * b + b * c + c * a) ^ 2 = 0\nh₆ : (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2) = 0\nh₉ : a + b + c = 0\nh₁₀ : c = -a - b\nh₁₂ :\n  a / (a ^ 2 + 3 * b * (-a - b)) + b / (b ^ 2 + 3 * (-a - b) * a) + (-a - b) / ((-a - b) ^ 2 + 3 * a * b) =\n    a / (a ^ 2 - 3 * a * b - 3 * b ^ 2) + b / (b ^ 2 - 3 * a * b - 3 * a ^ 2) +\n      (-a - b) / (a ^ 2 + 2 * a * b + b ^ 2 + 3 * a * b)\nh₁₃ : a ^ 2 - 3 * a * b - 3 * b ^ 2 = 0\nh₁₄ : a / (a ^ 2 - 3 * a * b - 3 * b ^ 2) = 0\nh₁₅ : b / (b ^ 2 - 3 * a)\n⊢ a / (a ^ 2 - 3 * a * b - 3 * b ^ 2) + b / (b ^ 2 - 3 * a * b - 3 * a ^ 2) +\n      (-a - b) / (a ^ 2 + 2 * a * b + b ^ 2 + 3 * a * b) ≤\n    0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 136
+        },
+        "endPos": {
+          "line": 50,
+          "column": 47
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh : ¬a + b + c = 0\nh₂ : 0 < (a + b + c) ^ 2\nh₄ : a * b + b * c + c * a = 0\nh₅ : 4 * (a * b + b * c + c * a) ^ 2 = 0\nh₆ : (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2) = 0\nh₉ : a + b + c = 0\nh₁₀ : c = -a - b\nh₁₂ :\n  a / (a ^ 2 + 3 * b * (-a - b)) + b / (b ^ 2 + 3 * (-a - b) * a) + (-a - b) / ((-a - b) ^ 2 + 3 * a * b) =\n    a / (a ^ 2 - 3 * a * b - 3 * b ^ 2) + b / (b ^ 2 - 3 * a * b - 3 * a ^ 2) +\n      (-a - b) / (a ^ 2 + 2 * a * b + b ^ 2 + 3 * a * b)\nh₁₃ : ¬a ^ 2 - 3 * a * b - 3 * b ^ 2 = 0\n⊢ a / (a ^ 2 - 3 * a * b - 3 * b ^ 2) + b / (b ^ 2 - 3 * a * b - 3 * a ^ 2) +\n      (-a - b) / (a ^ 2 + 2 * a * b + b ^ 2 + 3 * a * b) ≤\n    0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 33,
+          "column": 105
+        },
+        "endPos": {
+          "line": 50,
+          "column": 47
+        },
+        "data": "unsolved goals\na b c : ℝ\nh : ¬a + b + c = 0\nh₂ : 0 < (a + b + c) ^ 2\nh₄ : a * b + b * c + c * a = 0\nh₅ : 4 * (a * b + b * c + c * a) ^ 2 = 0\nh₆ : (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2) = 0\nh₉ : a + b + c = 0\nh₁₀ : c = -a - b\nh₁₁ : a / (a ^ 2 + 3 * b * (-a - b)) + b / (b ^ 2 + 3 * (-a - b) * a) + (-a - b) / ((-a - b) ^ 2 + 3 * a * b) ≤ 0\n⊢ a / (a ^ 2 + 3 * b * (-a - b)) + b / (b ^ 2 + 3 * (-a - b) * a) + (-a - b) / ((-a - b) ^ 2 + 3 * a * b) ≤ 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 119
+        },
+        "endPos": {
+          "line": 50,
+          "column": 47
+        },
+        "data": "unsolved goals\na b c : ℝ\nh : ¬a + b + c = 0\nh₂ : 0 < (a + b + c) ^ 2\nh₄ : a * b + b * c + c * a = 0\nh₅ : 4 * (a * b + b * c + c * a) ^ 2 = 0\nh₆ : (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2) = 0\nh₈ : a / (a ^ 2 + 3 * b * c) + b / (b ^ 2 + 3 * c * a) + c / (c ^ 2 + 3 * a * b) ≤ 0\n⊢ (a + b + c) * (a / (a ^ 2 + 3 * b * c) + b / (b ^ 2 + 3 * c * a) + c / (c ^ 2 + 3 * a * b)) ≤ 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 8
+        },
+        "endPos": {
+          "line": 22,
+          "column": 9
+        },
+        "data": "unsolved goals\ncase pos\na b c : ℝ\nh : ¬a + b + c = 0\nh₂ : 0 < (a + b + c) ^ 2\nh₄ : a * b + b * c + c * a = 0\nh₅ : 4 * (a * b + b * c + c * a) ^ 2 = 0\nh₆ : (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2) = 0\nh₇ : (a + b + c) * (a / (a ^ 2 + 3 * b * c) + b / (b ^ 2 + 3 * c * a) + c / (c ^ 2 + 3 * a * b)) ≤ 0\n⊢ 0 < 4 * (a * b + b * c + c * a) ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 55
+        },
+        "endPos": {
+          "line": 50,
+          "column": 47
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh : ¬a + b + c = 0\nh₂ : 0 < (a + b + c) ^ 2\nh₄ : ¬a * b + b * c + c * a = 0\n⊢ 0 < 4 * (a * b + b * c + c * a) ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 4
+        },
+        "endPos": {
+          "line": 17,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh : ¬a + b + c = 0\nh₂ : 0 < (a + b + c) ^ 2\nh₃ : 0 < 4 * (a * b + b * c + c * a) ^ 2\n⊢ (a + b + c) * (a / (a ^ 2 + 3 * b * c) + b / (b ^ 2 + 3 * c * a) + c / (c ^ 2 + 3 * a * b)) ≤\n    (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 164
+        },
+        "endPos": {
+          "line": 50,
+          "column": 47
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ :\n  (a + b + c) * (a / (a ^ 2 + 3 * b * c) + b / (b ^ 2 + 3 * c * a) + c / (c ^ 2 + 3 * a * b)) ≤\n    (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2)\n⊢ (a + b + c) * (a / (a ^ 2 + 3 * b * c) + b / (b ^ 2 + 3 * c * a) + c / (c ^ 2 + 3 * a * b)) ≤\n    (a + b + c) ^ 3 / (4 * (a * b + b * c + c * a) ^ 2)"
+      }
+    ],
+    "error_step": 43,
+    "error_line": 46,
+    "audit": null
+  },
+  "offset": 4,
+  "seconds": 0.46728856954723597,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "9d6df2ec6974c4b676a552a383759fed1dc03d506283b0ed345975395039bb7e",
+  "pid": "lean_workbook_plus_56315",
+  "arm": 0,
+  "end": 1024,
+  "source": "785ad7e122ceda01f3ea09a874a5a6d678e2ac8c7d1f3f46f6dd34d9ab16a062"
+}

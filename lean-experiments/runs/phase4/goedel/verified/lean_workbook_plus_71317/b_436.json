@@ -1,0 +1,84 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will prove the equivalence by considering both directions.\n  have h_main : n^2 + 3*n - 2 = 2*n ↔ n = 1 ∨ n = -2 := by\n    constructor\n    · -- Prove the forward direction: if n^2 + 3*n - 2 = 2*n, then n = 1 or n = -2.\n      intro h\n      have h₁ : n^2 + 3*n - 2 = 2*n := h\n      have h₂ : n^2 + n - 2 = 0 := by\n        ring_nf at h₁ ⊢\n        linarith\n      have h₃ : (n - 1) * (n + 2) = 0 := by\n        ring_nf at h₂ ⊢\n        <;> linarith\n      have h₄ : n - 1 = 0 ∨ n + 2 = 0 := by\n        apply eq_zero_or_eq_zero_of_mul_eq_zero h₃\n      cases h₄ with\n      | inl h₄ =>\n        have h₅ : n - 1 = 0 := h₄\n        have h₆ : n = 1 := by linarith\n        exact Or.inl h₆\n      | inr h₄ =>\n        have h₅ : n + 2 = 0 := h₄\n        have h₆ : n = -2 := by linarith\n        exact Or.inr h₆\n    · -- Prove the backward direction: if n = 1 or n = -2, then n^2 + 3*n - 2 = 2*n.\n      intro h\n      cases h with\n      | inl h =>\n        have h₁ : n = 1 := h\n        rw [h₁]\n        norm_num\n      | inr h =>\n        have h₁ : n = -2 := h\n        rw [h₁]\n        norm_num\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 34,
+      "text": "  -- Plan: We will prove the equivalence by considering both directions.\n  have h_main : n^2 + 3*n - 2 = 2*n ↔ n = 1 ∨ n = -2 := by\n    constructor\n    · -- Prove the forward direction: if n^2 + 3*n - 2 = 2*n, then n = 1 or n = -2.\n      intro h\n      have h₁ : n^2 + 3*n - 2 = 2*n := h\n      have h₂ : n^2 + n - 2 = 0 := by\n        ring_nf at h₁ ⊢\n        linarith\n      have h₃ : (n - 1) * (n + 2) = 0 := by\n        ring_nf at h₂ ⊢\n        <;> linarith\n      have h₄ : n - 1 = 0 ∨ n + 2 = 0 := by\n        apply eq_zero_or_eq_zero_of_mul_eq_zero h₃\n      cases h₄ with\n      | inl h₄ =>\n        have h₅ : n - 1 = 0 := h₄\n        have h₆ : n = 1 := by linarith\n        exact Or.inl h₆\n      | inr h₄ =>\n        have h₅ : n + 2 = 0 := h₄\n        have h₆ : n = -2 := by linarith\n        exact Or.inr h₆\n    · -- Prove the backward direction: if n = 1 or n = -2, then n^2 + 3*n - 2 = 2*n.\n      intro h\n      cases h with\n      | inl h =>\n        have h₁ : n = 1 := h\n        rw [h₁]\n        norm_num\n      | inr h =>\n        have h₁ : n = -2 := h\n        rw [h₁]\n        norm_num\n"
+    },
+    {
+      "start": 35,
+      "end": 36,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 13
+        },
+        "endPos": {
+          "line": 20,
+          "column": 15
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 24,
+          "column": 13
+        },
+        "endPos": {
+          "line": 24,
+          "column": 15
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 8
+        },
+        "endPos": {
+          "line": 15,
+          "column": 11
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_71317' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 0.6893525030463934,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "276c76419ed3a10749deecc3a348abd3ad3a2d6082a3ded8fefc9d6870115bbe",
+  "offset": 3,
+  "pid": "lean_workbook_plus_71317",
+  "arm": "b",
+  "end": 436,
+  "source": "b3d95eddfe3b3ee98ee9d8aac4a6f9968365572c4dbfacfe8d411d95674996fa"
+}

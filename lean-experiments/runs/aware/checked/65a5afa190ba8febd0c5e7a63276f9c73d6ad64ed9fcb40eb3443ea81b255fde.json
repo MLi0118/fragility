@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_67806 : ∀ a b c d : ℕ, a * 10 ^ 3 + b * 10 ^ 2 + c * 10 + d ≡ 0 [ZMOD 8] ↔ b * 10 ^ 2 + c * 10 + d ≡ 0 [ZMOD 8] := by",
+ "body": "  -- Plan: Use the properties of modular arithmetic to simplify the problem.\n  intro a b c d\n  have h₁ : (a * 10 ^ 3 + b * 10 ^ 2 + c * 10 + d : ℤ) % 8 = (b * 10 ^ 2 + c * 10 + d : ℤ) % 8 := by\n    -- Simplify the expression modulo 8.\n    have h₂ : (a * 10 ^ 3 + b * 10 ^ 2 + c * 10 + d : ℤ) % 8 = (b * 10 ^ 2 + c * 10 + d : ℤ) % 8 := by\n      -- Use the fact that 10 ≡ 2 [ZMOD 8] to simplify powers of 10 modulo 8.\n      have h₃ : (10 : ℤ) % 8 = 2 := by norm_num\n      have h₄ : (10 : ℤ) ^ 2 % 8 = 4 := by norm_num [pow_two, Int.mul_emod]\n      have h₅ : (\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 18
+   },
+   "endPos": {
+    "line": 13,
+    "column": 20
+   },
+   "data": "unexpected token '|'; expected ')', ',' or ':'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 100
+   },
+   "endPos": {
+    "line": 13,
+    "column": 18
+   },
+   "data": "unsolved goals\ncase h₅\na b c d : ℕ\nh₃ : 10 % 8 = 2\nh₄ : 10 ^ 2 % 8 = 4\n⊢ sorryAx (Sort ?u.5818) true\n\na b c d : ℕ\nh₃ : 10 % 8 = 2\nh₄ : 10 ^ 2 % 8 = 4\nh₅ : sorryAx (Sort ?u.5818) true\n⊢ (↑a * 10 ^ 3 + ↑b * 10 ^ 2 + ↑c * 10 + ↑d) % 8 = (↑b * 10 ^ 2 + ↑c * 10 + ↑d) % 8"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 98
+   },
+   "endPos": {
+    "line": 13,
+    "column": 18
+   },
+   "data": "unsolved goals\na b c d : ℕ\nh₂ : (↑a * 10 ^ 3 + ↑b * 10 ^ 2 + ↑c * 10 + ↑d) % 8 = (↑b * 10 ^ 2 + ↑c * 10 + ↑d) % 8\n⊢ (↑a * 10 ^ 3 + ↑b * 10 ^ 2 + ↑c * 10 + ↑d) % 8 = (↑b * 10 ^ 2 + ↑c * 10 + ↑d) % 8"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 142
+   },
+   "endPos": {
+    "line": 13,
+    "column": 18
+   },
+   "data": "unsolved goals\na b c d : ℕ\nh₁ : (↑a * 10 ^ 3 + ↑b * 10 ^ 2 + ↑c * 10 + ↑d) % 8 = (↑b * 10 ^ 2 + ↑c * 10 + ↑d) % 8\n⊢ ↑a * 10 ^ 3 + ↑b * 10 ^ 2 + ↑c * 10 + ↑d ≡ 0 [ZMOD 8] ↔ ↑b * 10 ^ 2 + ↑c * 10 + ↑d ≡ 0 [ZMOD 8]"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 0.1140091260895133,
+ "limit": 45
+}

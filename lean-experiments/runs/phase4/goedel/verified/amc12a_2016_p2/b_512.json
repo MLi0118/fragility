@@ -1,0 +1,54 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to solve the equation 10^x * 100^(2x) = 1000^5 for x.\n  -- First, simplify the equation using logarithms or by expressing everything in terms of powers of 10.\n  -- Notice that 100 = 10^2 and 1000 = 10^3.\n  -- Rewrite the equation as 10^x * (10^2)^(2x) = (10^3)^5.\n  -- Simplify using exponent rules: 10^x * 10^(4x) = 10^15.\n  -- Combine the exponents on the left: 10^(5x) = 10^15.\n  -- Since the bases are equal and greater than 1, the exponents must be equal: 5x = 15.\n  -- Solve for x: x = 3.\n  have h₁ : x = 3 := by\n    -- Use the property of logarithms to solve for x.\n    have h₂ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log (1000 ^ 5) := by rw [h₀]\n    -- Use the logarithm power rule.\n    have h₃ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log ((10 : ℝ) ^ x) + Real.log (100 ^ (2 * x)) := by\n      rw [Real.log_mul (by positivity) (by positivity)]\n    rw [h₃] at h₂\n    -- Simplify the logarithms using the power rule.\n    have h₄ : Real.log ((10 : ℝ) ^ x) = x * Real.log 10 := by\n      rw [Real.log_rpow (by norm_num : (10 : ℝ) > 0)]\n    have h₅ : Real.log (100 ^ (2 * x)) = (2 * x) * Real.log 100 := by\n      rw [Real.log_rpow (by positivity : (100 : ℝ) > 0)]\n      <;> ring_nf\n    rw [h₄, h₅] at h₂\n    have h₆ : Real.log",
+  "steps": [
+    {
+      "start": 1,
+      "end": 23,
+      "text": "  -- Plan: We need to solve the equation 10^x * 100^(2x) = 1000^5 for x.\n  -- First, simplify the equation using logarithms or by expressing everything in terms of powers of 10.\n  -- Notice that 100 = 10^2 and 1000 = 10^3.\n  -- Rewrite the equation as 10^x * (10^2)^(2x) = (10^3)^5.\n  -- Simplify using exponent rules: 10^x * 10^(4x) = 10^15.\n  -- Combine the exponents on the left: 10^(5x) = 10^15.\n  -- Since the bases are equal and greater than 1, the exponents must be equal: 5x = 15.\n  -- Solve for x: x = 3.\n  have h₁ : x = 3 := by\n    -- Use the property of logarithms to solve for x.\n    have h₂ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log (1000 ^ 5) := by rw [h₀]\n    -- Use the logarithm power rule.\n    have h₃ : Real.log ((10 : ℝ) ^ x * 100 ^ (2 * x)) = Real.log ((10 : ℝ) ^ x) + Real.log (100 ^ (2 * x)) := by\n      rw [Real.log_mul (by positivity) (by positivity)]\n    rw [h₃] at h₂\n    -- Simplify the logarithms using the power rule.\n    have h₄ : Real.log ((10 : ℝ) ^ x) = x * Real.log 10 := by\n      rw [Real.log_rpow (by norm_num : (10 : ℝ) > 0)]\n    have h₅ : Real.log (100 ^ (2 * x)) = (2 * x) * Real.log 100 := by\n      rw [Real.log_rpow (by positivity : (100 : ℝ) > 0)]\n      <;> ring_nf\n    rw [h₄, h₅] at h₂\n    have h₆ : Real.log"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 26,
+          "column": 14
+        },
+        "endPos": {
+          "line": 26,
+          "column": 22
+        },
+        "data": "type expected, got\n  (Real.log : ℝ → ℝ)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 89
+        },
+        "endPos": {
+          "line": 26,
+          "column": 22
+        },
+        "data": "unsolved goals\nx : ℝ\nh₀ : 10 ^ x * 100 ^ (2 * x) = 1000 ^ 5\nh₁ : x = 3\n⊢ x = 3"
+      }
+    ],
+    "error_step": 12,
+    "error_line": 23,
+    "audit": null
+  },
+  "seconds": 0.11488756723701954,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "2d180ba97349f6488d1a6e618150906b1a16b0bf9bd831cde77f32734c65ad78",
+  "offset": 3,
+  "pid": "amc12a_2016_p2",
+  "arm": "b",
+  "end": 512,
+  "source": "16de77597b54080ef99fa02c157dc3e5c632cc3d13702b700d216530ab1ea609"
+}

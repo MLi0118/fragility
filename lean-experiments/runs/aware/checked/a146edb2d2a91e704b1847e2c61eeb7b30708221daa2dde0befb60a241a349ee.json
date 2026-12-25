@@ -1,0 +1,33 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1977_p5 (a b q r : ℕ) (h₀ : r < a + b) (h₁ : a ^ 2 + b ^ 2 = (a + b) * q + r)\n  (h₂ : q ^ 2 + r = 1977) :\n  abs ((a : ℤ) - 22) = 15 ∧ abs ((b : ℤ) - 22) = 28 ∨\n    abs ((a : ℤ) - 22) = 28 ∧ abs ((b : ℤ) - 22) = 15 := by",
+ "body": "  -- Plan: 1. Use the given equations to derive bounds and constraints.\n  -- 2. Check possible values of q and r to find contradictions or solutions.\n  -- 3. Solve for a and b using the constraints.\n  -- 4. Verify the solutions by plugging them back into the original equations.\n  have h₃ : q ≤ 44 := by\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (q - 44), sq_nonneg (r - 1)]\n  have h₄ : r ≤ 1977 := by nlinarith\n  have h₅ : a + b > 0 := by\n    by_contra h\n    have h₆ : a = 0 := by omega\n    have h₇ : b = 0 := by omega\n    simp [h₆, h₇] at h₁ h₂\n    <;> nlinarith\n  have h₆ : a ≤ 99 := by\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (q - 44), sq",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 75
+   },
+   "endPos": null,
+   "data": "unexpected end of input; expected ']'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 57
+   },
+   "endPos": {
+    "line": 21,
+    "column": 75
+   },
+   "data": "unsolved goals\na b q r : ℕ\nh₀ : r < a + b\nh₁ : a ^ 2 + b ^ 2 = (a + b) * q + r\nh₂ : q ^ 2 + r = 1977\nh₃ : q ≤ 44\nh₄ : r ≤ 1977\nh₅ : a + b > 0\nh₆ : a ≤ 99\n⊢ |↑a - 22| = 15 ∧ |↑b - 22| = 28 ∨ |↑a - 22| = 28 ∧ |↑b - 22| = 15"
+  }
+ ],
+ "error_step": 11,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 2.8043558532372117,
+ "limit": 45
+}

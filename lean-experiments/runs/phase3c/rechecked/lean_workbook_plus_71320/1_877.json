@@ -1,0 +1,57 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: For any integer x, consider its possible residues modulo 4 and check the square of each residue.\n  intro x\n  have h : x ^ 2 % 4 = 0 ∨ x ^ 2 % 4 = 1 := by\n    have h₁ : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by\n      omega\n    rcases h₁ with (h₁ | h₁ | h₁ | h₁)\n    · -- Case x ≡ 0 mod 4\n      have h₂ : x ^ 2 % 4 = 0 := by\n        have h₃ : x % 4 = 0 := h₁\n        have h₄ : x ^ 2 % 4 = 0 := by\n          have h₅ : x % 4 = 0 := h₃\n          have h₆ : x ^ 2 % 4 = 0 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inl h₂\n    · -- Case x ≡ 1 mod 4\n      have h₂ : x ^ 2 % 4 = 1 := by\n        have h₃ : x % 4 = 1 := h₁\n        have h₄ : x ^ 2 % 4 = 1 := by\n          have h₅ : x % 4 = 1 := h₃\n          have h₆ : x ^ 2 % 4 = 1 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inr h₂\n    · -- Case x ≡ 2 mod 4\n      have h₂ : x ^ 2 % 4 = 0 := by\n        have h₃ : x % 4 = 2 := h₁\n        have h₄ : x ^ 2 % 4 = 0 := by\n          have h₅ : x % 4 = 2 := h₃\n          have h₆ : x ^ 2 % 4 = 0 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inl h₂\n    · -- Case x ≡ 3 mod 4\n      have h₂ : x ^ 2 % 4 = 1 := by\n        have h₃ : x % 4 = 3 := h₁\n        have h₄ : x ^ 2 % 4 = 1 := by\n          have h₅ : x % 4 = 3 := h₃\n          have h₆ : x ^ 2 % 4 = 1 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inr h₂\n  -- Convert the result to the desired form\n  have h₂ : x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4] := by\n    cases h with\n    | inl h =>\n      -- Case x^2 % 4 = 0\n      have h₃ : x ^ 2 ≡ 0 [ZMOD 4] := by\n        rw [Int.ModEq]\n        exact h\n      exact Or.inl h₃\n    | inr h =>\n      -- Case x^2 % 4 = 1\n      have h₃ : x ^ 2 ≡ 1 [ZMOD 4] := by\n        rw [Int.ModEq]\n        exact h\n      exact Or.inr h₃\n  exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: For any integer x, consider its possible residues modulo 4 and check the square of each residue.\n  intro x\n"
+    },
+    {
+      "start": 3,
+      "end": 46,
+      "text": "  have h : x ^ 2 % 4 = 0 ∨ x ^ 2 % 4 = 1 := by\n    have h₁ : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by\n      omega\n    rcases h₁ with (h₁ | h₁ | h₁ | h₁)\n    · -- Case x ≡ 0 mod 4\n      have h₂ : x ^ 2 % 4 = 0 := by\n        have h₃ : x % 4 = 0 := h₁\n        have h₄ : x ^ 2 % 4 = 0 := by\n          have h₅ : x % 4 = 0 := h₃\n          have h₆ : x ^ 2 % 4 = 0 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inl h₂\n    · -- Case x ≡ 1 mod 4\n      have h₂ : x ^ 2 % 4 = 1 := by\n        have h₃ : x % 4 = 1 := h₁\n        have h₄ : x ^ 2 % 4 = 1 := by\n          have h₅ : x % 4 = 1 := h₃\n          have h₆ : x ^ 2 % 4 = 1 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inr h₂\n    · -- Case x ≡ 2 mod 4\n      have h₂ : x ^ 2 % 4 = 0 := by\n        have h₃ : x % 4 = 2 := h₁\n        have h₄ : x ^ 2 % 4 = 0 := by\n          have h₅ : x % 4 = 2 := h₃\n          have h₆ : x ^ 2 % 4 = 0 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inl h₂\n    · -- Case x ≡ 3 mod 4\n      have h₂ : x ^ 2 % 4 = 1 := by\n        have h₃ : x % 4 = 3 := h₁\n        have h₄ : x ^ 2 % 4 = 1 := by\n          have h₅ : x % 4 = 3 := h₃\n          have h₆ : x ^ 2 % 4 = 1 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inr h₂\n"
+    },
+    {
+      "start": 47,
+      "end": 61,
+      "text": "  -- Convert the result to the desired form\n  have h₂ : x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4] := by\n    cases h with\n    | inl h =>\n      -- Case x^2 % 4 = 0\n      have h₃ : x ^ 2 ≡ 0 [ZMOD 4] := by\n        rw [Int.ModEq]\n        exact h\n      exact Or.inl h₃\n    | inr h =>\n      -- Case x^2 % 4 = 1\n      have h₃ : x ^ 2 ≡ 1 [ZMOD 4] := by\n        rw [Int.ModEq]\n        exact h\n      exact Or.inr h₃\n"
+    },
+    {
+      "start": 62,
+      "end": 63,
+      "text": "  exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_71320' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 0.39337097108364105,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "d9da7c648bfeee041831296d7a0e7fc0a49747fa8ccdf656e18d76753fb8f69b",
+  "pid": "lean_workbook_plus_71320",
+  "arm": 1,
+  "end": 877,
+  "source": "3987a5db17930a6dccfc8bc549c6a1d6abf77b557010523ac87aecffcb241482"
+}

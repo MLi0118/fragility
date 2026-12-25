@@ -1,0 +1,147 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove by induction that for all n ≥ 1, a_n - sqrt(a_{n+1}) = 2\n  have h₂ : ∀ n ≥ 1, a n - Real.sqrt (a (n + 1)) = 2 := by\n    intro n hn\n    have h₃ : a 0 = 1 := h₀\n    have h₄ : ∀ n, a (n + 1) = (∏ k in Finset.range (n + 1), a k) + 4 := h₁\n    have h₅ : a 1 = 5 := by\n      have h₅₁ : a 1 = (∏ k in Finset.range 1, a k) + 4 := h₄ 0\n      have h₅₂ : (∏ k in Finset.range 1, a k) = a 0 := by simp [Finset.prod_range_one]\n      rw [h₅₂] at h₅₁\n      rw [h₅₁, h₃]\n      <;> norm_num\n    have h₆ : ∀ n ≥ 1, a n = 2 * n + 1 := by\n      intro n hn\n      induction' hn with n hn IH\n      · norm_num [h₅]\n      · cases n with\n        | zero =>\n          norm_num [h₅] at *\n        | succ n =>\n          simp_all [h₄, Finset.prod_range_succ, Nat.cast_add, Nat.cast_one, Nat.cast_zero, Nat.cast_succ]\n          <;> ring_nf at *\n          <;> nlinarith\n    have h₇ : a n = 2 * n + 1 := h₆ n hn\n    have h₈ : a (n + 1) = 2 * (n + 1) + 1 := by\n      have h₈₁ : a (n + 1) = 2 * (n + 1) + 1 := by\n        have h₈₂ : a (n + 1) = 2 * (n + 1) + 1 := by\n          have h₈₃ : a (n + 1) = 2 * (n + 1) + 1 := by\n            simp_all [h₆, Nat.cast_add, Nat.cast_one, Nat.cast_zero, Nat.cast_succ]\n            <;> ring_nf at *\n            <;> nlinarith\n          exact h₈₃\n        exact h₈₂\n      exact h₈₁\n    have h₉ : a n - Real.sqrt (a (n + 1)) = 2 := by\n      rw [h₇, h₈]\n      have h₉₁ : Real.sqrt ((2 * (n + 1 : ℝ) + 1 : ℝ)) = 2 * (n + 1 : ℝ) + 1 - 2 := by\n        have h₉₂ : (2 * (n + 1 : ℝ) + 1 : ℝ) ≥ 0 := by positivity\n        have h₉₃ : Real.sqrt ((2 * (n + 1 : ℝ) + 1 : ℝ)) = 2 * (n + 1 : ℝ) + 1 - 2 := by\n          have h₉₄ : (2 * (n + 1 : ℝ) + 1 : ℝ) = (2 * (n + 1 : ℝ) + 1 : ℝ) := rfl\n          rw [h₉₄]\n          have h₉₅ : Real.sqrt ((2 * (n + 1 : ℝ) + 1 : ℝ)) = 2 * (n + 1 : ℝ) + 1 - 2 := by\n            have h₉₆ : (2 * (n + 1 : ℝ) + 1 : ℝ) ≥ 0 := by positivity\n            have h₉₇ : Real.sqrt ((2 * (n + 1 : ℝ) + 1 : ℝ)) = 2 * (n + 1 : ℝ) + 1 - 2 := by\n              have h₉₈ : (2 * (n + 1 : ℝ) + 1 : ℝ) = (2 * (n + 1 : ℝ) + 1 : ℝ) := rfl\n              rw [h₉₈]\n              have h₉₉ : Real.sqrt ((2 * (n + 1 : ℝ) + 1 : ℝ)) = 2 * (n + 1 : ℝ) + 1 - 2 := by\n                rw [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;>\n                 ",
+  "steps": [
+    {
+      "start": 1,
+      "end": 48,
+      "text": "  -- Plan: Prove by induction that for all n ≥ 1, a_n - sqrt(a_{n+1}) = 2\n  have h₂ : ∀ n ≥ 1, a n - Real.sqrt (a (n + 1)) = 2 := by\n    intro n hn\n    have h₃ : a 0 = 1 := h₀\n    have h₄ : ∀ n, a (n + 1) = (∏ k in Finset.range (n + 1), a k) + 4 := h₁\n    have h₅ : a 1 = 5 := by\n      have h₅₁ : a 1 = (∏ k in Finset.range 1, a k) + 4 := h₄ 0\n      have h₅₂ : (∏ k in Finset.range 1, a k) = a 0 := by simp [Finset.prod_range_one]\n      rw [h₅₂] at h₅₁\n      rw [h₅₁, h₃]\n      <;> norm_num\n    have h₆ : ∀ n ≥ 1, a n = 2 * n + 1 := by\n      intro n hn\n      induction' hn with n hn IH\n      · norm_num [h₅]\n      · cases n with\n        | zero =>\n          norm_num [h₅] at *\n        | succ n =>\n          simp_all [h₄, Finset.prod_range_succ, Nat.cast_add, Nat.cast_one, Nat.cast_zero, Nat.cast_succ]\n          <;> ring_nf at *\n          <;> nlinarith\n    have h₇ : a n = 2 * n + 1 := h₆ n hn\n    have h₈ : a (n + 1) = 2 * (n + 1) + 1 := by\n      have h₈₁ : a (n + 1) = 2 * (n + 1) + 1 := by\n        have h₈₂ : a (n + 1) = 2 * (n + 1) + 1 := by\n          have h₈₃ : a (n + 1) = 2 * (n + 1) + 1 := by\n            simp_all [h₆, Nat.cast_add, Nat.cast_one, Nat.cast_zero, Nat.cast_succ]\n            <;> ring_nf at *\n            <;> nlinarith\n          exact h₈₃\n        exact h₈₂\n      exact h₈₁\n    have h₉ : a n - Real.sqrt (a (n + 1)) = 2 := by\n      rw [h₇, h₈]\n      have h₉₁ : Real.sqrt ((2 * (n + 1 : ℝ) + 1 : ℝ)) = 2 * (n + 1 : ℝ) + 1 - 2 := by\n        have h₉₂ : (2 * (n + 1 : ℝ) + 1 : ℝ) ≥ 0 := by positivity\n        have h₉₃ : Real.sqrt ((2 * (n + 1 : ℝ) + 1 : ℝ)) = 2 * (n + 1 : ℝ) + 1 - 2 := by\n          have h₉₄ : (2 * (n + 1 : ℝ) + 1 : ℝ) = (2 * (n + 1 : ℝ) + 1 : ℝ) := rfl\n          rw [h₉₄]\n          have h₉₅ : Real.sqrt ((2 * (n + 1 : ℝ) + 1 : ℝ)) = 2 * (n + 1 : ℝ) + 1 - 2 := by\n            have h₉₆ : (2 * (n + 1 : ℝ) + 1 : ℝ) ≥ 0 := by positivity\n            have h₉₇ : Real.sqrt ((2 * (n + 1 : ℝ) + 1 : ℝ)) = 2 * (n + 1 : ℝ) + 1 - 2 := by\n              have h₉₈ : (2 * (n + 1 : ℝ) + 1 : ℝ) = (2 * (n + 1 : ℝ) + 1 : ℝ) := rfl\n              rw [h₉₈]\n              have h₉₉ : Real.sqrt ((2 * (n + 1 : ℝ) + 1 : ℝ)) = 2 * (n + 1 : ℝ) + 1 - 2 := by\n                rw [Real.sqrt_eq_iff_sq_eq] <;> ring_nf <;>\n                 "
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 53,
+          "column": 17
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '['"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 6
+        },
+        "endPos": {
+          "line": 20,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase refl\na : ℕ → ℝ\nh₀ : a 0 = 1\nh₁ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nn✝ : ℕ\nhn : n✝ ≥ 1\nh₃ : a 0 = 1\nh₄ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nh₅ : a 1 = 5\nn : ℕ\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 17
+        },
+        "endPos": {
+          "line": 27,
+          "column": 23
+        },
+        "data": "unsolved goals\ncase step.succ\na : ℕ → ℝ\nn✝¹ n✝ n : ℕ\nhn : 1 ≤ n✝¹\nh₃ : a 0 = 1\nIH : 4 + (∏ k ∈ Finset.range n, a k) * a n = 3 + ↑n * 2\nh₅ : True\nh₄ : ∀ (n : ℕ), a (1 + n) = 4 + (∏ k ∈ Finset.range n, a k) * a n\n⊢ 4 + (∏ k ∈ Finset.range n, a k) * a n * 3 + (∏ k ∈ Finset.range n, a k) * a n * ↑n * 2 = 5 + ↑n * 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 48,
+          "column": 90
+        },
+        "endPos": {
+          "line": 52,
+          "column": 59
+        },
+        "data": "unsolved goals\na : ℕ → ℝ\nh₀ : a 0 = 1\nh₁ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nn : ℕ\nhn : n ≥ 1\nh₃ : a 0 = 1\nh₄ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nh₅ : a 1 = 5\nh₆ : ∀ n ≥ 1, a n = 2 * ↑n + 1\nh₇ : a n = 2 * ↑n + 1\nh₈ : a (n + 1) = 2 * (↑n + 1) + 1\nh₉₂ : 2 * (↑n + 1) + 1 ≥ 0\nh₉₄ : 2 * (↑n + 1) + 1 = 2 * (↑n + 1) + 1\nh₉₆ : 2 * (↑n + 1) + 1 ≥ 0\nh₉₈ : 2 * (↑n + 1) + 1 = 2 * (↑n + 1) + 1\nh₉₉ : √(2 * (↑n + 1) + 1) = 2 * (↑n + 1) + 1 - 2\n⊢ √(2 * (↑n + 1) + 1) = 2 * (↑n + 1) + 1 - 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 88
+        },
+        "endPos": {
+          "line": 52,
+          "column": 59
+        },
+        "data": "unsolved goals\na : ℕ → ℝ\nh₀ : a 0 = 1\nh₁ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nn : ℕ\nhn : n ≥ 1\nh₃ : a 0 = 1\nh₄ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nh₅ : a 1 = 5\nh₆ : ∀ n ≥ 1, a n = 2 * ↑n + 1\nh₇ : a n = 2 * ↑n + 1\nh₈ : a (n + 1) = 2 * (↑n + 1) + 1\nh₉₂ : 2 * (↑n + 1) + 1 ≥ 0\nh₉₄ : 2 * (↑n + 1) + 1 = 2 * (↑n + 1) + 1\nh₉₆ : 2 * (↑n + 1) + 1 ≥ 0\nh₉₇ : √(2 * (↑n + 1) + 1) = 2 * (↑n + 1) + 1 - 2\n⊢ √(2 * (↑n + 1) + 1) = 2 * (↑n + 1) + 1 - 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 43,
+          "column": 86
+        },
+        "endPos": {
+          "line": 52,
+          "column": 59
+        },
+        "data": "unsolved goals\na : ℕ → ℝ\nh₀ : a 0 = 1\nh₁ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nn : ℕ\nhn : n ≥ 1\nh₃ : a 0 = 1\nh₄ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nh₅ : a 1 = 5\nh₆ : ∀ n ≥ 1, a n = 2 * ↑n + 1\nh₇ : a n = 2 * ↑n + 1\nh₈ : a (n + 1) = 2 * (↑n + 1) + 1\nh₉₂ : 2 * (↑n + 1) + 1 ≥ 0\nh₉₄ : 2 * (↑n + 1) + 1 = 2 * (↑n + 1) + 1\nh₉₅ : √(2 * (↑n + 1) + 1) = 2 * (↑n + 1) + 1 - 2\n⊢ √(2 * (↑n + 1) + 1) = 2 * (↑n + 1) + 1 - 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 84
+        },
+        "endPos": {
+          "line": 52,
+          "column": 59
+        },
+        "data": "unsolved goals\na : ℕ → ℝ\nh₀ : a 0 = 1\nh₁ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nn : ℕ\nhn : n ≥ 1\nh₃ : a 0 = 1\nh₄ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nh₅ : a 1 = 5\nh₆ : ∀ n ≥ 1, a n = 2 * ↑n + 1\nh₇ : a n = 2 * ↑n + 1\nh₈ : a (n + 1) = 2 * (↑n + 1) + 1\nh₉₂ : 2 * (↑n + 1) + 1 ≥ 0\nh₉₃ : √(2 * (↑n + 1) + 1) = 2 * (↑n + 1) + 1 - 2\n⊢ √(2 * (↑n + 1) + 1) = 2 * (↑n + 1) + 1 - 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 39,
+          "column": 49
+        },
+        "endPos": {
+          "line": 52,
+          "column": 59
+        },
+        "data": "unsolved goals\na : ℕ → ℝ\nh₀ : a 0 = 1\nh₁ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nn : ℕ\nhn : n ≥ 1\nh₃ : a 0 = 1\nh₄ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nh₅ : a 1 = 5\nh₆ : ∀ n ≥ 1, a n = 2 * ↑n + 1\nh₇ : a n = 2 * ↑n + 1\nh₈ : a (n + 1) = 2 * (↑n + 1) + 1\nh₉₁ : √(2 * (↑n + 1) + 1) = 2 * (↑n + 1) + 1 - 2\n⊢ 2 * ↑n + 1 - √(2 * (↑n + 1) + 1) = 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 56
+        },
+        "endPos": {
+          "line": 52,
+          "column": 59
+        },
+        "data": "unsolved goals\na : ℕ → ℝ\nh₀ : a 0 = 1\nh₁ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nn : ℕ\nhn : n ≥ 1\nh₃ : a 0 = 1\nh₄ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nh₅ : a 1 = 5\nh₆ : ∀ n ≥ 1, a n = 2 * ↑n + 1\nh₇ : a n = 2 * ↑n + 1\nh₈ : a (n + 1) = 2 * (↑n + 1) + 1\nh₉ : a n - √(a (n + 1)) = 2\n⊢ a n - √(a (n + 1)) = 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 46
+        },
+        "endPos": {
+          "line": 52,
+          "column": 59
+        },
+        "data": "unsolved goals\na : ℕ → ℝ\nh₀ : a 0 = 1\nh₁ : ∀ (n : ℕ), a (n + 1) = ∏ k ∈ Finset.range (n + 1), a k + 4\nh₂ : ∀ n ≥ 1, a n - √(a (n + 1)) = 2\n⊢ ∀ n ≥ 1, a n - √(a (n + 1)) = 2"
+      }
+    ],
+    "error_step": null,
+    "error_line": 48,
+    "audit": null
+  },
+  "seconds": 1.0518705416470766,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "a954bc3d8b21ad367df1bfe55a570f2532b72685cdae68ce8e1148f3b80bcb0a",
+  "offset": 5,
+  "pid": "numbertheory_aneqprodakp4_anmsqrtanp1eq2",
+  "arm": "b",
+  "end": 1024,
+  "source": "79f0ace50348f49ee8b1d716af3de7d46e75db8f80d529b437fe59c43a6bce38"
+}

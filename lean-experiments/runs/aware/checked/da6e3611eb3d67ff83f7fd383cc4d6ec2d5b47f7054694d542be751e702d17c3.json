@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_74166 (a b c : ℕ) (h : a * b * c = 1) : a = 1 ∧ b = 1 ∧ c = 1 := by",
+ "body": "  -- Plan: We will use the fact that the product of natural numbers is 1 to deduce that each of them must be 1.\n  have h₁ : a = 1 := by\n    -- Prove that a = 1\n    have h₂ : a ∣ 1 := by\n      -- Since a * b * c = 1, a divides 1\n      use b * c\n      linarith\n    -- The only positive divisors of 1 are 1 and 1, so a must be 1\n    have h₃ : a ≤ 1 := Nat.le_of_dvd (by norm_num) h₂\n    have h₄ : a ≥ 1 := by\n      by_contra h₅\n      -- If a is not ≥ 1, then a = 0, which contradicts a * b * c = 1\n      have h₆ : a = 0 := by\n        omega\n      rw [h₆] at h\n      norm_num at h ⊢\n      <;> simp_all [Nat.mul_assoc]\n      <;> nlinarith\n    -- Since a is a natural number and 1 ≤ a ≤ 1, a must be 1\n    omega\n  \n  have h₂ : b = 1 := by\n    -- Prove that b = 1\n    have h₃ : b ∣ 1 := by\n      -- Since a * b * c = 1 and a = 1, we have b * c = 1, so b divides 1\n      use c\n      nlinarith\n    -- The only positive divisors of 1 are 1 and 1, so b must be 1\n    have h₄ : b ≤ 1 := Nat.le_of_dvd (by norm_num) h₃\n    have h₅ : b ≥ 1 := by\n      by_contra h₆\n      -- If b is not ≥ 1, then b = 0, which contradicts b * c = 1\n      have h₇ : b = 0 := by\n        omega\n      rw [h₇] at h\n      norm_num at h ⊢\n      <;> simp_all [Nat.mul_assoc]\n      <;> nlinarith\n    -- Since b is a natural number and 1 ≤ b ≤ 1, b must be 1\n    omega\n  \n  have h₃ : c = 1 := by\n    -- Prove that c = 1\n    have h₄ : c ∣ 1 := by\n      -- Since a * b * c = 1 and a = 1, b = 1, we have c = 1, so c divides 1\n      use 1\n      nlinarith\n    -- The only positive divisors of 1 are 1 and 1, so c must be 1\n    have h₅ : c ≤ 1 := Nat.le_of_dvd (by norm_num) h₄\n    have h₆ : c ≥ 1 := by\n      by_contra h₇\n      -- If c is not ≥ 1, then c = 0, which contradicts c = 1\n      have h₈ : c = 0 := by\n        omega\n      rw [h₈] at h\n      norm_num at h ⊢\n      <;> simp_all [Nat.mul_assoc]\n      <;> nlinarith\n    -- Since c is a natural number and 1 ≤ c ≤ 1, c must be 1\n    omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 50,
+    "column": 6
+   },
+   "endPos": {
+    "line": 50,
+    "column": 15
+   },
+   "data": "linarith failed to find a contradiction\ncase h.h1.h\na b c : ℕ\nh : a * b * c = 1\nh₁ : a = 1\nh₂ : b = 1\na✝ : 1 < c * 1\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 32,
+ "error_line": 47,
+ "audit": null,
+ "seconds": 0.8016148181632161,
+ "limit": 45
+}

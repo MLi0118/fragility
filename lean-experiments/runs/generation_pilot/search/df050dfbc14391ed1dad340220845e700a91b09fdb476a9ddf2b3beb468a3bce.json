@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1987_p6 (p : ℕ) (f : ℕ → ℕ) (h₀ : ∀ x, f x = x ^ 2 + x + p)\n  (h₀ : ∀ k : ℕ, k ≤ Nat.floor (Real.sqrt (p / 3)) → Nat.Prime (f k)) :\n   ∀ i ≤ p - 2, Nat.Prime (f i) := by",
+ "body": "  -- Plan: We will show that for all i ≤ p - 2, f(i) is prime.\n  have h₁ := h₀ 0\n  have h₂ := h₀ 1\n  have h₃ := h₀ (p - 1)\n  have h₄ := h₀ (p - 2)\n  have h₅ := h₀ (Nat.floor (Real.sqrt (p / 3)))\n  have h₆ := h₀ 0\n  have h₇ := h₀ 1\n  have h₈ := h₀ (p - 1)\n  have h₉ := h₀ (p - 2)\n  simp_all [h₀]\n  <;> norm_num\n  <;> (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 155
+   },
+   "endPos": {
+    "line": 18,
+    "column": 165
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 161
+   },
+   "endPos": {
+    "line": 19,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 35
+   },
+   "endPos": {
+    "line": 19,
+    "column": 182
+   },
+   "data": "unsolved goals\np : ℕ\nf : ℕ → ℕ\nh₀✝ : ∀ (x : ℕ), f x = x ^ 2 + x + p\nh₀ : ∀ k ≤ ⌊√↑p / √3⌋₊, (k ^ 2 + k + p).Prime\nh₁ : p.Prime\nh₂ : 1 ≤ √↑p / √3 → (2 + p).Prime\n⊢ ∀ i ≤ p - 2, (i ^ 2 + i + p).Prime"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 1.8697850350290537
+}

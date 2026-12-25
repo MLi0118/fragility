@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_50329 (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : (a - 2 / b) * (b - 1 / a) = 3 / 2) : a + 2 * b ≥ 2 := by",
+ "body": "  -- Plan: Use the AM-GM inequality to prove the desired inequality.\n  have h₁ : 0 < a * b := mul_pos ha hb\n  have h₂ : 0 < a * b * a := by positivity\n  have h₃ : 0 < a * b * b := by positivity\n  field_simp [ha.ne', hb.ne', h₁.ne', h₂.ne', h₃.ne'] at hab ⊢\n  ring_nf at hab ⊢\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 161
+   },
+   "endPos": {
+    "line": 10,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 130
+   },
+   "endPos": {
+    "line": 10,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nha : 0 < a\nhb : 0 < b\nh₁ : 0 < a * b\nh₂ : 0 < a * b * a\nh₃ : 0 < a * b * b\nhab : 4 - a * b * 6 + a ^ 2 * b ^ 2 * 2 = a * b * 3\n⊢ 2 ≤ a + b * 2"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 1.1772253522649407,
+ "limit": 45
+}

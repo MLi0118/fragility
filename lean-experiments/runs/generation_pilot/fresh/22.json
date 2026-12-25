@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_34871 : ∀ x : ℕ, ∑ n in Finset.range x, 2^(n-1) = 2^x - 1 := by",
+ "body": "   intro x\n   have h : ∑ n in Finset.range x, 2^(n-1) = 2^x - 1 := by\n     have h₁ : ∀ x : ℕ, ∑ n in Finset.range x, 2^(n-1) = 2^x - 1 := by\n       intro x\n       induction x with\n       | zero => simp\n       | succ x ih =>\n         rw [Finset.sum_range_succ, ih]\n         cases x with\n         | zero => simp\n         | succ x =>\n           simp [Nat.pow_succ, Nat.mul_succ, Nat.mul_zero, Nat.add_zero] at *\n           <;> ring_nf at *\n           <;> omega\n     exact h₁ x\n",
+ "parsed": "parsed",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 15
+   },
+   "endPos": {
+    "line": 17,
+    "column": 20
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 1\nwhere\n a := ↑2 ^ x"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 18
+   },
+   "endPos": {
+    "line": 17,
+    "column": 20
+   },
+   "data": "unsolved goals\ncase succ.succ\nx✝ x : ℕ\nih : ∑ x ∈ Finset.range (1 + x), 2 ^ (x - 1) = 2 ^ x * 2 - 1\n⊢ 2 ^ x * 2 - 1 + 2 ^ x = 2 ^ x * 4 - 1"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 88
+   },
+   "endPos": {
+    "line": 18,
+    "column": 15
+   },
+   "data": "unsolved goals\nx : ℕ\nh : ∑ n ∈ Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1\n⊢ ∑ n ∈ Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1"
+  }
+ ],
+ "error_step": 14,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 0.5038761906325817
+}

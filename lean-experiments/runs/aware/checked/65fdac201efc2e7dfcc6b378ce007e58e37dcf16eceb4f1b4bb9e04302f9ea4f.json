@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2003_p17 (x y : ℝ) (h₀ : 0 < x ∧ 0 < y) (h₁ : Real.log (x * y ^ 3) = 1)\n  (h₂ : Real.log (x ^ 2 * y) = 1) : Real.log (x * y) = 3 / 5 := by",
+ "body": "  -- Plan: Solve for log(x) and log(y) using the given equations and then find log(xy).\n  have h₃ : Real.log x + 3 * Real.log y = 1 := by\n    have h₃₁ : Real.log (x * y ^ 3) = Real.log x + Real.log (y ^ 3) := by\n      rw [Real.log_mul (by linarith) (by\n        have h₄ : 0 < y := by linarith\n        positivity)]\n    have h₃₂ : Real.log (y ^ 3) = 3 * Real.log y := by\n      rw [Real.log_pow]\n      <;> ring_nf\n      <;> norm_num\n    rw [h₃₁, h₃₂] at h₁\n    linarith\n  \n  have h₄ : 2 * Real.log x + Real.log y = 1 := by\n    have h₄₁ : Real.log (x ^ 2 * y) = Real.log (x ^ 2) + Real.log y := by\n      rw [Real.log_mul (by\n        have h₅ : 0 < x := by linarith\n        have h₆ : 0 < y := by linarith\n        positivity) (by\n        have h₅ : 0 < x := by linarith\n        have h₆ : 0 < y := by linarith\n        positivity)]\n    have h₄₂ : Real.log (x ^ 2) = 2 * Real.log x := by\n      rw [Real.log_pow]\n      <;> ring_nf\n      <;> norm_num\n    rw [h₄₁, h₄₂] at h₂\n    linarith\n  \n  have h₅ : Real.log x = 1 / 5 := by\n    have h₅₁ : Real.log x = 1 / 5 := by\n      linarith\n    exact h₅₁\n  \n  have h₆ : Real.log y = 3 / 5 := by\n    have h₆₁ : Real.log y = 3 / 5 := by\n      linarith\n    exact h₆₁\n  \n  have h₇ : Real.log (x * y) = 3 / 5 := by\n    have h₇₁ : Real.log (x * y) = Real.log x + Real.log y := by\n      have h₇₂ : 0 < x := by linarith\n      have h₇₃ : 0 < y := by linarith\n      have h₇₄ : 0 < x * y := by positivity\n      have h₇₅ : Real.log (x * y) = Real.log x + Real.log y := by\n        rw [Real.log_mul (by positivity) (by positivity)]\n      exact h₇₅\n    rw [h₇₁, h₅, h₆]\n    <;> ring_nf\n    <;> norm_num\n    <;> linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 36,
+    "column": 6
+   },
+   "endPos": {
+    "line": 36,
+    "column": 14
+   },
+   "data": "linarith failed to find a contradiction\ncase h2.h\nx y : ℝ\nh₀ : 0 < x ∧ 0 < y\nh₁ : (x * y ^ 3).log = 1\nh₂ : (x ^ 2 * y).log = 1\nh₃ : x.log + 3 * y.log = 1\nh₄ : 2 * x.log + y.log = 1\na✝ : 1 / 5 < x.log\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 29,
+ "error_line": 32,
+ "audit": null,
+ "seconds": 0.7841520309448242,
+ "limit": 45
+}

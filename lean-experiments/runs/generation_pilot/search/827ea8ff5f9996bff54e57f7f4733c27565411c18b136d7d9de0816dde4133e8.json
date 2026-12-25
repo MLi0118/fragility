@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1987_p4 (f : ℕ → ℕ) : ∃ n, f (f n) ≠ n + 1987 := by",
+ "body": "  -- Plan: Choose n = 0 and show that f(f(0)) ≠ 1987\n  use 0\n  by_contra h\n  -- Assume for contradiction that f(f(0)) = 1987\n  have h₁ : f (f 0) = 1987 := by\n    simpa using h\n  -- Use the fact that f is a function from ℕ to ℕ and cannot produce a number outside its codomain\n  have h₂ : f (f 0) ≥ 0 := by\n    exact Nat.zero_le _\n  -- Use the fact that f is a function from ℕ to ℕ and cannot produce a number outside its codomain\n  have h₃ : f 0 ≥ 0 := by\n    exact Nat.zero_le _\n  -- Use the fact that f is a function from ℕ to ℕ and cannot produce a number outside its codomain\n  have h₄ : f (f 0) ≥ 0 := by\n    exact Nat.zero_le _\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 161
+   },
+   "endPos": {
+    "line": 19,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 61
+   },
+   "endPos": {
+    "line": 19,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase h\nf : ℕ → ℕ\nh : f (f 0) = 0 + 1987\nh₁ : f (f 0) = 1987\nh₂ : f (f 0) ≥ 0\nh₃ : f 0 ≥ 0\nh₄ : f (f 0) ≥ 0\n⊢ False"
+  }
+ ],
+ "error_step": 11,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 0.31562084425240755
+}

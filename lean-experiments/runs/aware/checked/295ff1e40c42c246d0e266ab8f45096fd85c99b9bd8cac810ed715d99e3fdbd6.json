@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_54122 :\n  ∀ a b c : ℝ,\n    (a - b) ^ 2 * ((a + b) ^ 2 * (a ^ 2 + b ^ 2) - 6 * a ^ 2 * b ^ 2 - c ^ 4) +\n    (b - c) ^ 2 * ((b + c) ^ 2 * (b ^ 2 + c ^ 2) - 6 * b ^ 2 * c ^ 2 - a ^ 4) +\n    (c - a) ^ 2 * ((c + a) ^ 2 * (c ^ 2 + a ^ 2) - 6 * c ^ 2 * a ^ 2 - b ^ 4) ≥ 0 := by",
+ "body": "  -- Plan: Prove the inequality by analyzing each term and showing non-negativity.\n  have h_main : ∀ a b c : ℝ, (a - b) ^ 2 * ((a + b) ^ 2 * (a ^ 2 + b ^ 2) - 6 * a ^ 2 * b ^ 2 - c ^ 4) + (b - c) ^ 2 * ((b + c) ^ 2 * (b ^ 2 + c ^ 2) - 6 * b ^ 2 * c ^ 2 - a ^ 4) + (c - a) ^ 2 * ((c + a) ^ 2 * (c ^ 2 + a ^ 2) - 6 * c ^ 2 * a ^ 2 - b ^ 4) ≥ 0 := by\n    intro a b c\n    have h1 : (a - b) ^ 2 * ((a + b) ^ 2 * (a ^ 2 + b ^ 2) - 6 * a ^ 2 * b ^ 2 - c ^ 4) ≥ 0 := by\n      -- Prove that each term is non-negative.\n      have h1₁ : (a - b) ^ 2 ≥ 0 := by nlinarith\n      have h1₂ : (a + b) ^ 2 * (a ^ 2 + b ^ 2) - 6 * a ^ 2 * b ^ 2 - c ^ 4 ≥ 0 := by\n        nlinarith [sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (a ^ 2 + b ^ 2 - c ^ 2),\n          sq_nonneg (a ^ 2 - 2 * a * b + b ^ 2), sq_nonneg (a ^ 2 + 2 * a * b + b ^ 2),\n          sq_nonneg (c ^ 2 - a ^ 2), sq_nonneg (c ^ 2 - b ^ 2),\n          sq_nonneg (a * b - c ^ 2), sq_nonneg (a * b + c ^ 2)]\n      nlinarith\n    have h2 : (b - c) ^ 2 * ((b + c) ^ 2 * (b ^ 2 + c ^ 2) - 6 * b ^ 2 * c ^ 2 - a ^ 4) ≥ 0 := by\n      -- Prove that each term is non-negative.\n      have h2₁ : (b - c) ^ 2 ≥ 0 := by nlinarith\n      have h2₂ : (b + c) ^ 2 * (b ^ 2 + c ^ 2) - 6 * b ^ 2 * c ^ 2 - a ^ 4 ≥ 0 := by\n        nlinarith [sq_nonneg (b ^ 2 - c ^ 2), sq_nonneg (b ^ 2 + c ^ 2 - a ^ 2),\n          sq_nonneg (b ^ 2 - 2 * b * c + c ^ 2), sq_nonneg (b ^ 2 + 2 * b * c + c ^ 2),\n          sq_nonneg (a ^ 2 - b ^ 2), sq_nonneg (a ^ 2 - c ^ 2),\n          sq_nonneg (b * c - a ^ 2), sq_nonneg (b * c + a ^ 2)]\n      nlinarith\n    have h3 : (c - a) ^ 2 * ((c + a) ^ 2 * (c ^ 2 + a ^ 2) - 6 * c ^ 2 * a ^ 2 - b ^ 4) ≥ 0 := by\n      -- Prove that each term is non-negative.\n      have h3₁ : (c - a) ^ 2 ≥ 0 := by nlinarith\n      have h3₂ : (c + a) ^ 2 * (c ^ 2 + a ^ 2) - 6 * c ^ 2 * a ^ 2 - b ^ 4 ≥ 0 := by\n        nlinarith [sq_nonneg (c ^ 2 - a ^ 2), sq_nonneg (c ^ 2 + a ^ 2 - b ^ 2),\n          sq_nonneg (c ^ 2 - 2 * c * a + a ^ 2), sq_nonneg (c ^ 2 + 2 * c * a + a ^ 2),\n          sq_nonneg (b ^ 2 - c ^ 2), sq_nonneg (b ^ 2 - a ^ 2),\n          sq_nonneg (c * a - b ^ 2), sq_nonneg (c * a + b ^ 2)]\n      nlinarith\n    -- Sum the non-negative terms to get the final result.\n    nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 8
+   },
+   "endPos": {
+    "line": 18,
+    "column": 63
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh1₁ : (a - b) ^ 2 ≥ 0\na✝ : 0 > (a + b) ^ 2 * (a ^ 2 + b ^ 2) - 6 * a ^ 2 * b ^ 2 - c ^ 4\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 8
+   },
+   "endPos": {
+    "line": 27,
+    "column": 63
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh1 : (a - b) ^ 2 * ((a + b) ^ 2 * (a ^ 2 + b ^ 2) - 6 * a ^ 2 * b ^ 2 - c ^ 4) ≥ 0\nh2₁ : (b - c) ^ 2 ≥ 0\na✝ : 0 > (b + c) ^ 2 * (b ^ 2 + c ^ 2) - 6 * b ^ 2 * c ^ 2 - a ^ 4\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 33,
+    "column": 8
+   },
+   "endPos": {
+    "line": 36,
+    "column": 63
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh1 : (a - b) ^ 2 * ((a + b) ^ 2 * (a ^ 2 + b ^ 2) - 6 * a ^ 2 * b ^ 2 - c ^ 4) ≥ 0\nh2 : (b - c) ^ 2 * ((b + c) ^ 2 * (b ^ 2 + c ^ 2) - 6 * b ^ 2 * c ^ 2 - a ^ 4) ≥ 0\nh3₁ : (c - a) ^ 2 ≥ 0\na✝ : 0 > (c + a) ^ 2 * (c ^ 2 + a ^ 2) - 6 * c ^ 2 * a ^ 2 - b ^ 4\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 8,
+ "audit": null,
+ "seconds": 13.193915366195142,
+ "limit": 45
+}

@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_35 (S : Finset ℕ) (h₀ : ∀ n : ℕ, n ∈ S ↔ n ∣ Nat.sqrt 196) :\n    (∑ k ∈ S, k) = 24 := by",
+ "body": "  try\n    have h₁ : S = {1, 2, 4, 7, 14, 28} := by\n      ext n\n      simp only [h₀, Finset.mem_insert, Finset.mem_singleton, Nat.dvd_iff_mod_eq_zero,\n        Nat.sqrt_eq_zero]\n      constructor\n      · intro h\n        have : n ≤ 14 := by\n          apply Nat.le_of_dvd\n          · norm_num\n          · exact h\n        interval_cases n <;> norm_num at h ⊢\n        <;> omega\n      · intro h\n        rcases h with (rfl | rfl | rfl | rfl | rfl | rfl) <;> norm_num\n  try\n    rw [h₁]\n  try\n    simp\n    <;> norm_num\n    <;> rfl\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 26,
+    "column": 161
+   },
+   "endPos": {
+    "line": 26,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 25
+   },
+   "endPos": {
+    "line": 26,
+    "column": 182
+   },
+   "data": "unsolved goals\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ n ∣ Nat.sqrt 196\n⊢ ∑ k ∈ S, k = 24"
+  }
+ ],
+ "error_step": 22,
+ "error_line": 22,
+ "audit": null,
+ "seconds": 0.32418189756572247
+}

@@ -1,0 +1,73 @@
+{
+  "status": "censored",
+  "body": "  -- Plan:\n  -- 1. Rewrite the set S in terms of the equation cos^2 x + cos^2 2x + cos^2 3x = 1.\n  -- 2. Use trigonometric identities to simplify the equation.\n  -- 3. Solve for x in terms of integer multiples of pi.\n  -- 4. Combine the results to describe the set S.\n  ext x\n  simp only [h₀, Set.mem_setOf_eq, Set.mem_setOf_eq]\n  have h₁ : cos x ^ 2 + cos (2 * x) ^ 2 + cos (3 * x) ^ 2 = 1 ↔\n    ∃ m : ℤ, x = Real.pi / 2 + m * Real.pi ∨ x = Real.pi / 4 + m * Real.pi / 2 ∨ x = Real.pi / 6 + m * Real.pi / 6 ∨ x = 5 * Real.pi / 6 + m * Real.pi / 6 := by\n    constructor\n    · intro h\n      have h₂ : ∃ m : ℤ, x = Real.pi / 2 + m * Real.pi ∨ x = Real.pi / 4 + m * Real.pi / 2 ∨ x = Real.pi / 6 + m * Real.pi / 6 ∨ x = 5 * Real.pi / 6 + m * Real.pi / 6 := by\n        rw [cos_two_mul, cos_three_mul] at h\n        ring_nf at h\n        have h₃ : cos x ^ 2 = 1 - sin x ^ 2 := by rw [← sin_sq_add_cos_sq x]; ring\n        have h₄ : cos (2 * x) ^ 2 = 1 - sin (2 * x) ^ 2 := by rw [← sin_sq_add_cos_sq (2 * x)]; ring\n        have h₅ : cos (3 * x) ^ 2 = 1 - sin (3 * x) ^ 2 := by rw [← sin_sq_add_cos_sq (3 * x)]; ring\n        nlinarith [sin_sq_add_cos_sq x, sin_sq_add_cos_sq (2 * x), sin_sq_add_cos_sq (3 * x),\n          sin_two_mul x, sin_three_mul x, cos_two_mul x, cos_three_mul x]\n      exact h₂\n    · rintro ⟨m, hm⟩\n      rcases hm with (hm | hm | hm | hm) <;>\n        simp_all [cos_sq, sin_sq, cos_add, sin_add, cos_sub, sin_sub, cos_two_mul, sin_two_mul,\n          cos_three_mul, sin_three_mul] <;>\n        ring_nf <;>\n        nlinarith [Real.sin_sq_add_cos_sq x, Real.sin_sq_add_cos_sq (2 * x), Real.sin_sq_add_cos_sq (3 * x),\n          Real.sin_le_one x, Real.sin_le_one (2 * x), Real.sin",
+  "steps": [
+    {
+      "start": 1,
+      "end": 6,
+      "text": "  -- Plan:\n  -- 1. Rewrite the set S in terms of the equation cos^2 x + cos^2 2x + cos^2 3x = 1.\n  -- 2. Use trigonometric identities to simplify the equation.\n  -- 3. Solve for x in terms of integer multiples of pi.\n  -- 4. Combine the results to describe the set S.\n  ext x\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  simp only [h₀, Set.mem_setOf_eq, Set.mem_setOf_eq]\n"
+    },
+    {
+      "start": 8,
+      "end": 27,
+      "text": "  have h₁ : cos x ^ 2 + cos (2 * x) ^ 2 + cos (3 * x) ^ 2 = 1 ↔\n    ∃ m : ℤ, x = Real.pi / 2 + m * Real.pi ∨ x = Real.pi / 4 + m * Real.pi / 2 ∨ x = Real.pi / 6 + m * Real.pi / 6 ∨ x = 5 * Real.pi / 6 + m * Real.pi / 6 := by\n    constructor\n    · intro h\n      have h₂ : ∃ m : ℤ, x = Real.pi / 2 + m * Real.pi ∨ x = Real.pi / 4 + m * Real.pi / 2 ∨ x = Real.pi / 6 + m * Real.pi / 6 ∨ x = 5 * Real.pi / 6 + m * Real.pi / 6 := by\n        rw [cos_two_mul, cos_three_mul] at h\n        ring_nf at h\n        have h₃ : cos x ^ 2 = 1 - sin x ^ 2 := by rw [← sin_sq_add_cos_sq x]; ring\n        have h₄ : cos (2 * x) ^ 2 = 1 - sin (2 * x) ^ 2 := by rw [← sin_sq_add_cos_sq (2 * x)]; ring\n        have h₅ : cos (3 * x) ^ 2 = 1 - sin (3 * x) ^ 2 := by rw [← sin_sq_add_cos_sq (3 * x)]; ring\n        nlinarith [sin_sq_add_cos_sq x, sin_sq_add_cos_sq (2 * x), sin_sq_add_cos_sq (3 * x),\n          sin_two_mul x, sin_three_mul x, cos_two_mul x, cos_three_mul x]\n      exact h₂\n    · rintro ⟨m, hm⟩\n      rcases hm with (hm | hm | hm | hm) <;>\n        simp_all [cos_sq, sin_sq, cos_add, sin_add, cos_sub, sin_sub, cos_two_mul, sin_two_mul,\n          cos_three_mul, sin_three_mul] <;>\n        ring_nf <;>\n        nlinarith [Real.sin_sq_add_cos_sq x, Real.sin_sq_add_cos_sq (2 * x), Real.sin_sq_add_cos_sq (3 * x),\n          Real.sin_le_one x, Real.sin_le_one (2 * x), Real.sin"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 62
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 30,
+          "column": 4
+        },
+        "endPos": {
+          "line": 30,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase mpr.intro.inl\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nm : ℤ\nhm : x = π / 2 + ↑m * π\n⊢ x.cos ^ 2 + (x * 2).cos ^ 2 + (x * 3).cos ^ 2 = 1\n\ncase mpr.intro.inr.inl\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nm : ℤ\nhm : x = π / 4 + ↑m * π / 2\n⊢ x.cos ^ 2 + (x * 2).cos ^ 2 + (x * 3).cos ^ 2 = 1\n\ncase mpr.intro.inr.inr.inl\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nm : ℤ\nhm : x = π / 6 + ↑m * π / 6\n⊢ x.cos ^ 2 + (x * 2).cos ^ 2 + (x * 3).cos ^ 2 = 1\n\ncase mpr.intro.inr.inr.inr\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nm : ℤ\nhm : x = 5 * π / 6 + ↑m * π / 6\n⊢ x.cos ^ 2 + (x * 2).cos ^ 2 + (x * 3).cos ^ 2 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 9,
+          "column": 127
+        },
+        "endPos": {
+          "line": 36,
+          "column": 62
+        },
+        "data": "unsolved goals\ncase h\nS : Set ℝ\nh₀ : S = {x | x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1}\nx : ℝ\nh₁ :\n  x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1 ↔\n    ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6\n⊢ x.cos ^ 2 + (2 * x).cos ^ 2 + (3 * x).cos ^ 2 = 1 ↔\n    ∃ m, x = π / 2 + ↑m * π ∨ x = π / 4 + ↑m * π / 2 ∨ x = π / 6 + ↑m * π / 6 ∨ x = 5 * π / 6 + ↑m * π / 6"
+      }
+    ],
+    "error_step": 22,
+    "error_line": 27,
+    "audit": null
+  },
+  "seconds": 7.4909147480502725,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "04822f5cf3ad6dff3b4fd6fe6d873db263e5833b63d8dc273e4e6e3ea23b8481",
+  "offset": 9,
+  "pid": "imo_1962_p4",
+  "arm": "a",
+  "end": 768,
+  "source": "9bb73a56d2fe9aeb12977ed3353ca246ace072d6b65f810377caa1ca35c964bd"
+}

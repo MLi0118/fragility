@@ -1,0 +1,86 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will use the fact that the square root of 43 is positive and the properties of exponents to simplify the expression.\n  have h₀ : Real.sqrt 43 > 0 := Real.sqrt_pos.mpr (by norm_num)\n  have h₁ : (52 + 6 * Real.sqrt 43) > 0 := by positivity\n  have h₂ : (52 - 6 * Real.sqrt 43) > 0 := by\n    nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43]\n  have h₃ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (1 + (1 / 2 : ℝ)) := by\n    norm_num\n  have h₄ : (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (1 + (1 / 2 : ℝ)) := by\n    norm_num\n  rw [h₃, h₄]\n  have h₅ : (52 + 6 * Real.sqrt 43) ^ (1 + (1 / 2 : ℝ)) = (52 + 6 * Real.sqrt 43) * Real.sqrt (52 + 6 * Real.sqrt 43) := by\n    rw [Real.rpow_add (by positivity : (52 + 6 * Real.sqrt 43 : ℝ) > 0)]\n    <;> simp [Real.sqrt_eq_rpow, ← Real.rpow_mul, ← Real.rpow_mul, mul_comm]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n  have h₆ : (52 - 6 * Real.sqrt 43) ^ (1 + (1 / 2 : ℝ)) = (52 - 6 * Real.sqrt 43) * Real.sqrt (52 - 6 * Real.sqrt 43) := by\n    rw [Real.rpow_add (by positivity : (52 - 6 * Real.sqrt 43 : ℝ) > 0)]\n    <;> simp [Real.sqrt_eq_rpow,",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will use the fact that the square root of 43 is positive and the properties of exponents to simplify the expression.\n  have h₀ : Real.sqrt 43 > 0 := Real.sqrt_pos.mpr (by norm_num)\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₁ : (52 + 6 * Real.sqrt 43) > 0 := by positivity\n"
+    },
+    {
+      "start": 4,
+      "end": 5,
+      "text": "  have h₂ : (52 - 6 * Real.sqrt 43) > 0 := by\n    nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43]\n"
+    },
+    {
+      "start": 6,
+      "end": 7,
+      "text": "  have h₃ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (1 + (1 / 2 : ℝ)) := by\n    norm_num\n"
+    },
+    {
+      "start": 8,
+      "end": 9,
+      "text": "  have h₄ : (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (1 + (1 / 2 : ℝ)) := by\n    norm_num\n"
+    },
+    {
+      "start": 10,
+      "end": 10,
+      "text": "  rw [h₃, h₄]\n"
+    },
+    {
+      "start": 11,
+      "end": 16,
+      "text": "  have h₅ : (52 + 6 * Real.sqrt 43) ^ (1 + (1 / 2 : ℝ)) = (52 + 6 * Real.sqrt 43) * Real.sqrt (52 + 6 * Real.sqrt 43) := by\n    rw [Real.rpow_add (by positivity : (52 + 6 * Real.sqrt 43 : ℝ) > 0)]\n    <;> simp [Real.sqrt_eq_rpow, ← Real.rpow_mul, ← Real.rpow_mul, mul_comm]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n"
+    },
+    {
+      "start": 17,
+      "end": 19,
+      "text": "  have h₆ : (52 - 6 * Real.sqrt 43) ^ (1 + (1 / 2 : ℝ)) = (52 - 6 * Real.sqrt 43) * Real.sqrt (52 - 6 * Real.sqrt 43) := by\n    rw [Real.rpow_add (by positivity : (52 - 6 * Real.sqrt 43 : ℝ) > 0)]\n    <;> simp [Real.sqrt_eq_rpow,"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 8,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 23,
+          "column": 32
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 93
+        },
+        "endPos": {
+          "line": 23,
+          "column": 32
+        },
+        "data": "unsolved goals\nh₀ : √43 > 0\nh₁ : 52 + 6 * √43 > 0\nh₂ : 52 - 6 * √43 > 0\nh₃ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) ^ (1 + 1 / 2)\nh₄ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) ^ (1 + 1 / 2)\nh₅ : (52 + 6 * √43) ^ (1 + 1 / 2) = (52 + 6 * √43) * √(52 + 6 * √43)\nh₆ : (52 - 6 * √43) ^ (1 + 1 / 2) = (52 - 6 * √43) * √(52 - 6 * √43)\n⊢ (52 + 6 * √43) ^ (1 + 1 / 2) - (52 - 6 * √43) ^ (1 + 1 / 2) = 828"
+      }
+    ],
+    "error_step": 18,
+    "error_line": 19,
+    "audit": null
+  },
+  "seconds": 0.3740224400535226,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "c38ad573840693e2d19b68fe446580a8b1651559b57c1c3104eca9da37f640ca",
+  "offset": 4,
+  "pid": "aime_1990_p2",
+  "arm": "b",
+  "end": 512,
+  "source": "dc25e5d09a75ddba57a668c150f4db70cef306ce2d6fccfa45cf7cf34eed8701"
+}

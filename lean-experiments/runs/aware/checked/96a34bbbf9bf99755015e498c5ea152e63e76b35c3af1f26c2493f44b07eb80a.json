@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_28715 (a b c : ℝ)\n  (h₀ : 1001 * c - 2002 * a = 4004)\n  (h₁ : 1001 * b + 3003 * a = 5005) :\n  (a + b + c) / 3 = 3 := by",
+ "body": "  -- Plan: Solve for a, b, and c using the given equations and then compute (a + b + c) / 3.\n  -- Step 1: Simplify the equations to find relationships between a, b, and c.\n  -- Step 2: Solve for a, b, and c using the simplified equations.\n  -- Step 3: Compute (a + b + c) / 3 and verify it equals 3.\n  have h₂ : c = 6 := by\n    -- Simplify the first equation to solve for c in terms of a.\n    have h₂₁ : 1001 * c - 2002 * a = 4004 := h₀\n    -- Divide the entire equation by 1001 to simplify.\n    have h₂₂ : c - 2 * a = 4 := by\n      ring_nf at h₂₁ ⊢\n      linarith\n    -- Solve for c in terms of a.\n    have h₂₃ : c = 2 * a + 4 := by linarith\n    -- Substitute c = 2a + 4 into the second equation.\n    have h₂₄ : 1001 * b + 3003 * a = 5005 := h₁\n    -- Simplify the second equation.\n    have h₂₅ : b + 3 * a = 5 := by\n      ring_nf at h₂₄ ⊢\n      linarith\n    -- Solve for b in terms of a.\n    have h₂₆ : b = 5 - 3 * a := by linarith\n    -- Substitute b = 5 - 3a and c = 2a + 4 into the first equation.\n    have h₂₇ : 1001 * c - 2002 * a = 4004 := h₀\n    -- Substitute and solve for a.\n    have h₂₈ : 1001 * (2 * a + 4) - 2002 * a = 4004 := by\n      rw [h₂₃] at h₂₇\n      exact h₂₇\n    have h₂₉ : 2002 * a + 4004 - 2002 * a = 4004 := by linarith\n    have h₃₀ : 4004 = 4004 := by linarith\n    -- Since we have 4004 = 4004, we can solve for a.\n    have h₃₁ : a = a := by rfl\n    -- Solve for a using the simplified equations.\n    have h₃₂ : a = 1 := by\n      nlinarith\n    -- Substitute a = 1 back into c = 2a + 4.\n    have h₃₃ : c = 6 := by\n      rw [h₃₂] at h₂₃\n      linarith\n    exact h₃₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 40,
+    "column": 6
+   },
+   "endPos": {
+    "line": 40,
+    "column": 15
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\na b c : ℝ\nh₀ : 1001 * c - 2002 * a = 4004\nh₁ : 1001 * b + 3003 * a = 5005\nh₂₁ : 1001 * c - 2002 * a = 4004\nh₂₂ : c - 2 * a = 4\nh₂₃ : c = 2 * a + 4\nh₂₄ : 1001 * b + 3003 * a = 5005\nh₂₅ : b + 3 * a = 5\nh₂₆ : b = 5 - 3 * a\nh₂₇ : 1001 * c - 2002 * a = 4004\nh₂₈ : 1001 * (2 * a + 4) - 2002 * a = 4004\nh₂₉ : 2002 * a + 4004 - 2002 * a = 4004\nh₃₀ : 4004 = 4004\nh₃₁ : a = a\na✝ : a < 1\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 20,
+ "error_line": 34,
+ "audit": null,
+ "seconds": 0.8438082877546549,
+ "limit": 45
+}

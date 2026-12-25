@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_44792 (h : ℕ) : (2^(2 * h) * Real.sqrt ((2^(2 * h))) : ℝ) = 2^(3 * h) := by",
+ "body": "  -- Plan: Use properties of exponents and square roots to simplify the expression.\n  have h₁ : (2 : ℝ) ^ (2 * h) ≥ 0 := by positivity\n  have h₂ : Real.sqrt ((2 : ℝ) ^ (2 * h)) = (2 : ℝ) ^ h := by\n    rw [Real.sqrt_eq_iff_sq_eq (by positivity) (by positivity)]\n    -- We need to show that ((2 : ℝ) ^ (2 * h)) = ((2 : ℝ) ^ h) ^ 2\n    have h₃ : ((2 : ℝ) ^ (2 * h)) = ((2 : ℝ) ^ h) ^ 2 := by\n      -- Use the property of exponents: (a^m)^n = a^(m*n)\n      calc\n        ((2 : ℝ) ^ (2 * h)) = ((2 : ℝ) ^ (h + h)) := by ring_nf\n        _ = ((2 : ℝ) ^ h * (2 : ℝ) ^ h) := by rw [pow_add]\n        _ = ((2 : ℝ) ^ h) ^ 2 := by ring\n        _ = ((2 : ℝ) ^ h) ^ 2 := by rfl\n    -- Now we can use the above result to prove the equality\n    linarith",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 100
+   },
+   "endPos": {
+    "line": 17,
+    "column": 12
+   },
+   "data": "unsolved goals\nh : ℕ\nh₁ : 2 ^ (2 * h) ≥ 0\nh₂ : √(2 ^ (2 * h)) = 2 ^ h\n⊢ 2 ^ (2 * h) * √(2 ^ (2 * h)) = 2 ^ (3 * h)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.20134174916893244,
+ "limit": 45
+}

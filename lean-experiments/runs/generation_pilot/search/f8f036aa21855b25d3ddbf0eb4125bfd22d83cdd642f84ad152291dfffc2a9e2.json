@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_44546 (a b c d : ℤ) (ha : a ≠ 0) (hd : d ≠ 0) : (a * b ≡ a * c [ZMOD a * d]) ↔ (b ≡ c [ZMOD d]) := by",
+ "body": "  try\n    have h₁ : (a * b ≡ a * c [ZMOD a * d]) ↔ (b ≡ c [ZMOD d]) := by\n      constructor\n      · -- Assume a * b ≡ a * c [ZMOD a * d]\n        intro h\n        have h₂ : a * b ≡ a * c [ZMOD a * d] := h\n        rw [Int.ModEq] at h₂ ⊢\n        have h₃ : (a * b) % (a * d) = (a * c) % (a * d) := h₂\n        have h₄ : (a * b) % (a * d) = a * (b % d) := by\n          have h₅ : (a * b) % (a * d) = a * (b % d) := by\n            rw [Int.mul_emod, Int.emod_emod]\n            <;> simp [Int.mul_emod, Int.emod_emod]\n            <;> ring_nf at *\n            <;> omega\n          exact h₅\n        have h₅ : (a * c) % (a * d) = a * (c % d) := by\n          have h₆ : (a * c) % (a * d) = a * (c % d) := by\n            rw [Int.mul_emod, Int.emod_emod]\n            <;> simp [Int.mul_emod, Int.emod_emod]\n            <;> ring_nf at *\n            <;> omega\n          exact h₆\n        rw [h₄, h₅] at h₃\n        have h₆ : a * (b % d) = a * (c % d) := by\n          omega\n        have h₇ : b % d = c % d := by\n          apply mul_left_cancel₀ (show (a : ℤ) ≠ 0 by exact ha)\n          linarith\n        exact h₇\n      · -- Prove the reverse direction: if b ≡ c [ZMOD d], then a * b ≡ a * c [ZMOD a * d]\n        intro h\n        have h₂ : b ≡ c [ZMOD d] := h\n        rw [Int.ModEq] at h₂ ⊢\n        have h₃ : b % d = c % d := h₂\n        have h₄ : (a * b) % (a * d) = a * (b % d) := by\n          have h₅ : (a * b) % (a * d) = a * (b % d) := by\n            rw [Int.mul_emod, Int.emod_emod]\n            <;> simp [Int.mul_emod, Int.emod_emod]\n            <;> ring_nf at *\n            <;> omega\n          exact h₅\n        have h₅ : (a * c) % (a * d) = a * (c % d) := by\n          have h₆ : (a * c) % (a * d) = a * (c % d) := by\n            rw [Int.mul_emod, Int.emod_emod]\n            <;> simp [Int.mul_emod, Int.emod_emod]\n            <;> ring_nf at *\n            <;> omega\n          exact h₆\n        rw [h₄, h₅]\n        have h₆ : a * (b % d) = a * (c % d) := by\n          rw [h₃]\n        exact h₆\n  try\n    exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 58,
+    "column": 161
+   },
+   "endPos": {
+    "line": 58,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 126
+   },
+   "endPos": {
+    "line": 58,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c d : ℤ\nha : a ≠ 0\nhd : d ≠ 0\n⊢ a * b ≡ a * c [ZMOD a * d] ↔ b ≡ c [ZMOD d]"
+  }
+ ],
+ "error_step": 55,
+ "error_line": 55,
+ "audit": null,
+ "seconds": 0.23348887357860804
+}

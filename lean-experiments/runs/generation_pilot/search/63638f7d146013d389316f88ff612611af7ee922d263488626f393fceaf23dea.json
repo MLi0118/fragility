@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_920 : ∀ a b c d k : ℝ, k < 3 → 2 * (a * b + b * c + c * d + d * a + a * c + b * d) ≤ a + b + c + d + k * (a * b * c + a * b * d + a * c * d + b * c * d) := by",
+ "body": "  try intro a b c d k hk\n  try\n    have h₁ : 2 * (a * b + b * c + c * d + d * a + a * c + b * d) ≤ a + b + c + d + k * (a * b * c + a * b * d + a * c * d + b * c * d) := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 161
+   },
+   "endPos": {
+    "line": 8,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 183
+   },
+   "endPos": {
+    "line": 8,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c d k : ℝ\nhk : k < 3\n⊢ 2 * (a * b + b * c + c * d + d * a + a * c + b * d) ≤\n    a + b + c + d + k * (a * b * c + a * b * d + a * c * d + b * c * d)"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 5,
+ "audit": null,
+ "seconds": 0.5288052000105381
+}

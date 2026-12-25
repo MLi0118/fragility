@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_128 : ∀ n:ℕ, 6 * 4 ^ n ≡ 6 [ZMOD 9] := by",
+ "body": "  -- Plan: Prove that 6 * 4^n ≡ 6 [ZMOD 9] for all natural numbers n.\n  -- Step 1: Understand the congruence modulo 9.\n  -- Step 2: Compute 4^n mod 9 for small values of n to identify a pattern.\n  -- Step 3: Observe that 4 ≡ 1 [ZMOD 3], so 4^n ≡ 1^n ≡ 1 [ZMOD 3].\n  -- Step 4: Use the fact that 6 ≡ 6 [ZMOD 9] and 4^n ≡ 1 [ZMOD 3] to simplify the problem.\n  -- Step 5: Show that 6 * 4^n ≡ 6 * 1 ≡ 6 [ZMOD 9].\n  intro n\n  have h : (6 : ℤ) * 4 ^ n ≡ 6 [ZMOD 9] := by\n    have h₁ : (4 : ℤ) ^ n % 9 = 1 ∨ (4 : ℤ) ^ n % 9 = 4 := by\n      -- Prove that 4^n mod 9 cycles between 1 and 4.\n      have h₂ : ∀ n : ℕ, (4 : ℤ) ^ n % 9 = 1 ∨ (4 : ℤ) ^ n % 9 = 4 := by\n        intro n\n        induction n with\n        | zero =>\n          norm_num\n        | succ n ih =>\n          cases ih with\n          | inl h =>\n            -- If 4^n ≡ 1 [ZMOD 9], then 4^(n+1) ≡ 4 [ZMOD 9].\n            have h₃ : (4 : ℤ) ^ n % 9 = 1 := h\n            have h₄ : (4 : ℤ) ^ (n + 1) % 9 = 4 := by\n              calc\n                (4 : ℤ) ^ (n + 1) % 9 = (4 : ℤ) ^ n * 4 % 9 := by\n                  ring_nf\n                  <;> simp [pow_succ]\n                  <;> ring_nf\n                _ = ((4 : ℤ) ^ n % 9 * 4 % 9) := by\n                  simp [Int.mul_emod, pow_succ]\n                _ = (1 * 4 % 9) := by rw [h₃]\n                _ = 4 := by norm_num\n            exact Or.inr h₄\n          | inr h =>\n            -- If 4^n ≡ 4 [ZMOD 9], then 4^(n+1) ≡ 1 [ZMOD 9].\n            have h₃ : (4 : ℤ) ^ n % 9 = 4 := h\n            have h₄ : (4 : ℤ) ^ (n + 1) % 9 = 1 := by\n              calc\n                (4 : ℤ) ^ (n + 1) % 9 = (4 : ℤ) ^ n * 4 % 9 := by\n                  ring_nf\n                  <;> simp [pow_succ]\n                  <;> ring_nf\n                _ = ((4 : ℤ) ^ n % 9 * 4 % 9) := by\n                  simp [Int.mul_emod, pow_succ]\n                _ = (4 * 4 % 9) := by rw [h₃]\n                _ = 1 := by norm_num\n            exact Or.inl h₄\n      exact h₂ n\n    -- Use the cycle to simplify the expression.\n    have h₂ : (6 : ℤ) * 4 ^ n ≡ 6 [ZMOD 9] := by\n      rcases h₁ with (h₁ | h₁)\n      · -- Case: 4^n ≡ 1 [ZMOD 9]\n        have h₃ : (6 : ℤ) * 4 ^ n % 9 = 6 := by\n          have h₄ : (4 : ℤ) ^ n % 9 = 1 := h₁\n          have h₅ : (6 : ℤ) * 4 ^ n % 9 = 6 := by\n            calc\n              (6 : ℤ) * 4 ^ n % 9 = (6 * ((4 : ℤ) ^ n % 9)) % 9 := by\n                simp [Int.mul_emod, pow_succ]\n              _ = (6 * 1) % 9 := by rw [h₄]\n              _ = 6 := by norm_num\n          exact h₅\n        have h₆ : (6 : ℤ) * 4 ^ n ≡ 6 [ZMOD 9] := by\n          rw [Int.ModEq]\n          exact h₃\n        exact h₆\n      · -- Case: 4^n ≡ 4 [ZMOD 9]\n        have h₃ : (6 : ℤ) * 4 ^ n % 9 = 6 := by\n          have h₄ : (4 : ℤ) ^ n % 9 = 4 := h₁\n          have h₅ : (6 : ℤ) * 4 ^ n % 9 = 6 := by\n            calc\n              (6 : ℤ) * 4 ^ n % 9 = (6 * ((4 : ℤ) ^ n % 9)) % 9 := by\n                simp [Int.mul_emod, pow_succ]\n              _ = (6 * 4) % 9 := by rw [h₄]\n              _ = 6 := by norm_num\n          exact h₅\n        have h₆ : (6 : ℤ) * 4 ^ n ≡ 6 [ZMOD 9] := by\n          rw [Int.ModEq]\n          exact h₃\n        exact h₆\n    exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 47,
+    "column": 25
+   },
+   "endPos": {
+    "line": 47,
+    "column": 36
+   },
+   "data": "unsolved goals\nn✝ n : ℕ\nh h₃ : 4 ^ n % 9 = 4\n⊢ False"
+  }
+ ],
+ "error_step": 35,
+ "error_line": 44,
+ "audit": null,
+ "seconds": 0.3533588694408536,
+ "limit": 45
+}

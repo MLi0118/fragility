@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_11120 (a : ℝ) (ha : a ∉ Set.range ((↑) : ℚ → ℝ)) :\n   DenseRange (λ n : ℕ => (↑n * a) % 1) := by",
+ "body": "  try\n    have h₁ : a ∉ Set.range ((↑) : ℚ → ℝ) := ha\n  try\n    have h₂ : DenseRange (fun n : ℕ => (n : ℝ) * a % 1) := by\n      have h₃ : Irrational a := by\n        intro h\n        rcases h with ⟨q, hq⟩\n        have h₄ : a = (q : ℝ) := by simpa using hq\n        have h₅ : a ∈ Set.range ((↑) : ℚ → ℝ) := by\n          exact ⟨q, by simp [h₄]⟩\n        exact h₁ h₅\n      have h₄ : DenseRange (fun n : ℕ => (n : ℝ) * a % 1) := by\n        have h₅ : DenseRange (fun n : ℕ => (n : ℝ) * a % 1) := by\n          exact by\n            apply Nat.density_of_irrational h₃\n        exact h₅\n      exact h₄\n  try\n    exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 43
+   },
+   "endPos": {
+    "line": 24,
+    "column": 182
+   },
+   "data": "unsolved goals\na : ℝ\nha h₁ : a ∉ Set.range Rat.cast\n⊢ DenseRange fun n => ↑n * a % 1"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.22955682687461376
+}

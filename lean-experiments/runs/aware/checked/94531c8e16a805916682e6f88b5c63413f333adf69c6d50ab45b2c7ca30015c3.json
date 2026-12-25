@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_18009 : x^2 + y^2 ≥ 1 / 2 ∧ x * y ≤ 1 / 4 → 2 * (x^2 + y^2)^5 ≥ 1 / 16 ∧ 1 / 16 ≥ (x * y)^2 := by",
+ "body": "  -- Plan: Use the given inequalities to derive the desired results\n  intro h\n  have h₁ : 2 * (x^2 + y^2)^5 ≥ 1 / 16 := by\n    have h₂ : x^2 + y^2 ≥ 1 / 2 := h.1\n    have h₃ : x * y ≤ 1 / 4 := h.2\n    have h₄ : (x^2 + y^2) ≥ 1 / 2 := by simpa using h₂\n    have h₅ : (x^2 + y^2)^5 ≥ (1 / 2)^5 := by\n      -- Use the fact that the function \\( f(z) = z^5 \\) is increasing for \\( z \\geq 0 \\)\n      exact pow_le_pow_of_le_left (by positivity) h₄ 5\n    have h₆ : (1 / 2 : ℕ) = 0 := by norm_num\n    have h₇ : (x^2 + y^2)^5 ≥ 0 := by positivity\n    have h₈ : 2 * (x^2 + y^2)^5 ≥ 1\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 9,
+    "column": 40
+   },
+   "endPos": {
+    "line": 9,
+    "column": 54
+   },
+   "data": "try 'simp' instead of 'simpa'\nnote: this linter can be disabled with `set_option linter.unnecessarySimpa false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 12,
+    "column": 12
+   },
+   "endPos": {
+    "line": 12,
+    "column": 33
+   },
+   "data": "`pow_le_pow_of_le_left` has been deprecated, use `pow_le_pow_left` instead"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 42
+   },
+   "endPos": {
+    "line": 15,
+    "column": 35
+   },
+   "data": "unsolved goals\ncase h₈\nx y : ℕ\nh : x ^ 2 + y ^ 2 ≥ 1 / 2 ∧ x * y ≤ 1 / 4\nh₂ : x ^ 2 + y ^ 2 ≥ 1 / 2\nh₃ : x * y ≤ 1 / 4\nh₄ : x ^ 2 + y ^ 2 ≥ 1 / 2\nh₅ : (x ^ 2 + y ^ 2) ^ 5 ≥ (1 / 2) ^ 5\nh₆ : 1 / 2 = 0\nh₇ : (x ^ 2 + y ^ 2) ^ 5 ≥ 0\n⊢ 2 * (x ^ 2 + y ^ 2) ^ 5 ≥ 1\n\nx y : ℕ\nh : x ^ 2 + y ^ 2 ≥ 1 / 2 ∧ x * y ≤ 1 / 4\nh₂ : x ^ 2 + y ^ 2 ≥ 1 / 2\nh₃ : x * y ≤ 1 / 4\nh₄ : x ^ 2 + y ^ 2 ≥ 1 / 2\nh₅ : (x ^ 2 + y ^ 2) ^ 5 ≥ (1 / 2) ^ 5\nh₆ : 1 / 2 = 0\nh₇ : (x ^ 2 + y ^ 2) ^ 5 ≥ 0\nh₈ : 2 * (x ^ 2 + y ^ 2) ^ 5 ≥ 1\n⊢ 2 * (x ^ 2 + y ^ 2) ^ 5 ≥ 1 / 16"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 0.917577613145113,
+ "limit": 45
+}

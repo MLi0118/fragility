@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2008_p8 (x y : ℝ) (h₀ : 0 < x ∧ 0 < y) (h₁ : y ^ 3 = 1)\n  (h₂ : 6 * x ^ 2 = 2 * (6 * y ^ 2)) : x ^ 3 = 2 * Real.sqrt 2 := by",
+ "body": "  -- Plan:\n  -- 1. Solve for y using the given equation y^3 = 1.\n  have h₃ : y = 1 := by\n    nlinarith [pow_two_nonneg y, pow_two_nonneg (y - 1), pow_two_nonneg (y + 1)]\n  -- 2. Substitute y = 1 into the second equation and solve for x.\n  have h₄ : x ^ 2 = 2 := by\n    nlinarith [pow_two_nonneg x, pow_two_nonneg (x - 2), pow_two_nonneg (x + 2)]\n  -- 3. Use the value of x^2 to find x^3.\n  have h₅ : x = Real.sqrt 2 := by\n    apply Eq.symm\n    rw [Real.sqrt_eq_iff_sq_eq] <;> nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 66
+   },
+   "endPos": {
+    "line": 15,
+    "column": 105
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₀ : 0 < x ∧ 0 < y\nh₁ : y ^ 3 = 1\nh₂ : 6 * x ^ 2 = 2 * (6 * y ^ 2)\nh₃ : y = 1\nh₄ : x ^ 2 = 2\nh₅ : x = √2\n⊢ x ^ 3 = 2 * √2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.8333383006975055,
+ "limit": 45
+}

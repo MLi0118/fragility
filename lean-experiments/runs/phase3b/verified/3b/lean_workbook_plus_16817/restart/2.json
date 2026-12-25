@@ -1,0 +1,72 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove that 1/a + 1/b = 21/43 under the given conditions.\n  -- Step 1: Express a^3 + b^3 in terms of a + b and a*b.\n  have h₁ : a * b = 43 / 7 := by\n    have h₂ : a^3 + b^3 = (a + b)^3 - 3 * a * b * (a + b) := by\n      ring\n    rw [h₂] at ha3b3\n    rw [hab] at ha3b3\n    ring_nf at ha3b3 ⊢\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a - 2 * b), sq_nonneg (2 * a - b)]\n  -- Step 2: Use the expression for a*b to find 1/a + 1/b.\n  have h₃ : 1 / a + 1 / b = 21 / 43 := by\n    have h₄ : a ≠ 0 := by\n      by_contra h\n      rw [h] at ha3b3\n      norm_num at ha3b3\n      <;> nlinarith [sq_nonneg (b - 7), sq_nonneg (b + 7), sq_nonneg (b - 2 * 7), sq_nonneg (2 * b - 7)]\n    have h₅ : b ≠ 0 := by\n      by_contra h\n      rw [h] at ha3b3\n      norm_num at ha3b3\n      <;> nlinarith [sq_nonneg (a - 7), sq_nonneg (a + 7), sq_nonneg (a - 2 * 7), sq_nonneg (2 * a - 7)]\n    field_simp [h₄, h₅]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a - 2 * b), sq_nonneg (2 * a - b)]\n  exact h₃\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 9,
+      "text": "  -- Plan: We need to prove that 1/a + 1/b = 21/43 under the given conditions.\n  -- Step 1: Express a^3 + b^3 in terms of a + b and a*b.\n  have h₁ : a * b = 43 / 7 := by\n    have h₂ : a^3 + b^3 = (a + b)^3 - 3 * a * b * (a + b) := by\n      ring\n    rw [h₂] at ha3b3\n    rw [hab] at ha3b3\n    ring_nf at ha3b3 ⊢\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a - 2 * b), sq_nonneg (2 * a - b)]\n"
+    },
+    {
+      "start": 10,
+      "end": 23,
+      "text": "  -- Step 2: Use the expression for a*b to find 1/a + 1/b.\n  have h₃ : 1 / a + 1 / b = 21 / 43 := by\n    have h₄ : a ≠ 0 := by\n      by_contra h\n      rw [h] at ha3b3\n      norm_num at ha3b3\n      <;> nlinarith [sq_nonneg (b - 7), sq_nonneg (b + 7), sq_nonneg (b - 2 * 7), sq_nonneg (2 * b - 7)]\n    have h₅ : b ≠ 0 := by\n      by_contra h\n      rw [h] at ha3b3\n      norm_num at ha3b3\n      <;> nlinarith [sq_nonneg (a - 7), sq_nonneg (a + 7), sq_nonneg (a - 2 * 7), sq_nonneg (2 * a - 7)]\n    field_simp [h₄, h₅]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a + b), sq_nonneg (a - 2 * b), sq_nonneg (2 * a - b)]\n"
+    },
+    {
+      "start": 24,
+      "end": 25,
+      "text": "  exact h₃\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 6
+        },
+        "endPos": {
+          "line": 19,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 24,
+          "column": 6
+        },
+        "endPos": {
+          "line": 24,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_16817' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "source": "b08d9e5f3c85c249983556dd1fe0957e18441c0c18aaaf6e420ff2e772604f8f",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 2.368011835962534
+}

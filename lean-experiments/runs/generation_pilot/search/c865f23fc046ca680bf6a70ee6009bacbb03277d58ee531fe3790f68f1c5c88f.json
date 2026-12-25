@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_63175 : ∀ x y z : ℝ, 2 * (Real.sqrt (x * (y^29 + z^2007)) + Real.sqrt (y^29 * (x + z^2007)) + Real.sqrt (z^2007 * (x + y^29))) ≤ 3 * (x + y^29 + z^2007) := by",
+ "body": "  try\n    intro x y z\n  try\n    have h₁ : Real.sqrt (x * (y^29 + z^2007)) ≤ x * (y^29 + z^2007) + 1 := by\n      by_cases h : x * (y^29 + z^2007) ≥ 0\n      · -- Case: `x * (y^29 + z^2007) ≥ 0`\n        have h₂ : Real.sqrt (x * (y^29 + z^2007)) ≤ x * (y^29 + z^2007) + 1 := by\n          nlinarith [Real.sqrt_nonneg (x * (y^29 + z^2007)), Real.sq_sqrt (by linarith : 0 ≤ x * (y^29 + z^2007)),\n            sq_nonneg (Real.sqrt (x * (y^29 + z^2007)) - 1)]\n        exact h₂\n      · -- Case: `x * (y^29 + z^2007) < 0`\n        have h₂ : Real.sqrt (x * (y^29 + z^2007)) = 0 := by\n          rw [Real.sqrt_eq_zero_of_nonpos] <;> linarith\n        rw [h₂]\n        nlinarith [sq_nonneg x, sq_nonneg (y^29 + z^2007)]\n  try\n    have h₂ : Real.sqrt (y^29 * (x + z^2007)) ≤ y^29 * (x + z^2007) + 1 := by\n      by_cases h : y^29 * (x + z^2007) ≥ 0\n      · -- Case: `y^29 * (x + z^2007) ≥ 0`\n        have h₃ : Real.sqrt (y^29 * (x + z^2007)) ≤ y^29 * (x + z^2007) + 1 := by\n          nlinarith [Real.sqrt_nonneg (y^29 * (x + z^2007)), Real.sq_sqrt (by linarith : 0 ≤ y^29 * (x + z^2007)),\n            sq_nonneg (Real.sqrt (y^29 * (x + z^2007)) - 1)]\n        exact h₃\n      · -- Case: `y^29 * (x + z^2007) < 0`\n        have h₃ : Real.sqrt (y^29 * (x + z^2007)) = 0 := by\n          rw [Real.sqrt_eq_zero_of_nonpos] <;> linarith\n        rw [h₃]\n        nlinarith [sq_nonneg (y^29), sq_nonneg (x + z^2007)]\n  try\n    have h₃ : Real.sqrt (z^2007 * (x + y^29)) ≤ z^2007 * (x + y^29) + 1 := by\n      by_cases h : z^2007 * (x + y^29) ≥ 0\n      · -- Case: `z^2007 * (x + y^29) ≥ 0`\n        have h₄ : Real.sqrt (z^2007 * (x + y^29)) ≤ z^2007 * (x + y^29) + 1 := by\n          nlinarith [Real.sqrt_nonneg (z^2007 * (x + y^29)), Real.sq_sqrt (by linarith : 0 ≤ z^2007 * (x + y^29)),\n            sq_nonneg (Real.sqrt (z^2007 * (x + y^29)) - 1)]\n        exact h₄\n      · -- Case: `z^2007 * (x + y^29) < 0`\n        have h₄ : Real.sqrt (z^2007 * (x + y^29)) = 0 := by\n          rw [Real.sqrt_eq_zero_of_nonpos] <;> linarith\n        rw [h₄]\n        nlinarith [sq_nonneg (z^2007), sq_nonneg (x + y^29)]\n  try\n    have h₄ : 2 * (Real.sqrt (x * (y^29 + z^2007)) + Real.sqrt (y^29 * (x + z^2007)) + Real.sqrt (z^2007 * (x + y^29))) ≤ 3 * (x + y^29 + z^2007) := by\n      nlinarith [h₁, h₂, h₃, sq_nonneg (x - y^29), sq_nonneg (y^29 - z^2007), sq_nonneg (z^2007 - x),\n        sq_nonneg (Real.sqrt (x * (y^29 + z^2007)) - 1), sq_nonneg (Real.sqrt (y^29 * (x + z^2007)) - 1),\n        sq_nonneg (Real.sqrt (z^2007 * (x + y^29)) - 1)]\n  try\n    exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 52,
+    "column": 161
+   },
+   "endPos": {
+    "line": 52,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 183
+   },
+   "endPos": {
+    "line": 52,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y z : ℝ\n⊢ 2 * (√(x * (y ^ 29 + z ^ 2007)) + √(y ^ 29 * (x + z ^ 2007)) + √(z ^ 2007 * (x + y ^ 29))) ≤\n    3 * (x + y ^ 29 + z ^ 2007)"
+  }
+ ],
+ "error_step": 49,
+ "error_line": 49,
+ "audit": null,
+ "seconds": 2.1918299458920956
+}

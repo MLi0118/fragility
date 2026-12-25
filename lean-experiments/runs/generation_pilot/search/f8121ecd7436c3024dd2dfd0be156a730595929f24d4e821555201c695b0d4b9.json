@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_34871 : ∀ x : ℕ, ∑ n in Finset.range x, 2^(n-1) = 2^x - 1 := by",
+ "body": "  try\n    intro x\n  try\n    induction' x with x ih\n  try\n    simp\n  try\n    cases x with\n    | zero => simp\n    | succ x =>\n      simp_all [Finset.sum_range_succ, pow_succ, mul_comm]\n      omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 161
+   },
+   "endPos": {
+    "line": 16,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 88
+   },
+   "endPos": {
+    "line": 16,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase succ\nx : ℕ\nih : ∑ n ∈ Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1\n⊢ ∑ n ∈ Finset.range (x + 1), 2 ^ (n - 1) = 2 ^ (x + 1) - 1"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 1.3693200899288058
+}

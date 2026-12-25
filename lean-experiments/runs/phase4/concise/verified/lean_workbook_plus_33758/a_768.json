@@ -1,0 +1,114 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove that the square of the sum is at least the sum of the weighted squares\n  have h₁ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n    -- Use the Cauchy-Schwarz inequality to establish the desired inequality\n    have h₂ : (∑ i in Finset.range n, x i)^2 = ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j := by\n      -- Expand the square of the sum using double sum\n      have h₃ : (∑ i in Finset.range n, x i)^2 = (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by ring\n      rw [h₃]\n      have h₄ : (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) = ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j := by\n        -- Use the distributive property of multiplication over addition\n        rw [Finset.sum_mul]\n        <;> simp [Finset.mul_sum, mul_comm, mul_assoc, mul_left_comm]\n        <;>\n        rw [Finset.sum_comm]\n        <;>\n        simp [Finset.mul_sum, mul_comm, mul_assoc, mul_left_comm]\n      rw [h₄]\n    rw [h₂]\n    -- Use the fact that the sum of products is greater than or equal to the sum of weighted squares\n    have h₃ : ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n      -- Prove that the double sum is greater than or equal to the sum of weighted squares\n      have h₄ : ∀ i ∈ Finset.range n, ∑ j in Finset.range n, x i * x j ≥ (2 * i - 1) * x i ^ 2 := by\n        intro i hi\n        have h₅ : ∑ j in Finset.range n, x i * x j = x i * ∑ j in Finset.range n, x j := by\n          simp [Finset.mul_sum, mul_comm]\n          <;>\n          ring\n        rw [h₅]\n        have h₆ : x i * ∑ j in Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2 := by\n          have h₇ : x i * ∑ j in Finset.range n, x j = x i * ∑ j in Finset.range n, x j := rfl\n          rw [h₇]\n          have h₈ : x i * ∑ j in Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2 := by\n            -- Use the fact that the sum of x_j is greater than or equal to x_i\n            have h₉ : x i ≤ ∑ j in Finset.range n, x j := by\n              apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n            have h₁₀ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n              have h",
+  "steps": [
+    {
+      "start": 1,
+      "end": 36,
+      "text": "  -- Plan: Prove that the square of the sum is at least the sum of the weighted squares\n  have h₁ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n    -- Use the Cauchy-Schwarz inequality to establish the desired inequality\n    have h₂ : (∑ i in Finset.range n, x i)^2 = ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j := by\n      -- Expand the square of the sum using double sum\n      have h₃ : (∑ i in Finset.range n, x i)^2 = (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by ring\n      rw [h₃]\n      have h₄ : (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) = ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j := by\n        -- Use the distributive property of multiplication over addition\n        rw [Finset.sum_mul]\n        <;> simp [Finset.mul_sum, mul_comm, mul_assoc, mul_left_comm]\n        <;>\n        rw [Finset.sum_comm]\n        <;>\n        simp [Finset.mul_sum, mul_comm, mul_assoc, mul_left_comm]\n      rw [h₄]\n    rw [h₂]\n    -- Use the fact that the sum of products is greater than or equal to the sum of weighted squares\n    have h₃ : ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n      -- Prove that the double sum is greater than or equal to the sum of weighted squares\n      have h₄ : ∀ i ∈ Finset.range n, ∑ j in Finset.range n, x i * x j ≥ (2 * i - 1) * x i ^ 2 := by\n        intro i hi\n        have h₅ : ∑ j in Finset.range n, x i * x j = x i * ∑ j in Finset.range n, x j := by\n          simp [Finset.mul_sum, mul_comm]\n          <;>\n          ring\n        rw [h₅]\n        have h₆ : x i * ∑ j in Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2 := by\n          have h₇ : x i * ∑ j in Finset.range n, x j = x i * ∑ j in Finset.range n, x j := rfl\n          rw [h₇]\n          have h₈ : x i * ∑ j in Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2 := by\n            -- Use the fact that the sum of x_j is greater than or equal to x_i\n            have h₉ : x i ≤ ∑ j in Finset.range n, x j := by\n              apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n            have h₁₀ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n              have h"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 71
+        },
+        "endPos": {
+          "line": 39,
+          "column": 20
+        },
+        "data": "unsolved goals\ncase h\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₅ : ∑ j ∈ Finset.range n, x i * x j = x i * ∑ j ∈ Finset.range n, x j\nh₇ : x i * ∑ j ∈ Finset.range n, x j = x i * ∑ j ∈ Finset.range n, x j\nh₉ : x i ≤ ∑ j ∈ Finset.range n, x j\n⊢ ?m.15040\n\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₅ : ∑ j ∈ Finset.range n, x i * x j = x i * ∑ j ∈ Finset.range n, x j\nh₇ : x i * ∑ j ∈ Finset.range n, x j = x i * ∑ j ∈ Finset.range n, x j\nh₉ : x i ≤ ∑ j ∈ Finset.range n, x j\nh : ?m.15040\n⊢ x i * ∑ j ∈ Finset.range n, x j ≥ x i * x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 34,
+          "column": 80
+        },
+        "endPos": {
+          "line": 39,
+          "column": 20
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₅ : ∑ j ∈ Finset.range n, x i * x j = x i * ∑ j ∈ Finset.range n, x j\nh₇ : x i * ∑ j ∈ Finset.range n, x j = x i * ∑ j ∈ Finset.range n, x j\nh₉ : x i ≤ ∑ j ∈ Finset.range n, x j\nh₁₀ : x i * ∑ j ∈ Finset.range n, x j ≥ x i * x i\n⊢ x i * ∑ j ∈ Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 78
+        },
+        "endPos": {
+          "line": 39,
+          "column": 20
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₅ : ∑ j ∈ Finset.range n, x i * x j = x i * ∑ j ∈ Finset.range n, x j\nh₇ : x i * ∑ j ∈ Finset.range n, x j = x i * ∑ j ∈ Finset.range n, x j\nh₈ : x i * ∑ j ∈ Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2\n⊢ x i * ∑ j ∈ Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 98
+        },
+        "endPos": {
+          "line": 39,
+          "column": 20
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₅ : ∑ j ∈ Finset.range n, x i * x j = x i * ∑ j ∈ Finset.range n, x j\nh₆ : x i * ∑ j ∈ Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2\n⊢ x i * ∑ j ∈ Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 120
+        },
+        "endPos": {
+          "line": 39,
+          "column": 20
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\nh₄ : ∀ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j ≥ (2 * i - 1) * x i ^ 2\n⊢ ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 93
+        },
+        "endPos": {
+          "line": 39,
+          "column": 20
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\nh₃ : ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2\n⊢ ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 140
+        },
+        "endPos": {
+          "line": 39,
+          "column": 20
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₁ : (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 - ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0"
+      }
+    ],
+    "error_step": 28,
+    "error_line": 35,
+    "audit": null
+  },
+  "seconds": 0.26405157521367073,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "828b93a44bb4bb02b19f536cfee530f52cf981ea4b052841fcb3d0d68d79a48c",
+  "offset": 3,
+  "pid": "lean_workbook_plus_33758",
+  "arm": "a",
+  "end": 768,
+  "source": "23fa252e8c437f4070adef05bcb6d98c2fa10c509e573bf54840c0955186b09c"
+}

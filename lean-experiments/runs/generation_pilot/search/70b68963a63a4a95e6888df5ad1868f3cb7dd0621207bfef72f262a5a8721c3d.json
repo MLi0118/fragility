@@ -1,0 +1,47 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_920 : ∀ a b c d k : ℝ, k < 3 → 2 * (a * b + b * c + c * d + d * a + a * c + b * d) ≤ a + b + c + d + k * (a * b * c + a * b * d + a * c * d + b * c * d) := by",
+ "body": "  -- Plan: We will use the fact that k < 3 to bound the expression and prove the inequality.\n  intro a b c d k hk\n  have h₁ : 2 * (a * b + b * c + c * d + d * a + a * c + b * d) ≤ a + b + c + d + k * (a * b * c + a * b * d + a * c * d + b * c * d) := by\n    -- Use nlinarith to handle the inequality, leveraging the fact that k < 3.\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n      mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a + b + c + d)), mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a - b + c - d)),\n      mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a + b - c - d)), mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a - b - c + d)),\n      mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a * b + c * d - a * c - b * d)), mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a * b - c * d + a * c - b * d)),\n      mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a * b + c * d + a * c + b * d)), mul_nonneg (sub_nonneg.mpr hk.le) (sq_nonneg (a * b - c * d - a * c + b * d))]\n  exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 153
+   },
+   "endPos": {
+    "line": 8,
+    "column": 163
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 183
+   },
+   "endPos": {
+    "line": 8,
+    "column": 174
+   },
+   "data": "unsolved goals\na b c d k : ℝ\nhk : k < 3\nh₁ :\n  2 * (a * b + b * c + c * d + d * a + a * c + b * d) ≤\n    a + b + c + d + k * (a * b * c + a * b * d + a * c * d + b * c * d)\n⊢ 2 * (a * b + b * c + c * d + d * a + a * c + b * d) ≤\n    a + b + c + d + k * (a * b * c + a * b * d + a * c * d + b * c * d)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 6
+   },
+   "endPos": {
+    "line": 9,
+    "column": 16
+   },
+   "data": "unexpected identifier; expected command"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 5,
+ "audit": null,
+ "seconds": 0.5728139439597726
+}

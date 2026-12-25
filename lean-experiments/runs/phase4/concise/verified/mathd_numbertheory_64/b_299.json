@@ -1,0 +1,77 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Prove that 39 is the least element in the set { x : ℕ | 30 * x ≡ 42 [MOD 47] }\n  have h₁ : 39 ∈ { x : ℕ | 30 * x ≡ 42 [MOD 47] } := by\n    -- Prove that 39 is in the set\n    norm_num [Nat.ModEq, Nat.ModEq]\n    <;> decide\n  \n  have h₂ : ∀ (x : ℕ), x ∈ { x : ℕ | 30 * x ≡ 42 [MOD 47] } → 39 ≤ x := by\n    -- Prove that 39 is the least element in the set\n    intro x hx\n    have h₃ : 30 * x % 47 = 42 % 47 := by\n      simpa [Nat.ModEq] using hx\n    have h₄ : x ≥ 39 := by\n      by_contra h\n      -- If x < 39, then x ≤ 38\n      have h₅ : x ≤ 38 := by linarith\n      interval_cases x <;> norm_num [Nat.ModEq, Nat.ModEq] at h₃ ⊢ <;> omega\n    linarith\n  \n  exact ⟨h₁, h₂⟩\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Prove that 39 is the least element in the set { x : ℕ | 30 * x ≡ 42 [MOD 47] }\n  have h₁ : 39 ∈ { x : ℕ | 30 * x ≡ 42 [MOD 47] } := by\n    -- Prove that 39 is in the set\n    norm_num [Nat.ModEq, Nat.ModEq]\n    <;> decide\n"
+    },
+    {
+      "start": 6,
+      "end": 17,
+      "text": "  \n  have h₂ : ∀ (x : ℕ), x ∈ { x : ℕ | 30 * x ≡ 42 [MOD 47] } → 39 ≤ x := by\n    -- Prove that 39 is the least element in the set\n    intro x hx\n    have h₃ : 30 * x % 47 = 42 % 47 := by\n      simpa [Nat.ModEq] using hx\n    have h₄ : x ≥ 39 := by\n      by_contra h\n      -- If x < 39, then x ≤ 38\n      have h₅ : x ≤ 38 := by linarith\n      interval_cases x <;> norm_num [Nat.ModEq, Nat.ModEq] at h₃ ⊢ <;> omega\n    linarith\n"
+    },
+    {
+      "start": 18,
+      "end": 20,
+      "text": "  \n  exact ⟨h₁, h₂⟩\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 8
+        },
+        "endPos": {
+          "line": 8,
+          "column": 14
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 71
+        },
+        "endPos": {
+          "line": 19,
+          "column": 76
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'mathd_numbertheory_64' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 0.42234908416867256,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "d31c17e73c40a3cd474b1b9c2bdefae533c834a9195b3d9d9974ebb68ae5fffb",
+  "offset": 3,
+  "pid": "mathd_numbertheory_64",
+  "arm": "b",
+  "end": 299,
+  "source": "672f42dc0fcbd0f8f4b036b774ab33f7e2ccd77975eb240f3e5c18a4bcf11934"
+}

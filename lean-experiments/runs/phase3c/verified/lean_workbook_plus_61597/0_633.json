@@ -1,0 +1,86 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: We will use the fact that the difference between the left and right sides can be expressed as a sum of squares, which is always non-negative.\n  intro x y z\n  have h₁ : x ^ 3 + y ^ 3 + z ^ 3 - (x * y * (x + y) + x * z * (x + z) + y * z * (y + z)) = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z) := by\n    ring\n  have h₂ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z) ≥ 0 := by\n    -- We need to show that the product is non-negative.\n    have h₃ : x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z ≥ 0 := by\n      -- We can rewrite this as a sum of squares:\n      nlinarith [sq_nonneg (x - y), sq_nonneg (x - z), sq_nonneg (y - z)]\n    -- Now we need to consider the sign of (x + y + z).\n    by_cases h₄ : x + y + z ≥ 0\n    · -- Case: x + y + z ≥ 0\n      have h₅ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z) ≥ 0 := by\n        nlinarith\n      exact h₅\n    · -- Case: x + y + z < 0\n      have h₅ : x + y + z < 0 := by linarith\n      have h₆ : x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z ≥ 0 := by\n        nlinarith [sq_nonneg (x - y), sq_nonneg (x - z), sq_nonneg (y - z)]\n      have h₇ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z) ≥ 0 := by\n        nlinarith [sq_nonneg (x - y), sq_nonneg (x - z), sq_nonneg (y - z)]\n      exact h₇\n  -- Using the above, we can conclude the proof.\n  have h₃ : x ^ 3 + y ^ 3 + z ^ 3 ≥ x * y * (x + y) + x * z * (x + z) + y * z * (y + z) := by\n    linarith\n  exact h₃\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will use the fact that the difference between the left and right sides can be expressed as a sum of squares, which is always non-negative.\n  intro x y z\n"
+    },
+    {
+      "start": 3,
+      "end": 4,
+      "text": "  have h₁ : x ^ 3 + y ^ 3 + z ^ 3 - (x * y * (x + y) + x * z * (x + z) + y * z * (y + z)) = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z) := by\n    ring\n"
+    },
+    {
+      "start": 5,
+      "end": 22,
+      "text": "  have h₂ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z) ≥ 0 := by\n    -- We need to show that the product is non-negative.\n    have h₃ : x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z ≥ 0 := by\n      -- We can rewrite this as a sum of squares:\n      nlinarith [sq_nonneg (x - y), sq_nonneg (x - z), sq_nonneg (y - z)]\n    -- Now we need to consider the sign of (x + y + z).\n    by_cases h₄ : x + y + z ≥ 0\n    · -- Case: x + y + z ≥ 0\n      have h₅ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z) ≥ 0 := by\n        nlinarith\n      exact h₅\n    · -- Case: x + y + z < 0\n      have h₅ : x + y + z < 0 := by linarith\n      have h₆ : x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z ≥ 0 := by\n        nlinarith [sq_nonneg (x - y), sq_nonneg (x - z), sq_nonneg (y - z)]\n      have h₇ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z) ≥ 0 := by\n        nlinarith [sq_nonneg (x - y), sq_nonneg (x - z), sq_nonneg (y - z)]\n      exact h₇\n"
+    },
+    {
+      "start": 23,
+      "end": 25,
+      "text": "  -- Using the above, we can conclude the proof.\n  have h₃ : x ^ 3 + y ^ 3 + z ^ 3 ≥ x * y * (x + y) + x * z * (x + z) + y * z * (y + z) := by\n    linarith\n"
+    },
+    {
+      "start": 26,
+      "end": 27,
+      "text": "  exact h₃\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 7,
+          "column": 4
+        },
+        "endPos": {
+          "line": 7,
+          "column": 8
+        },
+        "data": "Try this: ring_nf"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 157
+        },
+        "endPos": {
+          "line": 7,
+          "column": 8
+        },
+        "data": "unsolved goals\nx y z : ℝ\n⊢ -(x * y ^ 2) - x * z ^ 2 + (-(x ^ 2 * y) - x ^ 2 * z) + x ^ 3 + (-(y * z ^ 2) - y ^ 2 * z) + y ^ 3 + z ^ 3 =\n    -(x * y * z * 3) + x ^ 3 + y ^ 3 + z ^ 3"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 8
+        },
+        "endPos": {
+          "line": 24,
+          "column": 75
+        },
+        "data": "linarith failed to find a contradiction\ncase a\nx y z : ℝ\nh₁ :\n  x ^ 3 + y ^ 3 + z ^ 3 - (x * y * (x + y) + x * z * (x + z) + y * z * (y + z)) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z)\nh₃ : x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z ≥ 0\nh₄ : ¬x + y + z ≥ 0\nh₅ : x + y + z < 0\nh₆ : x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z ≥ 0\na✝ : 0 > (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - x * z - y * z)\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 2,
+    "error_line": 3,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 1.7940088137984276,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "8176c1fb27d30ffaddbd48e518a9f69b3b5af2afaabc2e22cd3949db0e19a339",
+  "pid": "lean_workbook_plus_61597",
+  "arm": 0,
+  "end": 633,
+  "source": "bd8211a5fdd728bd6e2846a1bb9db8fa656a9cacb18b2a7d6e51055bbf88f7e0"
+}

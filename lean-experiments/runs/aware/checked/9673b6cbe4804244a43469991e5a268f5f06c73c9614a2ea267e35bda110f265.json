@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_530 (n k : ℕ) (h₀ : 0 < n ∧ 0 < k) (h₀ : (n : ℝ) / k < 6)\n  (h₁ : (5 : ℝ) < n / k) : 22 ≤ Nat.lcm n k / Nat.gcd n k := by",
+ "body": "  -- Plan:\n  -- 1. Use the given inequalities to derive bounds for n and k.\n  -- 2. Use these bounds to show that the ratio of n to k is between 5 and 6.\n  -- 3. Use the properties of LCM and GCD to derive the final inequality.\n  rcases h₀ with ⟨hn, hk⟩\n  norm_num at h₀ h₁ ⊢\n  have h₂ : 0 < n := by linarith\n  have h₃ : 0 < k := by linarith\n  have h₄ : 0 < n * k := by positivity\n  have h₅ : n < 6 * k := by\n    rw [div_lt_iff (by positivity)] at h₀\n    exact_mod_cast h₀\n  have h₆ : 5 * k < n := by\n    rw [lt_div_iff (by positivity)] at h₁\n    exact_mod_cast h₁\n  have h₇ : n * k > 0 := by positivity\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 17
+   },
+   "endPos": {
+    "line": 9,
+    "column": 25
+   },
+   "data": "rcases tactic failed: h₀ : Real.lt (↑n / ↑k) 6 is not an inductive datatype"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 5,
+ "audit": null,
+ "seconds": 0.08828838169574738,
+ "limit": 45
+}

@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2002_p12 (f : ℝ → ℝ) (k : ℝ) (a b : ℕ) (h₀ : ∀ x, f x = x ^ 2 - 63 * x + k)\n  (h₁ : f a = 0 ∧ f b = 0) (h₂ : a ≠ b) (h₃ : Nat.Prime a ∧ Nat.Prime b) : k = 122 := by",
+ "body": "  -- Plan:\n  -- 1. Expand the given functions and use the fact that f(a) = 0 and f(b) = 0 to set up equations.\n  -- 2. Subtract the two equations to eliminate the constant term and solve for k.\n  -- 3. Use the fact that a and b are distinct primes to simplify the equations and find k.\n  have h₄ := h₀ a\n  have h₅ := h₀ b\n  simp [h₁.1, h₁.2] at h₄ h₅\n  have h₆ : (a : ℝ) ≠ b := by exact_mod_cast h₂\n  have h₇ : (a : ℝ) ^ 2 - 63 * a + k = 0 := by linarith\n  have h₈ : (b : ℝ) ^ 2 - 63 * b + k = 0 := by linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 161
+   },
+   "endPos": {
+    "line": 15,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 86
+   },
+   "endPos": {
+    "line": 15,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nk : ℝ\na b : ℕ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 63 * x + k\nh₁ : f ↑a = 0 ∧ f ↑b = 0\nh₂ : a ≠ b\nh₃ : a.Prime ∧ b.Prime\nh₄ : 0 = ↑a ^ 2 - 63 * ↑a + k\nh₅ : 0 = ↑b ^ 2 - 63 * ↑b + k\nh₆ : ↑a ≠ ↑b\nh₇ : ↑a ^ 2 - 63 * ↑a + k = 0\nh₈ : ↑b ^ 2 - 63 * ↑b + k = 0\n⊢ k = 122"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 1.2772495057433844
+}

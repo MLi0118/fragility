@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_24127 (f : ℕ → ℕ) (h₁ : f 0 = 2013) (h₂ : ∀ x, f (x + 1) + f x = 2 ^ x) : f 2013 ≡ 18 [ZMOD 100] ∧ f 2014 ≡ 66 [ZMOD 100] := by",
+ "body": "  try\n    have h₃ : ∀ n, f n ≥ 1 := by\n      intro n\n      induction n with\n      | zero =>\n        norm_num [h₁]\n      | succ n ih =>\n        have h₄ := h₂ n\n        have h₅ : f (n + 1) + f n = 2 ^ n := h₂ n\n        have h₆ : f (n + 1) ≥ 1 := by\n          by_contra h\n          have h₇ : f (n + 1) = 0 := by\n            omega\n          rw [h₇] at h₅\n          have h₈ : f n = 2 ^ n := by omega\n          have h₉ : f n ≥ 1 := ih\n          have h₁₀ : (2 : ℕ) ^ n ≥ 1 := by\n            apply Nat.one_le_pow\n            <;> norm_num\n          omega\n        omega\n  try\n    have h₄ : ∀ n, f n ≥ 1 := h₃\n  try\n    have h₅ : f 2013 ≡ 18 [ZMOD 100] ∧ f 2014 ≡ 66 [ZMOD 100] := by\n      have h₆ : ∀ n, f n % 100 = (2 ^ (n - 1) + 2013) % 100 := by\n        intro n\n        induction n with\n        | zero =>\n          norm_num [h₁, Nat.pow_succ, Nat.mul_mod, Nat.add_mod]\n        | succ n ih =>\n          have h₇ := h₂ n\n          have h₈ := h₂ (n + 1)\n          have h₉ := h₂ 0\n          have h₁₀ := h₂ 1\n          simp [ih, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod] at h₇ h₈ h₉ h₁₀ ⊢\n          <;>\n          (try omega) <;>\n          (try ring_nf at * <;> omega) <;>\n          (try\n            {\n              omega\n            }) <;>\n          (try\n            {\n              norm_num at *\n              <;> omega\n            }) <;>\n          (try\n            {\n              ring_nf at *\n              <;> omega\n            }) <;>\n          (try\n            {\n              omega\n            })\n          <;>\n          omega\n      have h₇ : f 2013 % 100 = 18 := by\n        have h₈ := h₆ 2013\n        norm_num at h₈ ⊢\n        <;> omega\n      have h₈ : f 2014 % 100 = 66 := by\n        have h₉ := h₆ 2014\n        norm_num at h₉ ⊢\n        <;> omega\n      have h₉ : f 2013 ≡ 18 [ZMOD 100] := by\n        rw [Int.ModEq]\n        norm_cast\n        <;> omega\n      have h₁₀ : f 2014 ≡ 66 [ZMOD 100] := by\n        rw [Int.ModEq]\n        norm_cast\n        <;> omega\n      exact ⟨h₉, h₁₀⟩\n  try\n    exact h₅\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 82,
+    "column": 161
+   },
+   "endPos": {
+    "line": 82,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 152
+   },
+   "endPos": {
+    "line": 82,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℕ → ℕ\nh₁ : f 0 = 2013\nh₂ : ∀ (x : ℕ), f (x + 1) + f x = 2 ^ x\n⊢ ↑(f 2013) ≡ 18 [ZMOD 100] ∧ ↑(f 2014) ≡ 66 [ZMOD 100]"
+  }
+ ],
+ "error_step": 79,
+ "error_line": 79,
+ "audit": null,
+ "seconds": 0.2703798720613122
+}

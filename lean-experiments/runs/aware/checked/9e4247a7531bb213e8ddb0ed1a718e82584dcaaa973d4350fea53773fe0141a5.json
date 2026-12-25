@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem algebra_amgm_prod1toneq1_sum1tongeqn (a : ℕ → NNReal) (n : ℕ)\n  (h₀ : Finset.prod (Finset.range n) a = 1) : Finset.sum (Finset.range n) a ≥ n := by",
+ "body": "  -- Plan: Use the AM-GM inequality to relate the product and sum.\n  -- Since the product is 1, the arithmetic mean is at least 1, implying the sum is at least n.\n  have h₁ : Finset.sum (Finset.range n) a ≥ n := by\n    -- Use the AM-GM inequality to relate the product and sum.\n    -- Since the product is 1, the arithmetic mean is at least 1, implying the sum is at least n.\n    calc\n      Finset.sum (Finset.range n) a ≥ Finset.sum (Finset.range n) (fun i => 1 : ℕ → NNReal) := by\n        -- Use the fact that the product is 1 to show that each term is at least 1.\n        apply Finset.sum_le_sum\n        intro i _\n        have h₂ : a i ≥ 1 := by\n          -- Use the fact that the product is 1 to show that each term is at least 1.\n          have h₃ : Finset.prod (Finset.range n) a = 1 := h₀\n          have h₄ : a i ≤ Finset.prod (Finset.range n) a := by\n            apply Finset.single_le_prod'\n            <;> simp_all [Finset.mem_range]\n            <;> aesop\n          simp_all [Finset.mem_range]\n          <;> aesop\n        simpa using h₂\n      _ = n := by\n        simp [Finset.sum_const, Finset.card_range]\n        <;> norm_cast\n        <;> simp_all [Finset.mem_range]\n        <;> aesop\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 21,
+    "column": 16
+   },
+   "endPos": {
+    "line": 21,
+    "column": 21
+   },
+   "data": "aesop: failed to prove the goal after exhaustive search."
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 60
+   },
+   "endPos": {
+    "line": 21,
+    "column": 21
+   },
+   "data": "unsolved goals\na : ℕ → NNReal\nn i : ℕ\na_1 : i < n\nh₃ : (Finset.range n).prod a = 1\ni_1 : ℕ\na_2 : i_1 < n\n⊢ 1 ≤ a i_1"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 14
+   },
+   "endPos": {
+    "line": 23,
+    "column": 19
+   },
+   "data": "tactic 'aesop' failed, made no progress\nInitial goal:\n  a : ℕ → NNReal\n  n i : ℕ\n  a✝ : i < n\n  h₃ : (Finset.range n).prod a = 1\n  h₄ : a i ≤ 1\n  ⊢ 1 ≤ a i"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 29
+   },
+   "endPos": {
+    "line": 23,
+    "column": 19
+   },
+   "data": "unsolved goals\na : ℕ → NNReal\nn i : ℕ\na✝ : i < n\nh₃ : (Finset.range n).prod a = 1\nh₄ : a i ≤ 1\n⊢ 1 ≤ a i"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 0.37573867477476597,
+ "limit": 45
+}

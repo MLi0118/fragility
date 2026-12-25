@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_11037 (f : ℝ → ℝ) (hf : f 1 = 1) (hf1 : ∀ x y, y ≠ 0 → f (f x * y + x / y) = x * y * f (x ^ 2 + y ^ 2)) : ∀ x, f x = x := by",
+ "body": "  -- Plan:\n  -- 1. Show f(0) = 0\n  have hf0 : f 0 = 0 := by\n    have h1 := hf1 0 1\n    have h2 := hf1 0 (-1)\n    simp at h1 h2\n    have h3 := hf1 1 1\n    have h4 := hf1 1 (-1)\n    simp at h3 h4\n    norm_num at *\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  -- 2. Show f(x) = x for all x\n  intro x\n  have h1 := hf1 x 1\n  have h2 := hf1 x (-1)\n  simp [hf0] at h1 h2\n  have h3 := hf1 0 1\n  have h4 := hf1 0 (-1)\n  simp [hf0] at h3 h4\n  have h5 := hf1 1 1\n  have h6 := hf1 1 (-1)\n  simp [hf0] at h5 h6\n  norm_num at *\n  (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 153
+   },
+   "endPos": {
+    "line": 14,
+    "column": 163
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 27,
+    "column": 151
+   },
+   "endPos": {
+    "line": 27,
+    "column": 161
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 1.493772647343576
+}

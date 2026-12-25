@@ -1,0 +1,91 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will use the fact that if a^3 ≡ b^3 mod 10, then a ≡ b mod 10.\n  -- We can do this by considering the possible residues of a and b modulo 10.\n  have h₁ : x % 10 = y % 10 := by\n    -- We know that x^3 ≡ y^3 mod 10.\n    have h₂ : x ^ 3 % 10 = y ^ 3 % 10 := by\n      simpa [Nat.ModEq, Nat.pow_succ, Nat.mul_mod, Nat.add_mod] using h₀\n    -- We will check all possible residues modulo 10 to find a contradiction if x ≢ y mod 10.\n    have h₃ : x % 10 = 0 ∨ x % 10 = 1 ∨ x % 10 = 2 ∨ x % 10 = 3 ∨ x % 10 = 4 ∨ x % 10 = 5 ∨ x % 10 = 6 ∨ x % 10 = 7 ∨ x % 10 = 8 ∨ x % 10 = 9 := by\n      omega\n    have h₄ : y % 10 = 0 ∨ y % 10 = 1 ∨ y % 10 = 2 ∨ y % 10 = 3 ∨ y % 10 = 4 ∨ y % 10 = 5 ∨ y % 10 = 6 ∨ y % 10 = 7 ∨ y % 10 = 8 ∨ y % 10 = 9 := by\n      omega\n    -- We will check all combinations of residues to find a contradiction if x ≢ y mod 10.\n    rcases h₃ with (h₃ | h₃ | h₃ | h₃ | h₃ | h₃ | h₃ | h₃ | h₃ | h₃) <;>\n    rcases h₄ with (h₄ | h₄ | h₄ | h₄ | h₄ | h₄ | h₄ | h₄ | h₄ | h₄) <;>\n    simp [h₃, h₄, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod] at h₂ ⊢ <;>\n    (try omega) <;>\n    (try {\n      norm_num at h₂ ⊢\n      <;> omega\n    }) <;>\n    (try {\n      ring_nf at h₂ ⊢\n      <;> omega\n    }) <;>\n    (try {\n      simp_all [Nat.ModEq, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod]\n      <;> omega\n    })\n  -- Since x % 10 = y % 10, we have x ≡ y mod 10.\n  simpa [Nat.ModEq] using h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 28,
+      "text": "  -- Plan: We will use the fact that if a^3 ≡ b^3 mod 10, then a ≡ b mod 10.\n  -- We can do this by considering the possible residues of a and b modulo 10.\n  have h₁ : x % 10 = y % 10 := by\n    -- We know that x^3 ≡ y^3 mod 10.\n    have h₂ : x ^ 3 % 10 = y ^ 3 % 10 := by\n      simpa [Nat.ModEq, Nat.pow_succ, Nat.mul_mod, Nat.add_mod] using h₀\n    -- We will check all possible residues modulo 10 to find a contradiction if x ≢ y mod 10.\n    have h₃ : x % 10 = 0 ∨ x % 10 = 1 ∨ x % 10 = 2 ∨ x % 10 = 3 ∨ x % 10 = 4 ∨ x % 10 = 5 ∨ x % 10 = 6 ∨ x % 10 = 7 ∨ x % 10 = 8 ∨ x % 10 = 9 := by\n      omega\n    have h₄ : y % 10 = 0 ∨ y % 10 = 1 ∨ y % 10 = 2 ∨ y % 10 = 3 ∨ y % 10 = 4 ∨ y % 10 = 5 ∨ y % 10 = 6 ∨ y % 10 = 7 ∨ y % 10 = 8 ∨ y % 10 = 9 := by\n      omega\n    -- We will check all combinations of residues to find a contradiction if x ≢ y mod 10.\n    rcases h₃ with (h₃ | h₃ | h₃ | h₃ | h₃ | h₃ | h₃ | h₃ | h₃ | h₃) <;>\n    rcases h₄ with (h₄ | h₄ | h₄ | h₄ | h₄ | h₄ | h₄ | h₄ | h₄ | h₄) <;>\n    simp [h₃, h₄, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod] at h₂ ⊢ <;>\n    (try omega) <;>\n    (try {\n      norm_num at h₂ ⊢\n      <;> omega\n    }) <;>\n    (try {\n      ring_nf at h₂ ⊢\n      <;> omega\n    }) <;>\n    (try {\n      simp_all [Nat.ModEq, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod]\n      <;> omega\n    })\n"
+    },
+    {
+      "start": 29,
+      "end": 31,
+      "text": "  -- Since x % 10 = y % 10, we have x ≡ y mod 10.\n  simpa [Nat.ModEq] using h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 4
+        },
+        "endPos": {
+          "line": 21,
+          "column": 15
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 4
+        },
+        "endPos": {
+          "line": 25,
+          "column": 6
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 4
+        },
+        "endPos": {
+          "line": 29,
+          "column": 6
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 30,
+          "column": 4
+        },
+        "endPos": {
+          "line": 33,
+          "column": 6
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_17718' depends on axioms: [propext, Quot.sound]"
+      }
+    ]
+  },
+  "source": "8576e9b5562579d053c5fc3764206c042cfb57e46fc2722020485edbfed6b999",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 2.8755032252520323
+}

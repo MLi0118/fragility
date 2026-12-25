@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_323 (σ : Equiv ℝ ℝ) (h : ∀ x, σ.1 x = x ^ 3 - 8) : σ.2 (σ.1 (σ.2 19)) = 3 := by",
+ "body": "  -- Plan: Calculate σ.2 (σ.1 (σ.2 19)) using the given definition of σ.1.\n  have h₁ : σ.1 19 = (19 : ℝ) ^ 3 - 8 := by\n    -- Calculate σ.1 19 using the given definition.\n    rw [h]\n    <;> norm_num\n  have h₂ : σ.1 (σ.2 19) = (σ.2 19) ^ 3 - 8 := by\n    -- Calculate σ.1 (σ.2 19) using the given definition.\n    rw [h]\n  have h₃ : σ.2 (σ.1 (σ.2 19)) = 3 := by\n    -- Simplify σ.2 (σ.1 (σ.2 19)) using the given definition of σ.1 and properties of σ.\n    have h₄ := σ.symm_apply_apply (σ.2 19)\n    have h₅ := σ.symm_apply_apply 3\n    have h₆ := σ.symm_apply_apply 1\n    have h₇ := σ.symm_apply_apply (-1)\n    have h₈ := σ.symm_apply_apply 0\n    have h₉ := σ.symm_apply_apply (-2)\n    have h₁₀ := σ.symm_apply_apply 2\n    have h₁₁ := σ.symm_apply_apply (-3)\n    have h₁₂ := σ.symm_apply_apply 3\n    have h₁₃ := σ.symm_apply_apply (-4)\n    have h₁₄ := σ.symm_apply_apply 4\n    have h₁₅ := σ.symm_apply_apply (-5)\n    have h₁₆ := σ.symm_apply_apply 5\n    norm_num [Equiv.symm_apply_apply, h₁, h₂, h] at h₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆ ⊢\n    <;>\n    (try norm_num at *) <;>\n    (try linarith) <;>\n    (try nlinarith) <;>\n    (try ring_nf at *) <;>\n    (try nlinarith) <;>\n    (try linarith)\n    <;>\n    simp_all [Equiv.symm_apply_apply, h₁, h₂, h]\n    <;>\n    nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 36,
+    "column": 4
+   },
+   "endPos": {
+    "line": 36,
+    "column": 48
+   },
+   "data": "tactic 'simp' failed, nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 38,
+    "column": 4
+   },
+   "endPos": {
+    "line": 38,
+    "column": 13
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\nσ : ℝ ≃ ℝ\nh₁ : σ 19 = 6851\nh₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆ : True\nh₂ : 19 = -8 + σ.symm 19 ^ 3\nh : ∀ (x : ℝ), σ x = -8 + x ^ 3\na✝ : σ.symm (-8 + σ.symm 19 ^ 3) < 3\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 38
+   },
+   "endPos": {
+    "line": 38,
+    "column": 13
+   },
+   "data": "unsolved goals\nσ : ℝ ≃ ℝ\nh₁ : σ 19 = 6851\nh₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆ : True\nh₂ : 19 = -8 + σ.symm 19 ^ 3\nh : ∀ (x : ℝ), σ x = -8 + x ^ 3\n⊢ σ.symm (-8 + σ.symm 19 ^ 3) = 3"
+  }
+ ],
+ "error_step": 29,
+ "error_line": 33,
+ "audit": null,
+ "seconds": 0.742833973839879,
+ "limit": 45
+}

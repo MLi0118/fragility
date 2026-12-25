@@ -1,0 +1,86 @@
+{
+  "status": "resource_failure",
+  "body": "  -- Plan: We will use the fact that if such x, y, z exist, then we can derive a contradiction modulo 4.\n  have h₁ : ∀ (x y z : ℕ), x ^ 4 + p * y ^ 4 = z ^ 4 → False := by\n    intro x y z h\n    have h₂ := h\n    rw [← Nat.mod_add_div x 4] at h₂\n    rw [← Nat.mod_add_div y 4] at h₂\n    rw [← Nat.mod_add_div z 4] at h₂\n    ring_nf at h₂\n    have h₃ : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n    have h₄ : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n    have h₅ : z % 4 = 0 ∨ z % 4 = 1 ∨ z % 4 = 2 ∨ z % 4 = 3 := by omega\n    rcases h₃ with (h₃ | h₃ | h₃ | h₃) <;>\n    rcases h₄ with (h₄ | h₄ | h₄ | h₄) <;>\n    rcases h₅ with (h₅ | h₅ | h₅ | h₅) <;>\n    simp [h₃, h₄, h₅, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod, Nat.mod_eq_of_lt,\n      Nat.Prime, Nat.succ_pos, Nat.zero_lt_one, Nat.one_lt_iff_ne_zero_and_ne_one] at h₂ ⊢ <;>\n    (try omega) <;>\n    (try {\n      have h₆ := hp.eq_one_or_self_of_dvd 2\n      have h₇ := hp.eq_one_or_self_of_dvd 3\n      omega\n    }) <;>\n    (try {\n      have h₆ := hp.eq_one_or_self_of_dvd 2\n      have h₇ := hp.eq_one_or_self_of_dvd 3\n      omega\n    }) <;>\n    (try {\n      have h₆ := hp.eq_one_or_self_of_dvd 2\n      have h₇ := hp.eq_one_or_self_of_dvd 3\n      omega\n    }) <;>\n    (try {\n      have h₆ := hp.eq_one_or_self_of_dvd 2\n      have h₇ := hp.eq_one_or_self_of_dvd 3\n      omega\n    })\n  -- Using the above, we can directly derive the contradiction.\n  intro h\n  rcases h with ⟨x, y, z, h⟩\n  have h₂ : False := h₁ x y z h\n  exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 37,
+      "text": "  -- Plan: We will use the fact that if such x, y, z exist, then we can derive a contradiction modulo 4.\n  have h₁ : ∀ (x y z : ℕ), x ^ 4 + p * y ^ 4 = z ^ 4 → False := by\n    intro x y z h\n    have h₂ := h\n    rw [← Nat.mod_add_div x 4] at h₂\n    rw [← Nat.mod_add_div y 4] at h₂\n    rw [← Nat.mod_add_div z 4] at h₂\n    ring_nf at h₂\n    have h₃ : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n    have h₄ : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n    have h₅ : z % 4 = 0 ∨ z % 4 = 1 ∨ z % 4 = 2 ∨ z % 4 = 3 := by omega\n    rcases h₃ with (h₃ | h₃ | h₃ | h₃) <;>\n    rcases h₄ with (h₄ | h₄ | h₄ | h₄) <;>\n    rcases h₅ with (h₅ | h₅ | h₅ | h₅) <;>\n    simp [h₃, h₄, h₅, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod, Nat.mod_eq_of_lt,\n      Nat.Prime, Nat.succ_pos, Nat.zero_lt_one, Nat.one_lt_iff_ne_zero_and_ne_one] at h₂ ⊢ <;>\n    (try omega) <;>\n    (try {\n      have h₆ := hp.eq_one_or_self_of_dvd 2\n      have h₇ := hp.eq_one_or_self_of_dvd 3\n      omega\n    }) <;>\n    (try {\n      have h₆ := hp.eq_one_or_self_of_dvd 2\n      have h₇ := hp.eq_one_or_self_of_dvd 3\n      omega\n    }) <;>\n    (try {\n      have h₆ := hp.eq_one_or_self_of_dvd 2\n      have h₇ := hp.eq_one_or_self_of_dvd 3\n      omega\n    }) <;>\n    (try {\n      have h₆ := hp.eq_one_or_self_of_dvd 2\n      have h₇ := hp.eq_one_or_self_of_dvd 3\n      omega\n    })\n"
+    },
+    {
+      "start": 38,
+      "end": 39,
+      "text": "  -- Using the above, we can directly derive the contradiction.\n  intro h\n"
+    },
+    {
+      "start": 40,
+      "end": 40,
+      "text": "  rcases h with ⟨x, y, z, h⟩\n"
+    },
+    {
+      "start": 41,
+      "end": 41,
+      "text": "  have h₂ : False := h₁ x y z h\n"
+    },
+    {
+      "start": 42,
+      "end": 43,
+      "text": "  exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 18,
+          "column": 4
+        },
+        "endPos": {
+          "line": 19,
+          "column": 90
+        },
+        "data": "tactic 'simp' failed, nested error:\n(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 18,
+          "column": 4
+        },
+        "endPos": {
+          "line": 19,
+          "column": 90
+        },
+        "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 42,
+          "column": 2
+        },
+        "endPos": {
+          "line": 42,
+          "column": 9
+        },
+        "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      }
+    ],
+    "error_step": 14,
+    "error_line": 15,
+    "audit": null
+  },
+  "seconds": 5.6818213341757655,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "102f6183681f3cce3439b245038a841d5c6cd7367b316897f097a7d3d2e0601d",
+  "offset": 3,
+  "pid": "lean_workbook_plus_24342",
+  "arm": "new1",
+  "end": 653,
+  "source": "5f278b0a90926aa8168860624698aac688dc1bc7d218560bcd598d9331454954"
+}

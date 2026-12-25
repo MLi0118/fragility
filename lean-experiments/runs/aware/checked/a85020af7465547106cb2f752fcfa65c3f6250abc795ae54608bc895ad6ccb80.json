@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1990_p2 :\n  (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by",
+ "body": "  -- Plan: We will use the fact that the square root of 43 is positive and the properties of exponents to simplify the expression.\n  have h₀ : Real.sqrt 43 > 0 := Real.sqrt_pos.mpr (by norm_num)\n  have h₁ : (52 + 6 * Real.sqrt 43) > 0 := by positivity\n  have h₂ : (52 - 6 * Real.sqrt 43) > 0 := by\n    nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43]\n  have h₃ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (1 + (1 / 2 : ℝ)) := by\n    norm_num\n  have h₄ : (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (1 + (1 / 2 : ℝ)) := by\n    norm_num\n  rw [h₃, h₄]\n  have h₅ : (52 + 6 * Real.sqrt 43) ^ (1 + (1 / 2 : ℝ)) = (52 + 6 * Real.sqrt 43) * Real.sqrt (52 + 6 * Real.sqrt 43) := by\n    rw [Real.rpow_add (by positivity : (52 + 6 * Real.sqrt 43 : ℝ) > 0)]\n    <;> simp [Real.sqrt_eq_rpow, ← Real.rpow_mul, ← Real.rpow_mul, mul_comm]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 93
+   },
+   "endPos": {
+    "line": 21,
+    "column": 182
+   },
+   "data": "unsolved goals\nh₀ : √43 > 0\nh₁ : 52 + 6 * √43 > 0\nh₂ : 52 - 6 * √43 > 0\nh₃ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) ^ (1 + 1 / 2)\nh₄ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) ^ (1 + 1 / 2)\nh₅ : (52 + 6 * √43) ^ (1 + 1 / 2) = (52 + 6 * √43) * √(52 + 6 * √43)\n⊢ (52 + 6 * √43) ^ (1 + 1 / 2) - (52 - 6 * √43) ^ (1 + 1 / 2) = 828"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.4089245712384582,
+ "limit": 45
+}

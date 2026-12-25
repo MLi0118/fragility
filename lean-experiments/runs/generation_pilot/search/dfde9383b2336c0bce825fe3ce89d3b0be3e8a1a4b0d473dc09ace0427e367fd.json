@@ -1,0 +1,108 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_60873 (n : ℕ) (x : ℝ) (hx : x > -1) : (1 + x) ^ n ≥ 1 + n * x := by",
+ "body": "  -- Plan: Use the Binomial Theorem and properties of real numbers to prove the inequality.\n  -- We will use induction on `n` to prove the statement for all natural numbers `n`.\n  have h_main : (1 + x) ^ n ≥ 1 + n * x := by\n    -- Base case: When `n = 0`, the inequality becomes `1 ≥ 1`, which is trivially true.\n    have h : ∀ n : ℕ, (1 + x) ^ n ≥ 1 + n * x := by\n      intro n\n      induction n with\n      | zero =>\n        -- Base case: When `n = 0`, the inequality becomes `1 ≥ 1`, which is trivially true.\n        norm_num\n      | succ n ih =>\n        -- Inductive step: Assume the inequality holds for `n`, prove it for `n + 1`.\n        have h₁ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x) := by\n          ring_nf\n        rw [h₁]\n        have h₂ : (1 + x) ^ n ≥ 1 + n * x := ih\n        have h₃ : (1 + x) ^ n * (1 + x) ≥ (1 + n * x) * (1 + x) := by\n          -- Use the fact that `1 + x > 0` to multiply both sides of the inequality by `1 + x`.\n          have h₄ : 1 + x > 0 := by linarith\n          have h₅ : (1 + x) ^ n * (1 + x) ≥ (1 + n * x) * (1 + x) := by\n            nlinarith\n          exact h₅\n        have h₄ : (1 + n * x) * (1 + x) = 1 + (n + 1) * x + n * x ^ 2 := by\n          ring_nf\n          <;> nlinarith\n        have h₅ : 1 + (n + 1) * x + n * x ^ 2 ≥ 1 + (n + 1) * x := by\n          -- Use the fact that `x ^ 2 ≥ 0` to prove the inequality.\n          nlinarith [sq_nonneg x]\n        (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n    exact h n\n  exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 22,
+    "column": 15
+   },
+   "endPos": {
+    "line": 22,
+    "column": 17
+   },
+   "data": "unused variable `h₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 26,
+    "column": 13
+   },
+   "endPos": {
+    "line": 26,
+    "column": 15
+   },
+   "data": "unused variable `h₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 28,
+    "column": 14
+   },
+   "endPos": {
+    "line": 28,
+    "column": 23
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 32,
+    "column": 130
+   },
+   "endPos": {
+    "line": 32,
+    "column": 153
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 32,
+    "column": 156
+   },
+   "endPos": {
+    "line": 32,
+    "column": 177
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 35,
+    "column": 12
+   },
+   "endPos": {
+    "line": 35,
+    "column": 182
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 32,
+    "column": 113
+   },
+   "endPos": {
+    "line": 32,
+    "column": 116
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'lean_workbook_plus_60873' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "seconds": 2.6030025593936443
+}

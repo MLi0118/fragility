@@ -1,0 +1,120 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Prove the theorem by induction on n.\n  have h_main : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n    intro n\n    have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      intro k hk\n      have h₂ : 1 ≤ k := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₃ : k ≤ n := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₄ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n        have h₅ : k ≥ 1 := h₂\n        have h₆ : k ≤ n := h₃\n        have h₇ : (3 + k) < (k * (k + 1) * (k + 3)) := by\n          cases k with\n          | zero => contradiction\n          | succ k' =>\n            cases k' with\n            | zero => norm_num\n            | succ k'' =>\n              simp [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.mul_zero, Nat.add_assoc] at h₅ h₆ ⊢\n              <;> ring_nf at h₅ h₆ ⊢ <;>\n                (try omega) <;>\n                (try nlinarith)\n        have h₈ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n          apply Nat.div_eq_of_lt\n          exact h₇\n        exact h₈\n      exact h₄\n    have h₂ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      apply Finset.sum_eq_zero\n      intro k hk\n      exact h₁ k hk\n    have h₃ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n      have h₄ : n ≥ 0 := by linarith\n      have h₅ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n        rcases n with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | n) <;> simp [Nat.div_eq_of_lt, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left]\n        <;> norm_num <;>\n          (try omega) <;>\n          (try ring_nf at * <;> omega)\n      exact h₅\n    linarith\n  exact h_main n\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 43,
+      "text": "  -- Plan: Prove the theorem by induction on n.\n  have h_main : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n    intro n\n    have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      intro k hk\n      have h₂ : 1 ≤ k := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₃ : k ≤ n := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₄ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n        have h₅ : k ≥ 1 := h₂\n        have h₆ : k ≤ n := h₃\n        have h₇ : (3 + k) < (k * (k + 1) * (k + 3)) := by\n          cases k with\n          | zero => contradiction\n          | succ k' =>\n            cases k' with\n            | zero => norm_num\n            | succ k'' =>\n              simp [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.mul_zero, Nat.add_assoc] at h₅ h₆ ⊢\n              <;> ring_nf at h₅ h₆ ⊢ <;>\n                (try omega) <;>\n                (try nlinarith)\n        have h₈ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n          apply Nat.div_eq_of_lt\n          exact h₇\n        exact h₈\n      exact h₄\n    have h₂ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      apply Finset.sum_eq_zero\n      intro k hk\n      exact h₁ k hk\n    have h₃ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n      have h₄ : n ≥ 0 := by linarith\n      have h₅ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n        rcases n with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | n) <;> simp [Nat.div_eq_of_lt, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left, Nat.mul_div_cancel_left]\n        <;> norm_num <;>\n          (try omega) <;>\n          (try ring_nf at * <;> omega)\n      exact h₅\n    linarith\n"
+    },
+    {
+      "start": 44,
+      "end": 45,
+      "text": "  exact h_main n\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 16
+        },
+        "endPos": {
+          "line": 28,
+          "column": 31
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 42,
+          "column": 12
+        },
+        "endPos": {
+          "line": 42,
+          "column": 20
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 43,
+          "column": 10
+        },
+        "endPos": {
+          "line": 43,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 44,
+          "column": 10
+        },
+        "endPos": {
+          "line": 44,
+          "column": 38
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 14
+        },
+        "endPos": {
+          "line": 26,
+          "column": 17
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 37
+        },
+        "endPos": {
+          "line": 26,
+          "column": 40
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_35818' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 2.1976883271709085,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "219026bfec3cb90f006d5793c062fc11aeb834f64a51e53b44022e72d8e38bbb",
+  "offset": 3,
+  "pid": "lean_workbook_plus_35818",
+  "arm": "a",
+  "end": 802,
+  "source": "e0cc84360992b3046519ee91dcefdb2bbb0e6fb1b62902c69a12611a5ed14bdc"
+}

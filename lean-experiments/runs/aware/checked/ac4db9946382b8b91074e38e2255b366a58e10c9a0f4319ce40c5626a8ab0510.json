@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_59230 (n k : ℕ) (h₁ : n ≥ k) (h₂ : k ≥ 1) : n * choose (n - 1) (k - 1) = k * choose n k := by",
+ "body": "  -- Plan: Use the identity n * choose (n - 1) (k - 1) = k * choose n k, which can be derived from the definition of binomial coefficients.\n  have h₃ : n * choose (n - 1) (k - 1) = k * choose n k := by\n    -- Use the identity involving binomial coefficients and factorials.\n    have h₄ : n * choose (n - 1) (k - 1) = k * choose n k := by\n      -- Use the definition of binomial coefficients and properties of factorials.\n      cases n with\n      | zero =>\n        -- If n = 0, the conditions n ≥ k and k ≥ 1 imply k = 0, which contradicts k ≥ 1.\n        simp_all [choose_succ_succ, Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.mul_one, Nat.mul_zero]\n        <;> omega\n      | succ n =>\n        cases k with\n        | zero =>\n          -- If k = 0, the condition k ≥ 1 is violated.\n          simp_all [choose_succ_succ, Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.mul_one, Nat.mul_zero]\n          <;> omega\n        | succ k =>\n          -- Use the recursive definition of binomial coefficients.\n          simp_all [choose_succ_succ, Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.mul_one, Nat.mul_zero]\n          <;> ring_nf at *\n          <;> simp_all [Nat.choose_succ_succ, Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.mul_one, Nat.mul_zero]\n          <;> nlinarith\n    exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 14
+   },
+   "endPos": {
+    "line": 24,
+    "column": 125
+   },
+   "data": "simp_all made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 14
+   },
+   "endPos": {
+    "line": 25,
+    "column": 23
+   },
+   "data": "linarith failed to find a contradiction\ncase succ.succ.h1.h\nn k : ℕ\nh₁ : k ≤ n\na✝ : n * n.choose k + n.choose k < n.choose k + n.choose k * k + k * n.choose (1 + k) + n.choose (1 + k)\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 17
+   },
+   "endPos": {
+    "line": 25,
+    "column": 23
+   },
+   "data": "unsolved goals\ncase succ.succ\nn k : ℕ\nh₁ : k ≤ n\n⊢ n * n.choose k + n.choose k = n.choose k + n.choose k * k + k * n.choose (1 + k) + n.choose (1 + k)"
+  }
+ ],
+ "error_step": 15,
+ "error_line": 21,
+ "audit": null,
+ "seconds": 0.42470420710742474,
+ "limit": 45
+}

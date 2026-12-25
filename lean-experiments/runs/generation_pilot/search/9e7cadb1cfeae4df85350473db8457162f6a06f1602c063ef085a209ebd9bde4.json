@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_27022 : ∀ n ≥ 1, (n + 2 / 5) ^ 2 < n ^ 2 + n ∧ n ^ 2 + n < (n + 1 / 2) ^ 2 := by",
+ "body": "  -- Plan: We will prove the two inequalities for all n ≥ 1.\n  intro n hn\n  have h₁ : (n + 2 / 5) ^ 2 < n ^ 2 + n := by\n    -- Prove the first inequality: (n + 2 / 5) ^ 2 < n ^ 2 + n\n    rcases n with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | n) <;> norm_num at hn ⊢ <;>\n      (try omega) <;>\n      (try ring_nf at * <;> norm_num <;> nlinarith) <;>\n      (try omega)\n    <;>\n    (try ring_nf at * <;> norm_num <;> nlinarith)\n    <;>\n    (try omega)\n  have h₂ : n ^ 2 + n < (n + 1 / 2) ^ 2 := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  exact ⟨h₁, h₂⟩\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 152
+   },
+   "endPos": {
+    "line": 17,
+    "column": 162
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 0.8297205930575728
+}

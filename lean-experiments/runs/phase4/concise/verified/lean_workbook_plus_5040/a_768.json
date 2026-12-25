@@ -1,0 +1,75 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove the inequality by considering cases and using properties of square roots and absolute values.\n  have h_main : ∀ (x : ℝ), x ≥ 0 → 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n    intro x hx\n    have h₁ : 0 ≤ Real.sqrt (2 - x ^ 2) := Real.sqrt_nonneg _\n    have h₂ : Real.sqrt (2 - x ^ 2) ≥ 0 := Real.sqrt_nonneg _\n    -- Use the fact that the square root is non-negative to simplify the inequality.\n    have h₃ : |x ^ 4 - 9 * x ^ 2| ≤ 14 + Real.sqrt (2 - x ^ 2) := by\n      -- Consider the cases where the expression inside the absolute value is non-negative or non-positive.\n      cases' le_total 0 (x ^ 4 - 9 * x ^ 2) with h₄ h₄\n      · -- Case 1: x^4 - 9 * x^2 ≥ 0\n        rw [abs_of_nonneg h₄]\n        -- Prove that x^4 - 9 * x^2 ≤ 14 + Real.sqrt (2 - x ^ 2)\n        have h₅ : x ^ 4 - 9 * x ^ 2 ≤ 14 + Real.sqrt (2 - x ^ 2) := by\n          -- Use nlinarith to handle the inequality\n          nlinarith [Real.sqrt_nonneg (2 - x ^ 2), Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n            by_contra h\n            have h₆ : 2 - x ^ 2 < 0 := by linarith\n            have h₇ : Real.sqrt (2 - x ^ 2) = 0 := by\n              rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n            nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3),\n              sq_nonneg (x - 1), sq_nonneg (x - 2), sq_nonneg (x - 3)]\n          ), sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3),\n            sq_nonneg (x - 1), sq_nonneg (x - 2), sq_nonneg (x - 3)]\n        linarith\n      · -- Case 2: x^4 - 9 * x^2 ≤ 0\n        rw [abs_of_nonpos h₄]\n        -- Prove that -(x^4 - 9 * x^2) ≤ 14 + Real.sqrt (2 - x ^ 2)\n        have h₅ : -(x ^ 4 - 9 * x ^ 2) ≤ 14 + Real.sqrt (2 - x ^ 2) := by\n          -- Use nlinarith to handle the inequality\n          nlinarith [Real.sqrt_nonneg (2 - x ^ 2), Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n            by_contra h\n            have h₆ : 2 - x ^ 2 < 0 := by linarith\n            have h₇ : Real.sqrt (2 - x ^ 2) = 0 := by\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 34,
+      "text": "  -- Plan: Prove the inequality by considering cases and using properties of square roots and absolute values.\n  have h_main : ∀ (x : ℝ), x ≥ 0 → 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n    intro x hx\n    have h₁ : 0 ≤ Real.sqrt (2 - x ^ 2) := Real.sqrt_nonneg _\n    have h₂ : Real.sqrt (2 - x ^ 2) ≥ 0 := Real.sqrt_nonneg _\n    -- Use the fact that the square root is non-negative to simplify the inequality.\n    have h₃ : |x ^ 4 - 9 * x ^ 2| ≤ 14 + Real.sqrt (2 - x ^ 2) := by\n      -- Consider the cases where the expression inside the absolute value is non-negative or non-positive.\n      cases' le_total 0 (x ^ 4 - 9 * x ^ 2) with h₄ h₄\n      · -- Case 1: x^4 - 9 * x^2 ≥ 0\n        rw [abs_of_nonneg h₄]\n        -- Prove that x^4 - 9 * x^2 ≤ 14 + Real.sqrt (2 - x ^ 2)\n        have h₅ : x ^ 4 - 9 * x ^ 2 ≤ 14 + Real.sqrt (2 - x ^ 2) := by\n          -- Use nlinarith to handle the inequality\n          nlinarith [Real.sqrt_nonneg (2 - x ^ 2), Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n            by_contra h\n            have h₆ : 2 - x ^ 2 < 0 := by linarith\n            have h₇ : Real.sqrt (2 - x ^ 2) = 0 := by\n              rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n            nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3),\n              sq_nonneg (x - 1), sq_nonneg (x - 2), sq_nonneg (x - 3)]\n          ), sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 2), sq_nonneg (x ^ 2 - 3),\n            sq_nonneg (x - 1), sq_nonneg (x - 2), sq_nonneg (x - 3)]\n        linarith\n      · -- Case 2: x^4 - 9 * x^2 ≤ 0\n        rw [abs_of_nonpos h₄]\n        -- Prove that -(x^4 - 9 * x^2) ≤ 14 + Real.sqrt (2 - x ^ 2)\n        have h₅ : -(x ^ 4 - 9 * x ^ 2) ≤ 14 + Real.sqrt (2 - x ^ 2) := by\n          -- Use nlinarith to handle the inequality\n          nlinarith [Real.sqrt_nonneg (2 - x ^ 2), Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by\n            by_contra h\n            have h₆ : 2 - x ^ 2 < 0 := by linarith\n            have h₇ : Real.sqrt (2 - x ^ 2) = 0 := by\n"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 37,
+          "column": 0
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '{' or indented tactic sequence"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 28,
+          "column": 6
+        },
+        "endPos": {
+          "line": 28,
+          "column": 7
+        },
+        "data": "unsolved goals\ncase inr\nx : ℝ\nhx : x ≥ 0\nh₁ : 0 ≤ √(2 - x ^ 2)\nh₂ : √(2 - x ^ 2) ≥ 0\nh₄ : x ^ 4 - 9 * x ^ 2 ≤ 0\nh₅ : -(x ^ 4 - 9 * x ^ 2) ≤ 14 + √(2 - x ^ 2)\n⊢ -(x ^ 4 - 9 * x ^ 2) ≤ 14 + √(2 - x ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 87
+        },
+        "endPos": {
+          "line": 36,
+          "column": 53
+        },
+        "data": "unsolved goals\nx : ℝ\nhx : x ≥ 0\nh₁ : 0 ≤ √(2 - x ^ 2)\nh₂ : √(2 - x ^ 2) ≥ 0\nh₃ : |x ^ 4 - 9 * x ^ 2| ≤ 14 + √(2 - x ^ 2)\n⊢ 14 + √(2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2|"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 95
+        },
+        "endPos": {
+          "line": 36,
+          "column": 53
+        },
+        "data": "unsolved goals\nh_main : ∀ x ≥ 0, 14 + √(2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2|\n⊢ ∀ x ≥ 0, 14 + √(2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2|"
+      }
+    ],
+    "error_step": null,
+    "error_line": 34,
+    "audit": null
+  },
+  "seconds": 1.0539134088903666,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "18c40f692650435df7c74e588d608310f019182d68d4860a6e928aa89f5fd442",
+  "offset": 3,
+  "pid": "lean_workbook_plus_5040",
+  "arm": "a",
+  "end": 768,
+  "source": "bbf1c8b824b6c2325acfb00dbb458f81bc4aad443637879d90fb64e922b25339"
+}

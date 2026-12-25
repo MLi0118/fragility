@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_23198 : ∀ a b c : ℝ, (a^2 + b^2 * c) / (b + c) + (b^2 + c^2 * a) / (a + c) + (c^2 + a^2 * b) / (a + b) ≥ 2 / 3 := by",
+ "body": "  try\n    have h_main : ∀ (a b c : ℝ), (a^2 + b^2 * c) / (b + c) + (b^2 + c^2 * a) / (a + c) + (c^2 + a^2 * b) / (a + b) ≥ 2 / 3 := by\n      intro a b c\n      by_cases h₁ : (b + c = 0)\n      · -- Case: b + c = 0\n        have h₂ : c = -b := by linarith\n        rw [h₂]\n        by_cases h₃ : (a + (-b) = 0)\n        · -- Subcase: a + (-b) = 0\n          have h₄ : a = b := by linarith\n          rw [h₄]\n          norm_num\n          <;>\n          (try norm_num) <;>\n          (try ring_nf) <;>\n          (try field_simp) <;>\n          (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n        · -- Subcase: a + (-b) ≠ 0\n          have h₄ : a + (-b) ≠ 0 := h₃\n          have h₅ : (a + b) ≠ 0 := by\n            intro h₅\n            apply h₄\n            linarith\n          field_simp [h₁, h₄, h₅]\n          <;>\n          (try ring_nf) <;>\n          (try norm_num) <;>\n          (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n      · -- Case: b + c ≠ 0\n        by_cases h₂ : (a + c = 0)\n        · -- Subcase: a + c = 0\n          have h₃ : c = -a := by linarith\n          rw [h₃]\n          by_cases h₄ : (a + b = 0)\n          · -- Subcase: a + b = 0\n            have h₅ : b = -a := by linarith\n            rw [h₅]\n            norm_num\n            <;>\n            (try ring_nf) <;>\n            (try field_simp [h₁, h₂, h₄]) <;>\n            (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n          · -- Subcase: a + b ≠ 0\n            have h₅ : a + b ≠ 0 := h₄\n            field_simp [h₁, h₂, h₅]\n            <;>\n            (try ring_nf) <;>\n            (try norm_num) <;>\n            (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n        · -- Subcase: a + c ≠ 0\n          by_cases h₃ : (a + b = 0)\n          · -- Subcase: a + b = 0\n            have h₄ : b = -a := by linarith\n            rw [h₄]\n            by_cases h₅ : (b + c = 0)\n            · -- Subcase: b + c = 0\n              have h₆ : c = -b := by linarith\n              rw [h₆]\n              norm_num\n              <;>\n              (try ring_nf) <;>\n              (try field_simp [h₁, h₂, h₃, h₅]) <;>\n              (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n            · -- Subcase: b + c ≠ 0\n              have h₆ : b + c ≠ 0 := h₅\n              field_simp [h₁, h₂, h₃, h₆]\n              <;>\n              (try ring_nf) <;>\n              (try norm_num) <;>\n              (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1)])\n          · -- Subcase: a + b ≠ 0\n            have h₄ : a + b ≠ 0 := h₃\n            have h₅ : b + c ≠ 0 := h₁\n            have h₆ : a + c ≠ 0 := h₂\n            field_simp [h₅, h₆, h₄]\n            <;>\n            (try ring_nf) <;>\n            (try norm_num) <;>\n            (try nlinarith [sq_nonneg (a + b), sq_nonneg (a - b), sq_nonneg (a + b - 1), sq_nonneg (a + b + 1),\n              sq_nonneg (a - c), sq_nonneg (b - c), sq_nonneg (a + c - 1), sq_nonneg (a + c + 1),\n              sq_nonneg (b + c - 1), sq_nonneg (b + c + 1)])\n  try\n    exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 141
+   },
+   "endPos": {
+    "line": 87,
+    "column": 182
+   },
+   "data": "unsolved goals\n⊢ ∀ (a b c : ℝ), (a ^ 2 + b ^ 2 * c) / (b + c) + (b ^ 2 + c ^ 2 * a) / (a + c) + (c ^ 2 + a ^ 2 * b) / (a + b) ≥ 2 / 3"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 3.1593556413426995
+}

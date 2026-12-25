@@ -1,0 +1,104 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to prove that the difference of the two sums is equal to the product of (b - a) / n and the difference of the two sums.\n  -- This is straightforward because we can factor out the common term (b - a) / n from both sums.\n  intro a b n\n  have h₁ : (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2) - (∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) = (b - a) / n * (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2 - ∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) := by\n    -- Factor out the common term (b - a) / n from both sums.\n    have h₂ : (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2) - (∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) = (∑ k in Finset.Icc 1 n, ((a + k * (b - a) / n)^2 - (a + (b - a) / n) * (a + k * (b - a) / n))) := by\n      -- Use the fact that the difference of sums is the sum of differences.\n      have h₃ : (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2) - (∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) = ∑ k in Finset.Icc 1 n, ((a + k * (b - a) / n)^2 - (a + (b - a) / n) * (a + k * (b - a) / n)) := by\n        -- Use the fact that the difference of sums is the sum of differences.\n        rw [Finset.sum_sub_distrib]\n        <;> simp [sub_eq_add_neg]\n        <;> ring\n      rw [h₃]\n    rw [h₂]\n    -- Factor out the common term (b - a) / n from each term in the sum.\n    have h₄ : ∑ k in Finset.Icc 1 n, ((a + k * (b - a) / n)^2 - (a + (b - a) / n) * (a + k * (b - a) / n)) = ∑ k in Finset.Icc 1 n, ((b - a) / n * ((a + k * (b - a) / n)^2 - (a + (b - a) / n) * (a + k * (b - a) / n))) := by\n      apply Finset.sum_congr rfl\n      intro k hk\n      have h₅ : (a + k * (b - a) / n) ^ 2 - (a + (b - a) / n) * (a + k * (b - a) / n) = (b - a) / n * ((a + k * (b - a) / n) ^ 2 - (a + (b - a) / n) * (a + k * (b - a) / n)) := by\n        have h₆ : (a + k * (b - a) / n) ^ 2 - (a + (b - a) / n) * (a + k * (b - a) / n) = (a + k * (b - a) / n) * (a + k * (b - a) / n - (a + (b - a) / n)) := by\n          ring\n        rw [h₆]\n        have h₇ : (a + k * (b - a) / n) * (a + k * (b - a) / n - (a + (b - a) / n)) = (b - a) / n * ((a + k * (b - a) / n) ^ 2 - (a + (b - a) / n) * (a + k * (b - a) / n)) := by\n          have h₈ : (a + k * (b - a)",
+  "steps": [
+    {
+      "start": 1,
+      "end": 3,
+      "text": "  -- Plan: We need to prove that the difference of the two sums is equal to the product of (b - a) / n and the difference of the two sums.\n  -- This is straightforward because we can factor out the common term (b - a) / n from both sums.\n  intro a b n\n"
+    },
+    {
+      "start": 4,
+      "end": 24,
+      "text": "  have h₁ : (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2) - (∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) = (b - a) / n * (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2 - ∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) := by\n    -- Factor out the common term (b - a) / n from both sums.\n    have h₂ : (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2) - (∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) = (∑ k in Finset.Icc 1 n, ((a + k * (b - a) / n)^2 - (a + (b - a) / n) * (a + k * (b - a) / n))) := by\n      -- Use the fact that the difference of sums is the sum of differences.\n      have h₃ : (∑ k in Finset.Icc 1 n, (a + k * (b - a) / n)^2) - (∑ k in Finset.Icc 1 n, (a + (b - a) / n) * (a + k * (b - a) / n)) = ∑ k in Finset.Icc 1 n, ((a + k * (b - a) / n)^2 - (a + (b - a) / n) * (a + k * (b - a) / n)) := by\n        -- Use the fact that the difference of sums is the sum of differences.\n        rw [Finset.sum_sub_distrib]\n        <;> simp [sub_eq_add_neg]\n        <;> ring\n      rw [h₃]\n    rw [h₂]\n    -- Factor out the common term (b - a) / n from each term in the sum.\n    have h₄ : ∑ k in Finset.Icc 1 n, ((a + k * (b - a) / n)^2 - (a + (b - a) / n) * (a + k * (b - a) / n)) = ∑ k in Finset.Icc 1 n, ((b - a) / n * ((a + k * (b - a) / n)^2 - (a + (b - a) / n) * (a + k * (b - a) / n))) := by\n      apply Finset.sum_congr rfl\n      intro k hk\n      have h₅ : (a + k * (b - a) / n) ^ 2 - (a + (b - a) / n) * (a + k * (b - a) / n) = (b - a) / n * ((a + k * (b - a) / n) ^ 2 - (a + (b - a) / n) * (a + k * (b - a) / n)) := by\n        have h₆ : (a + k * (b - a) / n) ^ 2 - (a + (b - a) / n) * (a + k * (b - a) / n) = (a + k * (b - a) / n) * (a + k * (b - a) / n - (a + (b - a) / n)) := by\n          ring\n        rw [h₆]\n        have h₇ : (a + k * (b - a) / n) * (a + k * (b - a) / n - (a + (b - a) / n)) = (b - a) / n * ((a + k * (b - a) / n) ^ 2 - (a + (b - a) / n) * (a + k * (b - a) / n)) := by\n          have h₈ : (a + k * (b - a)"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 27,
+          "column": 36
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', ',' or ':'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 26,
+          "column": 175
+        },
+        "endPos": {
+          "line": 27,
+          "column": 36
+        },
+        "data": "unsolved goals\ncase h₈\na b : ℝ\nn : ℕ\nh₂ :\n  ∑ k ∈ Finset.Icc 1 n, (a + ↑k * (b - a) / ↑n) ^ 2 -\n      ∑ k ∈ Finset.Icc 1 n, (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n) =\n    ∑ k ∈ Finset.Icc 1 n, ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))\nk : ℕ\nhk : k ∈ Finset.Icc 1 n\nh₆ :\n  (a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n) =\n    (a + ↑k * (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n - (a + (b - a) / ↑n))\n⊢ sorryAx (Sort ?u.17984) true\n\na b : ℝ\nn : ℕ\nh₂ :\n  ∑ k ∈ Finset.Icc 1 n, (a + ↑k * (b - a) / ↑n) ^ 2 -\n      ∑ k ∈ Finset.Icc 1 n, (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n) =\n    ∑ k ∈ Finset.Icc 1 n, ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))\nk : ℕ\nhk : k ∈ Finset.Icc 1 n\nh₆ :\n  (a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n) =\n    (a + ↑k * (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n - (a + (b - a) / ↑n))\nh₈ : sorryAx (Sort ?u.17984) true\n⊢ (a + ↑k * (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n - (a + (b - a) / ↑n)) =\n    (b - a) / ↑n * ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 177
+        },
+        "endPos": {
+          "line": 27,
+          "column": 36
+        },
+        "data": "unsolved goals\na b : ℝ\nn : ℕ\nh₂ :\n  ∑ k ∈ Finset.Icc 1 n, (a + ↑k * (b - a) / ↑n) ^ 2 -\n      ∑ k ∈ Finset.Icc 1 n, (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n) =\n    ∑ k ∈ Finset.Icc 1 n, ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))\nk : ℕ\nhk : k ∈ Finset.Icc 1 n\nh₆ :\n  (a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n) =\n    (a + ↑k * (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n - (a + (b - a) / ↑n))\nh₇ :\n  (a + ↑k * (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n - (a + (b - a) / ↑n)) =\n    (b - a) / ↑n * ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))\n⊢ (a + ↑k * (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n - (a + (b - a) / ↑n)) =\n    (b - a) / ↑n * ((a + ↑k * (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n - (a + (b - a) / ↑n)))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 221
+        },
+        "endPos": {
+          "line": 27,
+          "column": 36
+        },
+        "data": "unsolved goals\na b : ℝ\nn : ℕ\nh₂ :\n  ∑ k ∈ Finset.Icc 1 n, (a + ↑k * (b - a) / ↑n) ^ 2 -\n      ∑ k ∈ Finset.Icc 1 n, (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n) =\n    ∑ k ∈ Finset.Icc 1 n, ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))\nk : ℕ\nhk : k ∈ Finset.Icc 1 n\nh₅ :\n  (a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n) =\n    (b - a) / ↑n * ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))\n⊢ (a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n) =\n    (b - a) / ↑n * ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 265
+        },
+        "endPos": {
+          "line": 27,
+          "column": 36
+        },
+        "data": "unsolved goals\na b : ℝ\nn : ℕ\nh₂ :\n  ∑ k ∈ Finset.Icc 1 n, (a + ↑k * (b - a) / ↑n) ^ 2 -\n      ∑ k ∈ Finset.Icc 1 n, (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n) =\n    ∑ k ∈ Finset.Icc 1 n, ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))\nh₄ :\n  ∑ k ∈ Finset.Icc 1 n, ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n)) =\n    ∑ k ∈ Finset.Icc 1 n, (b - a) / ↑n * ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))\n⊢ ∑ k ∈ Finset.Icc 1 n, ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n)) =\n    (b - a) / ↑n * ∑ k ∈ Finset.Icc 1 n, ((a + ↑k * (b - a) / ↑n) ^ 2 - (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 308
+        },
+        "endPos": {
+          "line": 27,
+          "column": 36
+        },
+        "data": "unsolved goals\na b : ℝ\nn : ℕ\nh₁ :\n  ∑ k ∈ Finset.Icc 1 n, (a + ↑k * (b - a) / ↑n) ^ 2 -\n      ∑ k ∈ Finset.Icc 1 n, (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n) =\n    (b - a) / ↑n *\n      (∑ k ∈ Finset.Icc 1 n, (a + ↑k * (b - a) / ↑n) ^ 2 -\n        ∑ k ∈ Finset.Icc 1 n, (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))\n⊢ ∑ k ∈ Finset.Icc 1 n, (a + ↑k * (b - a) / ↑n) ^ 2 -\n      ∑ k ∈ Finset.Icc 1 n, (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n) =\n    (b - a) / ↑n *\n      (∑ k ∈ Finset.Icc 1 n, (a + ↑k * (b - a) / ↑n) ^ 2 -\n        ∑ k ∈ Finset.Icc 1 n, (a + (b - a) / ↑n) * (a + ↑k * (b - a) / ↑n))"
+      }
+    ],
+    "error_step": 18,
+    "error_line": 24,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.2930069137364626,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "d0d1f3b42a1488b570845d67c0bee305b22c1207466b10352e20711aede88eae",
+  "pid": "lean_workbook_plus_16066",
+  "arm": 1,
+  "end": 1024,
+  "source": "9e3042e12222b74109bea23dd8c4db5864b7cf929105b1863b9ee79ff6a09690"
+}

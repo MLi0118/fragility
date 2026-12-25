@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_480 (f : ℝ → ℝ) (h₀ : ∀ x < 0, f x = -x ^ 2 - 1)\n  (h₁ : ∀ x, 0 ≤ x ∧ x < 4 → f x = 2) (h₂ : ∀ x ≥ 4, f x = Real.sqrt x) : f Real.pi = 2 := by",
+ "body": "  try\n    by_cases h : Real.pi < 4 <;> simp_all [h]\n    <;>\n      nlinarith [Real.pi_le_four]\n    <;>\n      nlinarith [Real.pi_pos]\n    <;>\n      nlinarith [Real.sqrt_nonneg Real.pi, Real.sq_sqrt (show 0 ≤ Real.pi by linarith)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 161
+   },
+   "endPos": {
+    "line": 13,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 91
+   },
+   "endPos": {
+    "line": 13,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ x < 0, f x = -x ^ 2 - 1\nh₁ : ∀ (x : ℝ), 0 ≤ x ∧ x < 4 → f x = 2\nh₂ : ∀ x ≥ 4, f x = √x\n⊢ f π = 2"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 1.667306523770094
+}

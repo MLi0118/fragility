@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_493 (f : ℝ → ℝ) (h₀ : ∀ x, f x = x ^ 2 - 4 * Real.sqrt x + 1) :\n    f (f 4) = 70 := by",
+ "body": "  -- Plan:\n  -- 1. Compute f(4) using the given function definition.\n  -- 2. Compute f(f(4)) using the value of f(4) and the given function definition.\n  have h₁ : f 4 = 4 ^ 2 - 4 * Real.sqrt 4 + 1 := by simp [h₀]\n  have h₂ : Real.sqrt 4 = 2 := by norm_num [Real.sqrt_eq_iff_sq_eq]\n  have h₃ : f 4 = 4 ^ 2 - 4 * 2 + 1 := by rw [h₁, h₂]\n  have h₄ : f 4 = 16 - 8 + 1 := by norm_num [h₃]\n  have h₅ : f 4 = 9 := by norm_num [h₄]\n  have h₆ : f (f 4) = f 9 := by rw [h₅]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 20
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 4 * √x + 1\nh₁ : f 4 = 4 ^ 2 - 4 * √4 + 1\nh₂ : √4 = 2\nh₃ : f 4 = 4 ^ 2 - 4 * 2 + 1\nh₄ : f 4 = 16 - 8 + 1\nh₅ : f 4 = 9\nh₆ : f (f 4) = f 9\n⊢ f (f 4) = 70"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 0.8107004584744573,
+ "limit": 45
+}

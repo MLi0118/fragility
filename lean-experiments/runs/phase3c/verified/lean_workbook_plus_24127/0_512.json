@@ -1,0 +1,85 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Compute f 2013 and f 2014 modulo 100 using the recurrence relation.\n  have h₃ : ∀ n, f n ≥ 1 := by\n    intro n\n    induction n with\n    | zero =>\n      -- Base case: n = 0\n      norm_num [h₁]\n    | succ n ih =>\n      -- Inductive step: assume f n ≥ 1, prove f (n + 1) ≥ 1\n      have h₄ := h₂ n\n      have h₅ : f (n + 1) + f n = 2 ^ n := h₂ n\n      have h₆ : f (n + 1) ≥ 1 := by\n        by_contra h\n        have h₇ : f (n + 1) = 0 := by\n          omega\n        rw [h₇] at h₅\n        have h₈ : f n = 2 ^ n := by omega\n        have h₉ : f n ≥ 1 := ih\n        have h₁₀ : (2 : ℕ) ^ n ≥ 1 := by\n          apply Nat.one_le_pow\n          <;> norm_num\n        omega\n      omega\n  \n  have h₄ : ∀ n, f n ≥ 1 := h₃\n  \n  have h₅ : f 2013 ≡ 18 [ZMOD 100] ∧ f 2014 ≡ 66 [ZMOD 100] := by\n    have h₆ : ∀ n, f n % 100 = (2 ^ (n - 1) + 2013) % 100 := by\n      intro n\n      induction n with\n      | zero =>\n        norm_num [h₁, Nat.pow_succ, Nat.mul_mod, Nat.add_mod]\n      | succ n ih =>\n        have h₇ := h₂ n\n        have h₈ := h₂ (n + 1)\n        have h₉ := h₂ 0\n        have h₁₀ := h₂ 1\n        simp [ih, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod] at h₇ h₈ h₉ h₁₀ ⊢\n        <;>\n        (try omega) <;>\n        (try ring",
+  "steps": [
+    {
+      "start": 1,
+      "end": 23,
+      "text": "  -- Plan: Compute f 2013 and f 2014 modulo 100 using the recurrence relation.\n  have h₃ : ∀ n, f n ≥ 1 := by\n    intro n\n    induction n with\n    | zero =>\n      -- Base case: n = 0\n      norm_num [h₁]\n    | succ n ih =>\n      -- Inductive step: assume f n ≥ 1, prove f (n + 1) ≥ 1\n      have h₄ := h₂ n\n      have h₅ : f (n + 1) + f n = 2 ^ n := h₂ n\n      have h₆ : f (n + 1) ≥ 1 := by\n        by_contra h\n        have h₇ : f (n + 1) = 0 := by\n          omega\n        rw [h₇] at h₅\n        have h₈ : f n = 2 ^ n := by omega\n        have h₉ : f n ≥ 1 := ih\n        have h₁₀ : (2 : ℕ) ^ n ≥ 1 := by\n          apply Nat.one_le_pow\n          <;> norm_num\n        omega\n      omega\n"
+    },
+    {
+      "start": 24,
+      "end": 25,
+      "text": "  \n  have h₄ : ∀ n, f n ≥ 1 := h₃\n"
+    },
+    {
+      "start": 26,
+      "end": 41,
+      "text": "  \n  have h₅ : f 2013 ≡ 18 [ZMOD 100] ∧ f 2014 ≡ 66 [ZMOD 100] := by\n    have h₆ : ∀ n, f n % 100 = (2 ^ (n - 1) + 2013) % 100 := by\n      intro n\n      induction n with\n      | zero =>\n        norm_num [h₁, Nat.pow_succ, Nat.mul_mod, Nat.add_mod]\n      | succ n ih =>\n        have h₇ := h₂ n\n        have h₈ := h₂ (n + 1)\n        have h₉ := h₂ 0\n        have h₁₀ := h₂ 1\n        simp [ih, Nat.pow_succ, Nat.mul_mod, Nat.add_mod, Nat.mod_mod] at h₇ h₈ h₉ h₁₀ ⊢\n        <;>\n        (try omega) <;>\n        (try ring"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 44,
+          "column": 17
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 34,
+          "column": 13
+        },
+        "endPos": {
+          "line": 35,
+          "column": 61
+        },
+        "data": "unsolved goals\ncase zero\nf : ℕ → ℕ\nh₁ : f 0 = 2013\nh₂ : ∀ (x : ℕ), f (x + 1) + f x = 2 ^ x\nh₃ h₄ : ∀ (n : ℕ), f n ≥ 1\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 30,
+          "column": 63
+        },
+        "endPos": {
+          "line": 44,
+          "column": 17
+        },
+        "data": "unsolved goals\nf : ℕ → ℕ\nh₁ : f 0 = 2013\nh₂ : ∀ (x : ℕ), f (x + 1) + f x = 2 ^ x\nh₃ h₄ : ∀ (n : ℕ), f n ≥ 1\nh₆ : ∀ (n : ℕ), f n % 100 = (2 ^ (n - 1) + 2013) % 100\n⊢ ↑(f 2013) ≡ 18 [ZMOD 100] ∧ ↑(f 2014) ≡ 66 [ZMOD 100]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 152
+        },
+        "endPos": {
+          "line": 44,
+          "column": 17
+        },
+        "data": "unsolved goals\nf : ℕ → ℕ\nh₁ : f 0 = 2013\nh₂ : ∀ (x : ℕ), f (x + 1) + f x = 2 ^ x\nh₃ h₄ : ∀ (n : ℕ), f n ≥ 1\nh₅ : ↑(f 2013) ≡ 18 [ZMOD 100] ∧ ↑(f 2014) ≡ 66 [ZMOD 100]\n⊢ ↑(f 2013) ≡ 18 [ZMOD 100] ∧ ↑(f 2014) ≡ 66 [ZMOD 100]"
+      }
+    ],
+    "error_step": 36,
+    "error_line": 41,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.21922372747212648,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "b4e1590a61235653ff0fd3d2ab4b663448a44f0e93cc77e398edf76c305d9d70",
+  "pid": "lean_workbook_plus_24127",
+  "arm": 0,
+  "end": 512,
+  "source": "20add4536b1b5dc2066a4a712290f1dab0ebdfed48a3ec3c9fb3b3dd040a76a8"
+}

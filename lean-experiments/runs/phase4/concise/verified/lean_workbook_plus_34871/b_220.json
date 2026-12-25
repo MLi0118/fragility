@@ -1,0 +1,64 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Prove the theorem by induction on x.\n  intro x\n  have h : ∑ n in Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1 := by\n    -- Base case: When x = 0, the sum is 0 and 2^0 - 1 = 0.\n    have h₁ : ∀ x : ℕ, ∑ n in Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1 := by\n      intro x\n      induction x with\n      | zero => simp\n      | succ x ih =>\n        rw [Finset.sum_range_succ, ih]\n        -- Simplify the expression using properties of powers and sums.\n        cases x with\n        | zero => simp\n        | succ x =>\n          simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_sub_left_distrib]\n          <;> ring_nf at *\n          <;> omega\n    exact h₁ x\n  exact h\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove the theorem by induction on x.\n  intro x\n"
+    },
+    {
+      "start": 3,
+      "end": 18,
+      "text": "  have h : ∑ n in Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1 := by\n    -- Base case: When x = 0, the sum is 0 and 2^0 - 1 = 0.\n    have h₁ : ∀ x : ℕ, ∑ n in Finset.range x, 2 ^ (n - 1) = 2 ^ x - 1 := by\n      intro x\n      induction x with\n      | zero => simp\n      | succ x ih =>\n        rw [Finset.sum_range_succ, ih]\n        -- Simplify the expression using properties of powers and sums.\n        cases x with\n        | zero => simp\n        | succ x =>\n          simp_all [Finset.sum_range_succ, pow_succ, Nat.mul_sub_left_distrib]\n          <;> ring_nf at *\n          <;> omega\n    exact h₁ x\n"
+    },
+    {
+      "start": 19,
+      "end": 20,
+      "text": "  exact h\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 14
+        },
+        "endPos": {
+          "line": 20,
+          "column": 19
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a - 2*b ≤ -1\n  b ≥ 1\nwhere\n a := ↑2 ^ (x - 1)\n b := ↑2 ^ x"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 17
+        },
+        "endPos": {
+          "line": 20,
+          "column": 19
+        },
+        "data": "unsolved goals\ncase succ.succ\nx✝ x : ℕ\nih : ∑ x ∈ Finset.range x, 2 ^ (x - 1) + 2 ^ (x - 1) = 2 ^ x * 2 - 1\n⊢ 2 ^ x * 2 - 1 + 2 ^ x = 2 ^ x * 4 - 1"
+      }
+    ],
+    "error_step": 14,
+    "error_line": 17,
+    "audit": null
+  },
+  "seconds": 0.6542644472792745,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "489eb031f5b28165ca6459fe53a31463f68866fd6055856203b4323b0c720a48",
+  "offset": 3,
+  "pid": "lean_workbook_plus_34871",
+  "arm": "b",
+  "end": 220,
+  "source": "8477337faaad1853b5512bc33dbcd3204987757eaa7bec6eaff9718aaeebece5"
+}

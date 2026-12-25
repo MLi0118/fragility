@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_144 (a b c d : ℕ) (h₀ : 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d) (h₀ : (c : ℤ) - b = d)\n    (h₁ : (b : ℤ) - a = d) (h₂ : a + b + c = 60) (h₃ : a + b > c) : d < 10 := by",
+ "body": "  -- Plan: We need to prove that d < 10. We will use the given equations to derive this.\n  -- From (c : ℤ) - b = d, we get c = b + d.\n  -- From (b : ℤ) - a = d, we get b = a + d.\n  -- Substitute these into a + b + c = 60 to get a + (a + d) + (a + d + d) = 60, which simplifies to 3a + 3d = 60 or a + d = 20.\n  -- Since a > 0 and d > 0, we can try possible values of d to find a contradiction if d ≥ 10.\n  -- We will also use the condition a + b > c to ensure the inequalities hold.\n  have h₄ : c = b + d := by\n    have h₄₁ : (c : ℤ) - b = d := h₀\n    have h₄₂ : (c : ℤ) = b + d := by linarith\n    exact_mod_cast h₄₂\n  \n  have h₅ : b = a + d := by\n    have h₅₁ : (b : ℤ) - a = d := h₁\n    have h₅₂ : (b : ℤ) = a + d := by linarith\n    exact_mod_cast h₅₂\n  \n  have h₆ : a + d = 20 := by\n    have h₆₁ : a + b + c = 60 := h₂\n    have h₆₂ : c = b + d := h₄\n    have h₆₃ : b = a + d := h₅\n    have h₆₄ : a + b + c = 60 := h₂\n    rw [h₆₂, h₆₃] at h₆₄\n    ring_nf at h₆₄ ⊢\n    omega",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 78
+   },
+   "endPos": {
+    "line": 28,
+    "column": 9
+   },
+   "data": "unsolved goals\na b c d : ℕ\nh₀✝ : 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d\nh₀ : ↑c - ↑b = ↑d\nh₁ : ↑b - ↑a = ↑d\nh₂ : a + b + c = 60\nh₃ : a + b > c\nh₄ : c = b + d\nh₅ : b = a + d\nh₆ : a + d = 20\n⊢ d < 10"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.5901175104081631,
+ "limit": 45
+}

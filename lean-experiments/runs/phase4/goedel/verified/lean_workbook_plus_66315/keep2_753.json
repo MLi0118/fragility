@@ -1,0 +1,579 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Simplify the expressions and use properties of absolute values and inequalities.\n  have h₁ : x = 1 := by\n    norm_num [h]\n    <;>\n    (try contradiction) <;>\n    (try ring_nf at * <;> nlinarith [ha, hb, hc, hx, hy, hz, hab, hbc, hca, hxyz, hyz, hzx])\n    <;>\n    (try simp_all [abs_of_nonneg, abs_of_nonpos, sub_nonneg, sub_nonpos]) <;>\n    (try norm_num) <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n    <;>\n    (try ring_nf at * <;> nlinarith)\n  \n  have h₂ : y = 1 := by\n    norm_num [h']\n    <;>\n    (try contradiction) <;>\n    (try ring_nf at * <;> nlinarith [ha, hb, hc, hx, hy, hz, hab, hbc, hca, hxyz, hyz, hzx])\n    <;>\n    (try simp_all [abs_of_nonneg, abs_of_nonpos, sub_nonneg, sub_nonpos]) <;>\n    (try norm_num) <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n    <;>\n    (try ring_nf at * <;> nlinarith)\n  \n  have h₃ : z = 1 := by\n    norm_num [h'']\n    <;>\n    (try contradiction) <;>\n    (try ring_nf at * <;> nlinarith [ha, hb, hc, hx, hy, hz, hab, hbc, hca, hxyz, hyz, hzx])\n    <;>\n    (try simp_all [abs_of_nonneg, abs_of_nonpos, sub_nonneg, sub_nonpos]) <;>\n    (try norm_num) <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n    <;>\n    (try ring_nf at * <;> nlinarith)\n  \n  have h₄ : 9 * |x - y| * |y - z| * |z - x| / 16 + |(a^3 - b^3) / (a + b) + (b^3 - c^3) / (b + c) + (c^3 - a^3) / (c + a)| ≤ (a - b)^2 + (b - c)^2 + (c - a)^2 / 4 := by\n    rw [h₁, h₂, h₃]\n    have h₅ : |(a^3 - b^3) / (a + b) + (b^3 - c^3) / (b + c) + (c^3 - a^3) / (c + a)| ≤ (a - b)^2 + (b - c)^2 + (c - a)^2 / 4 := by\n      -- Prove the inequality involving absolute values and the given expressions.\n      have h₅₁ : 0 < a + b := by linarith\n      have h₅₂ : 0 < b + c := by linarith\n      have h₅₃ : 0 < c + a := by linarith\n      have h₅₄ : 0 < a * b := by positivity\n      have h₅₅ : 0 < b * c := by positivity\n      have h₅₆ : 0 < c * a := by positivity\n      -- Use the fact that the absolute value of a sum is less than or equal to the sum of the absolute values.\n      have h₅₇ : |(a^3 - b^3) / (a + b) + (b^3 - c^3) / (b + c) + (c^3 - a^3) / (c + a)| ≤ (a - b)^2 + (b - c)^2 + (c - a)^2 / 4 := by\n        -- Use the triangle inequality and properties of absolute values to bound the expression.\n        cases' le_total 0 ((a^3 - b^3) / (a + b) + (b^3 - c^3) / (b + c) + (c^3 - a^3) / (c + a)) with h₅₇ h₅₇ <;>\n          simp_all [abs_of_nonneg, abs_of_nonpos, add_assoc]\n        <;>\n        (try norm_num at * <;> nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n          mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, sq_nonneg (a + b), sq_nonneg (b + c), sq_nonneg (c + a)])\n        <;>\n        (try\n          {\n            field_simp at *\n            rw [div_le_div_iff (by positivity) (by positivity)]\n            nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n              mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, sq_nonneg (a + b), sq_nonneg (b + c), sq_nonneg (c + a)]\n          })\n        <;>\n        (try\n          {\n            nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n              mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, sq_nonneg (a + b), sq_nonneg (b + c), sq_nonneg (c + a)]\n          })\n      exact h₅₇\n    norm_num at h₅ ⊢\n    <;>\n    (try linarith) <;>\n    (try nlinarith) <;>\n    (try ring_nf at * <;> nlinarith)\n    <;>\n    (try\n      {\n        simp_all [abs_of_nonneg, abs_of_nonpos, sub_nonneg, sub_nonpos]\n        <;>\n        norm_num at * <;>\n        nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n          mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, sq_nonneg (a + b), sq_nonneg (b + c), sq_nonneg (c + a)]\n      })\n    <;>\n    (try\n      {\n        nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n          mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, sq_nonneg (a + b), sq_nonneg (b + c), sq_nonneg (c + a)]\n      })\n  exact h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 14,
+      "text": "  -- Plan: Simplify the expressions and use properties of absolute values and inequalities.\n  have h₁ : x = 1 := by\n    norm_num [h]\n    <;>\n    (try contradiction) <;>\n    (try ring_nf at * <;> nlinarith [ha, hb, hc, hx, hy, hz, hab, hbc, hca, hxyz, hyz, hzx])\n    <;>\n    (try simp_all [abs_of_nonneg, abs_of_nonpos, sub_nonneg, sub_nonpos]) <;>\n    (try norm_num) <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n    <;>\n    (try ring_nf at * <;> nlinarith)\n"
+    },
+    {
+      "start": 15,
+      "end": 28,
+      "text": "  \n  have h₂ : y = 1 := by\n    norm_num [h']\n    <;>\n    (try contradiction) <;>\n    (try ring_nf at * <;> nlinarith [ha, hb, hc, hx, hy, hz, hab, hbc, hca, hxyz, hyz, hzx])\n    <;>\n    (try simp_all [abs_of_nonneg, abs_of_nonpos, sub_nonneg, sub_nonpos]) <;>\n    (try norm_num) <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n    <;>\n    (try ring_nf at * <;> nlinarith)\n"
+    },
+    {
+      "start": 29,
+      "end": 42,
+      "text": "  \n  have h₃ : z = 1 := by\n    norm_num [h'']\n    <;>\n    (try contradiction) <;>\n    (try ring_nf at * <;> nlinarith [ha, hb, hc, hx, hy, hz, hab, hbc, hca, hxyz, hyz, hzx])\n    <;>\n    (try simp_all [abs_of_nonneg, abs_of_nonpos, sub_nonneg, sub_nonpos]) <;>\n    (try norm_num) <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n    <;>\n    (try ring_nf at * <;> nlinarith)\n"
+    },
+    {
+      "start": 43,
+      "end": 96,
+      "text": "  \n  have h₄ : 9 * |x - y| * |y - z| * |z - x| / 16 + |(a^3 - b^3) / (a + b) + (b^3 - c^3) / (b + c) + (c^3 - a^3) / (c + a)| ≤ (a - b)^2 + (b - c)^2 + (c - a)^2 / 4 := by\n    rw [h₁, h₂, h₃]\n    have h₅ : |(a^3 - b^3) / (a + b) + (b^3 - c^3) / (b + c) + (c^3 - a^3) / (c + a)| ≤ (a - b)^2 + (b - c)^2 + (c - a)^2 / 4 := by\n      -- Prove the inequality involving absolute values and the given expressions.\n      have h₅₁ : 0 < a + b := by linarith\n      have h₅₂ : 0 < b + c := by linarith\n      have h₅₃ : 0 < c + a := by linarith\n      have h₅₄ : 0 < a * b := by positivity\n      have h₅₅ : 0 < b * c := by positivity\n      have h₅₆ : 0 < c * a := by positivity\n      -- Use the fact that the absolute value of a sum is less than or equal to the sum of the absolute values.\n      have h₅₇ : |(a^3 - b^3) / (a + b) + (b^3 - c^3) / (b + c) + (c^3 - a^3) / (c + a)| ≤ (a - b)^2 + (b - c)^2 + (c - a)^2 / 4 := by\n        -- Use the triangle inequality and properties of absolute values to bound the expression.\n        cases' le_total 0 ((a^3 - b^3) / (a + b) + (b^3 - c^3) / (b + c) + (c^3 - a^3) / (c + a)) with h₅₇ h₅₇ <;>\n          simp_all [abs_of_nonneg, abs_of_nonpos, add_assoc]\n        <;>\n        (try norm_num at * <;> nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n          mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, sq_nonneg (a + b), sq_nonneg (b + c), sq_nonneg (c + a)])\n        <;>\n        (try\n          {\n            field_simp at *\n            rw [div_le_div_iff (by positivity) (by positivity)]\n            nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n              mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, sq_nonneg (a + b), sq_nonneg (b + c), sq_nonneg (c + a)]\n          })\n        <;>\n        (try\n          {\n            nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n              mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, sq_nonneg (a + b), sq_nonneg (b + c), sq_nonneg (c + a)]\n          })\n      exact h₅₇\n    norm_num at h₅ ⊢\n    <;>\n    (try linarith) <;>\n    (try nlinarith) <;>\n    (try ring_nf at * <;> nlinarith)\n    <;>\n    (try\n      {\n        simp_all [abs_of_nonneg, abs_of_nonpos, sub_nonneg, sub_nonpos]\n        <;>\n        norm_num at * <;>\n        nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n          mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, sq_nonneg (a + b), sq_nonneg (b + c), sq_nonneg (c + a)]\n      })\n    <;>\n    (try\n      {\n        nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n          mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, sq_nonneg (a + b), sq_nonneg (b + c), sq_nonneg (c + a)]\n      })\n"
+    },
+    {
+      "start": 97,
+      "end": 98,
+      "text": "  exact h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 91
+        },
+        "endPos": {
+          "line": 3,
+          "column": 93
+        },
+        "data": "unused variable `hx`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 104
+        },
+        "endPos": {
+          "line": 3,
+          "column": 106
+        },
+        "data": "unused variable `hy`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 117
+        },
+        "endPos": {
+          "line": 3,
+          "column": 119
+        },
+        "data": "unused variable `hz`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 130
+        },
+        "endPos": {
+          "line": 3,
+          "column": 133
+        },
+        "data": "unused variable `hab`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 144
+        },
+        "endPos": {
+          "line": 3,
+          "column": 147
+        },
+        "data": "unused variable `hbc`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 158
+        },
+        "endPos": {
+          "line": 3,
+          "column": 161
+        },
+        "data": "unused variable `hca`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 187
+        },
+        "endPos": {
+          "line": 3,
+          "column": 190
+        },
+        "data": "unused variable `hyz`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 201
+        },
+        "endPos": {
+          "line": 3,
+          "column": 204
+        },
+        "data": "unused variable `hzx`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 51,
+          "column": 11
+        },
+        "endPos": {
+          "line": 51,
+          "column": 14
+        },
+        "data": "unused variable `h₅₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 52,
+          "column": 11
+        },
+        "endPos": {
+          "line": 52,
+          "column": 14
+        },
+        "data": "unused variable `h₅₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 53,
+          "column": 11
+        },
+        "endPos": {
+          "line": 53,
+          "column": 14
+        },
+        "data": "unused variable `h₅₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 54,
+          "column": 11
+        },
+        "endPos": {
+          "line": 54,
+          "column": 14
+        },
+        "data": "unused variable `h₅₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 55,
+          "column": 11
+        },
+        "endPos": {
+          "line": 55,
+          "column": 14
+        },
+        "data": "unused variable `h₅₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 56,
+          "column": 11
+        },
+        "endPos": {
+          "line": 56,
+          "column": 14
+        },
+        "data": "unused variable `h₅₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 4
+        },
+        "endPos": {
+          "line": 8,
+          "column": 23
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 9,
+          "column": 4
+        },
+        "endPos": {
+          "line": 9,
+          "column": 92
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 11,
+          "column": 4
+        },
+        "endPos": {
+          "line": 11,
+          "column": 73
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 4
+        },
+        "endPos": {
+          "line": 12,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 4
+        },
+        "endPos": {
+          "line": 13,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 4
+        },
+        "endPos": {
+          "line": 15,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 4
+        },
+        "endPos": {
+          "line": 17,
+          "column": 36
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 4
+        },
+        "endPos": {
+          "line": 22,
+          "column": 23
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 4
+        },
+        "endPos": {
+          "line": 23,
+          "column": 92
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 4
+        },
+        "endPos": {
+          "line": 25,
+          "column": 73
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 4
+        },
+        "endPos": {
+          "line": 26,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 4
+        },
+        "endPos": {
+          "line": 27,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 29,
+          "column": 4
+        },
+        "endPos": {
+          "line": 29,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 31,
+          "column": 4
+        },
+        "endPos": {
+          "line": 31,
+          "column": 36
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 36,
+          "column": 4
+        },
+        "endPos": {
+          "line": 36,
+          "column": 23
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 37,
+          "column": 4
+        },
+        "endPos": {
+          "line": 37,
+          "column": 92
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 39,
+          "column": 4
+        },
+        "endPos": {
+          "line": 39,
+          "column": 73
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 40,
+          "column": 4
+        },
+        "endPos": {
+          "line": 40,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 41,
+          "column": 4
+        },
+        "endPos": {
+          "line": 41,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 43,
+          "column": 4
+        },
+        "endPos": {
+          "line": 43,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 45,
+          "column": 4
+        },
+        "endPos": {
+          "line": 45,
+          "column": 36
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 63,
+          "column": 8
+        },
+        "endPos": {
+          "line": 64,
+          "column": 112
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 66,
+          "column": 8
+        },
+        "endPos": {
+          "line": 72,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 74,
+          "column": 8
+        },
+        "endPos": {
+          "line": 78,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 83,
+          "column": 4
+        },
+        "endPos": {
+          "line": 83,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 84,
+          "column": 4
+        },
+        "endPos": {
+          "line": 84,
+          "column": 36
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 86,
+          "column": 4
+        },
+        "endPos": {
+          "line": 93,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 95,
+          "column": 4
+        },
+        "endPos": {
+          "line": 99,
+          "column": 8
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 81,
+          "column": 4
+        },
+        "endPos": {
+          "line": 81,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_66315' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 1.3465510495007038,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "ff5957745286561a10b2c8da83766fd56eae4fb27080600c75c45e96a7a94242",
+  "offset": 3,
+  "pid": "lean_workbook_plus_66315",
+  "arm": "keep2",
+  "end": 753,
+  "source": "37d2743411b813d535336ef550e2a9947247d7feb0599cf38e4ad6342a809279"
+}

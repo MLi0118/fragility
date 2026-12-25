@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_69 (rows seats : ℕ) (h₀ : rows * seats = 450)\n  (h₁ : (rows + 5) * (seats - 3) = 450) : rows = 25 := by",
+ "body": "  -- Plan: We need to solve for `rows` given the two equations.\n  -- Step 1: Expand the second equation to relate it to the first equation.\n  -- Step 2: Substitute `rows * seats = 450` into the expanded form.\n  -- Step 3: Simplify and solve for `rows`.\n  have h₂ : rows ≤ 450 := by\n    by_contra h\n    -- If rows > 450, then rows * seats > 450, which contradicts h₀.\n    have h₃ : rows ≥ 451 := by omega\n    have h₄ : rows * seats ≥ 451 * seats := by\n      nlinarith\n    have h₅ : seats ≥ 1 := by\n      by_contra h₅\n      have h₆ : seats = 0 := by omega\n      simp [h₆] at h₀ h₁\n      <;> omega\n    have h₆ : rows * seats > 450 := by\n      nlinarith\n    omega\n  \n  have h₃ : seats ≤ 450 := by\n    by_contra h\n    -- If seats > 450, then rows * seats > 450, which contradicts h₀.\n    have h₄ : seats ≥ 451 := by omega\n    have h₅ : rows * seats ≥ rows * 451 := by\n      nlinarith\n    have h₆ : rows ≥ 1 := by\n      by_contra h₆\n      have h₇ : rows = 0 := by omega\n      simp [h₇] at h₀ h₁\n      <;> omega\n    have h₇ : rows * seats > 450 := by\n      nlinarith\n    omega\n  \n  -- We now have bounds on `rows` and `seats`. We can use these to solve the problem.\n  have h₄ : rows ≤ 450 := h₂\n  have h₅ : seats ≤ 450 := h₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 42,
+    "column": 161
+   },
+   "endPos": {
+    "line": 42,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 55
+   },
+   "endPos": {
+    "line": 42,
+    "column": 182
+   },
+   "data": "unsolved goals\nrows seats : ℕ\nh₀ : rows * seats = 450\nh₁ : (rows + 5) * (seats - 3) = 450\nh₂ : rows ≤ 450\nh₃ : seats ≤ 450\nh₄ : rows ≤ 450\nh₅ : seats ≤ 450\n⊢ rows = 25"
+  }
+ ],
+ "error_step": 29,
+ "error_line": 38,
+ "audit": null,
+ "seconds": 1.6276915026828647,
+ "limit": 45
+}

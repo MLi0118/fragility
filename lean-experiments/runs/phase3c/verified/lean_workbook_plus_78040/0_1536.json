@@ -1,0 +1,186 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the fact that if x ≡ y mod m, then Q.eval x ≡ Q.eval y mod m for any polynomial Q with integer coefficients.\n  -- This is because the evaluation of a polynomial at an integer is a function of the integer modulo m.\n  -- Specifically, we can use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n  have h₁ : Q.eval x ≡ Q.eval y [ZMOD m] := by\n    -- Use the property that if x ≡ y mod m, then Q.eval x ≡ Q.eval y mod m.\n    have h₂ : x ≡ y [ZMOD m] := h\n    -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n    have h₃ : Q.eval x ≡ Q.eval y [ZMOD m] := by\n      -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n      have h₄ : ∀ (a b : ℤ), a ≡ b [ZMOD m] → Q.eval a ≡ Q.eval b [ZMOD m] := by\n        intro a b hab\n        -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n        have h₅ : Q.eval a ≡ Q.eval b [ZMOD m] := by\n          -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n          have h₆ : a ≡ b [ZMOD m] := hab\n          -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n          have h₇ : Q.eval a ≡ Q.eval b [ZMOD m] := by\n            -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n            have h₈ : ∀ (n : ℕ), (a ^ n : ℤ) ≡ (b ^ n : ℤ) [ZMOD m] := by\n              intro n\n              -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n              have h₉ : a ≡ b [ZMOD m] := h₆\n              have h₁₀ : (a : ℤ) ^ n ≡ (b : ℤ) ^ n [ZMOD m] := by\n                -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                calc\n                  (a : ℤ) ^ n ≡ (b : ℤ) ^ n [ZMOD m] := by\n                    -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                    have h₁₁ : a ≡ b [ZMOD m] := h₉\n                    -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                    have h₁₂ : (a : ℤ) ^ n ≡ (b : ℤ) ^ n [ZMOD m] := by\n                      -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                      calc\n                        (a : ℤ) ^ n ≡ (b : ℤ) ^ n [ZMOD m] := by\n                          -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                          exact Int.ModEq.pow n h₁₁\n                        _ = (b : ℤ) ^ n := by rfl\n                    exact h₁₂\n                  _ = (b : ℤ) ^ n := by rfl\n              exact h₁₀\n            -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n            have h₁₁ : Q.eval a ≡ Q.eval b [ZMOD m] := by\n              -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n              have h₁₂ : Q.eval a = Q.eval a := rfl\n              have h₁₃ : Q.eval b = Q.eval b := rfl\n              -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n              have h₁₄ : Q.eval a ≡ Q.eval b [ZMOD m] := by\n                -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n                have h₁₅ : Q.eval a = ∑ i in (Q.support : Finset ℕ), (Q.coeff i : ℤ) * (a : ℤ) ^ i := by\n                  rw [Polynomial.eval_eq_sum]\n                  <;> simp [Polynomial.coeff]\n                have h₁₆ : Q.eval b = ∑ i in (Q.support : Finset ℕ), (Q.coeff i : ℤ) * (b : ℤ) ^ i := by\n                  rw [Polynomial.eval_eq_sum]\n                  <;> simp [Polynomial.coeff]\n                rw [h₁₅, h₁₆]\n                -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n                have h₁₇ : ∑ i in (Q.support : Finset ℕ), (Q.coeff i : ℤ) * (a : ℤ) ^ i ≡ ∑ i in (Q.support : Finset ℕ), (Q.coeff i : ℤ) * (b : ℤ) ^ i [ZMOD m] := by\n                  -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n                  apply Int.ModEq.symm\n                  apply Int.ModEq.symm\n                  -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n                  have h₁₈ : ∀ i ∈ (Q.support : Finset ℕ), (Q.coeff i : ℤ) * (a : ℤ) ^ i ≡ (Q.coeff i : ℤ) * (b : ℤ) ^ i [ZMOD m] := by\n                    intro i hi\n                    have h₁₉ : (a : ℤ) ^ i ≡ (b : ℤ) ^ i [ZMOD m] := h₈ i\n                    have h₂₀ : (Q.coeff i : ℤ) * (a : ℤ) ^ i ≡ (Q.coeff i : ℤ) * (b : ℤ) ^ i [ZMOD m] := by\n                      -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                      calc\n                        (Q.coeff i : ℤ) * (a : ℤ) ^ i ≡ (Q.coeff i : ℤ) * (b : ℤ) ^ i [ZMOD m] := by\n                          -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                          have h₂₁",
+  "steps": [
+    {
+      "start": 1,
+      "end": 69,
+      "text": "  -- Plan: Use the fact that if x ≡ y mod m, then Q.eval x ≡ Q.eval y mod m for any polynomial Q with integer coefficients.\n  -- This is because the evaluation of a polynomial at an integer is a function of the integer modulo m.\n  -- Specifically, we can use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n  have h₁ : Q.eval x ≡ Q.eval y [ZMOD m] := by\n    -- Use the property that if x ≡ y mod m, then Q.eval x ≡ Q.eval y mod m.\n    have h₂ : x ≡ y [ZMOD m] := h\n    -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n    have h₃ : Q.eval x ≡ Q.eval y [ZMOD m] := by\n      -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n      have h₄ : ∀ (a b : ℤ), a ≡ b [ZMOD m] → Q.eval a ≡ Q.eval b [ZMOD m] := by\n        intro a b hab\n        -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n        have h₅ : Q.eval a ≡ Q.eval b [ZMOD m] := by\n          -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n          have h₆ : a ≡ b [ZMOD m] := hab\n          -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n          have h₇ : Q.eval a ≡ Q.eval b [ZMOD m] := by\n            -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n            have h₈ : ∀ (n : ℕ), (a ^ n : ℤ) ≡ (b ^ n : ℤ) [ZMOD m] := by\n              intro n\n              -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n              have h₉ : a ≡ b [ZMOD m] := h₆\n              have h₁₀ : (a : ℤ) ^ n ≡ (b : ℤ) ^ n [ZMOD m] := by\n                -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                calc\n                  (a : ℤ) ^ n ≡ (b : ℤ) ^ n [ZMOD m] := by\n                    -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                    have h₁₁ : a ≡ b [ZMOD m] := h₉\n                    -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                    have h₁₂ : (a : ℤ) ^ n ≡ (b : ℤ) ^ n [ZMOD m] := by\n                      -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                      calc\n                        (a : ℤ) ^ n ≡ (b : ℤ) ^ n [ZMOD m] := by\n                          -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                          exact Int.ModEq.pow n h₁₁\n                        _ = (b : ℤ) ^ n := by rfl\n                    exact h₁₂\n                  _ = (b : ℤ) ^ n := by rfl\n              exact h₁₀\n            -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n            have h₁₁ : Q.eval a ≡ Q.eval b [ZMOD m] := by\n              -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n              have h₁₂ : Q.eval a = Q.eval a := rfl\n              have h₁₃ : Q.eval b = Q.eval b := rfl\n              -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n              have h₁₄ : Q.eval a ≡ Q.eval b [ZMOD m] := by\n                -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n                have h₁₅ : Q.eval a = ∑ i in (Q.support : Finset ℕ), (Q.coeff i : ℤ) * (a : ℤ) ^ i := by\n                  rw [Polynomial.eval_eq_sum]\n                  <;> simp [Polynomial.coeff]\n                have h₁₆ : Q.eval b = ∑ i in (Q.support : Finset ℕ), (Q.coeff i : ℤ) * (b : ℤ) ^ i := by\n                  rw [Polynomial.eval_eq_sum]\n                  <;> simp [Polynomial.coeff]\n                rw [h₁₅, h₁₆]\n                -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n                have h₁₇ : ∑ i in (Q.support : Finset ℕ), (Q.coeff i : ℤ) * (a : ℤ) ^ i ≡ ∑ i in (Q.support : Finset ℕ), (Q.coeff i : ℤ) * (b : ℤ) ^ i [ZMOD m] := by\n                  -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n                  apply Int.ModEq.symm\n                  apply Int.ModEq.symm\n                  -- Use the fact that the evaluation map is a ring homomorphism, and thus preserves congruences.\n                  have h₁₈ : ∀ i ∈ (Q.support : Finset ℕ), (Q.coeff i : ℤ) * (a : ℤ) ^ i ≡ (Q.coeff i : ℤ) * (b : ℤ) ^ i [ZMOD m] := by\n                    intro i hi\n                    have h₁₉ : (a : ℤ) ^ i ≡ (b : ℤ) ^ i [ZMOD m] := h₈ i\n                    have h₂₀ : (Q.coeff i : ℤ) * (a : ℤ) ^ i ≡ (Q.coeff i : ℤ) * (b : ℤ) ^ i [ZMOD m] := by\n                      -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                      calc\n                        (Q.coeff i : ℤ) * (a : ℤ) ^ i ≡ (Q.coeff i : ℤ) * (b : ℤ) ^ i [ZMOD m] := by\n                          -- Use the fact that if a ≡ b mod m, then a^n ≡ b^n mod m.\n                          have h₂₁"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 51,
+          "column": 102
+        },
+        "endPos": {
+          "line": 53,
+          "column": 45
+        },
+        "data": "unsolved goals\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\na b : ℤ\nhab h₆ : a ≡ b [ZMOD m]\nh₈ : ∀ (n : ℕ), a ^ n ≡ b ^ n [ZMOD m]\nh₁₂ : Polynomial.eval a Q = Polynomial.eval a Q\nh₁₃ : Polynomial.eval b Q = Polynomial.eval b Q\n⊢ (Q.sum fun e a_1 => a_1 * a ^ e) = ∑ x ∈ Q.support, Q.toFinsupp x * a ^ x"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 54,
+          "column": 102
+        },
+        "endPos": {
+          "line": 56,
+          "column": 45
+        },
+        "data": "unsolved goals\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\na b : ℤ\nhab h₆ : a ≡ b [ZMOD m]\nh₈ : ∀ (n : ℕ), a ^ n ≡ b ^ n [ZMOD m]\nh₁₂ : Polynomial.eval a Q = Polynomial.eval a Q\nh₁₃ : Polynomial.eval b Q = Polynomial.eval b Q\nh₁₅ : Polynomial.eval a Q = ∑ i ∈ Q.support, Q.coeff i * a ^ i\n⊢ (Q.sum fun e a => a * b ^ e) = ∑ x ∈ Q.support, Q.toFinsupp x * b ^ x"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 70,
+          "column": 98
+        },
+        "endPos": {
+          "line": 72,
+          "column": 34
+        },
+        "data": "unsolved goals\ncase h₂₁\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\na b : ℤ\nhab h₆ : a ≡ b [ZMOD m]\nh₈ : ∀ (n : ℕ), a ^ n ≡ b ^ n [ZMOD m]\nh₁₂ : Polynomial.eval a Q = Polynomial.eval a Q\nh₁₃ : Polynomial.eval b Q = Polynomial.eval b Q\nh₁₅ : Polynomial.eval a Q = ∑ i ∈ Q.support, Q.coeff i * a ^ i\nh₁₆ : Polynomial.eval b Q = ∑ i ∈ Q.support, Q.coeff i * b ^ i\ni : ℕ\nhi : i ∈ Q.support\nh₁₉ : a ^ i ≡ b ^ i [ZMOD m]\n⊢ ?m.16229\n\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\na b : ℤ\nhab h₆ : a ≡ b [ZMOD m]\nh₈ : ∀ (n : ℕ), a ^ n ≡ b ^ n [ZMOD m]\nh₁₂ : Polynomial.eval a Q = Polynomial.eval a Q\nh₁₃ : Polynomial.eval b Q = Polynomial.eval b Q\nh₁₅ : Polynomial.eval a Q = ∑ i ∈ Q.support, Q.coeff i * a ^ i\nh₁₆ : Polynomial.eval b Q = ∑ i ∈ Q.support, Q.coeff i * b ^ i\ni : ℕ\nhi : i ∈ Q.support\nh₁₉ : a ^ i ≡ b ^ i [ZMOD m]\nh₂₁ : ?m.16229\n⊢ Q.coeff i * a ^ i ≡ Q.coeff i * b ^ i [ZMOD m]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 64,
+          "column": 133
+        },
+        "endPos": {
+          "line": 72,
+          "column": 34
+        },
+        "data": "unsolved goals\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\na b : ℤ\nhab h₆ : a ≡ b [ZMOD m]\nh₈ : ∀ (n : ℕ), a ^ n ≡ b ^ n [ZMOD m]\nh₁₂ : Polynomial.eval a Q = Polynomial.eval a Q\nh₁₃ : Polynomial.eval b Q = Polynomial.eval b Q\nh₁₅ : Polynomial.eval a Q = ∑ i ∈ Q.support, Q.coeff i * a ^ i\nh₁₆ : Polynomial.eval b Q = ∑ i ∈ Q.support, Q.coeff i * b ^ i\ni : ℕ\nhi : i ∈ Q.support\nh₁₉ : a ^ i ≡ b ^ i [ZMOD m]\nh₂₀ : Q.coeff i * a ^ i ≡ Q.coeff i * b ^ i [ZMOD m]\n⊢ Q.coeff i * a ^ i ≡ Q.coeff i * b ^ i [ZMOD m]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 59,
+          "column": 163
+        },
+        "endPos": {
+          "line": 72,
+          "column": 34
+        },
+        "data": "unsolved goals\ncase a.a\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\na b : ℤ\nhab h₆ : a ≡ b [ZMOD m]\nh₈ : ∀ (n : ℕ), a ^ n ≡ b ^ n [ZMOD m]\nh₁₂ : Polynomial.eval a Q = Polynomial.eval a Q\nh₁₃ : Polynomial.eval b Q = Polynomial.eval b Q\nh₁₅ : Polynomial.eval a Q = ∑ i ∈ Q.support, Q.coeff i * a ^ i\nh₁₆ : Polynomial.eval b Q = ∑ i ∈ Q.support, Q.coeff i * b ^ i\nh₁₈ : ∀ i ∈ Q.support, Q.coeff i * a ^ i ≡ Q.coeff i * b ^ i [ZMOD m]\n⊢ ∑ i ∈ Q.support, Q.coeff i * a ^ i ≡ ∑ i ∈ Q.support, Q.coeff i * b ^ i [ZMOD m]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 49,
+          "column": 57
+        },
+        "endPos": {
+          "line": 72,
+          "column": 34
+        },
+        "data": "unsolved goals\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\na b : ℤ\nhab h₆ : a ≡ b [ZMOD m]\nh₈ : ∀ (n : ℕ), a ^ n ≡ b ^ n [ZMOD m]\nh₁₂ : Polynomial.eval a Q = Polynomial.eval a Q\nh₁₃ : Polynomial.eval b Q = Polynomial.eval b Q\nh₁₅ : Polynomial.eval a Q = ∑ i ∈ Q.support, Q.coeff i * a ^ i\nh₁₆ : Polynomial.eval b Q = ∑ i ∈ Q.support, Q.coeff i * b ^ i\nh₁₇ : ∑ i ∈ Q.support, Q.coeff i * a ^ i ≡ ∑ i ∈ Q.support, Q.coeff i * b ^ i [ZMOD m]\n⊢ ∑ i ∈ Q.support, Q.coeff i * a ^ i ≡ ∑ i ∈ Q.support, Q.coeff i * b ^ i [ZMOD m]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 44,
+          "column": 55
+        },
+        "endPos": {
+          "line": 72,
+          "column": 34
+        },
+        "data": "unsolved goals\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\na b : ℤ\nhab h₆ : a ≡ b [ZMOD m]\nh₈ : ∀ (n : ℕ), a ^ n ≡ b ^ n [ZMOD m]\nh₁₂ : Polynomial.eval a Q = Polynomial.eval a Q\nh₁₃ : Polynomial.eval b Q = Polynomial.eval b Q\nh₁₄ : Polynomial.eval a Q ≡ Polynomial.eval b Q [ZMOD m]\n⊢ Polynomial.eval a Q ≡ Polynomial.eval b Q [ZMOD m]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 52
+        },
+        "endPos": {
+          "line": 72,
+          "column": 34
+        },
+        "data": "unsolved goals\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\na b : ℤ\nhab h₆ : a ≡ b [ZMOD m]\nh₈ : ∀ (n : ℕ), a ^ n ≡ b ^ n [ZMOD m]\nh₁₁ : Polynomial.eval a Q ≡ Polynomial.eval b Q [ZMOD m]\n⊢ Polynomial.eval a Q ≡ Polynomial.eval b Q [ZMOD m]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 50
+        },
+        "endPos": {
+          "line": 72,
+          "column": 34
+        },
+        "data": "unsolved goals\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\na b : ℤ\nhab h₆ : a ≡ b [ZMOD m]\nh₇ : Polynomial.eval a Q ≡ Polynomial.eval b Q [ZMOD m]\n⊢ Polynomial.eval a Q ≡ Polynomial.eval b Q [ZMOD m]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 13,
+          "column": 78
+        },
+        "endPos": {
+          "line": 72,
+          "column": 34
+        },
+        "data": "unsolved goals\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\na b : ℤ\nhab : a ≡ b [ZMOD m]\nh₅ : Polynomial.eval a Q ≡ Polynomial.eval b Q [ZMOD m]\n⊢ Polynomial.eval a Q ≡ Polynomial.eval b Q [ZMOD m]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 11,
+          "column": 46
+        },
+        "endPos": {
+          "line": 72,
+          "column": 34
+        },
+        "data": "unsolved goals\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\nh₄ : ∀ (a b : ℤ), a ≡ b [ZMOD m] → Polynomial.eval a Q ≡ Polynomial.eval b Q [ZMOD m]\n⊢ Polynomial.eval x Q ≡ Polynomial.eval y Q [ZMOD m]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 44
+        },
+        "endPos": {
+          "line": 72,
+          "column": 34
+        },
+        "data": "unsolved goals\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₂ : x ≡ y [ZMOD m]\nh₃ : Polynomial.eval x Q ≡ Polynomial.eval y Q [ZMOD m]\n⊢ Polynomial.eval x Q ≡ Polynomial.eval y Q [ZMOD m]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 125
+        },
+        "endPos": {
+          "line": 72,
+          "column": 34
+        },
+        "data": "unsolved goals\nm x y : ℤ\nh : x ≡ y [ZMOD m]\nQ : Polynomial ℤ\nh₁ : Polynomial.eval x Q ≡ Polynomial.eval y Q [ZMOD m]\n⊢ Polynomial.eval x Q ≡ Polynomial.eval y Q [ZMOD m]"
+      }
+    ],
+    "error_step": 28,
+    "error_line": 48,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.2501660445705056,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "183c9898c0f6e3637a1e49404e5e0022c768a61af548b3d47524eab8ec411c30",
+  "pid": "lean_workbook_plus_78040",
+  "arm": 0,
+  "end": 1536,
+  "source": "aebd2191b2927949aefc97b6daf696e05d85d659e5b14901cc94a1d34c072f52"
+}

@@ -1,0 +1,52 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Expand both sides to show they are equal.\n  intro x y z\n  have h₁ : x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 = -(x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) := by\n    -- Expand the right-hand side using the difference of squares and other algebraic identities.\n    have h₂ : (x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) = (x + y + z) * (y + z - x) * ((z + x - y) * (x + y - z)) := by ring\n    rw [h₂]\n    have h₃ : (z + x - y) * (x + y - z) = (x + y - z) * (z + x - y) := by ring\n    rw [h₃]\n    -- Expand the product using the difference of squares and other algebraic identities.\n    have h₄ : (x + y + z) * (y + z - x) * ((x + y - z) * (z + x - y)) = (x + y + z) * (y + z - x) * (x + y - z) * (z + x - y) := by ring\n    rw [h₄]\n    -- Expand the product using the difference of squares and other algebraic identities.\n    have h₅ : (x + y + z) * (y + z - x) * (x + y - z) * (z + x - y) = (x + y + z) * (y + z - x) * (x + y - z) * (z + x - y) := by rfl\n    rw [h₅]\n    -- Expand the product using the difference of squares and other algebraic identities.\n    have h₆ : x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 = -(x + y + z) * (y + z - x) * (x + y - z) * (z + x - y) := by\n      -- Use the difference of squares and other algebraic identities to simplify the expression.\n      nlinarith [sq_nonneg (x + y + z), sq_nonneg (y + z - x), sq_nonneg (z + x - y), sq_nonneg (x + y - z), sq_nonneg (x - y), sq_nonneg (y - z), sq_nonneg (z - x), sq_nonneg (x + y + z - 2 * x), sq_nonneg (x + y + z - 2 * y), sq_nonneg (x + y + z - 2 * z), sq_nonneg (2 * x - y - z), sq_nonneg (2 * y - x - z), sq_nonneg (2 * z - x - y)]\n    -- Use the difference of squares and other algebraic identities to simplify the expression.\n    linarith\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Expand both sides to show they are equal.\n  intro x y z\n"
+    },
+    {
+      "start": 3,
+      "end": 20,
+      "text": "  have h₁ : x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 = -(x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) := by\n    -- Expand the right-hand side using the difference of squares and other algebraic identities.\n    have h₂ : (x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) = (x + y + z) * (y + z - x) * ((z + x - y) * (x + y - z)) := by ring\n    rw [h₂]\n    have h₃ : (z + x - y) * (x + y - z) = (x + y - z) * (z + x - y) := by ring\n    rw [h₃]\n    -- Expand the product using the difference of squares and other algebraic identities.\n    have h₄ : (x + y + z) * (y + z - x) * ((x + y - z) * (z + x - y)) = (x + y + z) * (y + z - x) * (x + y - z) * (z + x - y) := by ring\n    rw [h₄]\n    -- Expand the product using the difference of squares and other algebraic identities.\n    have h₅ : (x + y + z) * (y + z - x) * (x + y - z) * (z + x - y) = (x + y + z) * (y + z - x) * (x + y - z) * (z + x - y) := by rfl\n    rw [h₅]\n    -- Expand the product using the difference of squares and other algebraic identities.\n    have h₆ : x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 = -(x + y + z) * (y + z - x) * (x + y - z) * (z + x - y) := by\n      -- Use the difference of squares and other algebraic identities to simplify the expression.\n      nlinarith [sq_nonneg (x + y + z), sq_nonneg (y + z - x), sq_nonneg (z + x - y), sq_nonneg (x + y - z), sq_nonneg (x - y), sq_nonneg (y - z), sq_nonneg (z - x), sq_nonneg (x + y + z - 2 * x), sq_nonneg (x + y + z - 2 * y), sq_nonneg (x + y + z - 2 * z), sq_nonneg (2 * x - y - z), sq_nonneg (2 * y - x - z), sq_nonneg (2 * z - x - y)]\n    -- Use the difference of squares and other algebraic identities to simplify the expression.\n    linarith\n"
+    },
+    {
+      "start": 21,
+      "end": 22,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 9,
+          "column": 8
+        },
+        "endPos": {
+          "line": 9,
+          "column": 10
+        },
+        "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (x + y + z) * (y + z - x) * (z + x - y) * (x + y - z)\nx y z : ℝ\nh₂ : (x + y + z) * (y + z - x) * (z + x - y) * (x + y - z) = (x + y + z) * (y + z - x) * ((z + x - y) * (x + y - z))\n⊢ x ^ 4 + y ^ 4 + z ^ 4 - 2 * y ^ 2 * z ^ 2 - 2 * z ^ 2 * x ^ 2 - 2 * x ^ 2 * y ^ 2 =\n    -(x + y + z) * (y + z - x) * (z + x - y) * (x + y - z)"
+      }
+    ],
+    "error_step": 4,
+    "error_line": 6,
+    "audit": null
+  },
+  "seconds": 0.1819529915228486,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "8bf190c111e5301344df7ad7da4569c1ec5b0604b3001d6ec52f6e223afc31d3",
+  "offset": 3,
+  "pid": "lean_workbook_plus_9810",
+  "arm": "b",
+  "end": 749,
+  "source": "c2b907d481e55e8b8986b55cf4fe3d8e302ce079a08826bc9cf43afe5aa0935b"
+}

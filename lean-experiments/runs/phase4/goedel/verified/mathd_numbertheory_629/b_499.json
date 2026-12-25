@@ -1,0 +1,118 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Prove that 18 is the least element in the set { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 }\n  have h₁ : 18 ∈ { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } := by\n    -- Prove that 18 satisfies the condition\n    have h₁₁ : 0 < 18 := by decide\n    have h₁₂ : Nat.lcm 12 18 ^ 3 = (12 * 18) ^ 2 := by\n      norm_num [Nat.lcm, Nat.gcd_eq_right, Nat.pow_succ, Nat.mul_assoc]\n      <;> decide\n    exact ⟨h₁₁, h₁₂⟩\n  \n  have h₂ : ∀ (t : ℕ), t ∈ { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } → 18 ≤ t := by\n    intro t ht\n    have h₃ : 0 < t := ht.1\n    have h₄ : Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 := ht.2\n    have h₅ : 18 ≤ t := by\n      by_contra h\n      -- We will show that if t < 18, then the condition cannot hold\n      have h₆ : t ≤ 17 := by linarith\n      interval_cases t <;> norm_num [Nat.lcm, Nat.gcd_eq_right, Nat.pow_succ, Nat.mul_assoc] at h₄ ⊢ <;>\n        (try omega) <;> (try norm_num at h₄ ⊢) <;> (try contradiction) <;> (try omega)\n    exact h₅\n  \n  have h₃ : IsLeast { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } 18 := by\n    refine' ⟨h₁, _⟩\n    intro t ht\n    exact h₂ t ht\n  \n  exact h₃\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 8,
+      "text": "  -- Plan: Prove that 18 is the least element in the set { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 }\n  have h₁ : 18 ∈ { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } := by\n    -- Prove that 18 satisfies the condition\n    have h₁₁ : 0 < 18 := by decide\n    have h₁₂ : Nat.lcm 12 18 ^ 3 = (12 * 18) ^ 2 := by\n      norm_num [Nat.lcm, Nat.gcd_eq_right, Nat.pow_succ, Nat.mul_assoc]\n      <;> decide\n    exact ⟨h₁₁, h₁₂⟩\n"
+    },
+    {
+      "start": 9,
+      "end": 20,
+      "text": "  \n  have h₂ : ∀ (t : ℕ), t ∈ { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } → 18 ≤ t := by\n    intro t ht\n    have h₃ : 0 < t := ht.1\n    have h₄ : Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 := ht.2\n    have h₅ : 18 ≤ t := by\n      by_contra h\n      -- We will show that if t < 18, then the condition cannot hold\n      have h₆ : t ≤ 17 := by linarith\n      interval_cases t <;> norm_num [Nat.lcm, Nat.gcd_eq_right, Nat.pow_succ, Nat.mul_assoc] at h₄ ⊢ <;>\n        (try omega) <;> (try norm_num at h₄ ⊢) <;> (try contradiction) <;> (try omega)\n    exact h₅\n"
+    },
+    {
+      "start": 21,
+      "end": 25,
+      "text": "  \n  have h₃ : IsLeast { t : ℕ | 0 < t ∧ Nat.lcm 12 t ^ 3 = (12 * t) ^ 2 } 18 := by\n    refine' ⟨h₁, _⟩\n    intro t ht\n    exact h₂ t ht\n"
+    },
+    {
+      "start": 26,
+      "end": 28,
+      "text": "  \n  exact h₃\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 10
+        },
+        "endPos": {
+          "line": 10,
+          "column": 16
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 8
+        },
+        "endPos": {
+          "line": 22,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 24
+        },
+        "endPos": {
+          "line": 22,
+          "column": 46
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 51
+        },
+        "endPos": {
+          "line": 22,
+          "column": 70
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 75
+        },
+        "endPos": {
+          "line": 22,
+          "column": 86
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'mathd_numbertheory_629' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 0.3492217678576708,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "71febbb765cbcca3c5694034f77fcb125442b3e01bc90e20c242956fc8bd70ae",
+  "offset": 3,
+  "pid": "mathd_numbertheory_629",
+  "arm": "b",
+  "end": 499,
+  "source": "1b1102e139c8586104b22963fb9474fe7510b4fbae90a2f7167eb963d1055649"
+}

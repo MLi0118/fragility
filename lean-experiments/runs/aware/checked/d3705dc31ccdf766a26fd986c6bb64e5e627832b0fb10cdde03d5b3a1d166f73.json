@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_536 : ↑3! * ((2 : ℝ) ^ 3 + Real.sqrt 9) / 2 = (33 : ℝ) := by",
+ "body": "  -- Plan: Simplify the expression using factorial, power, and square root properties.\n  have h₁ : Real.sqrt 9 = 3 := by\n    rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n  have h₂ : (3 : ℝ) ! = 6 := by\n    norm_num [Nat.factorial]\n  have h₃ : (3 : ℝ) ! * ((2 : ℝ) ^ 3 + Real.sqrt 9) / 2 = (33 : ℝ) := by\n    rw [h₁, h₂]\n    <;> norm_num\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 12
+   },
+   "endPos": {
+    "line": 7,
+    "column": 19
+   },
+   "data": "application type mismatch\n  3!\nargument\n  3\nhas type\n  ℝ : Type\nbut is expected to have type\n  ℕ : Type"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 29
+   },
+   "endPos": {
+    "line": 8,
+    "column": 28
+   },
+   "data": "unsolved goals\nh₁ : √9 = 3\n⊢ (sorryAx ℕ true)! = 6"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 12
+   },
+   "endPos": {
+    "line": 9,
+    "column": 19
+   },
+   "data": "application type mismatch\n  3!\nargument\n  3\nhas type\n  ℝ : Type\nbut is expected to have type\n  ℕ : Type"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 80
+   },
+   "endPos": {
+    "line": 12,
+    "column": 182
+   },
+   "data": "unsolved goals\nh₁ : √9 = 3\nh₂ : (sorryAx ℕ true)! = 6\nh₃ : ↑(sorryAx ℕ true)! * (2 ^ 3 + √9) / 2 = 33\n⊢ ↑3! * (2 ^ 3 + √9) / 2 = 33"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 0.8643352575600147,
+ "limit": 45
+}

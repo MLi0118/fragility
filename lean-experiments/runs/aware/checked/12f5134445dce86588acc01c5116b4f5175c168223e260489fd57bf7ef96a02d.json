@@ -1,0 +1,45 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1988_p4 (n : ℕ) (a : ℕ → ℝ) (h₀ : ∀ n, abs (a n) < 1)\n  (h₁ : (∑ k ∈ Finset.range n, abs (a k)) = 19 + abs (∑ k ∈ Finset.range n, a k)) : 20 ≤ n := by",
+ "body": "  -- Plan: Prove that n ≥ 20 by contradiction.\n  -- Assume n < 20 and derive a contradiction.\n  have h₂ : n ≥ 20 := by\n    by_contra h\n    -- If n < 20, then n ≤ 19.\n    have h₃ : n ≤ 19 := by linarith\n    -- Use the fact that the sum of absolute values is 19 plus the absolute value of the sum.\n    have h₄ : (∑ k in Finset.range n, abs (a k)) = 19 + abs (∑ k in Finset.range n, a k) := h₁\n    -- Use the triangle inequality to bound the sum of absolute values.\n    have h₅ : (∑ k in Finset.range n, abs (a k)) ≤ ∑ k in Finset.range n, 1 := by\n      apply Finset.sum_le_sum\n      intro i _\n      have h₆ : abs (a i) < 1 := h₀ i\n      have h₇ : abs (a i) ≤ 1 := by linarith [abs_nonneg (a i)]\n      linarith\n    have h₆ :",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 13
+   },
+   "endPos": null,
+   "data": "unexpected end of input"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 22
+   },
+   "endPos": {
+    "line": 20,
+    "column": 13
+   },
+   "data": "unsolved goals\ncase h₆\nn : ℕ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), |a n| < 1\nh₁ : ∑ k ∈ Finset.range n, |a k| = 19 + |∑ k ∈ Finset.range n, a k|\nh : ¬n ≥ 20\nh₃ : n ≤ 19\nh₄ : ∑ k ∈ Finset.range n, |a k| = 19 + |∑ k ∈ Finset.range n, a k|\nh₅ : ∑ k ∈ Finset.range n, |a k| ≤ ∑ k ∈ Finset.range n, 1\n⊢ sorryAx (Sort ?u.8848) true\n\nn : ℕ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), |a n| < 1\nh₁ : ∑ k ∈ Finset.range n, |a k| = 19 + |∑ k ∈ Finset.range n, a k|\nh : ¬n ≥ 20\nh₃ : n ≤ 19\nh₄ : ∑ k ∈ Finset.range n, |a k| = 19 + |∑ k ∈ Finset.range n, a k|\nh₅ : ∑ k ∈ Finset.range n, |a k| ≤ ∑ k ∈ Finset.range n, 1\nh₆ : sorryAx (Sort ?u.8848) true\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 94
+   },
+   "endPos": {
+    "line": 20,
+    "column": 13
+   },
+   "data": "unsolved goals\nn : ℕ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), |a n| < 1\nh₁ : ∑ k ∈ Finset.range n, |a k| = 19 + |∑ k ∈ Finset.range n, a k|\nh₂ : n ≥ 20\n⊢ 20 ≤ n"
+  }
+ ],
+ "error_step": 11,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 0.21718879137188196,
+ "limit": 45
+}

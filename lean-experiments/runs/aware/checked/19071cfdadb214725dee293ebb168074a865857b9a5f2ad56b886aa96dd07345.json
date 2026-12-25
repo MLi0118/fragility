@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_10293 : sin (4 * x) = 2 * sin (2 * x) * cos (2 * x) := by",
+ "body": "  -- Plan: Use the double-angle identity for sine to rewrite sin(4x) as 2 * sin(2x) * cos(2x).\n  have h₁ : sin (4 * x) = 2 * sin (2 * x) * cos (2 * x) := by\n    -- Apply the double-angle identity for sine: sin(2θ) = 2 * sin(θ) * cos(θ).\n    rw [show (4 : ℕ) * x = 2 * (2 * x) by ring]\n    rw [sin_two_mul]\n    <;> ring_nf\n    <;> simp [sin_add, cos_add, sin_two_mul, cos_two_mul]\n    <;> ring_nf\n    <;> linarith [sin_le_one (2 * x), cos_le_one (2 * x), sin_le_one (4 * x), cos_le_one (4 * x)]\n  exact h₁\n",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 8
+   },
+   "endPos": {
+    "line": 7,
+    "column": 46
+   },
+   "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ↑4 * x\nx : ℝ\n⊢ (4 * x).sin = 2 * (2 * x).sin * (2 * x).cos"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 0.08250144869089127,
+ "limit": 45
+}

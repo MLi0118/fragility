@@ -1,0 +1,125 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to show that for any integer y, y^4 + y^3 + y^2 + y + 1 is odd.\n  -- This is equivalent to showing that y^4 + y^3 + y^2 + y is even, since adding 1 makes it odd.\n  -- We will consider the parity of y (even or odd) and use modular arithmetic to prove this.\n  intro y\n  have h : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n    have h₁ : y % 2 = 0 ∨ y % 2 = 1 := by omega\n    rcases h₁ with (h₁ | h₁)\n    · -- Case 1: y is even (y % 2 = 0)\n      have h₂ : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n        have h₃ : y % 2 = 0 := h₁\n        have h₄ : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n          have h₅ : y % 2 = 0 := h₃\n          have h₆ : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n            simp [h₅, pow_succ, Int.add_emod, Int.mul_emod, Int.emod_emod]\n            <;> norm_num\n            <;> ring_nf at *\n            <;> omega\n          exact h₆\n        exact h₄\n      exact h₂\n    · -- Case 2: y is odd (y % 2 = 1)\n      have h₂ : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n        have h₃ : y % 2 = 1 := h₁\n        have h₄ : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n          have h₅ : y % 2 = 1 := h₃\n          have h₆ : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n            simp [h₅, pow_succ, Int.add_emod, Int.mul_emod, Int.emod_emod]\n            <;> norm_num\n            <;> ring_nf at *\n            <;> omega\n          exact h₆\n        exact h₄\n      exact h₂\n  -- Since (y^4 + y^3 + y^2 + y + 1) % 2 = 1, it is odd.\n  have h₂ : Odd (y^4 + y^3 + y^2 + y + 1) := by\n    rw [Int.odd_iff_not_even]\n    rw [Int.even_iff]\n    omega\n  exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 4,
+      "text": "  -- Plan: We need to show that for any integer y, y^4 + y^3 + y^2 + y + 1 is odd.\n  -- This is equivalent to showing that y^4 + y^3 + y^2 + y is even, since adding 1 makes it odd.\n  -- We will consider the parity of y (even or odd) and use modular arithmetic to prove this.\n  intro y\n"
+    },
+    {
+      "start": 5,
+      "end": 33,
+      "text": "  have h : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n    have h₁ : y % 2 = 0 ∨ y % 2 = 1 := by omega\n    rcases h₁ with (h₁ | h₁)\n    · -- Case 1: y is even (y % 2 = 0)\n      have h₂ : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n        have h₃ : y % 2 = 0 := h₁\n        have h₄ : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n          have h₅ : y % 2 = 0 := h₃\n          have h₆ : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n            simp [h₅, pow_succ, Int.add_emod, Int.mul_emod, Int.emod_emod]\n            <;> norm_num\n            <;> ring_nf at *\n            <;> omega\n          exact h₆\n        exact h₄\n      exact h₂\n    · -- Case 2: y is odd (y % 2 = 1)\n      have h₂ : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n        have h₃ : y % 2 = 1 := h₁\n        have h₄ : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n          have h₅ : y % 2 = 1 := h₃\n          have h₆ : (y^4 + y^3 + y^2 + y + 1) % 2 = 1 := by\n            simp [h₅, pow_succ, Int.add_emod, Int.mul_emod, Int.emod_emod]\n            <;> norm_num\n            <;> ring_nf at *\n            <;> omega\n          exact h₆\n        exact h₄\n      exact h₂\n"
+    },
+    {
+      "start": 34,
+      "end": 38,
+      "text": "  -- Since (y^4 + y^3 + y^2 + y + 1) % 2 = 1, it is odd.\n  have h₂ : Odd (y^4 + y^3 + y^2 + y + 1) := by\n    rw [Int.odd_iff_not_even]\n    rw [Int.even_iff]\n    omega\n"
+    },
+    {
+      "start": 39,
+      "end": 40,
+      "text": "  exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 16
+        },
+        "endPos": {
+          "line": 18,
+          "column": 24
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 16
+        },
+        "endPos": {
+          "line": 19,
+          "column": 28
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 16
+        },
+        "endPos": {
+          "line": 20,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 31,
+          "column": 16
+        },
+        "endPos": {
+          "line": 31,
+          "column": 24
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 32,
+          "column": 16
+        },
+        "endPos": {
+          "line": 32,
+          "column": 28
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 33,
+          "column": 16
+        },
+        "endPos": {
+          "line": 33,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_29192' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "source": "1e135e8d63b5ef915b46b19974bd0cde3da715416ad0547d4b1738b6e911a38a",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 0.4695200212299824
+}

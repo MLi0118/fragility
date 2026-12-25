@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_89 (b : ℝ) (h₀ : b ≠ 0) :\n  (7 * b ^ 3) ^ 2 * (4 * b ^ 2) ^ (-(3 : ℤ)) = 49 / 64 := by",
+ "body": "  -- Plan: Simplify the expression using exponent rules and properties of real numbers.\n  have h₁ : (7 * b ^ 3) ^ 2 = 49 * b ^ 6 := by\n    ring\n    <;> simp [pow_succ, mul_assoc]\n    <;> ring\n    <;> norm_num\n  \n  have h₂ : (4 * b ^ 2 : ℝ) ^ (-(3 : ℤ)) = 1 / (4 * b ^ 2) ^ 3 := by\n    simp [zpow_neg, zpow_ofNat]\n    <;> field_simp\n    <;> ring\n    <;> simp_all [zpow_neg, zpow_ofNat]\n    <;> field_simp\n    <;> ring\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 58
+   },
+   "endPos": {
+    "line": 19,
+    "column": 182
+   },
+   "data": "unsolved goals\nb : ℝ\nh₀ : b ≠ 0\nh₁ : (7 * b ^ 3) ^ 2 = 49 * b ^ 6\nh₂ : (4 * b ^ 2) ^ (-3) = 1 / (4 * b ^ 2) ^ 3\n⊢ (7 * b ^ 3) ^ 2 * (4 * b ^ 2) ^ (-3) = 49 / 64"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.8330933041870594
+}

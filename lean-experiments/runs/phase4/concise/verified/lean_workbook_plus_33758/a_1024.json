@@ -1,0 +1,138 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove that the square of the sum is at least the sum of the weighted squares\n  have h₁ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n    -- Use the Cauchy-Schwarz inequality to establish the desired inequality\n    have h₂ : (∑ i in Finset.range n, x i)^2 = ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j := by\n      -- Expand the square of the sum using double sum\n      have h₃ : (∑ i in Finset.range n, x i)^2 = (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by ring\n      rw [h₃]\n      have h₄ : (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) = ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j := by\n        -- Use the distributive property of multiplication over addition\n        rw [Finset.sum_mul]\n        <;> simp [Finset.mul_sum, mul_comm, mul_assoc, mul_left_comm]\n        <;>\n        rw [Finset.sum_comm]\n        <;>\n        simp [Finset.mul_sum, mul_comm, mul_assoc, mul_left_comm]\n      rw [h₄]\n    rw [h₂]\n    -- Use the fact that the sum of products is greater than or equal to the sum of weighted squares\n    have h₃ : ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n      -- Prove that the double sum is greater than or equal to the sum of weighted squares\n      have h₄ : ∀ i ∈ Finset.range n, ∑ j in Finset.range n, x i * x j ≥ (2 * i - 1) * x i ^ 2 := by\n        intro i hi\n        have h₅ : ∑ j in Finset.range n, x i * x j = x i * ∑ j in Finset.range n, x j := by\n          simp [Finset.mul_sum, mul_comm]\n          <;>\n          ring\n        rw [h₅]\n        have h₆ : x i * ∑ j in Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2 := by\n          have h₇ : x i * ∑ j in Finset.range n, x j = x i * ∑ j in Finset.range n, x j := rfl\n          rw [h₇]\n          have h₈ : x i * ∑ j in Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2 := by\n            -- Use the fact that the sum of x_j is greater than or equal to x_i\n            have h₉ : x i ≤ ∑ j in Finset.range n, x j := by\n              apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n            have h₁₀ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n              have h₁₁ : x i ≤ ∑ j in Finset.range n, x j := h₉\n              have h₁₂ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n                have h₁₃ : x i ≤ ∑ j in Finset.range n, x j := h₉\n                have h₁₄ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n                  nlinarith\n                exact h₁₄\n              exact h₁₂\n            have h₁₁ : (2 * i - 1) * x i ^ 2 ≤ x i * x i := by\n              have h₁₂ : (2 * i - 1) ≤ 1 := by\n                have h₁₃ : i < n := Finset.mem_range.mp hi\n                have h₁₄ : 2 * i ≤ 2 * n := by\n                  omega\n                have h₁₅ : 2 * i - 1 ≤ 1 := by\n                  have h₁₆ : 2 * i ≤ 2 * n := by omega\n                  have",
+  "steps": [
+    {
+      "start": 1,
+      "end": 50,
+      "text": "  -- Plan: Prove that the square of the sum is at least the sum of the weighted squares\n  have h₁ : (∑ i in Finset.range n, x i)^2 ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n    -- Use the Cauchy-Schwarz inequality to establish the desired inequality\n    have h₂ : (∑ i in Finset.range n, x i)^2 = ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j := by\n      -- Expand the square of the sum using double sum\n      have h₃ : (∑ i in Finset.range n, x i)^2 = (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) := by ring\n      rw [h₃]\n      have h₄ : (∑ i in Finset.range n, x i) * (∑ i in Finset.range n, x i) = ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j := by\n        -- Use the distributive property of multiplication over addition\n        rw [Finset.sum_mul]\n        <;> simp [Finset.mul_sum, mul_comm, mul_assoc, mul_left_comm]\n        <;>\n        rw [Finset.sum_comm]\n        <;>\n        simp [Finset.mul_sum, mul_comm, mul_assoc, mul_left_comm]\n      rw [h₄]\n    rw [h₂]\n    -- Use the fact that the sum of products is greater than or equal to the sum of weighted squares\n    have h₃ : ∑ i in Finset.range n, ∑ j in Finset.range n, x i * x j ≥ ∑ i in Finset.range n, (2 * i - 1) * x i ^ 2 := by\n      -- Prove that the double sum is greater than or equal to the sum of weighted squares\n      have h₄ : ∀ i ∈ Finset.range n, ∑ j in Finset.range n, x i * x j ≥ (2 * i - 1) * x i ^ 2 := by\n        intro i hi\n        have h₅ : ∑ j in Finset.range n, x i * x j = x i * ∑ j in Finset.range n, x j := by\n          simp [Finset.mul_sum, mul_comm]\n          <;>\n          ring\n        rw [h₅]\n        have h₆ : x i * ∑ j in Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2 := by\n          have h₇ : x i * ∑ j in Finset.range n, x j = x i * ∑ j in Finset.range n, x j := rfl\n          rw [h₇]\n          have h₈ : x i * ∑ j in Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2 := by\n            -- Use the fact that the sum of x_j is greater than or equal to x_i\n            have h₉ : x i ≤ ∑ j in Finset.range n, x j := by\n              apply Finset.single_le_sum (fun j _ => Nat.zero_le (x j)) hi\n            have h₁₀ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n              have h₁₁ : x i ≤ ∑ j in Finset.range n, x j := h₉\n              have h₁₂ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n                have h₁₃ : x i ≤ ∑ j in Finset.range n, x j := h₉\n                have h₁₄ : x i * ∑ j in Finset.range n, x j ≥ x i * x i := by\n                  nlinarith\n                exact h₁₄\n              exact h₁₂\n            have h₁₁ : (2 * i - 1) * x i ^ 2 ≤ x i * x i := by\n              have h₁₂ : (2 * i - 1) ≤ 1 := by\n                have h₁₃ : i < n := Finset.mem_range.mp hi\n                have h₁₄ : 2 * i ≤ 2 * n := by\n                  omega\n                have h₁₅ : 2 * i - 1 ≤ 1 := by\n                  have h₁₆ : 2 * i ≤ 2 * n := by omega\n                  have"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 51,
+          "column": 44
+        },
+        "endPos": {
+          "line": 53,
+          "column": 22
+        },
+        "data": "unsolved goals\ncase this\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₅ : ∑ j ∈ Finset.range n, x i * x j = x i * ∑ j ∈ Finset.range n, x j\nh₇ : x i * ∑ j ∈ Finset.range n, x j = x i * ∑ j ∈ Finset.range n, x j\nh₉ : x i ≤ ∑ j ∈ Finset.range n, x j\nh₁₀ : x i * ∑ j ∈ Finset.range n, x j ≥ x i * x i\nh₁₃ : i < n\nh₁₄ h₁₆ : 2 * i ≤ 2 * n\n⊢ ?m.32686\n\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₅ : ∑ j ∈ Finset.range n, x i * x j = x i * ∑ j ∈ Finset.range n, x j\nh₇ : x i * ∑ j ∈ Finset.range n, x j = x i * ∑ j ∈ Finset.range n, x j\nh₉ : x i ≤ ∑ j ∈ Finset.range n, x j\nh₁₀ : x i * ∑ j ∈ Finset.range n, x j ≥ x i * x i\nh₁₃ : i < n\nh₁₄ h₁₆ : 2 * i ≤ 2 * n\nthis : ?m.32686\n⊢ 2 * i - 1 ≤ 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 47,
+          "column": 44
+        },
+        "endPos": {
+          "line": 53,
+          "column": 22
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₅ : ∑ j ∈ Finset.range n, x i * x j = x i * ∑ j ∈ Finset.range n, x j\nh₇ : x i * ∑ j ∈ Finset.range n, x j = x i * ∑ j ∈ Finset.range n, x j\nh₉ : x i ≤ ∑ j ∈ Finset.range n, x j\nh₁₀ : x i * ∑ j ∈ Finset.range n, x j ≥ x i * x i\nh₁₃ : i < n\nh₁₄ : 2 * i ≤ 2 * n\nh₁₅ : 2 * i - 1 ≤ 1\n⊢ 2 * i - 1 ≤ 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 46,
+          "column": 60
+        },
+        "endPos": {
+          "line": 53,
+          "column": 22
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₅ : ∑ j ∈ Finset.range n, x i * x j = x i * ∑ j ∈ Finset.range n, x j\nh₇ : x i * ∑ j ∈ Finset.range n, x j = x i * ∑ j ∈ Finset.range n, x j\nh₉ : x i ≤ ∑ j ∈ Finset.range n, x j\nh₁₀ : x i * ∑ j ∈ Finset.range n, x j ≥ x i * x i\nh₁₂ : 2 * i - 1 ≤ 1\n⊢ (2 * i - 1) * x i ^ 2 ≤ x i * x i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 34,
+          "column": 80
+        },
+        "endPos": {
+          "line": 53,
+          "column": 22
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₅ : ∑ j ∈ Finset.range n, x i * x j = x i * ∑ j ∈ Finset.range n, x j\nh₇ : x i * ∑ j ∈ Finset.range n, x j = x i * ∑ j ∈ Finset.range n, x j\nh₉ : x i ≤ ∑ j ∈ Finset.range n, x j\nh₁₀ : x i * ∑ j ∈ Finset.range n, x j ≥ x i * x i\nh₁₁ : (2 * i - 1) * x i ^ 2 ≤ x i * x i\n⊢ x i * ∑ j ∈ Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 78
+        },
+        "endPos": {
+          "line": 53,
+          "column": 22
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₅ : ∑ j ∈ Finset.range n, x i * x j = x i * ∑ j ∈ Finset.range n, x j\nh₇ : x i * ∑ j ∈ Finset.range n, x j = x i * ∑ j ∈ Finset.range n, x j\nh₈ : x i * ∑ j ∈ Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2\n⊢ x i * ∑ j ∈ Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 98
+        },
+        "endPos": {
+          "line": 53,
+          "column": 22
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\ni : ℕ\nhi : i ∈ Finset.range n\nh₅ : ∑ j ∈ Finset.range n, x i * x j = x i * ∑ j ∈ Finset.range n, x j\nh₆ : x i * ∑ j ∈ Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2\n⊢ x i * ∑ j ∈ Finset.range n, x j ≥ (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 120
+        },
+        "endPos": {
+          "line": 53,
+          "column": 22
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\nh₄ : ∀ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j ≥ (2 * i - 1) * x i ^ 2\n⊢ ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 93
+        },
+        "endPos": {
+          "line": 53,
+          "column": 22
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₂ : (∑ i ∈ Finset.range n, x i) ^ 2 = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j\nh₃ : ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2\n⊢ ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, x i * x j ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 140
+        },
+        "endPos": {
+          "line": 53,
+          "column": 22
+        },
+        "data": "unsolved goals\nn : ℕ\nx : ℕ → ℕ\nh₁ : (∑ i ∈ Finset.range n, x i) ^ 2 ≥ ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2\n⊢ (∑ i ∈ Finset.range n, x i) ^ 2 - ∑ i ∈ Finset.range n, (2 * i - 1) * x i ^ 2 ≥ 0"
+      }
+    ],
+    "error_step": 41,
+    "error_line": 48,
+    "audit": null
+  },
+  "seconds": 0.5344208190217614,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "c3ee1a580481e430ac2a186ffb0b107e489f50992a077cf3155dcdaef3af9a81",
+  "offset": 3,
+  "pid": "lean_workbook_plus_33758",
+  "arm": "a",
+  "end": 1024,
+  "source": "c2aebecd5660c45da68703b9ff2f1cf47c538d8a81769075584c7e8708b0cfed"
+}

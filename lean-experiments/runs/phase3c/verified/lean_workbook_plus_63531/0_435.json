@@ -1,0 +1,89 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the condition 1/a + 1/b = 1 to derive a relationship between a and b.\n  -- We will use the fact that a, b > 0 to simplify and apply inequalities.\n  have h₁ : a * b = a + b := by\n    have h₁₀ : 1 / a + 1 / b = 1 := hab\n    have h₁₁ : 0 < a * b := mul_pos ha hb\n    field_simp [ha.ne', hb.ne'] at h₁₀\n    nlinarith\n  \n  have h₂ : a^2 / (a + 2 * b) + b^2 / (b + 2 * a) ≥ 4 / 3 := by\n    have h₃ : 0 < a * b := mul_pos ha hb\n    have h₄ : 0 < a + 2 * b := by linarith\n    have h₅ : 0 < b + 2 * a := by linarith\n    have h₆ : 0 < a + 2 * b := by linarith\n    have h₇ : 0 < b + 2 * a := by linarith\n    have h₈ : 0 < (a + 2 * b) * (b + 2 * a) := by positivity\n    field_simp [h₄.ne', h₅.ne', h₆.ne', h₇.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a - 2 * b), sq_nonneg (b - 2 * a),\n      mul_self_nonneg (a + b), mul_self_nonneg (a - b), mul_self_nonneg (a + 2 * b),\n      mul_self_nonneg (b + 2 * a), mul_self_nonneg (a - 2 * b), mul_self_nonneg (b - 2 * a)]\n  \n  exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 7,
+      "text": "  -- Plan: Use the condition 1/a + 1/b = 1 to derive a relationship between a and b.\n  -- We will use the fact that a, b > 0 to simplify and apply inequalities.\n  have h₁ : a * b = a + b := by\n    have h₁₀ : 1 / a + 1 / b = 1 := hab\n    have h₁₁ : 0 < a * b := mul_pos ha hb\n    field_simp [ha.ne', hb.ne'] at h₁₀\n    nlinarith\n"
+    },
+    {
+      "start": 8,
+      "end": 20,
+      "text": "  \n  have h₂ : a^2 / (a + 2 * b) + b^2 / (b + 2 * a) ≥ 4 / 3 := by\n    have h₃ : 0 < a * b := mul_pos ha hb\n    have h₄ : 0 < a + 2 * b := by linarith\n    have h₅ : 0 < b + 2 * a := by linarith\n    have h₆ : 0 < a + 2 * b := by linarith\n    have h₇ : 0 < b + 2 * a := by linarith\n    have h₈ : 0 < (a + 2 * b) * (b + 2 * a) := by positivity\n    field_simp [h₄.ne', h₅.ne', h₆.ne', h₇.ne']\n    rw [div_le_div_iff (by positivity) (by positivity)]\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a - 2 * b), sq_nonneg (b - 2 * a),\n      mul_self_nonneg (a + b), mul_self_nonneg (a - b), mul_self_nonneg (a + 2 * b),\n      mul_self_nonneg (b + 2 * a), mul_self_nonneg (a - 2 * b), mul_self_nonneg (b - 2 * a)]\n"
+    },
+    {
+      "start": 21,
+      "end": 23,
+      "text": "  \n  exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 9
+        },
+        "endPos": {
+          "line": 8,
+          "column": 12
+        },
+        "data": "unused variable `h₁₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 9
+        },
+        "endPos": {
+          "line": 13,
+          "column": 11
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 9
+        },
+        "endPos": {
+          "line": 18,
+          "column": 11
+        },
+        "data": "unused variable `h₈`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_63531' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 3.9452910479158163,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "ba0147e0adba99c87953218f315ce49ba1b5b2f670e3edc93948529ddf4503be",
+  "pid": "lean_workbook_plus_63531",
+  "arm": 0,
+  "end": 435,
+  "source": "6270c437ab945e12813c15cb52d919b836005ec0920ab19ef44749e2c9b0d977"
+}

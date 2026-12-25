@@ -1,0 +1,62 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the fact that the square root of a sum of squares is greater than or equal to the sum of the variables divided by sqrt(2)\n  have h₁ : √(a^2 + b^2) ≥ (a + b) / √2 := by\n    apply Real.le_sqrt_of_sq_le\n    have h₁ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    field_simp [h₁.ne']\n    ring_nf\n    norm_num\n    nlinarith [sq_nonneg (a - b), Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n  have h₂ : √(b^2 + c^2) ≥ (b + c) / √2 := by\n    apply Real.le_sqrt_of_sq_le\n    have h₁ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    field_simp [h₁.ne']\n    ring_nf\n    norm_num\n    nlinarith [sq_nonneg (b - c), Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n  have h₃ : √(c^2 + a^2) ≥ (c + a) / √2 := by\n    apply Real.le_sqrt_of_sq_le\n    have h₁ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    field_simp [h₁.ne']\n    ring_nf\n    norm_num\n    nlinarith [sq_nonneg (c - a), Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n  -- Summing up the inequalities\n  have h₄ : √(a^2 + b^2) + √(b^2 + c^2) + √(c^2 + a^2) ≥ (a + b) / √2 + (b + c) / √2 + (c + a) / √2 := by\n    linarith\n  have h₅ : (a + b) / √2 + (b + c) / √2 + (c + a) / √2 = (2 * (a + b + c)) / √2 := by\n    ring_nf\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq]\n    <;> ring_nf",
+  "steps": [
+    {
+      "start": 1,
+      "end": 8,
+      "text": "  -- Plan: Use the fact that the square root of a sum of squares is greater than or equal to the sum of the variables divided by sqrt(2)\n  have h₁ : √(a^2 + b^2) ≥ (a + b) / √2 := by\n    apply Real.le_sqrt_of_sq_le\n    have h₁ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    field_simp [h₁.ne']\n    ring_nf\n    norm_num\n    nlinarith [sq_nonneg (a - b), Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n"
+    },
+    {
+      "start": 9,
+      "end": 15,
+      "text": "  have h₂ : √(b^2 + c^2) ≥ (b + c) / √2 := by\n    apply Real.le_sqrt_of_sq_le\n    have h₁ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    field_simp [h₁.ne']\n    ring_nf\n    norm_num\n    nlinarith [sq_nonneg (b - c), Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n"
+    },
+    {
+      "start": 16,
+      "end": 22,
+      "text": "  have h₃ : √(c^2 + a^2) ≥ (c + a) / √2 := by\n    apply Real.le_sqrt_of_sq_le\n    have h₁ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    field_simp [h₁.ne']\n    ring_nf\n    norm_num\n    nlinarith [sq_nonneg (c - a), Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n"
+    },
+    {
+      "start": 23,
+      "end": 25,
+      "text": "  -- Summing up the inequalities\n  have h₄ : √(a^2 + b^2) + √(b^2 + c^2) + √(c^2 + a^2) ≥ (a + b) / √2 + (b + c) / √2 + (c + a) / √2 := by\n    linarith\n"
+    },
+    {
+      "start": 26,
+      "end": 29,
+      "text": "  have h₅ : (a + b) / √2 + (b + c) / √2 + (c + a) / √2 = (2 * (a + b + c)) / √2 := by\n    ring_nf\n    <;> field_simp [Real.sqrt_eq_iff_sq_eq]\n    <;> ring_nf"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": null,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 144
+        },
+        "endPos": {
+          "line": 32,
+          "column": 15
+        },
+        "data": "unsolved goals\na b c : ℝ\nha : a > 0\nhb : b > 0\nhc : c > 0\nh₁ : √(a ^ 2 + b ^ 2) ≥ (a + b) / √2\nh₂ : √(b ^ 2 + c ^ 2) ≥ (b + c) / √2\nh₃ : √(c ^ 2 + a ^ 2) ≥ (c + a) / √2\nh₄ : √(a ^ 2 + b ^ 2) + √(b ^ 2 + c ^ 2) + √(c ^ 2 + a ^ 2) ≥ (a + b) / √2 + (b + c) / √2 + (c + a) / √2\nh₅ : (a + b) / √2 + (b + c) / √2 + (c + a) / √2 = 2 * (a + b + c) / √2\n⊢ √(a ^ 2 + b ^ 2) + √(b ^ 2 + c ^ 2) + √(c ^ 2 + a ^ 2) ≥ a + b + c"
+      }
+    ],
+    "error_step": null,
+    "error_line": 0,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 1.6138862436637282,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "fd0aaaa42125045444b7258315dca612014684fe421f019e8cb71bf210f37fbd",
+  "pid": "lean_workbook_plus_68662",
+  "arm": 1,
+  "end": 512,
+  "source": "a411c5a01c08033b2883cf8e9624cb03e1af1788e0be1187885d71ff5d81bfe4"
+}

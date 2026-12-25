@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_76386 (a b c : ℤ) (h : Even a ∧ Even b ∧ Even c): 4 ∣ a ^ 2 + b ^ 2 + c ^ 2 := by",
+ "body": "  -- Plan: Use the fact that the sum of even numbers is even and even squares are divisible by 4.\n  rw [Int.dvd_iff_emod_eq_zero]\n  have h₁ : a % 4 = 0 ∨ a % 4 = 2 := by\n    cases' h.1 with k hk\n    have : a % 4 = 0 ∨ a % 4 = 2 := by\n      omega\n    exact this\n  have h₂ : b % 4 = 0 ∨ b % 4 = 2 := by\n    cases' h.2.1 with k hk\n    have : b % 4 = 0 ∨ b % 4 = 2 := by\n      omega\n    exact this\n  have h₃ : c % 4 = 0 ∨ c % 4 = 2 := by\n    cases' h.2.2 with k hk\n    have : c % 4 = 0 ∨ c % 4 = 2 := by\n      omega\n    exact this\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 106
+   },
+   "endPos": {
+    "line": 21,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℤ\nh : Even a ∧ Even b ∧ Even c\nh₁ : a % 4 = 0 ∨ a % 4 = 2\nh₂ : b % 4 = 0 ∨ b % 4 = 2\nh₃ : c % 4 = 0 ∨ c % 4 = 2\n⊢ (a ^ 2 + b ^ 2 + c ^ 2) % 4 = 0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.7887339172884822
+}

@@ -1,0 +1,75 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will show that no natural numbers x, y, z satisfy the equation x⁴ + p y⁴ = z⁴ for a prime p ≡ 3 mod 4.\n  have h_main : ∀ (x y z : ℕ), x ^ 4 + p * y ^ 4 = z ^ 4 → False := by\n    intro x y z h\n    have h₁ : p ≡ 3 [ZMOD 4] := hp_mod_4_eq_3\n    have h₂ : (p : ℤ) % 4 = 3 := by\n      rw [Int.ModEq] at h₁\n      norm_cast at h₁ ⊢\n      <;> omega\n    -- Use the fact that p ≡ 3 mod 4 to derive a contradiction.\n    have h₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4 := by omega\n    have h₄ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4 := by\n      have h₅ : (p : ℤ) % 4 = 3 := h₂\n      have h₆ : (p : ℕ) % 4 = 3 := by\n        norm_cast at h₅ ⊢\n        <;> omega\n      have h₇ : (p * y ^ 4 : ℕ) % 4 = (3 * y ^ 4) % 4 := by\n        rw [← Nat.mod_add_div p 4]\n        simp [h₆, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n        <;> ring_nf at *\n        <;> simp [h₆, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n        <;> omega\n      have h₈ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4 := by\n        omega\n      exact h₈\n    have h₅ : (x ^ 4 + 3 * y ^ 4) % 4 = z ^ 4 % 4 := by omega\n    -- Analyze the possible values of x⁴, y⁴, and z⁴ modulo 4.\n    have h₆ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1 := by\n      have : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₇ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1 := by\n      have : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₈ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1 := by\n      have : z % 4 = 0 ∨",
+  "steps": [
+    {
+      "start": 1,
+      "end": 34,
+      "text": "  -- Plan: We will show that no natural numbers x, y, z satisfy the equation x⁴ + p y⁴ = z⁴ for a prime p ≡ 3 mod 4.\n  have h_main : ∀ (x y z : ℕ), x ^ 4 + p * y ^ 4 = z ^ 4 → False := by\n    intro x y z h\n    have h₁ : p ≡ 3 [ZMOD 4] := hp_mod_4_eq_3\n    have h₂ : (p : ℤ) % 4 = 3 := by\n      rw [Int.ModEq] at h₁\n      norm_cast at h₁ ⊢\n      <;> omega\n    -- Use the fact that p ≡ 3 mod 4 to derive a contradiction.\n    have h₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4 := by omega\n    have h₄ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4 := by\n      have h₅ : (p : ℤ) % 4 = 3 := h₂\n      have h₆ : (p : ℕ) % 4 = 3 := by\n        norm_cast at h₅ ⊢\n        <;> omega\n      have h₇ : (p * y ^ 4 : ℕ) % 4 = (3 * y ^ 4) % 4 := by\n        rw [← Nat.mod_add_div p 4]\n        simp [h₆, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n        <;> ring_nf at *\n        <;> simp [h₆, Nat.mul_mod, Nat.pow_mod, Nat.add_mod]\n        <;> omega\n      have h₈ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4 := by\n        omega\n      exact h₈\n    have h₅ : (x ^ 4 + 3 * y ^ 4) % 4 = z ^ 4 % 4 := by omega\n    -- Analyze the possible values of x⁴, y⁴, and z⁴ modulo 4.\n    have h₆ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1 := by\n      have : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₇ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1 := by\n      have : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n      rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n    have h₈ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1 := by\n      have : z % 4 = 0 ∨"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 37,
+          "column": 24
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 47
+        },
+        "endPos": {
+          "line": 37,
+          "column": 24
+        },
+        "data": "unsolved goals\ncase this\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nh : x ^ 4 + p * y ^ 4 = z ^ 4\nh₁ : ↑p ≡ 3 [ZMOD 4]\nh₂ : ↑p % 4 = 3\nh₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₄ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4\nh₅ : (x ^ 4 + 3 * y ^ 4) % 4 = z ^ 4 % 4\nh₆ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1\nh₇ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1\n⊢ z % 4 = 0 ∨ sorryAx Prop true\n\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nh : x ^ 4 + p * y ^ 4 = z ^ 4\nh₁ : ↑p ≡ 3 [ZMOD 4]\nh₂ : ↑p % 4 = 3\nh₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₄ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4\nh₅ : (x ^ 4 + 3 * y ^ 4) % 4 = z ^ 4 % 4\nh₆ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1\nh₇ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1\nthis : z % 4 = 0 ∨ sorryAx Prop true\n⊢ z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 68
+        },
+        "endPos": {
+          "line": 37,
+          "column": 24
+        },
+        "data": "unsolved goals\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nh : x ^ 4 + p * y ^ 4 = z ^ 4\nh₁ : ↑p ≡ 3 [ZMOD 4]\nh₂ : ↑p % 4 = 3\nh₃ : (x ^ 4 + p * y ^ 4) % 4 = z ^ 4 % 4\nh₄ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 + 3 * y ^ 4) % 4\nh₅ : (x ^ 4 + 3 * y ^ 4) % 4 = z ^ 4 % 4\nh₆ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1\nh₇ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1\nh₈ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 138
+        },
+        "endPos": {
+          "line": 37,
+          "column": 24
+        },
+        "data": "unsolved goals\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nh_main : ∀ (x y z : ℕ), x ^ 4 + p * y ^ 4 = z ^ 4 → False\n⊢ ¬∃ x y z, x ^ 4 + p * y ^ 4 = z ^ 4"
+      }
+    ],
+    "error_step": 31,
+    "error_line": 34,
+    "audit": null
+  },
+  "seconds": 0.7338140094652772,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "e83c1fffe329c0d1633e000d812d6c80dd488e432613e111fe29a87e25715aa8",
+  "offset": 3,
+  "pid": "lean_workbook_plus_24342",
+  "arm": "b",
+  "end": 768,
+  "source": "8ed272d859218fdd09d7ac86a42f790cb16dc4cd78268c8b121eb3b594cf1396"
+}

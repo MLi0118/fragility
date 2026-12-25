@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1993_p5 : ∃ f : ℕ → ℕ, f 1 = 2 ∧ ∀ n, f (f n) = f n + n ∧ ∀ n, f n < f (n + 1) := by",
+ "body": "  -- Plan:\n  -- 1. Define a function f that maps 1 to 2.\n  -- 2. For all n, define f(f(n)) = f(n) + n.\n  -- 3. Prove that f(n) < f(n + 1) for all n.\n  use fun n => n + 1\n  constructor\n  -- Verify f(1) = 2.\n  simp\n  intro n\n  constructor\n  -- Verify f(f(n)) = f(n) + n.\n  simp [Nat.add_comm, Nat.add_left_comm]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 161
+   },
+   "endPos": {
+    "line": 16,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 94
+   },
+   "endPos": {
+    "line": 16,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase h.right.left\nn : ℕ\n⊢ n = 1"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 0.31591649632900953,
+ "limit": 45
+}

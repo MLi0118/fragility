@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_50329 (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : (a - 2 / b) * (b - 1 / a) = 3 / 2) : a + 2 * b ≥ 2 := by",
+ "body": "  try\n    have h₁ : a + 2 * b ≥ 2 := by\n      have h₂ : 0 < a * b := mul_pos ha hb\n      have h₃ : 0 < a * b * a := by positivity\n      have h₄ : 0 < a * b * b := by positivity\n      field_simp [ha.ne', hb.ne'] at hab\n      ring_nf at hab\n      nlinarith [sq_nonneg (a - b), sq_nonneg (a - 1), sq_nonneg (b - 1),\n        sq_nonneg (a * b - 1), sq_nonneg (a * b - 2), sq_nonneg (a + b - 2)]\n  try\n    exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 130
+   },
+   "endPos": {
+    "line": 15,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nha : 0 < a\nhb : 0 < b\nhab : (a - 2 / b) * (b - 1 / a) = 3 / 2\n⊢ a + 2 * b ≥ 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 5.721710977144539
+}

@@ -1,0 +1,78 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Expand all trigonometric terms using angle addition formulas and simplify.\n  have h1 : Real.sin (a + b - 2 * c) = Real.sin (a + b) * Real.cos (2 * c) - Real.cos (a + b) * Real.sin (2 * c) := by\n    rw [Real.sin_sub]\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> linarith [Real.sin_le_one (a + b), Real.cos_le_one (a + b), Real.sin_le_one (2 * c), Real.cos_le_one (2 * c)]\n  \n  have h2 : Real.sin (a + c - 2 * b) = Real.sin (a + c) * Real.cos (2 * b) - Real.cos (a + c) * Real.sin (2 * b) := by\n    rw [Real.sin_sub]\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> linarith [Real.sin_le_one (a + c), Real.cos_le_one (a + c), Real.sin_le_one (2 * b), Real.cos_le_one (2 * b)]\n  \n  have h3 : Real.sin (b - c) = Real.sin b * Real.cos c - Real.cos b * Real.sin c := by\n    rw [Real.sin_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> linarith [Real.sin_le_one b, Real.cos_le_one b, Real.sin_le_one c, Real.cos_le_one c]\n  \n  have h4 : Real.cos (b + c - a) = Real.cos (b + c) * Real.cos a + Real.sin (b + c) * Real.sin a := by\n    have h4₁ : Real.cos (b + c - a) = Real.cos (b + c - a) := rfl\n    rw",
+  "steps": [
+    {
+      "start": 1,
+      "end": 8,
+      "text": "  -- Plan: Expand all trigonometric terms using angle addition formulas and simplify.\n  have h1 : Real.sin (a + b - 2 * c) = Real.sin (a + b) * Real.cos (2 * c) - Real.cos (a + b) * Real.sin (2 * c) := by\n    rw [Real.sin_sub]\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> linarith [Real.sin_le_one (a + b), Real.cos_le_one (a + b), Real.sin_le_one (2 * c), Real.cos_le_one (2 * c)]\n"
+    },
+    {
+      "start": 9,
+      "end": 16,
+      "text": "  \n  have h2 : Real.sin (a + c - 2 * b) = Real.sin (a + c) * Real.cos (2 * b) - Real.cos (a + c) * Real.sin (2 * b) := by\n    rw [Real.sin_sub]\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> linarith [Real.sin_le_one (a + c), Real.cos_le_one (a + c), Real.sin_le_one (2 * b), Real.cos_le_one (2 * b)]\n"
+    },
+    {
+      "start": 17,
+      "end": 23,
+      "text": "  \n  have h3 : Real.sin (b - c) = Real.sin b * Real.cos c - Real.cos b * Real.sin c := by\n    rw [Real.sin_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> linarith [Real.sin_le_one b, Real.cos_le_one b, Real.sin_le_one c, Real.cos_le_one c]\n"
+    },
+    {
+      "start": 24,
+      "end": 27,
+      "text": "  \n  have h4 : Real.cos (b + c - a) = Real.cos (b + c) * Real.cos a + Real.sin (b + c) * Real.sin a := by\n    have h4₁ : Real.cos (b + c - a) = Real.cos (b + c - a) := rfl\n    rw"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 6
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '['"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 30,
+          "column": 100
+        },
+        "endPos": {
+          "line": 32,
+          "column": 6
+        },
+        "data": "unsolved goals\na b c : ℝ\nh1 : (a + b - 2 * c).sin = (a + b).sin * (2 * c).cos - (a + b).cos * (2 * c).sin\nh2 : (a + c - 2 * b).sin = (a + c).sin * (2 * b).cos - (a + c).cos * (2 * b).sin\nh3 : (b - c).sin = b.sin * c.cos - b.cos * c.sin\nh4₁ : (b + c - a).cos = (b + c - a).cos\n⊢ (b + c - a).cos = (b + c).cos * a.cos + (b + c).sin * a.sin"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 95
+        },
+        "endPos": {
+          "line": 32,
+          "column": 6
+        },
+        "data": "unsolved goals\na b c : ℝ\nh1 : (a + b - 2 * c).sin = (a + b).sin * (2 * c).cos - (a + b).cos * (2 * c).sin\nh2 : (a + c - 2 * b).sin = (a + c).sin * (2 * b).cos - (a + c).cos * (2 * b).sin\nh3 : (b - c).sin = b.sin * c.cos - b.cos * c.sin\nh4 : (b + c - a).cos = (b + c).cos * a.cos + (b + c).sin * a.sin\n⊢ (a + b - 2 * c).sin * b.cos - (a + c - 2 * b).sin * c.cos =\n    (b - c).sin * ((b + c - a).cos + (a + c - b).cos + (a + b - c).cos)"
+      }
+    ],
+    "error_step": 23,
+    "error_line": 27,
+    "audit": null
+  },
+  "offset": 5,
+  "seconds": 0.11104773543775082,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "1d39a6a3155cf980f336f8fcce8581ba9847d90a36d5842ab80b1c4fd42951ed",
+  "pid": "lean_workbook_plus_80943",
+  "arm": 0,
+  "end": 512,
+  "source": "9edc62e82ab1d19185b5e3e6339529f403901a32ad54bd4a6d9a1b70842b2bf9"
+}

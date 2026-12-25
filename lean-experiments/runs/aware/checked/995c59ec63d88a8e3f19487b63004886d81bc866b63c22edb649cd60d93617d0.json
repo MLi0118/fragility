@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_60057 (x y t : ℝ) (ht : t = x*y) : (x + y^2019) * (x^2019 + y) ≥ t * (t^1009 + 1)^2 := by",
+ "body": "  -- Plan: Use the AM-GM inequality to prove the inequality.\n  -- Step 1: Substitute t = xy into the inequality.\n  have h1 : (x + y ^ 2019) * (x ^ 2019 + y) ≥ t * (t ^ 1009 + 1) ^ 2 := by\n    have h2 : t = x * y := ht\n    rw [h2]\n    -- Step 2: Use the AM-GM inequality to prove the inequality.\n    have h3 : (x + y ^ 2019) * (x ^ 2019 + y) ≥ (x * y) * ((x * y) ^ 1009 + 1) ^ 2 := by\n      -- Use nlinarith with specific inequalities to prove the result.\n      nlinarith [sq_nonneg (x - y), sq_nonneg (x ^ 1009 - y ^ 1009), sq_nonneg (x ^ 1009 - 1),\n        sq_nonneg (y ^ 1009 - 1), sq_nonneg (x - 1), sq_nonneg (y - 1),\n        sq_nonneg (x ^ 1009 + y ^ 1009 - 2), sq_nonneg (x ^ 1009 + y ^ 1009 - x - y)]\n    -- Step 3: Simplify the right-hand side.\n    have h4 : (x * y) * ((x * y) ^ 1009 + 1) ^ 2 = (x * y) * ((x * y) ^ 1009 + 1) ^ 2 := by rfl\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 6
+   },
+   "endPos": {
+    "line": 14,
+    "column": 85
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nx y t : ℝ\nht h2 : t = x * y\na✝ : x * y * ((x * y) ^ 1009 + 1) ^ 2 > (x + y ^ 2019) * (x ^ 2019 + y)\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 2.3601541677489877,
+ "limit": 45
+}

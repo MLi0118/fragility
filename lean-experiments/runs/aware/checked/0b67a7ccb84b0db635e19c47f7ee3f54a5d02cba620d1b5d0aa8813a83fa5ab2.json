@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_5816 : ∀ a b c : ℝ, (sin (a + b + c)) / (cos a * cos b * cos c) = tan a + tan b + tan c - tan a * tan b * tan c := by",
+ "body": "  -- Plan: Prove the identity using trigonometric identities and simplifications.\n  intro a b c\n  have h₁ : sin (a + b + c) = sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c := by\n    -- Expand sin(a + b + c) using the sine addition formula\n    have h₁₁ : sin (a + b + c) = sin (a + b) * cos c + cos (a + b) * sin c := by\n      rw [sin_add]\n      <;> ring\n    rw [h₁₁]\n    have h₁₂ : sin (a + b) = sin a * cos b + cos a * sin b := by\n      rw [sin_add]\n    have h₁₃ : cos (a + b) = cos a * cos b - sin a * sin b := by\n      rw [cos_add]\n    rw [h₁₂, h₁₃]\n    ring_nf\n    <;>\n    nlinarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c,\n      sin_sq_add_cos_sq a, sin_sq_add_cos_sq b, sin_sq_add_cos_sq c]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 161
+   },
+   "endPos": {
+    "line": 21,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 142
+   },
+   "endPos": {
+    "line": 21,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\n⊢ (a + b + c).sin / (a.cos * b.cos * c.cos) = a.tan + b.tan + c.tan - a.tan * b.tan * c.tan"
+  }
+ ],
+ "error_step": 16,
+ "error_line": 18,
+ "audit": null,
+ "seconds": 0.8968845335766673,
+ "limit": 45
+}

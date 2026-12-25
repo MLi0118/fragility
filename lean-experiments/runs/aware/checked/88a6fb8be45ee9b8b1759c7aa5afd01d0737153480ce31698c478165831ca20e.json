@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem algebra_amgm_faxinrrp2msqrt2geq2mxm1div2x :\n  ∀ x > 0, 2 - Real.sqrt 2 ≥ 2 - x - 1 / (2 * x) := by",
+ "body": "  -- Plan:\n  -- 1. Show that the inequality is equivalent to x + 1/(2x) ≥ sqrt(2)\n  -- 2. Use AM-GM inequality to prove x + 1/(2x) ≥ sqrt(2)\n  -- 3. Combine the results to conclude the original inequality\n  intro x hx\n  have h₁ : 0 < x := hx\n  have h₂ : 0 < 2 * x := by linarith\n  have h₃ : 0 < 2 * x * x := by positivity\n  have h₄ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n  have h₅ : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by positivity)\n  field_simp [h₁.ne', h₂.ne', h₃.ne', h₄.ne', h₅]\n  rw [div_le_iff (by positivity)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 52
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\nx : ℝ\nhx : x > 0\nh₁ : 0 < x\nh₂ : 0 < 2 * x\nh₃ : 0 < 2 * x * x\nh₄ : 0 < √2\nh₅ : √2 ^ 2 = 2\n⊢ (2 - x) * (2 * x) - 1 ≤ (2 - √2) * (2 * x)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.8766963258385658,
+ "limit": 45
+}

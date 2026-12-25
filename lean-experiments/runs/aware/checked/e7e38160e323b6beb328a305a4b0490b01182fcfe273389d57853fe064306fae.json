@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_69 (rows seats : ℕ) (h₀ : rows * seats = 450)\n  (h₁ : (rows + 5) * (seats - 3) = 450) : rows = 25 := by",
+ "body": "  -- Plan:\n  -- 1. Multiply the first equation by 3 and the second by 5 to align the terms.\n  -- 2. Subtract the second equation from the modified first equation to eliminate the common term.\n  -- 3. Solve the resulting equation for rows.\n  have h₂ : rows ∣ 450 := by\n    use seats\n    linarith\n  have h₃ : rows ≤ 450 := by\n    apply Nat.le_of_dvd\n    · linarith\n    · exact h₂\n  have h₄ : seats ≤ 450 := by\n    nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 4
+   },
+   "endPos": {
+    "line": 17,
+    "column": 13
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nrows seats : ℕ\nh₀ : rows * seats = 450\nh₁ : (rows + 5) * (seats - 3) = 450\nh₂ : rows ∣ 450\nh₃ : rows ≤ 450\na✝ : seats > 450\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 161
+   },
+   "endPos": {
+    "line": 18,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 55
+   },
+   "endPos": {
+    "line": 18,
+    "column": 182
+   },
+   "data": "unsolved goals\nrows seats : ℕ\nh₀ : rows * seats = 450\nh₁ : (rows + 5) * (seats - 3) = 450\nh₂ : rows ∣ 450\nh₃ : rows ≤ 450\nh₄ : seats ≤ 450\n⊢ rows = 25"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 0.8650486273691058,
+ "limit": 45
+}

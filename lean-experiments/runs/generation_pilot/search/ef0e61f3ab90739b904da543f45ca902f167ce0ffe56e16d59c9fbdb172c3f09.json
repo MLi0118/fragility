@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_50118 : ∀ n, ∑ k in Finset.range n, k = n * (n + 1) / 2 := by",
+ "body": "  try\n    have h_main : ∀ n, ∑ k in Finset.range n, k = n * (n + 1) / 2 := by\n      intro n\n      induction n with\n      | zero =>\n        simp\n      | succ n ih =>\n        rw [Finset.sum_range_succ, ih]\n        cases n with\n        | zero =>\n          simp\n        | succ n =>\n          simp [Nat.succ_eq_add_one, Nat.mul_add, Nat.add_mul, Nat.add_assoc]\n          <;> ring_nf at *\n          <;> omega\n  try\n    exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 161
+   },
+   "endPos": {
+    "line": 21,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 86
+   },
+   "endPos": {
+    "line": 21,
+    "column": 182
+   },
+   "data": "unsolved goals\n⊢ ∀ (n : ℕ), ∑ k ∈ Finset.range n, k = n * (n + 1) / 2"
+  }
+ ],
+ "error_step": 18,
+ "error_line": 18,
+ "audit": null,
+ "seconds": 0.3065587719902396
+}

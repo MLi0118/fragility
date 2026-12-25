@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_4325 (x y : ℝ) (h1 : abs (2*x - y) ≤ 3) (h2 : abs (x - 3*y) ≤ 1) : x^2 + x*y + y^2 ≤ 7 := by",
+ "body": "  -- Plan: Use the triangle inequality to bound the expression.\n  have h3 : -3 ≤ 2*x - y := by\n    linarith [abs_le.mp h1]\n  have h4 : 2*x - y ≤ 3 := by\n    linarith [abs_le.mp h1]\n  have h5 : -1 ≤ x - 3*y := by\n    linarith [abs_le.mp h2]\n  have h6 : x - 3*y ≤ 1 := by\n    linarith [abs_le.mp h2]\n  -- Use non-linear arithmetic to prove the inequality.\n  nlinarith [sq_nonneg (x - 1), sq_nonneg (y - 1), sq_nonneg (x + 1), sq_nonneg (y + 1),\n    sq_nonneg (x - y), sq_nonneg (x + y), sq_nonneg (x - 2), sq_nonneg (y - 2)]\n",
+ "ok": true,
+ "messages": [],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'lean_workbook_plus_4325' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "seconds": 4.321374314837158,
+ "limit": 45
+}

@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_37 (x y : ℝ) (h₀ : x + y = 7) (h₁ : 3 * x + y = 45) : x ^ 2 - y ^ 2 = 217 := by",
+ "body": "  -- Plan: We need to find the value of x² - y² given the equations x + y = 7 and 3x + y = 45.\n  -- First, solve for x and y using the given equations.\n  have h₂ : x = 38 := by\n    -- Subtract the first equation from the second to eliminate y.\n    linarith\n  have h₃ : y = -31 := by\n    -- Substitute x = 38 into the first equation to find y.\n    linarith\n  -- Now, calculate x² - y² using the values of x and y.\n  rw [h₂, h₃]\n  norm_num\n  <;>\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 4
+   },
+   "endPos": {
+    "line": 8,
+    "column": 12
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\nx y : ℝ\nh₀ : x + y = 7\nh₁ : 3 * x + y = 45\na✝ : x < 38\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 5,
+ "audit": null,
+ "seconds": 0.17904038354754448,
+ "limit": 45
+}

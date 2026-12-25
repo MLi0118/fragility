@@ -1,0 +1,65 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove two inequalities:\n  -- 1. x_i^2 * y_i ≤ y_i^2\n  -- 2. y_i^2 ≤ (∑ x_j)^2\n  have h₃ : x i ^ 2 * y i ≤ y i ^ 2 := by\n    have h₄ : y i ≥ x i ^ 2 := h₂\n    have h₅ : x i ^ 2 * y i ≤ y i * y i := by\n      nlinarith\n    have h₆ : y i * y i = y i ^ 2 := by ring\n    rw [h₆] at h₅\n    exact h₅\n  have h₇ : y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n    have h₈ : y i ≤ ∑ i in Finset.range n, x i := by\n      -- Since the sum is ≥ y_i, and all terms are non-negative, y_i ≤ sum.\n      have h₉ : y i ≤ ∑ i in Finset.range n, x i := by\n        -- Use the given inequality h₁: sum ≥ y_i\n        have h₁₀ : ∑ i in Finset.range n, x i ≥ y i := h₁\n        exact h₁₀\n      exact h₉\n    -- Use the fact that y_i ≤ sum to prove y_i^2 ≤ (sum)^2\n    have h₉ : y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n      have h₁₀ : y i ≤ ∑ i in Finset.range n, x i := h₈\n      have h₁₁ : y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n        calc\n          y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n            exact Nat.pow_le_pow_of_le_left h₁₀ 2\n          _ = (∑ i in Finset.range n, x i) ^ 2 := by rfl\n      exact h₁₁\n    exact h₉\n  exact ⟨h₃, h₇⟩\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 10,
+      "text": "  -- Plan: We need to prove two inequalities:\n  -- 1. x_i^2 * y_i ≤ y_i^2\n  -- 2. y_i^2 ≤ (∑ x_j)^2\n  have h₃ : x i ^ 2 * y i ≤ y i ^ 2 := by\n    have h₄ : y i ≥ x i ^ 2 := h₂\n    have h₅ : x i ^ 2 * y i ≤ y i * y i := by\n      nlinarith\n    have h₆ : y i * y i = y i ^ 2 := by ring\n    rw [h₆] at h₅\n    exact h₅\n"
+    },
+    {
+      "start": 11,
+      "end": 28,
+      "text": "  have h₇ : y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n    have h₈ : y i ≤ ∑ i in Finset.range n, x i := by\n      -- Since the sum is ≥ y_i, and all terms are non-negative, y_i ≤ sum.\n      have h₉ : y i ≤ ∑ i in Finset.range n, x i := by\n        -- Use the given inequality h₁: sum ≥ y_i\n        have h₁₀ : ∑ i in Finset.range n, x i ≥ y i := h₁\n        exact h₁₀\n      exact h₉\n    -- Use the fact that y_i ≤ sum to prove y_i^2 ≤ (sum)^2\n    have h₉ : y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n      have h₁₀ : y i ≤ ∑ i in Finset.range n, x i := h₈\n      have h₁₁ : y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n        calc\n          y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by\n            exact Nat.pow_le_pow_of_le_left h₁₀ 2\n          _ = (∑ i in Finset.range n, x i) ^ 2 := by rfl\n      exact h₁₁\n    exact h₉\n"
+    },
+    {
+      "start": 29,
+      "end": 30,
+      "text": "  exact ⟨h₃, h₇⟩\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 9
+        },
+        "endPos": {
+          "line": 8,
+          "column": 11
+        },
+        "data": "unused variable `h₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_50748' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 0.4820186095312238,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "00dd2646b8a025721007105ce230eae23fc43f2d5d77364b0028e7374e1372a7",
+  "offset": 3,
+  "pid": "lean_workbook_plus_50748",
+  "arm": "a",
+  "end": 496,
+  "source": "732e10aa1189429b2d89340397c6e42b2efd132ce3e55612f864c2a14a03a28b"
+}

@@ -1,0 +1,132 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove the statement for all natural numbers n by induction.\n  intro n\n  have h₁ : (∑ i in Finset.range (n + 1), i) = n * (n + 1) / 2 := by\n    -- Prove that the sum of the first n natural numbers is n(n + 1)/2\n    have h₁ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n      rw [Finset.sum_range_id]\n      <;>\n      simp [Nat.mul_succ, Nat.add_assoc]\n      <;>\n      ring_nf\n      <;>\n      omega\n    exact h₁\n  \n  have h₂ : (∑ i in Finset.range (n + 1), choose i 1) = n * (n + 1) / 2 := by\n    -- Prove that the sum of the first n natural numbers is n(n + 1)/2\n    have h₂ : ∑ i in Finset.range (n + 1), choose i 1 = n * (n + 1) / 2 := by\n      have h₃ : ∑ i in Finset.range (n + 1), choose i 1 = ∑ i in Finset.range (n + 1), i := by\n        -- Prove that the sum of the first n natural numbers is the same as the sum of the binomial coefficients\n        apply Finset.sum_congr rfl\n        intro i _\n        simp [choose_one_right]\n        <;>\n        simp_all [Finset.mem_range]\n        <;>\n        omega\n      rw [h₃]\n      rw [h₁]\n    exact h₂\n  \n  have h₃ : (∑ i in Finset.range (n + 1), i)^2 = (∑ i in Finset.range (n + 1), choose i 1)^2 := by\n    rw [h₁, h₂]\n    <;> simp [Nat.pow_succ, Nat.mul_assoc]\n    <;> ring_nf\n    <;> simp_all [Nat.mul_assoc]\n    <;> omega\n  \n  have h₄ : (∑ i in Finset.range (n + 1), choose i 1)^2 = choose (n + 1) 2 ^ 2 := by\n    have h₄ : (∑ i in Finset.range (n + 1), choose i 1) = choose (n + 1) 2 := by\n      have h₅ : ∑ i in Finset.range (n + 1), choose i 1 = choose (n + 1) 2 := by\n        -- Use the hockey-stick identity to relate the sum of binomial coefficients to the binomial coefficient\n        have h₅₁ : ∑ i in Finset.range (n + 1), choose i 1 = choose (n + 1) 2 := by\n          -- Use the hockey-stick identity to relate the sum of binomial coefficients to the binomial coefficient\n          rw [eq_comm]\n          -- Use the hockey-stick identity to relate the sum of binomial coefficients to the binomial coefficient\n          rw [sum_range_choose]\n          <;>\n          simp [Nat.choose_succ_succ, Nat.add_comm, Nat.add_assoc, Nat.add_left_comm]\n          <;>\n          ring_nf\n          <;>\n          omega\n        exact h₅₁\n      exact h₅\n    rw [h₄]\n    <;> simp [Nat.pow_succ, Nat.mul_assoc]\n    <;> ring_nf\n    <;> simp_all [Nat.mul_assoc]\n    <;> omega\n  \n  have h₅ : choose (n + 1) 2 ^ 2 = ((n + 1) * n / 2)^2 := by\n    have h₅ : choose (n + 1) 2 = (n + 1) * n / 2 := by\n      have h₅₁ : choose (n + 1) 2 = (n + 1) * n / 2 := by\n        rw [choose_two_right, Nat.mul_comm]\n        <;>\n        cases n with\n        | zero => simp\n        | succ n =>\n          simp [Nat.succ_eq_add_one, Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.mul_zero]\n          <;>\n          ring_nf at *\n          <;>\n          omega\n      exact h₅₁\n    rw [h₅]\n    <;>\n    simp [Nat.pow_succ, Nat.mul_assoc]\n    <;>\n    ring_nf\n    <;>\n    simp_all [Nat.mul_assoc]\n    <;>\n    omega\n  \n  have h₆ : ((n + 1) * n / 2)^2 = n^4 / 4 + n^3 / 2 + n^2 / 4 := by\n    have h₆₁ : ((n + 1) * n / 2)^2 = n^4 / 4 + n^3 / 2 + n^2 / 4 := by\n      have h₆₂ : (n + 1) * n = n ^ 2 + n := by\n        ring\n      rw [h₆₂]\n      have h₆₃ : (n ^ 2 + n) / 2 = n ^ 2 / 2 + n / 2 := by\n        have h₆₄ : n ^ 2 % 2 = n % 2 := by\n          have h₆₅ : n % 2 = 0 ∨ n % 2 = 1 := by omega\n          rcases h₆₅ with (h₆₅ | h₆₅) <;> simp [h₆₅, pow_two, Nat.mul_mod, Nat.add_mod]\n          <;> ring_nf at * <;> omega\n        have h₆₅ : (n ^ 2 + n) / 2 = n ^ 2 / 2 + n / 2 := by\n          have h₆₆ : n ^ 2 % 2 = n % 2 := by omega\n          have h₆₇ : (n ^ 2 + n) / 2 = n ^ 2 / 2 + n / 2 := by\n            omega\n          exact h₆₇\n        exact h₆₅\n      rw [h₆₃]\n      have h₆₄ : (n ^ 2 / 2 + n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4 := by\n        have h₆₅ : n ^ 2 / 2 = n ^ 2 / 2 := rfl\n        have h₆₆ : n / 2 = n / 2 := rfl\n        have h₆₇ : (n ^ 2 / 2 + n / 2) ^ 2 = n ^ 4 / 4",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove the statement for all natural numbers n by induction.\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 13,
+      "text": "  have h₁ : (∑ i in Finset.range (n + 1), i) = n * (n + 1) / 2 := by\n    -- Prove that the sum of the first n natural numbers is n(n + 1)/2\n    have h₁ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n      rw [Finset.sum_range_id]\n      <;>\n      simp [Nat.mul_succ, Nat.add_assoc]\n      <;>\n      ring_nf\n      <;>\n      omega\n    exact h₁\n"
+    },
+    {
+      "start": 14,
+      "end": 29,
+      "text": "  \n  have h₂ : (∑ i in Finset.range (n + 1), choose i 1) = n * (n + 1) / 2 := by\n    -- Prove that the sum of the first n natural numbers is n(n + 1)/2\n    have h₂ : ∑ i in Finset.range (n + 1), choose i 1 = n * (n + 1) / 2 := by\n      have h₃ : ∑ i in Finset.range (n + 1), choose i 1 = ∑ i in Finset.range (n + 1), i := by\n        -- Prove that the sum of the first n natural numbers is the same as the sum of the binomial coefficients\n        apply Finset.sum_congr rfl\n        intro i _\n        simp [choose_one_right]\n        <;>\n        simp_all [Finset.mem_range]\n        <;>\n        omega\n      rw [h₃]\n      rw [h₁]\n    exact h₂\n"
+    },
+    {
+      "start": 30,
+      "end": 36,
+      "text": "  \n  have h₃ : (∑ i in Finset.range (n + 1), i)^2 = (∑ i in Finset.range (n + 1), choose i 1)^2 := by\n    rw [h₁, h₂]\n    <;> simp [Nat.pow_succ, Nat.mul_assoc]\n    <;> ring_nf\n    <;> simp_all [Nat.mul_assoc]\n    <;> omega\n"
+    },
+    {
+      "start": 37,
+      "end": 59,
+      "text": "  \n  have h₄ : (∑ i in Finset.range (n + 1), choose i 1)^2 = choose (n + 1) 2 ^ 2 := by\n    have h₄ : (∑ i in Finset.range (n + 1), choose i 1) = choose (n + 1) 2 := by\n      have h₅ : ∑ i in Finset.range (n + 1), choose i 1 = choose (n + 1) 2 := by\n        -- Use the hockey-stick identity to relate the sum of binomial coefficients to the binomial coefficient\n        have h₅₁ : ∑ i in Finset.range (n + 1), choose i 1 = choose (n + 1) 2 := by\n          -- Use the hockey-stick identity to relate the sum of binomial coefficients to the binomial coefficient\n          rw [eq_comm]\n          -- Use the hockey-stick identity to relate the sum of binomial coefficients to the binomial coefficient\n          rw [sum_range_choose]\n          <;>\n          simp [Nat.choose_succ_succ, Nat.add_comm, Nat.add_assoc, Nat.add_left_comm]\n          <;>\n          ring_nf\n          <;>\n          omega\n        exact h₅₁\n      exact h₅\n    rw [h₄]\n    <;> simp [Nat.pow_succ, Nat.mul_assoc]\n    <;> ring_nf\n    <;> simp_all [Nat.mul_assoc]\n    <;> omega\n"
+    },
+    {
+      "start": 60,
+      "end": 83,
+      "text": "  \n  have h₅ : choose (n + 1) 2 ^ 2 = ((n + 1) * n / 2)^2 := by\n    have h₅ : choose (n + 1) 2 = (n + 1) * n / 2 := by\n      have h₅₁ : choose (n + 1) 2 = (n + 1) * n / 2 := by\n        rw [choose_two_right, Nat.mul_comm]\n        <;>\n        cases n with\n        | zero => simp\n        | succ n =>\n          simp [Nat.succ_eq_add_one, Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.mul_zero]\n          <;>\n          ring_nf at *\n          <;>\n          omega\n      exact h₅₁\n    rw [h₅]\n    <;>\n    simp [Nat.pow_succ, Nat.mul_assoc]\n    <;>\n    ring_nf\n    <;>\n    simp_all [Nat.mul_assoc]\n    <;>\n    omega\n"
+    },
+    {
+      "start": 84,
+      "end": 105,
+      "text": "  \n  have h₆ : ((n + 1) * n / 2)^2 = n^4 / 4 + n^3 / 2 + n^2 / 4 := by\n    have h₆₁ : ((n + 1) * n / 2)^2 = n^4 / 4 + n^3 / 2 + n^2 / 4 := by\n      have h₆₂ : (n + 1) * n = n ^ 2 + n := by\n        ring\n      rw [h₆₂]\n      have h₆₃ : (n ^ 2 + n) / 2 = n ^ 2 / 2 + n / 2 := by\n        have h₆₄ : n ^ 2 % 2 = n % 2 := by\n          have h₆₅ : n % 2 = 0 ∨ n % 2 = 1 := by omega\n          rcases h₆₅ with (h₆₅ | h₆₅) <;> simp [h₆₅, pow_two, Nat.mul_mod, Nat.add_mod]\n          <;> ring_nf at * <;> omega\n        have h₆₅ : (n ^ 2 + n) / 2 = n ^ 2 / 2 + n / 2 := by\n          have h₆₆ : n ^ 2 % 2 = n % 2 := by omega\n          have h₆₇ : (n ^ 2 + n) / 2 = n ^ 2 / 2 + n / 2 := by\n            omega\n          exact h₆₇\n        exact h₆₅\n      rw [h₆₃]\n      have h₆₄ : (n ^ 2 / 2 + n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4 := by\n        have h₆₅ : n ^ 2 / 2 = n ^ 2 / 2 := rfl\n        have h₆₆ : n / 2 = n / 2 := rfl\n        have h₆₇ : (n ^ 2 / 2 + n / 2) ^ 2 = n ^ 4 / 4"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 5,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 49,
+          "column": 14
+        },
+        "endPos": {
+          "line": 49,
+          "column": 30
+        },
+        "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ∑ m ∈ Finset.range (?n + 1), ?n.choose m\nn : ℕ\nh₁ : ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2\nh₂ : ∑ i ∈ Finset.range (n + 1), i.choose 1 = n * (n + 1) / 2\nh₃ : (∑ i ∈ Finset.range (n + 1), i) ^ 2 = (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2\n⊢ (n + 1).choose 2 = ∑ i ∈ Finset.range (n + 1), i.choose 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 101,
+          "column": 12
+        },
+        "endPos": {
+          "line": 101,
+          "column": 17
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d - e ≤ -1\n  c ≥ 0\n  d ≥ 0\n  0 ≤ a - 2*b ≤ 1\n  b ≥ 0\nwhere\n a := ↑n * ↑(n + 1)\n b := ↑(∑ i ∈ Finset.range (n + 1), i.choose 1)\n c := ↑(((n + 1) * n / 2) ^ 2)\n d := ↑n / 2\n e := ↑(n ^ 2 + n) / 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 105,
+          "column": 80
+        },
+        "endPos": {
+          "line": 108,
+          "column": 54
+        },
+        "data": "unsolved goals\ncase h₆₇\nn : ℕ\nh₁ : ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2\nh₂ : ∑ i ∈ Finset.range (n + 1), i.choose 1 = n * (n + 1) / 2\nh₃ : (∑ i ∈ Finset.range (n + 1), i) ^ 2 = (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2\nh₄ : (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 = (n + 1).choose 2 ^ 2\nh₅ : (n + 1).choose 2 ^ 2 = ((n + 1) * n / 2) ^ 2\nh₆₂ : (n + 1) * n = n ^ 2 + n\nh₆₃ : (n ^ 2 + n) / 2 = n ^ 2 / 2 + n / 2\nh₆₅ : n ^ 2 / 2 = n ^ 2 / 2\nh₆₆ : n / 2 = n / 2\n⊢ (n ^ 2 / 2 + n / 2) ^ 2 = n ^ 4 / 4\n\nn : ℕ\nh₁ : ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2\nh₂ : ∑ i ∈ Finset.range (n + 1), i.choose 1 = n * (n + 1) / 2\nh₃ : (∑ i ∈ Finset.range (n + 1), i) ^ 2 = (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2\nh₄ : (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 = (n + 1).choose 2 ^ 2\nh₅ : (n + 1).choose 2 ^ 2 = ((n + 1) * n / 2) ^ 2\nh₆₂ : (n + 1) * n = n ^ 2 + n\nh₆₃ : (n ^ 2 + n) / 2 = n ^ 2 / 2 + n / 2\nh₆₅ : n ^ 2 / 2 = n ^ 2 / 2\nh₆₆ : n / 2 = n / 2\nh₆₇ : (n ^ 2 / 2 + n / 2) ^ 2 = n ^ 4 / 4\n⊢ (n ^ 2 / 2 + n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 89,
+          "column": 68
+        },
+        "endPos": {
+          "line": 108,
+          "column": 54
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2\nh₂ : ∑ i ∈ Finset.range (n + 1), i.choose 1 = n * (n + 1) / 2\nh₃ : (∑ i ∈ Finset.range (n + 1), i) ^ 2 = (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2\nh₄ : (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 = (n + 1).choose 2 ^ 2\nh₅ : (n + 1).choose 2 ^ 2 = ((n + 1) * n / 2) ^ 2\nh₆₂ : (n + 1) * n = n ^ 2 + n\nh₆₃ : (n ^ 2 + n) / 2 = n ^ 2 / 2 + n / 2\nh₆₄ : (n ^ 2 / 2 + n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4\n⊢ (n ^ 2 / 2 + n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 88,
+          "column": 65
+        },
+        "endPos": {
+          "line": 108,
+          "column": 54
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2\nh₂ : ∑ i ∈ Finset.range (n + 1), i.choose 1 = n * (n + 1) / 2\nh₃ : (∑ i ∈ Finset.range (n + 1), i) ^ 2 = (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2\nh₄ : (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 = (n + 1).choose 2 ^ 2\nh₅ : (n + 1).choose 2 ^ 2 = ((n + 1) * n / 2) ^ 2\nh₆₁ : ((n + 1) * n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4\n⊢ ((n + 1) * n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 295
+        },
+        "endPos": {
+          "line": 108,
+          "column": 54
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2\nh₂ : ∑ i ∈ Finset.range (n + 1), i.choose 1 = n * (n + 1) / 2\nh₃ : (∑ i ∈ Finset.range (n + 1), i) ^ 2 = (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2\nh₄ : (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 = (n + 1).choose 2 ^ 2\nh₅ : (n + 1).choose 2 ^ 2 = ((n + 1) * n / 2) ^ 2\nh₆ : ((n + 1) * n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4\n⊢ (∑ i ∈ Finset.range (n + 1), i) ^ 2 = (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 ∧\n    (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 = (n + 1).choose 2 ^ 2 ∧\n      (n + 1).choose 2 ^ 2 = ((n + 1) * n / 2) ^ 2 ∧ ((n + 1) * n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4"
+      }
+    ],
+    "error_step": 36,
+    "error_line": 46,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.6523233549669385,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "13d862e40fcaf05ee96f8a48cb8d6c32e72f0ad27fe4341e00a7cea3f677bc08",
+  "pid": "lean_workbook_plus_60488",
+  "arm": 1,
+  "end": 1536,
+  "source": "c374afec04ab0ebd8c3785f3e3480d121f5f38cc10c95048de1db9c309628e7e"
+}

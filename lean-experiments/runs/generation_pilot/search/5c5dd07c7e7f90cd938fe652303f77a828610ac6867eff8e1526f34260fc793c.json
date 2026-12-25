@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2003_p17 (x y : ℝ) (h₀ : 0 < x ∧ 0 < y) (h₁ : Real.log (x * y ^ 3) = 1)\n  (h₂ : Real.log (x ^ 2 * y) = 1) : Real.log (x * y) = 3 / 5 := by",
+ "body": "  -- Plan: Use the properties of logarithms to derive equations for x and y.\n  have h₃ : Real.log x + 3 * Real.log y = 1 := by\n    have h₃₁ : Real.log (x * y ^ 3) = Real.log x + Real.log (y ^ 3) := by\n      rw [Real.log_mul (by linarith) (by\n        have h₃₂ : 0 < y ^ 3 := by\n          exact pow_pos h₀.2 3\n        linarith)]\n      <;> simp [Real.log_pow]\n      <;> ring\n    rw [h₃₁] at h₁\n    have h₃₂ : Real.log (y ^ 3) = 3 * Real.log y := by\n      rw [Real.log_pow]\n      <;> ring\n    rw [h₃₂] at h₁\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 64
+   },
+   "endPos": {
+    "line": 20,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₀ : 0 < x ∧ 0 < y\nh₁ : (x * y ^ 3).log = 1\nh₂ : (x ^ 2 * y).log = 1\nh₃ : x.log + 3 * y.log = 1\n⊢ (x * y).log = 3 / 5"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.5792260384187102
+}

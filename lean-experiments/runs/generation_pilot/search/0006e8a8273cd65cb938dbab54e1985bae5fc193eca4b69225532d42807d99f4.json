@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_28865 : ∀ x : ℝ, Real.tan (90 - x) * Real.tan x = 1 := by",
+ "body": "  try\n    have h_main : ∀ x : ℝ, Real.tan (90 - x) * Real.tan x = 1 := by\n      intro x\n      have h1 : Real.tan (90 - x) = 1 / Real.tan x := by\n        rw [Real.tan_eq_sin_div_cos]\n        rw [Real.tan_eq_sin_div_cos]\n        have h2 : Real.sin (90 - x) = Real.cos x := by\n          rw [Real.sin_sub, Real.sin_pi_div_two]\n          <;> simp [Real.cos_pi_div_two]\n          <;> ring_nf\n          <;> field_simp\n        have h3 : Real.cos (90 - x) = Real.sin x := by\n          rw [Real.cos_sub, Real.cos_pi_div_two]\n          <;> simp [Real.sin_pi_div_two]\n          <;> ring_nf\n          <;> field_simp\n        rw [h2, h3]\n        by_cases h4 : Real.tan x = 0 <;>\n          field_simp [h4, Real.tan_eq_sin_div_cos]\n        <;>\n          ring_nf\n        <;>\n          simp_all [Real.tan_eq_sin_div_cos]\n        <;>\n          field_simp [h4]\n        <;>\n          ring_nf\n        <;>\n          linarith\n      rw [h1]\n      by_cases h5 : Real.tan x = 0 <;>\n        field_simp [h5]\n      <;>\n        ring_nf\n      <;>\n        simp_all [Real.tan_eq_sin_div_cos]\n      <;>\n        field_simp [h5]\n      <;>\n        ring_nf\n      <;>\n        linarith\n  try\n    exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 48,
+    "column": 161
+   },
+   "endPos": {
+    "line": 48,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 82
+   },
+   "endPos": {
+    "line": 48,
+    "column": 182
+   },
+   "data": "unsolved goals\n⊢ ∀ (x : ℝ), (90 - x).tan * x.tan = 1"
+  }
+ ],
+ "error_step": 45,
+ "error_line": 45,
+ "audit": null,
+ "seconds": 2.7518984815105796
+}

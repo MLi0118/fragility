@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2002_p11 (a b : ℕ) (h₀ : Nat.Prime a) (h₁ : Nat.Prime b) (h₂ : Nat.Prime (a + b))\n  (h₃ : Nat.Prime (a - b)) : Nat.Prime (a + b + (a - b + (a + b))) := by",
+ "body": "  -- Plan: Use the fact that the expression simplifies to 3a and 3a is prime only if a = 3.\n  have h₄ : a + b + (a - b + (a + b)) = 3 * a := by\n    have h₄₁ : a ≥ b := by\n      by_contra h\n      have h₄₂ : a < b := by omega\n      have h₄₃ : a - b = 0 := by\n        have h₄₄ : a ≤ b := by omega\n        have h₄₅ : a - b = 0 := by\n          apply Nat.sub_eq_zero_of_le\n          exact h₄₄\n        exact h₄₅\n      have h₄₆ : Nat.Prime (a - b) := h₃\n      rw [h₄₃] at h₄₆\n      norm_num at h₄₆\n      <;> contradiction\n    have h₄₂ : a - b + (a + b) = 2 * a := by\n      have h₄₃ : a ≥ b := h₄₁\n      have\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 18
+   },
+   "endPos": {
+    "line": 23,
+    "column": 20
+   },
+   "data": "unexpected token '|'; expected ')'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 42
+   },
+   "endPos": {
+    "line": 23,
+    "column": 18
+   },
+   "data": "unsolved goals\ncase all_goals\na b : ℕ\nh₀ : a.Prime\nh₁ : b.Prime\nh₂ : (a + b).Prime\nh₃ : (a - b).Prime\nh₄₁ h₄₃ : a ≥ b\nsolve : ?m.1671\n⊢ ?m.1676 solve\n\na b : ℕ\nh₀ : a.Prime\nh₁ : b.Prime\nh₂ : (a + b).Prime\nh₃ : (a - b).Prime\nh₄₁ h₄₃ : a ≥ b\nall_goals : (solve : ?m.1671) → ?m.1676 solve\n⊢ a - b + (a + b) = 2 * a"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 49
+   },
+   "endPos": {
+    "line": 23,
+    "column": 18
+   },
+   "data": "unsolved goals\na b : ℕ\nh₀ : a.Prime\nh₁ : b.Prime\nh₂ : (a + b).Prime\nh₃ : (a - b).Prime\nh₄₁ : a ≥ b\nh₄₂ : a - b + (a + b) = 2 * a\n⊢ a + b + (a - b + (a + b)) = 3 * a"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 70
+   },
+   "endPos": {
+    "line": 23,
+    "column": 18
+   },
+   "data": "unsolved goals\na b : ℕ\nh₀ : a.Prime\nh₁ : b.Prime\nh₂ : (a + b).Prime\nh₃ : (a - b).Prime\nh₄ : a + b + (a - b + (a + b)) = 3 * a\n⊢ (a + b + (a - b + (a + b))).Prime"
+  }
+ ],
+ "error_step": 18,
+ "error_line": 19,
+ "audit": null,
+ "seconds": 0.09708282817155123,
+ "limit": 45
+}

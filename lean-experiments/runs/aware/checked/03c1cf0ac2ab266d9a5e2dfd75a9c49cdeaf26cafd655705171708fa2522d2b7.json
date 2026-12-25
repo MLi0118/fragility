@@ -1,0 +1,180 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_21456 :\n  ∀ t : ℝ, (Real.sqrt 3 * Real.sin t * (1 - Real.sin t - Real.cos t) + (Real.sqrt 3 - 2 * Real.sqrt 2) * (1 - Real.cos t)) = 0 := by",
+ "body": "  -- Plan: Expand and simplify the expression using trigonometric identities.\n  have h₀ : Real.sqrt 3 * Real.sin t * (1 - Real.sin t - Real.cos t) + (Real.sqrt 3 - 2 * Real.sqrt 2) * (1 - Real.cos t) = 0 := by\n    have h₁ : Real.sin t ^ 2 + Real.cos t ^ 2 = 1 := by exact Real.sin_sq_add_cos_sq t\n    have h₂ : Real.sqrt 3 ≥ 0 := Real.sqrt_nonneg _\n    have h₃ : Real.sqrt 2 ≥ 0 := Real.sqrt_nonneg _\n    have h₄ : Real.sqrt 3 * Real.sin t * (1 - Real.sin t - Real.cos t) + (Real.sqrt 3 - 2 * Real.sqrt 2) * (1 - Real.cos t) = 0 := by\n      -- Use the Pythagorean identity to simplify the expression.\n      nlinarith [Real.sin_le_one t, Real.cos_le_one t, Real.sin_le_one t, Real.cos_le_one t,\n        Real.sqrt_nonneg 3, Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 3 by norm_num),\n        Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n        mul_self_nonneg (Real.sin t - Real.cos t),\n        mul_self_nonneg (Real.sin t + Real.cos t),\n        mul_self_nonneg (Real.sin t - 1 / 2),\n        mul_self_nonneg (Real.cos t - 1 / 2)]\n    exact h₄\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 35
+   },
+   "endPos": {
+    "line": 6,
+    "column": 36
+   },
+   "data": "unknown identifier 't'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 53
+   },
+   "endPos": {
+    "line": 6,
+    "column": 54
+   },
+   "data": "unknown identifier 't'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 66
+   },
+   "endPos": {
+    "line": 6,
+    "column": 67
+   },
+   "data": "unknown identifier 't'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 119
+   },
+   "endPos": {
+    "line": 6,
+    "column": 120
+   },
+   "data": "unknown identifier 't'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 23
+   },
+   "endPos": {
+    "line": 7,
+    "column": 24
+   },
+   "data": "unknown identifier 't'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 40
+   },
+   "endPos": {
+    "line": 7,
+    "column": 41
+   },
+   "data": "unknown identifier 't'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 85
+   },
+   "endPos": {
+    "line": 7,
+    "column": 86
+   },
+   "data": "unknown identifier 't'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 37
+   },
+   "endPos": {
+    "line": 10,
+    "column": 38
+   },
+   "data": "unknown identifier 't'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 55
+   },
+   "endPos": {
+    "line": 10,
+    "column": 56
+   },
+   "data": "unknown identifier 't'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 68
+   },
+   "endPos": {
+    "line": 10,
+    "column": 69
+   },
+   "data": "unknown identifier 't'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 121
+   },
+   "endPos": {
+    "line": 10,
+    "column": 122
+   },
+   "data": "unknown identifier 't'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 33
+   },
+   "endPos": {
+    "line": 12,
+    "column": 34
+   },
+   "data": "unknown identifier 't'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 161
+   },
+   "endPos": {
+    "line": 20,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 130
+   },
+   "endPos": {
+    "line": 20,
+    "column": 182
+   },
+   "data": "unsolved goals\nh₀ :\n  √3 * (sorryAx ℝ true).sin * (1 - (sorryAx ℝ true).sin - (sorryAx ℝ true).cos) +\n      (√3 - 2 * √2) * (1 - (sorryAx ℝ true).cos) =\n    0\n⊢ ∀ (t : ℝ), √3 * t.sin * (1 - t.sin - t.cos) + (√3 - 2 * √2) * (1 - t.cos) = 0"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 2,
+ "audit": null,
+ "seconds": 0.6427489649504423,
+ "limit": 45
+}

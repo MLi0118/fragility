@@ -1,0 +1,85 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: \n  -- 1. Understand that (r * s * t)^(1/3) is the cube root of the product r * s * t, but in Lean, the exponent is interpreted as integer division, so (1/3) = 0.\n  -- 2. Simplify the inequality using the fact that (r * s * t)^(1/3) = (r * s * t)^0 = 1 for any non-zero r * s * t.\n  -- 3. However, Lean interprets (1/3) as 0, so the hypothesis simplifies to (r + s + t)/3 ≥ 1, and the goal simplifies to r + s + t ≥ 3.\n  -- 4. The actual goal is straightforward to prove once we realize that (r * s * t)^(1/3) = 1 in Lean.\n  intro h\n  have h₁ : (r + s + t) / 3 ≥ (r * s * t)^(1 / 3) := h\n  have h₂ : (r * s * t)^(1 / 3) = 1 := by\n    norm_num [pow_one]\n  rw [h₂] at h₁\n  have h₃ : r + s + t ≥ 3 := by\n    -- Use the fact that (r + s + t) / 3 ≥ 1 implies r + s + t ≥ 3\n    linarith\n  have h₄ : r + s + t ≥ 3 * (r * s * t)^(1 / 3) := by\n    -- Since (r * s * t)^(1 / 3) = 1, the goal becomes r + s + t ≥ 3\n    have h₅ : (r * s * t)^(1 / 3) = 1 := by norm_num [pow_one]\n    rw [h₅]\n    linarith\n  exact h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 6,
+      "text": "  -- Plan: \n  -- 1. Understand that (r * s * t)^(1/3) is the cube root of the product r * s * t, but in Lean, the exponent is interpreted as integer division, so (1/3) = 0.\n  -- 2. Simplify the inequality using the fact that (r * s * t)^(1/3) = (r * s * t)^0 = 1 for any non-zero r * s * t.\n  -- 3. However, Lean interprets (1/3) as 0, so the hypothesis simplifies to (r + s + t)/3 ≥ 1, and the goal simplifies to r + s + t ≥ 3.\n  -- 4. The actual goal is straightforward to prove once we realize that (r * s * t)^(1/3) = 1 in Lean.\n  intro h\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  have h₁ : (r + s + t) / 3 ≥ (r * s * t)^(1 / 3) := h\n"
+    },
+    {
+      "start": 8,
+      "end": 9,
+      "text": "  have h₂ : (r * s * t)^(1 / 3) = 1 := by\n    norm_num [pow_one]\n"
+    },
+    {
+      "start": 10,
+      "end": 10,
+      "text": "  rw [h₂] at h₁\n"
+    },
+    {
+      "start": 11,
+      "end": 13,
+      "text": "  have h₃ : r + s + t ≥ 3 := by\n    -- Use the fact that (r + s + t) / 3 ≥ 1 implies r + s + t ≥ 3\n    linarith\n"
+    },
+    {
+      "start": 14,
+      "end": 18,
+      "text": "  have h₄ : r + s + t ≥ 3 * (r * s * t)^(1 / 3) := by\n    -- Since (r * s * t)^(1 / 3) = 1, the goal becomes r + s + t ≥ 3\n    have h₅ : (r * s * t)^(1 / 3) = 1 := by norm_num [pow_one]\n    rw [h₅]\n    linarith\n"
+    },
+    {
+      "start": 19,
+      "end": 20,
+      "text": "  exact h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 7
+        },
+        "endPos": {
+          "line": 14,
+          "column": 9
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_49547' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 0.45437993947416544,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "ed4428bc0ce8e6aca94cfff225a41d874d8e1f0936d2c50e4719304a3a5fe9a6",
+  "pid": "lean_workbook_plus_49547",
+  "arm": 0,
+  "end": 427,
+  "source": "a7cbe7976c91ef005d7486011305446848535c5db8e8c09febda2fa5bbc59611"
+}

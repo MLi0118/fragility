@@ -1,0 +1,72 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Use the non-negativity of squares to prove the inequality.\n  intro a b c\n  have h₁ : 0 ≤ (a * b - a * c)^2 + (a * c - b * c)^2 + (a * b - b * c)^2 := by\n    nlinarith [sq_nonneg (a * b - a * c), sq_nonneg (a * c - b * c), sq_nonneg (a * b - b * c)]\n  -- Expand the squares to relate them to the original inequality.\n  have h₂ : (a * b - a * c)^2 + (a * c - b * c)^2 + (a * b - b * c)^2 = 2 * (a^2 * b^2 + a^2 * c^2 + b^2 * c^2) - 2 * (a^2 * b * c + a * b^2 * c + a * b * c^2) := by\n    ring_nf\n    <;>\n    (try ring_nf) <;>\n    (try nlinarith) <;>\n    (try linarith)\n  -- Use the non-negativity of the sum of squares to prove the inequality.\n  nlinarith [h₁, h₂]\n  <;>\n  (try ring_nf) <;>\n  (try nlinarith) <;>\n  (try linarith)\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use the non-negativity of squares to prove the inequality.\n  intro a b c\n"
+    },
+    {
+      "start": 3,
+      "end": 4,
+      "text": "  have h₁ : 0 ≤ (a * b - a * c)^2 + (a * c - b * c)^2 + (a * b - b * c)^2 := by\n    nlinarith [sq_nonneg (a * b - a * c), sq_nonneg (a * c - b * c), sq_nonneg (a * b - b * c)]\n"
+    },
+    {
+      "start": 5,
+      "end": 11,
+      "text": "  -- Expand the squares to relate them to the original inequality.\n  have h₂ : (a * b - a * c)^2 + (a * c - b * c)^2 + (a * b - b * c)^2 = 2 * (a^2 * b^2 + a^2 * c^2 + b^2 * c^2) - 2 * (a^2 * b * c + a * b^2 * c + a * b * c^2) := by\n    ring_nf\n    <;>\n    (try ring_nf) <;>\n    (try nlinarith) <;>\n    (try linarith)\n"
+    },
+    {
+      "start": 12,
+      "end": 14,
+      "text": "  -- Use the non-negativity of the sum of squares to prove the inequality.\n  nlinarith [h₁, h₂]\n  <;>\n"
+    },
+    {
+      "start": 15,
+      "end": 15,
+      "text": "  (try ring_nf) <;>\n"
+    },
+    {
+      "start": 16,
+      "end": 16,
+      "text": "  (try nlinarith) <;>\n"
+    },
+    {
+      "start": 17,
+      "end": 18,
+      "text": "  (try linarith)\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 2
+        },
+        "endPos": {
+          "line": 16,
+          "column": 20
+        },
+        "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh₁ : 0 ≤ (a * b - a * c) ^ 2 + (a * c - b * c) ^ 2 + (a * b - b * c) ^ 2\nh₂ :\n  (a * b - a * c) ^ 2 + (a * c - b * c) ^ 2 + (a * b - b * c) ^ 2 =\n    2 * (a ^ 2 * b ^ 2 + a ^ 2 * c ^ 2 + b ^ 2 * c ^ 2) - 2 * (a ^ 2 * b * c + a * b ^ 2 * c + a * b * c ^ 2)\na✝ : 2 * (a ^ 2 * b * c + a * b ^ 2 * c + a * b * c ^ 2) > a ^ 2 * b ^ 2 + a ^ 2 * c ^ 2 + b ^ 2 * c ^ 2\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 13,
+    "audit": null
+  },
+  "seconds": 0.8000917239114642,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "8f5d06b716e1d5a620f1134c1316ca462287f4b7f3ad955586759416d96c5861",
+  "offset": 3,
+  "pid": "lean_workbook_plus_3326",
+  "arm": "a",
+  "end": 307,
+  "source": "63c55a48f89dcf077ca7d02cd7523e23eaa76a8d5df35b52be09770e3ea19a9f"
+}

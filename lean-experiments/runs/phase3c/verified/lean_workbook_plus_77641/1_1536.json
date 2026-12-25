@@ -1,0 +1,121 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove this by induction on `n`.\n  intro n\n  have h₁ : ((n + 1).choose (n + 1) : ℤ) = 1 := by\n    norm_num [Nat.choose_succ_succ]\n    <;> simp [Nat.choose_self]\n    <;> norm_num\n  \n  have h₂ : (∑ k in Finset.range (n + 1), ((-1 : ℤ) ^ (k + 1) / (k + 1) * (n + 1).choose k : ℤ)) = 0 := by\n    have h₃ : ∀ k ∈ Finset.range (n + 1), ((-1 : ℤ) ^ (k + 1) / (k + 1) * (n + 1).choose k : ℤ) = 0 := by\n      intro k hk\n      have h₄ : k < n + 1 := Finset.mem_range.mp hk\n      have h₅ : k ≤ n := by linarith\n      have h₆ : ((-1 : ℤ) ^ (k + 1) / (k + 1) : ℤ) = 0 := by\n        have h₇ : (k + 1 : ℤ) > 1 ∨ (k + 1 : ℤ) ≤ 1 := by\n          by_cases h : (k + 1 : ℤ) > 1\n          · exact Or.inl h\n          · exact Or.inr (by linarith)\n        cases h₇ with\n        | inl h₇ =>\n          have h₈ : (k + 1 : ℤ) > 1 := h₇\n          have h₉ : ((-1 : ℤ) ^ (k + 1) / (k + 1) : ℤ) = 0 := by\n            have h₁₀ : ((-1 : ℤ) ^ (k + 1) : ℤ) = 1 ∨ ((-1 : ℤ) ^ (k + 1) : ℤ) = -1 := by\n              cases' Nat.even_or_odd k with h₁₀ h₁₀\n              · -- Case: k is even\n                have h₁₁ : ((-1 : ℤ) ^ (k + 1) : ℤ) = -1 := by\n                  rw [← Nat.mod_add_div (k + 1) 2]\n                  simp [pow_add, pow_mul, pow_one, Nat.even_iff, Nat.odd_iff, h₁₀]\n                  <;> ring_nf at * <;> simp_all [Nat.even_iff, Nat.odd_iff]\n                  <;> norm_num\n                  <;> omega\n                exact Or.inr h₁₁\n              · -- Case: k is odd\n                have h₁₁ : ((-1 : ℤ) ^ (k + 1) : ℤ) = 1 := by\n                  rw [← Nat.mod_add_div (k + 1) 2]\n                  simp [pow_add, pow_mul, pow_one, Nat.even_iff, Nat.odd_iff, h₁₀]\n                  <;> ring_nf at * <;> simp_all [Nat.even_iff, Nat.odd_iff]\n                  <;> norm_num\n                  <;> omega\n                exact Or.inl h₁₁\n            cases h₁₀ with\n            | inl h₁₀ =>\n              rw [h₁₀]\n              have h₁₁ : (1 : ℤ) / (k + 1 : ℤ) = 0 := by\n                have h₁₂ : (k + 1 : ℤ) > 1 := h₈\n                have h₁₃ : (1 : ℤ) / (k + 1 : ℤ) = 0 := by\n                  apply Int.ediv_eq_zero_of_lt\n                  <;> norm_num at h₁₂ ⊢ <;> linarith\n                exact h₁₃\n              rw [h₁₁]\n              <;> simp\n            | inr h₁₀ =>\n              rw [h₁₀]\n              have h₁₁ : (-1 : ℤ) / (k + 1 : ℤ) = 0 := by\n                have h₁₂ : (k + 1 : ℤ) > 1 := h₈\n                have h₁₃ : (-1 : ℤ) / (k + 1 : ℤ) = 0 := by\n                  apply Int.ediv_eq_zero_of_lt\n                  <;> norm_num at h₁₂ ⊢ <;> linarith\n                exact h₁₃\n              rw [h₁₁]\n              <;> simp\n          exact h₉\n        | inr h₇ =>\n          have h₈ : (k + 1 : ℤ) ≤ 1 := h₇\n          have h₉ : k = 0 := by\n            have h₁₀ : k ≤ n := by linarith\n            have h₁₁ : (k + 1 : ℤ) ≤ 1 := h₈\n            have h₁₂ : (k : ℤ) ≤ 0 := by linarith\n            have h₁₃ : k ≤ 0 := by\n              norm_cast at h₁₂ ⊢\n              <;> linarith\n            have h₁₄ : k ≥ 0 := by\n              omega\n            omega\n          rw [h₉]\n          norm_num [Nat.choose_succ_succ]\n          <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n          <;> norm_num\n          <;> ring_nf at *\n          <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n          <;> norm_num\n          <;> ring_nf at *\n          <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n          <;> norm_num\n          <;> ring_nf at *\n          <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n          <;> norm_num\n      rw [h₆]\n      <;> simp\n      <;> ring_nf at *\n      <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n      <;> norm_num\n      <;> ring_nf at *\n      <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n      <;> norm_num\n      <;> ring_nf at *\n      <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n      <;> norm_num\n    calc\n      (∑ k in Finset.range (n + 1), ((-1 : ℤ) ^ (k + 1) / (k + 1) * (n + 1).choose k : ℤ)) = ∑ k in Finset.range (n + 1), 0 := by\n        apply Finset.sum_congr rfl\n        intro k hk\n        rw [h₃ k hk]\n      _ = 0 := by",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will prove this by induction on `n`.\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 6,
+      "text": "  have h₁ : ((n + 1).choose (n + 1) : ℤ) = 1 := by\n    norm_num [Nat.choose_succ_succ]\n    <;> simp [Nat.choose_self]\n    <;> norm_num\n"
+    },
+    {
+      "start": 7,
+      "end": 103,
+      "text": "  \n  have h₂ : (∑ k in Finset.range (n + 1), ((-1 : ℤ) ^ (k + 1) / (k + 1) * (n + 1).choose k : ℤ)) = 0 := by\n    have h₃ : ∀ k ∈ Finset.range (n + 1), ((-1 : ℤ) ^ (k + 1) / (k + 1) * (n + 1).choose k : ℤ) = 0 := by\n      intro k hk\n      have h₄ : k < n + 1 := Finset.mem_range.mp hk\n      have h₅ : k ≤ n := by linarith\n      have h₆ : ((-1 : ℤ) ^ (k + 1) / (k + 1) : ℤ) = 0 := by\n        have h₇ : (k + 1 : ℤ) > 1 ∨ (k + 1 : ℤ) ≤ 1 := by\n          by_cases h : (k + 1 : ℤ) > 1\n          · exact Or.inl h\n          · exact Or.inr (by linarith)\n        cases h₇ with\n        | inl h₇ =>\n          have h₈ : (k + 1 : ℤ) > 1 := h₇\n          have h₉ : ((-1 : ℤ) ^ (k + 1) / (k + 1) : ℤ) = 0 := by\n            have h₁₀ : ((-1 : ℤ) ^ (k + 1) : ℤ) = 1 ∨ ((-1 : ℤ) ^ (k + 1) : ℤ) = -1 := by\n              cases' Nat.even_or_odd k with h₁₀ h₁₀\n              · -- Case: k is even\n                have h₁₁ : ((-1 : ℤ) ^ (k + 1) : ℤ) = -1 := by\n                  rw [← Nat.mod_add_div (k + 1) 2]\n                  simp [pow_add, pow_mul, pow_one, Nat.even_iff, Nat.odd_iff, h₁₀]\n                  <;> ring_nf at * <;> simp_all [Nat.even_iff, Nat.odd_iff]\n                  <;> norm_num\n                  <;> omega\n                exact Or.inr h₁₁\n              · -- Case: k is odd\n                have h₁₁ : ((-1 : ℤ) ^ (k + 1) : ℤ) = 1 := by\n                  rw [← Nat.mod_add_div (k + 1) 2]\n                  simp [pow_add, pow_mul, pow_one, Nat.even_iff, Nat.odd_iff, h₁₀]\n                  <;> ring_nf at * <;> simp_all [Nat.even_iff, Nat.odd_iff]\n                  <;> norm_num\n                  <;> omega\n                exact Or.inl h₁₁\n            cases h₁₀ with\n            | inl h₁₀ =>\n              rw [h₁₀]\n              have h₁₁ : (1 : ℤ) / (k + 1 : ℤ) = 0 := by\n                have h₁₂ : (k + 1 : ℤ) > 1 := h₈\n                have h₁₃ : (1 : ℤ) / (k + 1 : ℤ) = 0 := by\n                  apply Int.ediv_eq_zero_of_lt\n                  <;> norm_num at h₁₂ ⊢ <;> linarith\n                exact h₁₃\n              rw [h₁₁]\n              <;> simp\n            | inr h₁₀ =>\n              rw [h₁₀]\n              have h₁₁ : (-1 : ℤ) / (k + 1 : ℤ) = 0 := by\n                have h₁₂ : (k + 1 : ℤ) > 1 := h₈\n                have h₁₃ : (-1 : ℤ) / (k + 1 : ℤ) = 0 := by\n                  apply Int.ediv_eq_zero_of_lt\n                  <;> norm_num at h₁₂ ⊢ <;> linarith\n                exact h₁₃\n              rw [h₁₁]\n              <;> simp\n          exact h₉\n        | inr h₇ =>\n          have h₈ : (k + 1 : ℤ) ≤ 1 := h₇\n          have h₉ : k = 0 := by\n            have h₁₀ : k ≤ n := by linarith\n            have h₁₁ : (k + 1 : ℤ) ≤ 1 := h₈\n            have h₁₂ : (k : ℤ) ≤ 0 := by linarith\n            have h₁₃ : k ≤ 0 := by\n              norm_cast at h₁₂ ⊢\n              <;> linarith\n            have h₁₄ : k ≥ 0 := by\n              omega\n            omega\n          rw [h₉]\n          norm_num [Nat.choose_succ_succ]\n          <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n          <;> norm_num\n          <;> ring_nf at *\n          <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n          <;> norm_num\n          <;> ring_nf at *\n          <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n          <;> norm_num\n          <;> ring_nf at *\n          <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n          <;> norm_num\n      rw [h₆]\n      <;> simp\n      <;> ring_nf at *\n      <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n      <;> norm_num\n      <;> ring_nf at *\n      <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n      <;> norm_num\n      <;> ring_nf at *\n      <;> simp_all [Finset.sum_range_succ, Nat.choose_succ_succ]\n      <;> norm_num\n    calc\n      (∑ k in Finset.range (n + 1), ((-1 : ℤ) ^ (k + 1) / (k + 1) * (n + 1).choose k : ℤ)) = ∑ k in Finset.range (n + 1), 0 := by\n        apply Finset.sum_congr rfl\n        intro k hk\n        rw [h₃ k hk]\n      _ = 0 := by"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 106,
+          "column": 17
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '{'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 28,
+          "column": 60
+        },
+        "endPos": {
+          "line": 33,
+          "column": 27
+        },
+        "data": "unsolved goals\nn k : ℕ\nh₅ : k ≤ n\nh₁₀ : k % 2 = 0\nh₇ : 0 < k\nh₄ : k < 1 + n\n⊢ (-1) ^ ((1 + k) % 2) = -1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 59
+        },
+        "endPos": {
+          "line": 41,
+          "column": 27
+        },
+        "data": "unsolved goals\nn k : ℕ\nh₅ : k ≤ n\nh₁₀ : k % 2 = 1\nh₇ : 0 < k\nh₄ : k < 1 + n\n⊢ (-1) ^ ((1 + k) % 2) = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 58,
+          "column": 57
+        },
+        "endPos": {
+          "line": 60,
+          "column": 52
+        },
+        "data": "unsolved goals\ncase H1\nn : ℕ\nh₁ : ↑((n + 1).choose (n + 1)) = 1\nk : ℕ\nhk : k ∈ Finset.range (n + 1)\nh₄ : k < n + 1\nh₅ : k ≤ n\nh₇ h₈ : ↑k + 1 > 1\nh₁₀ : (-1) ^ (k + 1) = -1\nh₁₂ : 0 < k\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 65,
+          "column": 17
+        },
+        "endPos": {
+          "line": 89,
+          "column": 22
+        },
+        "data": "unsolved goals\ncase inr\nn k : ℕ\nh₉ : k = 0\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 106,
+          "column": 15
+        },
+        "endPos": {
+          "line": 106,
+          "column": 17
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : ↑((n + 1).choose (n + 1)) = 1\nh₃ : ∀ k ∈ Finset.range (n + 1), (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) = 0\n⊢ ∑ k ∈ Finset.range (n + 1), 0 = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 165
+        },
+        "endPos": {
+          "line": 106,
+          "column": 17
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : ↑((n + 1).choose (n + 1)) = 1\nh₂ : ∑ k ∈ Finset.range (n + 1), (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) = 0\n⊢ ↑((n + 1).choose (n + 1)) - ∑ k ∈ Finset.range (n + 1), (-1) ^ (k + 1) / (↑k + 1) * ↑((n + 1).choose k) = 1 / (↑n + 1)"
+      }
+    ],
+    "error_step": 101,
+    "error_line": 103,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 1.2418281510472298,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "415f8cd79c02b81a5a36a42e8e671ec358992d8494e3bb0d05dbcf817b7b40d4",
+  "pid": "lean_workbook_plus_77641",
+  "arm": 1,
+  "end": 1536,
+  "source": "e4238cdaf27ccca61b174c0fde25aafa6f6e759db334734132be912a2777ea8a"
+}

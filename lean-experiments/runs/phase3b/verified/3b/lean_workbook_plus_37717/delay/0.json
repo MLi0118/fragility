@@ -1,0 +1,64 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: We will show that the sum of the three numbers is divisible by 9 by considering their properties modulo 9.\n  have h₁ : (100 * a + 10 * b + c) + (100 * a1 + 10 * b1 + c1) + (100 * a2 + 10 * b2 + c2) = 111 * (a + a1 + a2) + 11 * (b + b1 + b2) + (c + c1 + c2) := by\n    -- Expand and simplify the left-hand side to match the right-hand side.\n    ring_nf\n    <;> omega\n  \n  rw [h₁]\n  -- Now we need to show that 111 * (a + a1 + a2) + 11 * (b + b1 + b2) + (c + c1 + c2) is divisible by 9.\n  have h₂ : 9 ∣ 111 * (a + a1 + a2) + 11 * (b + b1 + b2) + (c + c1 + c2) := by\n    -- Use the fact that 111 ≡ 3 mod 9, 11 ≡ 2 mod 9, and 1 ≡ 1 mod 9.\n    have h₃ : 111 * (a + a1 + a2) + 11 * (b + b1 + b2) + (c + c1 + c2) = 111 * 9 + 11 * 9 + 9 := by\n      -- Substitute the given sums into the expression.\n      simp [hA, hB, hC]\n      <;> ring_nf\n      <;> omega\n    rw [h₃]\n    -- 111 * 9 + 11 * 9 + 9 is clearly divisible by 9.\n    <;> norm_num\n    <;> omega\n  \n  exact h₂\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: We will show that the sum of the three numbers is divisible by 9 by considering their properties modulo 9.\n  have h₁ : (100 * a + 10 * b + c) + (100 * a1 + 10 * b1 + c1) + (100 * a2 + 10 * b2 + c2) = 111 * (a + a1 + a2) + 11 * (b + b1 + b2) + (c + c1 + c2) := by\n    -- Expand and simplify the left-hand side to match the right-hand side.\n    ring_nf\n    <;> omega\n"
+    },
+    {
+      "start": 6,
+      "end": 7,
+      "text": "  \n  rw [h₁]\n"
+    },
+    {
+      "start": 8,
+      "end": 19,
+      "text": "  -- Now we need to show that 111 * (a + a1 + a2) + 11 * (b + b1 + b2) + (c + c1 + c2) is divisible by 9.\n  have h₂ : 9 ∣ 111 * (a + a1 + a2) + 11 * (b + b1 + b2) + (c + c1 + c2) := by\n    -- Use the fact that 111 ≡ 3 mod 9, 11 ≡ 2 mod 9, and 1 ≡ 1 mod 9.\n    have h₃ : 111 * (a + a1 + a2) + 11 * (b + b1 + b2) + (c + c1 + c2) = 111 * 9 + 11 * 9 + 9 := by\n      -- Substitute the given sums into the expression.\n      simp [hA, hB, hC]\n      <;> ring_nf\n      <;> omega\n    rw [h₃]\n    -- 111 * 9 + 11 * 9 + 9 is clearly divisible by 9.\n    <;> norm_num\n    <;> omega\n"
+    },
+    {
+      "start": 20,
+      "end": 22,
+      "text": "  \n  exact h₂\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 8,
+          "column": 8
+        },
+        "endPos": {
+          "line": 8,
+          "column": 13
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f - g ≤ -1\n  i ≥ 0\n  g ≥ 0\n  i + j ≤ 9\n  2*d + e ≥ 10\n  f + g ≤ 9\n  d - e ≤ -1\n  2*f + g ≥ 10\n  i - j ≤ -1\n  e ≥ 0\n  2*i + j ≥ 10\n  f ≥ 0\n  d + e ≤ 9\n  d ≥ 0\n  j ≥ 0\nwhere\n d := ↑a1\n e := ↑a2\n f := ↑b1\n g := ↑b2\n i := ↑c1\n j := ↑c2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 153
+        },
+        "endPos": {
+          "line": 8,
+          "column": 13
+        },
+        "data": "unsolved goals\na b c a1 b1 c1 a2 b2 c2 : ℕ\nhab : a ≠ a1\nhbc : b ≠ b1\nhca : c ≠ c1\nhab1 : a1 ≠ a2\nhbc1 : b1 ≠ b2\nhca1 : c1 ≠ c2\nhA : a + a1 + a2 = 9\nhB : b + b1 + b2 = 9\nhC : c + c1 + c2 = 9\n⊢ a * 100 + b * 10 + c + a1 * 100 + b1 * 10 + c1 + a2 * 100 + b2 * 10 + c2 =\n    a * 111 + b * 11 + c + a1 * 111 + b1 * 11 + c1 + a2 * 111 + b2 * 11 + c2"
+      }
+    ],
+    "error_step": 3,
+    "error_line": 5,
+    "audit": null
+  },
+  "source": "b209140ef7f0c3f7c7bde57abe1c9ce8cae5d4c551b8619b3c9bd38642a30724",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 0.27265290450304747
+}

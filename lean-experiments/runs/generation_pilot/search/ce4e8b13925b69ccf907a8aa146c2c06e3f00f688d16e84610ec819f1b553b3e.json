@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_71177 : ∃ x : ℝ, 0 < x ∧ x ≠ 2 ∧ Real.logb 2 x = x / 2 := by",
+ "body": "  try\n    have h₁ : ∃ (x : ℝ), 0 < x ∧ x ≠ 2 ∧ Real.logb 2 x = x / 2 := by\n      have h₂ : Real.logb 2 1 = (1 : ℝ) / 2 → False := by\n        intro h\n        norm_num [Real.logb, Real.log_one] at h\n        <;> linarith\n      have h₃ : Real.logb 2 2 = (2 : ℝ) / 2 → False := by\n        intro h\n        norm_num [Real.logb, Real.log_pow, Real.log_mul, Real.log_div, Real.log_rpow, Real.log_inv,\n          Real.log_one] at h\n        <;> linarith\n      have h₄ : ∃ (x : ℝ), 0 < x ∧ x ≠ 2 ∧ Real.logb 2 x = x / 2 := by\n        have h₅ : (1 : ℝ) < 2 := by norm_num\n        have h₆ : ContinuousOn (fun x : ℝ => Real.logb 2 x - x / 2) (Set.Icc 1 2) := by\n          apply ContinuousOn.sub\n          · exact Real.continuousOn_logb (by norm_num) (fun x hx => by\n              norm_num at hx ⊢\n              <;> linarith)\n          · exact ContinuousOn.div continuousOn_id continuousOn_const fun x hx => by\n              norm_num at hx ⊢\n              <;> linarith\n        have h₇ : Real.logb 2 1 - (1 : ℝ) / 2 < 0 := by\n          norm_num [Real.logb, Real.log_one]\n          <;> linarith\n        have h₈ : Real.logb 2 2 - (2 : ℝ) / 2 = 0 := by\n          norm_num [Real.logb, Real.log_pow, Real.log_mul, Real.log_div, Real.log_rpow, Real.log_inv,\n            Real.log_one]\n          <;> linarith\n        have h₉ : ∃ c ∈ Set.Ioo 1 2, Real.logb 2 c - c / 2 = 0 := by\n          have h₁₀ : ∃ c ∈ Set.Ioo 1 2, Real.logb 2 c - c / 2 = 0 := by\n            apply intermediate_value_Ioo (by norm_num) h₆\n            constructor <;> norm_num at h₇ h₈ ⊢ <;> linarith\n          exact h₁₀\n        obtain ⟨c, hc, hc'⟩ := h₉\n        have h₁₀ : 0 < c := by\n          norm_num at hc ⊢\n          <;> linarith\n        have h₁₁ : c ≠ 2 := by\n          norm_num at hc ⊢\n          <;> linarith\n        have h₁₂ : Real.logb 2 c = c / 2 := by\n          have h₁₃ : Real.logb 2 c - c / 2 = 0 := hc'\n          linarith\n        exact ⟨c, h₁₀, h₁₁, h₁₂⟩\n      exact h₄\n  try\n    exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 85
+   },
+   "endPos": {
+    "line": 51,
+    "column": 182
+   },
+   "data": "unsolved goals\n⊢ ∃ x, 0 < x ∧ x ≠ 2 ∧ logb 2 x = x / 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.5130478125065565
+}

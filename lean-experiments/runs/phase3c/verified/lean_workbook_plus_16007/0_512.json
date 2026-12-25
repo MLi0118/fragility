@@ -1,0 +1,78 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the AM-GM inequality to show that 1/(2a²) + 1/(2b²) ≥ 1/(|ab|).\n  have h_main : ∀ (a b : ℝ), a * b ≠ 0 → 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n    intro a b h\n    have h₁ : a ≠ 0 := by\n      by_contra h₁\n      have h₂ : a = 0 := by simpa using h₁\n      rw [h₂] at h\n      norm_num at h ⊢\n      <;> simp_all\n    have h₂ : b ≠ 0 := by\n      by_contra h₂\n      have h₃ : b = 0 := by simpa using h₂\n      rw [h₃] at h\n      norm_num at h ⊢\n      <;> simp_all\n    have h₃ : 0 < a ^ 2 := by positivity\n    have h₄ : 0 < b ^ 2 := by positivity\n    have h₅ : 0 < a ^ 2 * b ^ 2 := by positivity\n    have h₆ : 0 < |a * b| := by\n      apply abs_pos.mpr\n      exact mul_ne_zero h₁ h₂\n    have h₇ : 0 < 2 * a ^ 2 := by positivity\n    have h₈ : 0 < 2 * b ^ 2 := by positivity\n    have h₉ : 0 < 2 * a ^ 2 * (2 * b ^ 2) := by positivity\n    -- Use the AM-GM inequality to prove the desired inequality\n    have h₁₀ : 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n      have h₁₁ : 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n        field_simp [h₁, h₂, h₆.ne']\n        rw [div_le_div_iff (by positivity) (by positivity)]\n        cases' le_total 0 (a * b)",
+  "steps": [
+    {
+      "start": 1,
+      "end": 30,
+      "text": "  -- Plan: Use the AM-GM inequality to show that 1/(2a²) + 1/(2b²) ≥ 1/(|ab|).\n  have h_main : ∀ (a b : ℝ), a * b ≠ 0 → 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n    intro a b h\n    have h₁ : a ≠ 0 := by\n      by_contra h₁\n      have h₂ : a = 0 := by simpa using h₁\n      rw [h₂] at h\n      norm_num at h ⊢\n      <;> simp_all\n    have h₂ : b ≠ 0 := by\n      by_contra h₂\n      have h₃ : b = 0 := by simpa using h₂\n      rw [h₃] at h\n      norm_num at h ⊢\n      <;> simp_all\n    have h₃ : 0 < a ^ 2 := by positivity\n    have h₄ : 0 < b ^ 2 := by positivity\n    have h₅ : 0 < a ^ 2 * b ^ 2 := by positivity\n    have h₆ : 0 < |a * b| := by\n      apply abs_pos.mpr\n      exact mul_ne_zero h₁ h₂\n    have h₇ : 0 < 2 * a ^ 2 := by positivity\n    have h₈ : 0 < 2 * b ^ 2 := by positivity\n    have h₉ : 0 < 2 * a ^ 2 * (2 * b ^ 2) := by positivity\n    -- Use the AM-GM inequality to prove the desired inequality\n    have h₁₀ : 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n      have h₁₁ : 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b| := by\n        field_simp [h₁, h₂, h₆.ne']\n        rw [div_le_div_iff (by positivity) (by positivity)]\n        cases' le_total 0 (a * b)"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 30,
+          "column": 68
+        },
+        "endPos": {
+          "line": 33,
+          "column": 33
+        },
+        "data": "unsolved goals\ncase inl\na b : ℝ\nh : a * b ≠ 0\nh₁ : a ≠ 0\nh₂ : b ≠ 0\nh₃ : 0 < a ^ 2\nh₄ : 0 < b ^ 2\nh₅ : 0 < a ^ 2 * b ^ 2\nh₆ : 0 < |a * b|\nh₇ : 0 < 2 * a ^ 2\nh₈ : 0 < 2 * b ^ 2\nh₉ : 0 < 2 * a ^ 2 * (2 * b ^ 2)\nh✝ : 0 ≤ a * b\n⊢ 1 * (2 * a ^ 2 * (2 * b ^ 2)) ≤ (2 * b ^ 2 + 2 * a ^ 2) * |a * b|\n\ncase inr\na b : ℝ\nh : a * b ≠ 0\nh₁ : a ≠ 0\nh₂ : b ≠ 0\nh₃ : 0 < a ^ 2\nh₄ : 0 < b ^ 2\nh₅ : 0 < a ^ 2 * b ^ 2\nh₆ : 0 < |a * b|\nh₇ : 0 < 2 * a ^ 2\nh₈ : 0 < 2 * b ^ 2\nh₉ : 0 < 2 * a ^ 2 * (2 * b ^ 2)\nh✝ : a * b ≤ 0\n⊢ 1 * (2 * a ^ 2 * (2 * b ^ 2)) ≤ (2 * b ^ 2 + 2 * a ^ 2) * |a * b|"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 66
+        },
+        "endPos": {
+          "line": 33,
+          "column": 33
+        },
+        "data": "unsolved goals\na b : ℝ\nh : a * b ≠ 0\nh₁ : a ≠ 0\nh₂ : b ≠ 0\nh₃ : 0 < a ^ 2\nh₄ : 0 < b ^ 2\nh₅ : 0 < a ^ 2 * b ^ 2\nh₆ : 0 < |a * b|\nh₇ : 0 < 2 * a ^ 2\nh₈ : 0 < 2 * b ^ 2\nh₉ : 0 < 2 * a ^ 2 * (2 * b ^ 2)\nh₁₁ : 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b|\n⊢ 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b|"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 92
+        },
+        "endPos": {
+          "line": 33,
+          "column": 33
+        },
+        "data": "unsolved goals\na b : ℝ\nh : a * b ≠ 0\nh₁ : a ≠ 0\nh₂ : b ≠ 0\nh₃ : 0 < a ^ 2\nh₄ : 0 < b ^ 2\nh₅ : 0 < a ^ 2 * b ^ 2\nh₆ : 0 < |a * b|\nh₇ : 0 < 2 * a ^ 2\nh₈ : 0 < 2 * b ^ 2\nh₉ : 0 < 2 * a ^ 2 * (2 * b ^ 2)\nh₁₀ : 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b|\n⊢ 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b|"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 111
+        },
+        "endPos": {
+          "line": 33,
+          "column": 33
+        },
+        "data": "unsolved goals\nh_main : ∀ (a b : ℝ), a * b ≠ 0 → 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b|\n⊢ ∀ (a b : ℝ), a * b ≠ 0 → 1 / (2 * a ^ 2) + 1 / (2 * b ^ 2) ≥ 1 / |a * b|"
+      }
+    ],
+    "error_step": 25,
+    "error_line": 27,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.30515690986067057,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "eb7db9336c57188f9e6637a63e86063e2b6f3dd2992883f5d0dd162c89fdb101",
+  "pid": "lean_workbook_plus_16007",
+  "arm": 0,
+  "end": 512,
+  "source": "3ead4c4df13459d57fd3b2863861710bd6a00eaa7308dda29517b8ca82afe8a2"
+}

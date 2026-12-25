@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2002_p12 (f : ℝ → ℝ) (k : ℝ) (a b : ℕ) (h₀ : ∀ x, f x = x ^ 2 - 63 * x + k)\n  (h₁ : f a = 0 ∧ f b = 0) (h₂ : a ≠ b) (h₃ : Nat.Prime a ∧ Nat.Prime b) : k = 122 := by",
+ "body": "  -- Plan:\n  -- 1. Use the given conditions to derive equations involving a and b.\n  -- 2. Use the fact that a and b are distinct primes to simplify the equations.\n  -- 3. Solve for k using the simplified equations.\n  have h₄ := h₁.1\n  have h₅ := h₁.2\n  simp only [h₀, mul_comm] at h₄ h₅\n  have h₆ := h₃.1.ne_zero\n  have h₇ := h₃.2.ne_zero\n  have h₈ : (a : ℝ) ≠ b := by\n    intro h\n    apply h₂\n    norm_cast at h\n  have h₉ : (a : ℝ) ^ 2 - 63 * a + k = 0 := by linarith\n  have h₁₀ : (b : ℝ) ^ 2 - 63 * b + k = 0 := by linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 161
+   },
+   "endPos": {
+    "line": 20,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 86
+   },
+   "endPos": {
+    "line": 20,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nk : ℝ\na b : ℕ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 63 * x + k\nh₁ : f ↑a = 0 ∧ f ↑b = 0\nh₂ : a ≠ b\nh₃ : a.Prime ∧ b.Prime\nh₄ : ↑a ^ 2 - ↑a * 63 + k = 0\nh₅ : ↑b ^ 2 - ↑b * 63 + k = 0\nh₆ : a ≠ 0\nh₇ : b ≠ 0\nh₈ : ↑a ≠ ↑b\nh₉ : ↑a ^ 2 - 63 * ↑a + k = 0\nh₁₀ : ↑b ^ 2 - 63 * ↑b + k = 0\n⊢ k = 122"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 0.9875482767820358,
+ "limit": 45
+}

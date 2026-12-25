@@ -1,0 +1,94 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the definition of evenness and properties of integers to prove the statement.\n  -- If m * n is even, then either m is even or n is even.\n  -- Use the fact that if a product is even, at least one of the factors is even.\n  rw [Int.even_iff] at h ⊢\n  -- Simplify the goal using the definition of evenness.\n  -- We need to show that m % 2 = 0 or n % 2 = 0 given that (m * n) % 2 = 0.\n  have h₁ : (m * n) % 2 = 0 := by simpa using h\n  have h₂ : m % 2 = 0 ∨ n % 2 = 0 := by\n    -- Use the fact that if the product of two numbers is even, at least one of them must be even.\n    have h₃ : (m * n) % 2 = 0 := h₁\n    have h₄ : m % 2 = 0 ∨ n % 2 = 0 := by\n      -- Use the fact that if the product of two numbers is even, at least one of them must be even.\n      have h₅ : m % 2 = 0 ∨ m % 2 = 1 := by omega\n      have h₆ : n % 2 = 0 ∨ n % 2 = 1 := by omega\n      rcases h₅ with (h₅ | h₅) <;> rcases h₆ with (h₆ | h₆) <;>\n        simp [h₅, h₆, Int.mul_emod, Int.add_emod, pow_two] at h₃ ⊢ <;>\n        (try omega) <;> (try simp_all [Int.even_iff]) <;> (try omega)\n    exact h₄\n  -- Use the fact that if m % 2 = 0 or n % 2 = 0, then m is even or n is even.\n  cases h₂ with\n  | inl h₂ =>\n    -- If m % 2 = 0, then m is even.\n    exact Or.inl (by simpa [Int.even_iff] using h₂)\n  | inr h₂ =>\n    -- If n % 2 = 0, then n is even.\n    exact Or.inr (by simpa [Int.even_iff] using h₂)\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 4,
+      "text": "  -- Plan: Use the definition of evenness and properties of integers to prove the statement.\n  -- If m * n is even, then either m is even or n is even.\n  -- Use the fact that if a product is even, at least one of the factors is even.\n  rw [Int.even_iff] at h ⊢\n"
+    },
+    {
+      "start": 5,
+      "end": 7,
+      "text": "  -- Simplify the goal using the definition of evenness.\n  -- We need to show that m % 2 = 0 or n % 2 = 0 given that (m * n) % 2 = 0.\n  have h₁ : (m * n) % 2 = 0 := by simpa using h\n"
+    },
+    {
+      "start": 8,
+      "end": 18,
+      "text": "  have h₂ : m % 2 = 0 ∨ n % 2 = 0 := by\n    -- Use the fact that if the product of two numbers is even, at least one of them must be even.\n    have h₃ : (m * n) % 2 = 0 := h₁\n    have h₄ : m % 2 = 0 ∨ n % 2 = 0 := by\n      -- Use the fact that if the product of two numbers is even, at least one of them must be even.\n      have h₅ : m % 2 = 0 ∨ m % 2 = 1 := by omega\n      have h₆ : n % 2 = 0 ∨ n % 2 = 1 := by omega\n      rcases h₅ with (h₅ | h₅) <;> rcases h₆ with (h₆ | h₆) <;>\n        simp [h₅, h₆, Int.mul_emod, Int.add_emod, pow_two] at h₃ ⊢ <;>\n        (try omega) <;> (try simp_all [Int.even_iff]) <;> (try omega)\n    exact h₄\n"
+    },
+    {
+      "start": 19,
+      "end": 27,
+      "text": "  -- Use the fact that if m % 2 = 0 or n % 2 = 0, then m is even or n is even.\n  cases h₂ with\n  | inl h₂ =>\n    -- If m % 2 = 0, then m is even.\n    exact Or.inl (by simpa [Int.even_iff] using h₂)\n  | inr h₂ =>\n    -- If n % 2 = 0, then n is even.\n    exact Or.inr (by simpa [Int.even_iff] using h₂)\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 8
+        },
+        "endPos": {
+          "line": 20,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 24
+        },
+        "endPos": {
+          "line": 20,
+          "column": 53
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 58
+        },
+        "endPos": {
+          "line": 20,
+          "column": 69
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_79087' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 0.41604998521506786,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "20384cb301d51f84b907cfe4d71aba4881661b3d1b806c6591f0a2079a285e39",
+  "offset": 3,
+  "pid": "lean_workbook_plus_79087",
+  "arm": "b",
+  "end": 535,
+  "source": "a7dd63ee52e58280d7d3e50f7190ceb615865bea0931368cbac7236abbf4f4bf"
+}

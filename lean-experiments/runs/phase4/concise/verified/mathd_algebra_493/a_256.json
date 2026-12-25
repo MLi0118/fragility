@@ -1,0 +1,91 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Compute f(4), then compute f(f(4)) = f(7) = 70.\n  have h₁ : f 4 = 7 := by\n    rw [h₀]\n    have h₂ : Real.sqrt 4 = 2 := by\n      rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n    rw [h₂]\n    norm_num\n    <;>\n    ring_nf <;>\n    norm_num <;>\n    linarith [Real.sqrt_nonneg 4]\n  have h₂ : f (f 4) = f 7 := by rw [h₁]\n  rw [h₂]\n  have h₃ : f 7 = 70 := by\n    rw [h₀]\n    have h₄ : Real.sqrt 7 ≥ 0 := Real.sqrt_nonneg 7\n    have h₅ : Real.sqrt 7 ^ 2 = 7 := Real.sq_sqrt (by positivity)\n    nlinarith [Real.sqrt_nonneg 7, Real.sq_sqrt (show 0 ≤ 7 by norm_num)]\n  rw [h₃]\n  <;> norm_num\n  <;>\n  linarith\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 11,
+      "text": "  -- Plan: Compute f(4), then compute f(f(4)) = f(7) = 70.\n  have h₁ : f 4 = 7 := by\n    rw [h₀]\n    have h₂ : Real.sqrt 4 = 2 := by\n      rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n    rw [h₂]\n    norm_num\n    <;>\n    ring_nf <;>\n    norm_num <;>\n    linarith [Real.sqrt_nonneg 4]\n"
+    },
+    {
+      "start": 12,
+      "end": 12,
+      "text": "  have h₂ : f (f 4) = f 7 := by rw [h₁]\n"
+    },
+    {
+      "start": 13,
+      "end": 13,
+      "text": "  rw [h₂]\n"
+    },
+    {
+      "start": 14,
+      "end": 18,
+      "text": "  have h₃ : f 7 = 70 := by\n    rw [h₀]\n    have h₄ : Real.sqrt 7 ≥ 0 := Real.sqrt_nonneg 7\n    have h₅ : Real.sqrt 7 ^ 2 = 7 := Real.sq_sqrt (by positivity)\n    nlinarith [Real.sqrt_nonneg 7, Real.sq_sqrt (show 0 ≤ 7 by norm_num)]\n"
+    },
+    {
+      "start": 19,
+      "end": 21,
+      "text": "  rw [h₃]\n  <;> norm_num\n  <;>\n"
+    },
+    {
+      "start": 22,
+      "end": 23,
+      "text": "  linarith\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 4
+        },
+        "endPos": {
+          "line": 15,
+          "column": 33
+        },
+        "data": "linarith failed to find a contradiction\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 4 * √x + 1\nh₂ : √4 = 2\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 23
+        },
+        "endPos": {
+          "line": 15,
+          "column": 33
+        },
+        "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 4 * √x + 1\nh₂ : √4 = 2\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 4
+        },
+        "endPos": {
+          "line": 22,
+          "column": 73
+        },
+        "data": "linarith failed to find a contradiction\ncase h1.h\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 4 * √x + 1\nh₁ : f 4 = 7\nh₂ : f (f 4) = f 7\nh₄ : √7 ≥ 0\nh₅ : √7 ^ 2 = 7\na✝ : 7 ^ 2 - 4 * √7 + 1 < 70\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 11,
+    "audit": null
+  },
+  "seconds": 0.2819299353286624,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "f1122b8467c48c5bb258d0b8c9088e35c5f38c77eecf84b8c46fe87de78b03f1",
+  "offset": 4,
+  "pid": "mathd_algebra_493",
+  "arm": "a",
+  "end": 256,
+  "source": "7a52ac39ebe6f3b618849edcbe53486299155403f14f2dcc315264fd0d2c7640"
+}

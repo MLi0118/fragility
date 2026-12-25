@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_66511 : ∀ a b c : ℝ, (1 - a) * (1 - b) * (1 - c) + (1 + a) * (1 + b) * (1 + c) ≥ 0 := by",
+ "body": "  try\n    intro a b c\n  try\n    have h₁ : (1 - a) * (1 - b) * (1 - c) + (1 + a) * (1 + b) * (1 + c) ≥ 0 := by\n      ring_nf\n      nlinarith [sq_nonneg (a + b + c), sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c),\n        sq_nonneg (a * b + b * c + c * a), sq_nonneg (a * b - b * c), sq_nonneg (a * b - c * a),\n        sq_nonneg (b * c - c * a), sq_nonneg (a * b + b * c - c * a), sq_nonneg (a * b - b * c + c * a),\n        sq_nonneg (a * b + b * c + c * a - 1)]\n  try\n    exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 113
+   },
+   "endPos": {
+    "line": 15,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\n⊢ (1 - a) * (1 - b) * (1 - c) + (1 + a) * (1 + b) * (1 + c) ≥ 0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 3.1904677990823984
+}

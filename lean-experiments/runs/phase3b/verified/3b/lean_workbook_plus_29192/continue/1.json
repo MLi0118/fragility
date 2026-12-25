@@ -1,0 +1,72 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will show that for any integer y, the expression y⁴ + y³ + y² + y + 1 is odd.\n  -- First, we consider the parity of y. If y is even, then y ≡ 0 mod 2, and if y is odd, then y ≡ 1 mod 2.\n  -- We will compute y⁴ + y³ + y² + y + 1 modulo 2 for both cases.\n  -- If y is even (y ≡ 0 mod 2), then:\n    -- y⁴ ≡ 0 mod 2, y³ ≡ 0 mod 2, y² ≡ 0 mod 2, y ≡ 0 mod 2, and 1 ≡ 1 mod 2.\n    -- Thus, y⁴ + y³ + y² + y + 1 ≡ 0 + 0 + 0 + 0 + 1 ≡ 1 mod 2.\n  -- If y is odd (y ≡ 1 mod 2), then:\n    -- y⁴ ≡ 1 mod 2, y³ ≡ 1 mod 2, y² ≡ 1 mod 2, y ≡ 1 mod 2, and 1 ≡ 1 mod 2.\n    -- Thus, y⁴ + y³ + y² + y + 1 ≡ 1 + 1 + 1 + 1 + 1 ≡ 5 ≡ 1 mod 2.\n  -- In both cases, the expression is odd.\n  intro y\n  have h : Odd (y^4 + y^3 + y^2 + y + 1) := by\n    -- We use the fact that an integer is odd if it is congruent to 1 modulo 2.\n    rw [Int.odd_iff_not_even]\n    rw [Int.even_iff]\n    -- We need to show that y⁴ + y³ + y² + y + 1 is not even, i.e., it is not congruent to 0 modulo 2.\n    have h₁ : (y ^ 4 + y ^ 3 + y ^ 2 + y + 1) % 2 = 1 := by\n      -- We consider the parity of y.\n      have h₂ : y % 2 = 0 ∨ y % 2 = 1 := by omega\n      rcases h₂ with (h₂ | h₂)\n      · -- Case: y is even (y ≡ 0 mod 2)\n        have h₃ : y % 2 = 0 := h₂\n        have h₄ : (y ^ 4 + y ^ 3 + y ^ 2 + y + 1) % 2 = 1 := by\n          have h₅ : y % 2 = 0 := h₃\n          have h₆ : y ^ 4 % 2 = 0 := by\n            have h₇ : y % 2 = 0 := h₅\n            have h₈ : y ^ 4 % 2 = 0 := by\n              simp [h₇, pow_succ, Int.mul_emod, Int.add_emod]\n            exact h₈\n          have h₉ : y ^ 3 % 2 = 0 := by\n            have h₁₀ : y % 2 = 0 := h₅\n            have h₁₁ : y ^ 3 % 2 = 0 := by\n              simp [h₁₀, pow_succ, Int.mul_emod, Int.add_emod]\n            exact h₁₁\n          have h₁₂ : y ^ 2 % 2 = 0 := by\n            have h₁₃ : y % 2 = 0 := h₅\n            have h₁₄ : y ^ 2 % 2 = 0 := by\n              simp [h₁₃, pow_succ, Int.mul_emod, Int.add_emod]\n            exact h₁₄\n          have h₁₅ : y % 2 = 0 := h₅\n          have h₁₆ : (y ^ 4 + y ^ 3 + y ^ 2 + y + 1) % 2 = 1 := by\n            omega\n          exact h₁₆\n        exact h₄\n      · -- Case: y is odd (y ≡ 1 mod 2)\n        have h₃ : y % 2 = 1 := h₂\n        have h₄ : (y ^ 4 + y ^ 3 + y ^ 2 + y + 1) % 2 = 1 := by\n          have h₅ : y % 2 = 1 := h₃\n          have h₆ : y ^ 4 % 2 = 1 := by\n            have h₇ : y % 2 = 1 := h₅\n            have h₈ : y ^ 4 % 2 = 1 := by\n              simp [h₇, pow_succ, Int.mul_emod, Int.add_emod]\n            exact h₈\n          have h₉ : y ^ 3 % 2 = 1 := by\n            have h₁₀ : y % 2 = 1 := h₅\n            have h₁₁ : y ^ 3 % 2 = 1 := by\n              simp [h₁₀, pow_succ, Int.mul_emod, Int.add_emod]\n            exact h₁₁\n          have h₁₂ : y ^ 2 % 2 = 1 := by\n            have h₁₃ : y % 2 = 1 := h₅\n            have h₁₄ : y ^ 2 % 2 = 1 := by\n              simp [h₁₃, pow_succ, Int.mul_emod, Int.add_emod]\n            exact h₁₄\n          have h₁₅ : y % 2 = 1 := h₅\n          have h₁₆ : (y ^ 4 + y ^ 3 + y ^ 2 + y + 1) % 2 = 1 := by\n            omega\n          exact h₁₆\n        exact h₄\n    -- We have shown that y⁴ + y³ + y² + y + 1 ≡ 1 mod 2, so it is odd.\n    omega\n  exact h\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 11,
+      "text": "  -- Plan: We will show that for any integer y, the expression y⁴ + y³ + y² + y + 1 is odd.\n  -- First, we consider the parity of y. If y is even, then y ≡ 0 mod 2, and if y is odd, then y ≡ 1 mod 2.\n  -- We will compute y⁴ + y³ + y² + y + 1 modulo 2 for both cases.\n  -- If y is even (y ≡ 0 mod 2), then:\n    -- y⁴ ≡ 0 mod 2, y³ ≡ 0 mod 2, y² ≡ 0 mod 2, y ≡ 0 mod 2, and 1 ≡ 1 mod 2.\n    -- Thus, y⁴ + y³ + y² + y + 1 ≡ 0 + 0 + 0 + 0 + 1 ≡ 1 mod 2.\n  -- If y is odd (y ≡ 1 mod 2), then:\n    -- y⁴ ≡ 1 mod 2, y³ ≡ 1 mod 2, y² ≡ 1 mod 2, y ≡ 1 mod 2, and 1 ≡ 1 mod 2.\n    -- Thus, y⁴ + y³ + y² + y + 1 ≡ 1 + 1 + 1 + 1 + 1 ≡ 5 ≡ 1 mod 2.\n  -- In both cases, the expression is odd.\n  intro y\n"
+    },
+    {
+      "start": 12,
+      "end": 70,
+      "text": "  have h : Odd (y^4 + y^3 + y^2 + y + 1) := by\n    -- We use the fact that an integer is odd if it is congruent to 1 modulo 2.\n    rw [Int.odd_iff_not_even]\n    rw [Int.even_iff]\n    -- We need to show that y⁴ + y³ + y² + y + 1 is not even, i.e., it is not congruent to 0 modulo 2.\n    have h₁ : (y ^ 4 + y ^ 3 + y ^ 2 + y + 1) % 2 = 1 := by\n      -- We consider the parity of y.\n      have h₂ : y % 2 = 0 ∨ y % 2 = 1 := by omega\n      rcases h₂ with (h₂ | h₂)\n      · -- Case: y is even (y ≡ 0 mod 2)\n        have h₃ : y % 2 = 0 := h₂\n        have h₄ : (y ^ 4 + y ^ 3 + y ^ 2 + y + 1) % 2 = 1 := by\n          have h₅ : y % 2 = 0 := h₃\n          have h₆ : y ^ 4 % 2 = 0 := by\n            have h₇ : y % 2 = 0 := h₅\n            have h₈ : y ^ 4 % 2 = 0 := by\n              simp [h₇, pow_succ, Int.mul_emod, Int.add_emod]\n            exact h₈\n          have h₉ : y ^ 3 % 2 = 0 := by\n            have h₁₀ : y % 2 = 0 := h₅\n            have h₁₁ : y ^ 3 % 2 = 0 := by\n              simp [h₁₀, pow_succ, Int.mul_emod, Int.add_emod]\n            exact h₁₁\n          have h₁₂ : y ^ 2 % 2 = 0 := by\n            have h₁₃ : y % 2 = 0 := h₅\n            have h₁₄ : y ^ 2 % 2 = 0 := by\n              simp [h₁₃, pow_succ, Int.mul_emod, Int.add_emod]\n            exact h₁₄\n          have h₁₅ : y % 2 = 0 := h₅\n          have h₁₆ : (y ^ 4 + y ^ 3 + y ^ 2 + y + 1) % 2 = 1 := by\n            omega\n          exact h₁₆\n        exact h₄\n      · -- Case: y is odd (y ≡ 1 mod 2)\n        have h₃ : y % 2 = 1 := h₂\n        have h₄ : (y ^ 4 + y ^ 3 + y ^ 2 + y + 1) % 2 = 1 := by\n          have h₅ : y % 2 = 1 := h₃\n          have h₆ : y ^ 4 % 2 = 1 := by\n            have h₇ : y % 2 = 1 := h₅\n            have h₈ : y ^ 4 % 2 = 1 := by\n              simp [h₇, pow_succ, Int.mul_emod, Int.add_emod]\n            exact h₈\n          have h₉ : y ^ 3 % 2 = 1 := by\n            have h₁₀ : y % 2 = 1 := h₅\n            have h₁₁ : y ^ 3 % 2 = 1 := by\n              simp [h₁₀, pow_succ, Int.mul_emod, Int.add_emod]\n            exact h₁₁\n          have h₁₂ : y ^ 2 % 2 = 1 := by\n            have h₁₃ : y % 2 = 1 := h₅\n            have h₁₄ : y ^ 2 % 2 = 1 := by\n              simp [h₁₃, pow_succ, Int.mul_emod, Int.add_emod]\n            exact h₁₄\n          have h₁₅ : y % 2 = 1 := h₅\n          have h₁₆ : (y ^ 4 + y ^ 3 + y ^ 2 + y + 1) % 2 = 1 := by\n            omega\n          exact h₁₆\n        exact h₄\n    -- We have shown that y⁴ + y³ + y² + y + 1 ≡ 1 mod 2, so it is odd.\n    omega\n"
+    },
+    {
+      "start": 71,
+      "end": 72,
+      "text": "  exact h\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 43,
+          "column": 15
+        },
+        "endPos": {
+          "line": 43,
+          "column": 18
+        },
+        "data": "unused variable `h₁₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 67,
+          "column": 15
+        },
+        "endPos": {
+          "line": 67,
+          "column": 18
+        },
+        "data": "unused variable `h₁₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_29192' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "source": "dab885d6e394c419c0d4c621399800c545d0e0610a3d6bc09763e6458a1f18b4",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 0.6675661038607359
+}

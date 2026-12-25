@@ -1,0 +1,87 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove that the inequality holds for all real numbers u and v.\n  intro u v\n  have h₁ : 4 * Real.sqrt ((u ^ 2 - v ^ 2) ^ 3) ≤ 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) := by\n    by_cases h₂ : (u ^ 2 - v ^ 2) ^ 3 ≥ 0\n    · -- Case: (u² - v²)³ ≥ 0\n      have h₃ : Real.sqrt ((u ^ 2 - v ^ 2) ^ 3) ≥ 0 := Real.sqrt_nonneg _\n      have h₄ : Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) ≥ 0 := Real.sqrt_nonneg _\n      have h₅ : Real.sqrt ((u ^ 2 - v ^ 2) ^ 3) = (u ^ 2 - v ^ 2) * Real.sqrt (u ^ 2 - v ^ 2) := by\n        have h₅₁ : (u ^ 2 - v ^ 2) ^ 3 ≥ 0 := h₂\n        have h₅₂ : Real.sqrt ((u ^ 2 - v ^ 2) ^ 3) = Real.sqrt ((u ^ 2 - v ^ 2) ^ 2 * (u ^ 2 - v ^ 2)) := by\n          ring_nf\n          <;> field_simp [pow_three]\n          <;> ring_nf\n        rw [h₅₂]\n        have h₅₃ : Real.sqrt ((u ^ 2 - v ^ 2) ^ 2 * (u ^ 2 - v ^ 2)) = Real.sqrt ((u ^ 2 - v ^ 2) ^ 2) * Real.sqrt (u ^ 2 - v ^ 2) := by\n          rw [Real.sqrt_mul (by nlinarith)]\n        rw [h₅₃]\n        have h₅₄ : Real.sqrt ((u ^ 2 - v ^ 2) ^ 2) = |u ^ 2 - v ^ 2| := by\n          rw [Real.sqrt_sq_eq_abs]\n        rw [h₅₄]\n        have h₅₅ : |u ^ 2 - v ^ 2| * Real.sqrt (u ^ 2 - v ^ 2) = (u ^ 2 - v ^ 2) * Real.sqrt (u ^ 2 - v ^ 2) := by\n          have h₅₅₁ : u ^ 2 - v ^ 2 ≥ 0 := by\n            by_contra h₅₅₁\n            have h₅₅₂ : u ^ 2 - v ^ 2 < 0 := by linarith\n            have h₅₅₃ : (u ^ 2 - v ^ 2) ^ 3 < 0 := by\n              nlinarith [sq_nonneg (u ^ 2 - v ^ 2), sq_nonneg (u ^ 2 + v ^ 2)]\n            nlinarith\n          have h₅₅₂ : |u ^ 2 - v ^ 2| = u ^ 2 - v ^ 2 := by\n            rw [abs_of_nonneg h₅₅₁]\n          rw [h₅₅₂]\n          <;> ring_nf\n        rw [",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove that the inequality holds for all real numbers u and v.\n  intro u v\n"
+    },
+    {
+      "start": 3,
+      "end": 32,
+      "text": "  have h₁ : 4 * Real.sqrt ((u ^ 2 - v ^ 2) ^ 3) ≤ 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) := by\n    by_cases h₂ : (u ^ 2 - v ^ 2) ^ 3 ≥ 0\n    · -- Case: (u² - v²)³ ≥ 0\n      have h₃ : Real.sqrt ((u ^ 2 - v ^ 2) ^ 3) ≥ 0 := Real.sqrt_nonneg _\n      have h₄ : Real.sqrt (9 * u ^ 2 - 8 * v ^ 2) ≥ 0 := Real.sqrt_nonneg _\n      have h₅ : Real.sqrt ((u ^ 2 - v ^ 2) ^ 3) = (u ^ 2 - v ^ 2) * Real.sqrt (u ^ 2 - v ^ 2) := by\n        have h₅₁ : (u ^ 2 - v ^ 2) ^ 3 ≥ 0 := h₂\n        have h₅₂ : Real.sqrt ((u ^ 2 - v ^ 2) ^ 3) = Real.sqrt ((u ^ 2 - v ^ 2) ^ 2 * (u ^ 2 - v ^ 2)) := by\n          ring_nf\n          <;> field_simp [pow_three]\n          <;> ring_nf\n        rw [h₅₂]\n        have h₅₃ : Real.sqrt ((u ^ 2 - v ^ 2) ^ 2 * (u ^ 2 - v ^ 2)) = Real.sqrt ((u ^ 2 - v ^ 2) ^ 2) * Real.sqrt (u ^ 2 - v ^ 2) := by\n          rw [Real.sqrt_mul (by nlinarith)]\n        rw [h₅₃]\n        have h₅₄ : Real.sqrt ((u ^ 2 - v ^ 2) ^ 2) = |u ^ 2 - v ^ 2| := by\n          rw [Real.sqrt_sq_eq_abs]\n        rw [h₅₄]\n        have h₅₅ : |u ^ 2 - v ^ 2| * Real.sqrt (u ^ 2 - v ^ 2) = (u ^ 2 - v ^ 2) * Real.sqrt (u ^ 2 - v ^ 2) := by\n          have h₅₅₁ : u ^ 2 - v ^ 2 ≥ 0 := by\n            by_contra h₅₅₁\n            have h₅₅₂ : u ^ 2 - v ^ 2 < 0 := by linarith\n            have h₅₅₃ : (u ^ 2 - v ^ 2) ^ 3 < 0 := by\n              nlinarith [sq_nonneg (u ^ 2 - v ^ 2), sq_nonneg (u ^ 2 + v ^ 2)]\n            nlinarith\n          have h₅₅₂ : |u ^ 2 - v ^ 2| = u ^ 2 - v ^ 2 := by\n            rw [abs_of_nonneg h₅₅₁]\n          rw [h₅₅₂]\n          <;> ring_nf\n        rw ["
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 35,
+          "column": 12
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 11,
+          "column": 97
+        },
+        "endPos": {
+          "line": 35,
+          "column": 12
+        },
+        "data": "unsolved goals\nu v : ℝ\nh₂ : (u ^ 2 - v ^ 2) ^ 3 ≥ 0\nh₃ : √((u ^ 2 - v ^ 2) ^ 3) ≥ 0\nh₄ : √(9 * u ^ 2 - 8 * v ^ 2) ≥ 0\nh₅₁ : (u ^ 2 - v ^ 2) ^ 3 ≥ 0\nh₅₂ : √((u ^ 2 - v ^ 2) ^ 3) = √((u ^ 2 - v ^ 2) ^ 2 * (u ^ 2 - v ^ 2))\nh₅₃ : √((u ^ 2 - v ^ 2) ^ 2 * (u ^ 2 - v ^ 2)) = √((u ^ 2 - v ^ 2) ^ 2) * √(u ^ 2 - v ^ 2)\nh₅₄ : √((u ^ 2 - v ^ 2) ^ 2) = |u ^ 2 - v ^ 2|\nh₅₅ : |u ^ 2 - v ^ 2| * √(u ^ 2 - v ^ 2) = (u ^ 2 - v ^ 2) * √(u ^ 2 - v ^ 2)\n⊢ |u ^ 2 - v ^ 2| * √(u ^ 2 - v ^ 2) = (u ^ 2 - v ^ 2) * √(u ^ 2 - v ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 8,
+          "column": 4
+        },
+        "endPos": {
+          "line": 8,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase pos\nu v : ℝ\nh₂ : (u ^ 2 - v ^ 2) ^ 3 ≥ 0\nh₃ : √((u ^ 2 - v ^ 2) ^ 3) ≥ 0\nh₄ : √(9 * u ^ 2 - 8 * v ^ 2) ≥ 0\nh₅ : √((u ^ 2 - v ^ 2) ^ 3) = (u ^ 2 - v ^ 2) * √(u ^ 2 - v ^ 2)\n⊢ 4 * √((u ^ 2 - v ^ 2) ^ 3) ≤ 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * √(9 * u ^ 2 - 8 * v ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 123
+        },
+        "endPos": {
+          "line": 35,
+          "column": 12
+        },
+        "data": "unsolved goals\ncase neg\nu v : ℝ\nh₂ : ¬(u ^ 2 - v ^ 2) ^ 3 ≥ 0\n⊢ 4 * √((u ^ 2 - v ^ 2) ^ 3) ≤ 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * √(9 * u ^ 2 - 8 * v ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 158
+        },
+        "endPos": {
+          "line": 35,
+          "column": 12
+        },
+        "data": "unsolved goals\nu v : ℝ\nh₁ : 4 * √((u ^ 2 - v ^ 2) ^ 3) ≤ 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * √(9 * u ^ 2 - 8 * v ^ 2)\n⊢ 4 * √((u ^ 2 - v ^ 2) ^ 3) ≤ 5 * u ^ 3 - 4 * u * v ^ 2 - u * v * √(9 * u ^ 2 - 8 * v ^ 2)"
+      }
+    ],
+    "error_step": 31,
+    "error_line": 32,
+    "audit": null
+  },
+  "source": "cb9c7440bdc8f4efe6105352ca1b2dcabc26dff62675fa0f69498fdfb7c5c1f8",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 1.2948282351717353
+}

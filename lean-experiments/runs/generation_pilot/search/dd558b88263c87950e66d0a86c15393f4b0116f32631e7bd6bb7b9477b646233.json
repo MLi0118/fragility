@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_40555 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : a + b + c + 2 = a * b * c) : 1 / a + 1 / b + 1 / c ≥ 4 * (a + b + c) := by",
+ "body": "  try\n    have h₁ : 0 < a * b * c := by positivity\n  try\n    have h₂ : 0 < a * b := by positivity\n  try\n    have h₃ : 0 < a * c := by positivity\n  try\n    have h₄ : 0 < b * c := by positivity\n  try\n    field_simp [ha.ne', hb.ne', hc.ne']\n  try\n    rw [le_div_iff (by positivity)]\n  try\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c),\n      mul_pos ha hb, mul_pos ha hc, mul_pos hb hc, sq_nonneg (a * b - a * c),\n      sq_nonneg (a * b - b * c), sq_nonneg (a * c - b * c),\n      sq_nonneg (a * b + a * c + b * c - 3)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 161
+   },
+   "endPos": {
+    "line": 21,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 164
+   },
+   "endPos": {
+    "line": 21,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nha : 0 < a\nhb : 0 < b\nhc : 0 < c\nhabc : a + b + c + 2 = a * b * c\nh₁ : 0 < a * b * c\nh₂ : 0 < a * b\nh₃ : 0 < a * c\nh₄ : 0 < b * c\n⊢ 4 * (a + b + c) * (a * b * c) ≤ (b + a) * c + a * b"
+  }
+ ],
+ "error_step": 18,
+ "error_line": 18,
+ "audit": null,
+ "seconds": 7.491204204969108
+}

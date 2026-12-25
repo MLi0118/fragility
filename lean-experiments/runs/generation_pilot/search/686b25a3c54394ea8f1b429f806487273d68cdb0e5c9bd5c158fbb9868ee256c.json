@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_49384 : ∃ l : ℝ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, n ≥ N → |(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) - l| < ε := by",
+ "body": "  -- Plan: We will choose `l = 1` and show that for any `ε > 0`, there exists an `N` such that for all `n ≥ N`, the expression `(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1))` is within `ε` of `1`.\n  -- The key observation is that for `n ≥ 1`, `(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) = 1` because `1/(n+1) = 0` in integer arithmetic.\n  -- Therefore, the absolute difference `|(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) - 1| = 0 < ε`.\n  use 1\n  intro ε hε\n  use 1\n  intro n hn\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 152
+   },
+   "endPos": {
+    "line": 11,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase h\nε : ℝ\nhε : 0 < ε\nn : ℕ\nhn : n ≥ 1\n⊢ |↑(∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) - 1| < ε"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.9017189862206578
+}

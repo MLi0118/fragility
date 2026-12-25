@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_72536 (n : ℕ) (k : ℕ) (h₁ : k > n) (h₂ : 0 < n) : ¬∃ x : ℕ → ℕ, (∑ i in Finset.range n, (x i)^2) = k * ∏ i in Finset.range n, x i := by",
+ "body": "  -- Plan: Prove that no such sequence x exists by contradiction.\n  intro h\n  rcases h with ⟨x, hx⟩\n  have h₃ : (∑ i in Finset.range n, (x i)^2) = k * ∏ i in Finset.range n, x i := hx\n  have h₄ : k > n := h₁\n  have h₅ : 0 < n := h₂\n  -- Use the fact that the sum of squares is less than or equal to k times the product of x_i.\n  have h₆ : (∑ i in Finset.range n, (x i)^2) ≤ (∑ i in Finset.range n, (x i)^2) := by linarith\n  -- Use the fact that the product of x_i is at least 1 if x_i > 0 for all i.\n  have h₇ : (∏ i in Finset.range n, x i) ≥ 1 := by\n    have h₇₁ : ∀ i ∈ Finset.range n, x i ≥ 1 → x i ≥ 1 := by intro i _ h; exact h\n    have h₇₂ : ∏ i in Finset.range n, x i ≥ 1 := by\n      calc\n        _ = ∏ i in Finset.range n, x i := rfl\n        _ ≥ ∏ i in Finset.range n, 1 := by\n          apply Finset.prod_le_prod\n          · intro i _\n            exact Nat.zero_le _\n          · intro i _\n            have h₇₃ : x i ≥ 1 ∨ x i = 0 := by omega\n            cases h₇₃ with\n            | inl h₇₃ =>\n              exact h₇₃\n            | inr h₇₃ =>\n              have h₇₄ : x i = 0 := h₇₃\n              have h₇₅ : i < n := Finset.mem_range.mp ‹_›\n              have h₇₆ : i < n := h₇₅\n              have h₇₇ : x i = 0 := h₇₄\n              have h₇₈ : (∑ i in Finset.range n, (x i)^2) = k * ∏ i in Finset.range n, x i := h₃\n              have h₇₉ : (∑ i in Finset.range n, (x i)^2) = k * ∏ i in Finset.range n, x i := h₃\n              simp [h₇₇, Finset.prod_eq_zero_iff, Finset.sum_eq_zero_iff] at h₇₈ h₇₉ ⊢\n              <;>\n                (try omega) <;>\n                (try simp_all) <;>\n                (try nlinarith) <;>\n                (try omega)\n        _ = 1 := by simp\n    exact h₇₂\n  -- Use the fact that the sum of squares is less than or equal to k times the product of x_i.\n  have h₈ : (∑ i in Finset.range n, (x i)^2) ≤ k * ∏ i in Finset.range n, x i := by\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 27,
+    "column": 22
+   },
+   "endPos": {
+    "line": 39,
+    "column": 27
+   },
+   "data": "unsolved goals\ncase h1.inr\nn k : ℕ\nx : ℕ → ℕ\ni : ℕ\nh₄ : n < k\nh₅ : 0 < n\nh₇₆ : i < n\nh₇₇ : x i = 0\nh₇₉ : ∑ i ∈ Finset.range n, x i ^ 2 = k * ∏ i ∈ Finset.range n, x i\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 45,
+    "column": 161
+   },
+   "endPos": {
+    "line": 45,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 160
+   },
+   "endPos": {
+    "line": 45,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase intro\nn k : ℕ\nh₁ : k > n\nh₂ : 0 < n\nx : ℕ → ℕ\nhx h₃ : ∑ i ∈ Finset.range n, x i ^ 2 = k * ∏ i ∈ Finset.range n, x i\nh₄ : k > n\nh₅ : 0 < n\nh₆ : ∑ i ∈ Finset.range n, x i ^ 2 ≤ ∑ i ∈ Finset.range n, x i ^ 2\nh₇ : ∏ i ∈ Finset.range n, x i ≥ 1\nh₈ : ∑ i ∈ Finset.range n, x i ^ 2 ≤ k * ∏ i ∈ Finset.range n, x i\n⊢ False"
+  }
+ ],
+ "error_step": 21,
+ "error_line": 24,
+ "audit": null,
+ "seconds": 1.3079943619668484,
+ "limit": 45
+}

@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_34548 (k : ℕ) (hk : 1 < k) :\n  (1 : ℝ) / k^3 < 1 / 2 * (1 / (k - 1)^2 - 1 / k^2) := by",
+ "body": "  -- Plan: Prove the inequality for k ≥ 2 by simplifying and comparing terms.\n  have h₁ : (k : ℝ) ≥ 2 := by\n    exact_mod_cast Nat.succ_le_iff.mpr hk\n  have h₂ : (k : ℝ) - 1 > 0 := by linarith\n  have h₃ : (k : ℝ) ^ 2 > 0 := by positivity\n  have h₄ : (k : ℝ) ^ 3 > 0 := by positivity\n  have h₅ : (k : ℝ) ^ 2 - 1 > 0 := by\n    nlinarith\n  have h₆ : (k : ℝ) ^ 3 - (k : ℝ) ^ 2 > 0 := by\n    nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 55
+   },
+   "endPos": {
+    "line": 15,
+    "column": 182
+   },
+   "data": "unsolved goals\nk : ℕ\nhk : 1 < k\nh₁ : ↑k ≥ 2\nh₂ : ↑k - 1 > 0\nh₃ : ↑k ^ 2 > 0\nh₄ : ↑k ^ 3 > 0\nh₅ : ↑k ^ 2 - 1 > 0\nh₆ : ↑k ^ 3 - ↑k ^ 2 > 0\n⊢ 1 / ↑k ^ 3 < 1 / 2 * (1 / (↑k - 1) ^ 2 - 1 / ↑k ^ 2)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.9930413607507944
+}

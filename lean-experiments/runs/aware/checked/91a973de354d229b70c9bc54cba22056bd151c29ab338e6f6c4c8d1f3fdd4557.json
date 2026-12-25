@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_10124 (f : ℝ → ℝ) (hf: f 0 = 1/2) (h: ∃ a:ℝ, ∀ x y:ℝ, f (a - y) * f x + f (a - x) * f y = f (x + y)) : ∃ k:ℝ, ∀ x:ℝ, f x = k * x := by",
+ "body": "  -- Plan: We need to find a constant `k` such that `f(x) = k * x` for all `x`.\n  -- Step 1: Use the given condition to derive properties of `f`.\n  -- Step 2: Assume `a` is the point in the condition and derive a functional equation.\n  -- Step 3: Find a candidate for `k` by evaluating `f` at specific points.\n  -- Step 4: Prove that `f(x) = k * x` using the derived properties.\n  obtain ⟨a, ha⟩ := h\n  have h₁ : f a = 1 / 2 := by\n    have h₂ := ha a a\n    have h₃ := ha 0 0\n    have h₄ := ha a 0\n    have h₅ := ha 0 a\n    have h₆ := ha a (a - a)\n    have h₇ := ha 0 (a - a)\n    have h₈ := ha (a - a) a\n    have h₉ := ha (a - a) 0\n    have h₁₀ := ha a (-a)\n    have h₁₁ := ha 0 (-a)\n    have h₁₂ := ha (-a) a\n    have h₁₃ := ha (-a) 0\n    have h₁₄ := ha a (a + a)\n    have h₁₅ := ha 0 (a + a)\n    have h₁₆ := ha (a + a) a\n    have h₁₇ := ha (a + a) 0\n    norm_num [hf, sub_eq_add_neg, add_assoc] at h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆ h₁₇ ⊢\n    <;> nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 29,
+    "column": 161
+   },
+   "endPos": {
+    "line": 29,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 159
+   },
+   "endPos": {
+    "line": 29,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase intro\nf : ℝ → ℝ\nhf : f 0 = 1 / 2\na : ℝ\nha : ∀ (x y : ℝ), f (a - y) * f x + f (a - x) * f y = f (x + y)\nh₁ : f a = 1 / 2\n⊢ ∃ k, ∀ (x : ℝ), f x = k * x"
+  }
+ ],
+ "error_step": 21,
+ "error_line": 26,
+ "audit": null,
+ "seconds": 3.58417562302202,
+ "limit": 45
+}

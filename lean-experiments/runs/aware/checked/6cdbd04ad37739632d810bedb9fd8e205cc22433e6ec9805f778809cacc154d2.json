@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_63175 : ∀ x y z : ℝ, 2 * (Real.sqrt (x * (y^29 + z^2007)) + Real.sqrt (y^29 * (x + z^2007)) + Real.sqrt (z^2007 * (x + y^29))) ≤ 3 * (x + y^29 + z^2007) := by",
+ "body": "  -- Plan: Use the fact that the square root of a non-negative number is less than or equal to the number plus one.\n  -- We will apply the inequality `Real.sqrt a ≤ a + 1` to each square root term.\n  -- This is a valid inequality because `a ≥ 0` implies `Real.sqrt a ≤ a + 1`.\n  -- We will also use the fact that `Real.sqrt (a * b) ≤ (a + b) / 2` when `a, b ≥ 0`.\n  -- However, in this problem, we will directly use `Real.sqrt a ≤ a + 1` to bound each term.\n  -- Finally, we will sum the bounds and simplify to get the desired inequality.\n  intro x y z\n  have h₁ : Real.sqrt (x * (y^29 + z^2007)) ≤ x * (y^29 + z^2007) + 1 := by\n    -- Prove that `Real.sqrt (x * (y^29 + z^2007)) ≤ x * (y^29 + z^2007) + 1`\n    by_cases h : x * (y^29 + z^2007) ≥ 0\n    · -- Case: `x * (y^29 + z^2007) ≥ 0`\n      have h₂ : Real.sqrt (x * (y^29 + z^2007)) ≤ x * (y^29 + z^2007) + 1 := by\n        nlinarith [Real.sqrt_nonneg (x * (y^29 + z^2007)), Real.sq_sqrt (by linarith : 0 ≤ x * (y^29 + z^2007)),\n          sq_nonneg (Real.sqrt (x * (y^29 + z^2007)) - 1)]\n      exact h₂\n    · -- Case: `x * (y^29 + z^2007) < 0`\n      have h₂ : Real.sqrt (x * (y^29 + z^2007)) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> linarith\n      rw [h₂]\n      nlinarith [sq_nonneg x, sq_nonneg (y^29 + z^2007)]\n  have h₂ : Real.sqrt (y^29 * (x + z^2007)) ≤ y^29 * (x + z^2007) + 1 := by\n    -- Prove that `Real.sqrt (y^29 * (x + z^2007)) ≤ y^29 * (x + z^2007) + 1`\n    by_cases h : y^29 * (x + z^2007) ≥ 0\n    · -- Case: `y^29 * (x + z^2007) ≥ 0`\n      have h₃ : Real.sqrt (y^29 * (x + z^2007)) ≤ y^29 * (x + z^2007) + 1 := by\n        nlinarith [Real.sqrt_nonneg (y^29 * (x + z^2007)), Real.sq_sqrt (by linarith : 0 ≤ y^29 * (x + z^2007)),\n          sq_nonneg (Real.sqrt (y^29 * (x + z^2007)) - 1)]\n      exact h₃\n    · -- Case: `y^29 * (x + z^2007) < 0`\n      have h₃ : Real.sqrt (y^29 * (x + z^2007)) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> linarith\n      rw [h₃]\n      nlinarith [sq_nonneg (y^29), sq_nonneg (x + z^2007)]\n  have h₃ : Real.sqrt (z^2007 * (x + y^29)) ≤ z^2007 * (x + y^29) + 1 := by\n    -- Prove that `Real.sqrt (z^2007 * (x + y^29)) ≤ z^2007 * (x + y^29) + 1`\n    by_cases h : z^2007 * (x + y^29) ≥ 0\n    · -- Case: `z^2007 * (x + y^29) ≥ 0`\n      have h₄ : Real.sqrt (z^2007 * (x + y^29)) ≤ z^2007 * (x + y^29) + 1 := by\n        nlinarith [Real.sqrt_nonneg (z^2007 * (x + y^29)), Real.sq_sqrt (by linarith : 0 ≤ z^2007 * (x + y^29)),\n          sq_nonneg (Real.sqrt (z^2007 * (x + y^29)) - 1)]\n      exact h₄\n    · -- Case: `z^2007 * (x + y^29) < 0`\n      have h₄ : Real.sqrt (z^2007 * (x + y^29)) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> linarith\n      rw [h₄]\n      nlinarith [sq_nonneg (z^2007), sq_nonneg (x + y^29)]\n  -- Combine the inequalities to get the final result\n  have h₄ : 2 * (Real.sqrt (x * (y^29 + z^2007)) + Real.sqrt (y^29 * (x + z^2007)) + Real.sqrt (z^2007 * (x + y^29))) ≤ 3 * (x + y^29 + z^2007) := by\n    nlinarith [h₁, h₂, h₃, sq_nonneg (x - y^29), sq_nonneg (y^29 - z^2007), sq_nonneg (z^2007 - x),\n      sq_nonneg (Real.sqrt (x * (y^29 + z^2007)) - 1), sq_nonneg (Real.sqrt (y^29 * (x + z^2007)) - 1),\n      sq_nonneg (Real.sqrt (z^2007 * (x + y^29)) - 1)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 6
+   },
+   "endPos": {
+    "line": 23,
+    "column": 56
+   },
+   "data": "linarith failed to find a contradiction\ncase neg.a\nx y z : ℝ\nh : ¬x * (y ^ 29 + z ^ 2007) ≥ 0\nh₂ : √(x * (y ^ 29 + z ^ 2007)) = 0\na✝ : 0 > x * (y ^ 29 + z ^ 2007) + 1\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 36,
+    "column": 6
+   },
+   "endPos": {
+    "line": 36,
+    "column": 58
+   },
+   "data": "linarith failed to find a contradiction\ncase neg.a\nx y z : ℝ\nh₁ : √(x * (y ^ 29 + z ^ 2007)) ≤ x * (y ^ 29 + z ^ 2007) + 1\nh : ¬y ^ 29 * (x + z ^ 2007) ≥ 0\nh₃ : √(y ^ 29 * (x + z ^ 2007)) = 0\na✝ : 0 > y ^ 29 * (x + z ^ 2007) + 1\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 49,
+    "column": 6
+   },
+   "endPos": {
+    "line": 49,
+    "column": 58
+   },
+   "data": "linarith failed to find a contradiction\ncase neg.a\nx y z : ℝ\nh₁ : √(x * (y ^ 29 + z ^ 2007)) ≤ x * (y ^ 29 + z ^ 2007) + 1\nh₂ : √(y ^ 29 * (x + z ^ 2007)) ≤ y ^ 29 * (x + z ^ 2007) + 1\nh : ¬z ^ 2007 * (x + y ^ 29) ≥ 0\nh₄ : √(z ^ 2007 * (x + y ^ 29)) = 0\na✝ : 0 > z ^ 2007 * (x + y ^ 29) + 1\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 52,
+    "column": 4
+   },
+   "endPos": {
+    "line": 54,
+    "column": 54
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nx y z : ℝ\nh₁ : √(x * (y ^ 29 + z ^ 2007)) ≤ x * (y ^ 29 + z ^ 2007) + 1\nh₂ : √(y ^ 29 * (x + z ^ 2007)) ≤ y ^ 29 * (x + z ^ 2007) + 1\nh₃ : √(z ^ 2007 * (x + y ^ 29)) ≤ z ^ 2007 * (x + y ^ 29) + 1\na✝ :\n  2 * (√(x * (y ^ 29 + z ^ 2007)) + √(y ^ 29 * (x + z ^ 2007)) + √(z ^ 2007 * (x + y ^ 29))) >\n    3 * (x + y ^ 29 + z ^ 2007)\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 13,
+ "error_line": 20,
+ "audit": null,
+ "seconds": 2.751839069649577,
+ "limit": 45
+}

@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_10124 (f : ℝ → ℝ) (hf: f 0 = 1/2) (h: ∃ a:ℝ, ∀ x y:ℝ, f (a - y) * f x + f (a - x) * f y = f (x + y)) : ∃ k:ℝ, ∀ x:ℝ, f x = k * x := by",
+ "body": "  -- Plan: Assume the existence of `a` and use the given functional equation to derive a contradiction or find a suitable form for `f(x)`.\n  obtain ⟨a, ha⟩ := h\n  have h₁ := ha 0 0\n  have h₂ := ha a 0\n  have h₃ := ha 0 a\n  have h₄ := ha a a\n  have h₅ := ha (-a) a\n  have h₆ := ha a (-a)\n  have h₇ := ha (-a) (-a)\n  have h₈ := ha (a / 2) (a / 2)\n  have h₉ := ha (a / 2 + a / 2) 0\n  have h₁₀ := ha (a / 2 - a / 2) 0\n  have h₁₁ := ha 0 (a / 2)\n  have h₁₂ := ha (a / 2) 0\n  have h₁₃ := ha (a / 2) (a / 2)\n  have h₁₄ := ha (-a / 2) (a / 2)\n  have h₁₅ := ha (a / 2) (-a / 2)\n  have h₁₆ := ha (-a / 2) (-a / 2)\n  norm_num at h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆\n  <;>\n  (try ring_nf at h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆) <;>\n  (try norm_num at h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ h₁₀ h₁₁ h₁₂ h₁₃ h₁₄ h₁₅ h₁₆) <;>\n  (try nlinarith) <;>\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 27,
+    "column": 161
+   },
+   "endPos": {
+    "line": 27,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 159
+   },
+   "endPos": {
+    "line": 27,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase intro\nf : ℝ → ℝ\nhf : f 0 = 1 / 2\na : ℝ\nha : ∀ (x y : ℝ), f (a - y) * f x + f (a - x) * f y = f (x + y)\nh₁ : f a * f 0 * 2 = f 0\nh₂ h₃ : f a ^ 2 + f 0 ^ 2 = f a\nh₄ : f a * f 0 * 2 = f (a * 2)\nh₅ h₆ : f a * f (a * 2) + f 0 * f (-a) = f 0\nh₇ : f (-a) * f (a * 2) * 2 = f (-(a * 2))\nh₉ : f a ^ 2 + f 0 ^ 2 = f a\nh₁₀ : f a * f 0 * 2 = f 0\nh₈ : f (a * (1 / 2)) ^ 2 * 2 = f a\nh₁₁ h₁₂ : f a * f (a * (1 / 2)) + f 0 * f (a * (1 / 2)) = f (a * (1 / 2))\nh₁₃ : f (a * (1 / 2)) ^ 2 * 2 = f a\nh₁₄ h₁₅ : f (a * (1 / 2)) * f (-(a * (1 / 2))) + f (a * (1 / 2)) * f (a * (3 / 2)) = f 0\nh₁₆ : f (-(a * (1 / 2))) * f (a * (3 / 2)) * 2 = f (-a)\n⊢ ∃ k, ∀ (x : ℝ), f x = k * x"
+  }
+ ],
+ "error_step": 23,
+ "error_line": 24,
+ "audit": null,
+ "seconds": 9.737670521251857,
+ "limit": 45
+}

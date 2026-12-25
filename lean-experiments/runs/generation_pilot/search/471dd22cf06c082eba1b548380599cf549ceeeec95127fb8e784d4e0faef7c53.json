@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_11120 (a : ℝ) (ha : a ∉ Set.range ((↑) : ℚ → ℝ)) :\n   DenseRange (λ n : ℕ => (↑n * a) % 1) := by",
+ "body": "  -- Plan: Prove that the set of fractional parts of n * a is dense in [0, 1)\n  have h₁ : a ∉ Set.range ((↑) : ℚ → ℝ) := ha\n  have h₂ : DenseRange (fun n : ℕ => (n : ℝ) * a % 1) := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 8,
+    "column": 167
+   },
+   "endPos": {
+    "line": 8,
+    "column": 171
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 4
+   },
+   "endPos": {
+    "line": 8,
+    "column": 172
+   },
+   "data": "unsolved goals\na : ℝ\nha h₁ : a ∉ Set.range Rat.cast\n⊢ DenseRange fun n => 0"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 0.2268445435911417
+}

@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_5776 (x y z : ℂ) (h : x * y * z = (1 - x) * (1 - y) * (1 - z)) :\n  2 * x * y * z + x + y + z = x * y + y * z + z * x + 1 := by",
+ "body": "  try\n    have h1 : 2 * x * y * z + x + y + z = x * y + y * z + z * x + 1 := by\n      have h2 : x * y * z = (1 - x) * (1 - y) * (1 - z) := h\n      have h3 : 2 * x * y * z + x + y + z = x * y + y * z + z * x + 1 := by\n        ring_nf at h2 ⊢\n        rw [← sub_eq_zero]\n        ring_nf at h2 ⊢\n        rw [h2]\n        <;> ring_nf\n        <;> simp [Complex.ext_iff, pow_two, pow_three, Complex.ext_iff, pow_two, pow_three]\n        <;> ring_nf at *\n        <;> norm_num at *\n        <;>\n        (try\n          {\n            constructor <;> nlinarith [sq_nonneg (x.re - 1 / 2), sq_nonneg (x.im - 1 / 2), sq_nonneg (y.re - 1 / 2), sq_nonneg (y.im - 1 / 2), sq_nonneg (z.re - 1 / 2), sq_nonneg (z.im - 1 / 2), sq_nonneg (x.re + y.re + z.re - 1), sq_nonneg (x.im + y.im + z.im - 1)]\n          }) <;>\n        (try\n          {\n            nlinarith [sq_nonneg (x.re - 1 / 2), sq_nonneg (x.im - 1 / 2), sq_nonneg (y.re - 1 / 2), sq_nonneg (y.im - 1 / 2), sq_nonneg (z.re - 1 / 2), sq_nonneg (z.im - 1 / 2), sq_nonneg (x.re + y.re + z.re - 1), sq_nonneg (x.im + y.im + z.im - 1)]\n          })\n      exact h3\n  try\n    exact h1\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 29,
+    "column": 161
+   },
+   "endPos": {
+    "line": 29,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 59
+   },
+   "endPos": {
+    "line": 29,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y z : ℂ\nh : x * y * z = (1 - x) * (1 - y) * (1 - z)\n⊢ 2 * x * y * z + x + y + z = x * y + y * z + z * x + 1"
+  }
+ ],
+ "error_step": 25,
+ "error_line": 25,
+ "audit": null,
+ "seconds": 4.6883254665881395
+}

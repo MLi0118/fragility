@@ -1,0 +1,96 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will prove that the sum is always less than 3/2 by showing that each term is zero for n ≥ 1.\n  have h_main : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (k / (2 ^ k + k)) < 3 / 2 := by\n    intro n\n    have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → k / (2 ^ k + k) = 0 := by\n      intro k hk\n      have h₂ : 1 ≤ k := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₃ : k ≤ n := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₄ : k / (2 ^ k + k) = 0 := by\n        have h₅ : 2 ^ k + k > k := by\n          have h₅₁ : 2 ^ k > 0 := by positivity\n          have h₅₂ : 2 ^ k + k > k := by omega\n          exact h₅₂\n        have h₆ : k / (2 ^ k + k) = 0 := by\n          apply Nat.div_eq_of_lt\n          <;> omega\n        exact h₆\n      exact h₄\n    have h₂ : ∑ k in Finset.Icc 1 n, (k / (2 ^ k + k)) = 0 := by\n      calc\n        _ = ∑ k in Finset.Icc 1 n, (k / (2 ^ k + k)) := rfl\n        _ = ∑ k in Finset.Icc 1 n, 0 := by\n          apply Finset.sum_congr rfl\n          intro k hk\n          rw [h₁ k hk]\n        _ = 0 := by simp\n    rw [h₂]\n    <;> norm_num\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 31,
+      "text": "  -- Plan: We will prove that the sum is always less than 3/2 by showing that each term is zero for n ≥ 1.\n  have h_main : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (k / (2 ^ k + k)) < 3 / 2 := by\n    intro n\n    have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → k / (2 ^ k + k) = 0 := by\n      intro k hk\n      have h₂ : 1 ≤ k := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₃ : k ≤ n := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n      have h₄ : k / (2 ^ k + k) = 0 := by\n        have h₅ : 2 ^ k + k > k := by\n          have h₅₁ : 2 ^ k > 0 := by positivity\n          have h₅₂ : 2 ^ k + k > k := by omega\n          exact h₅₂\n        have h₆ : k / (2 ^ k + k) = 0 := by\n          apply Nat.div_eq_of_lt\n          <;> omega\n        exact h₆\n      exact h₄\n    have h₂ : ∑ k in Finset.Icc 1 n, (k / (2 ^ k + k)) = 0 := by\n      calc\n        _ = ∑ k in Finset.Icc 1 n, (k / (2 ^ k + k)) := rfl\n        _ = ∑ k in Finset.Icc 1 n, 0 := by\n          apply Finset.sum_congr rfl\n          intro k hk\n          rw [h₁ k hk]\n        _ = 0 := by simp\n    rw [h₂]\n    <;> norm_num\n"
+    },
+    {
+      "start": 32,
+      "end": 33,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 9,
+          "column": 11
+        },
+        "endPos": {
+          "line": 9,
+          "column": 13
+        },
+        "data": "unused variable `h₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 11
+        },
+        "endPos": {
+          "line": 12,
+          "column": 13
+        },
+        "data": "unused variable `h₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 10
+        },
+        "endPos": {
+          "line": 22,
+          "column": 13
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 34,
+          "column": 4
+        },
+        "endPos": {
+          "line": 34,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_70339' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 0.3588574416935444,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "abd9ce910ccebe954eb79c6c2717c8e414a8f9c9251c5e9ac7eca265323bd4aa",
+  "pid": "lean_workbook_plus_70339",
+  "arm": 0,
+  "end": 432,
+  "source": "af05e6567cf646bb05be156f0917a2d44f9f3ecea3d10501282f2eca743f3197"
+}

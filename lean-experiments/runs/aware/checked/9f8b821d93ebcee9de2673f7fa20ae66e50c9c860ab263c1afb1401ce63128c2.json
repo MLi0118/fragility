@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_156 (n : ℕ) (h₀ : 0 < n) : Nat.gcd (n + 7) (2 * n + 1) ≤ 13 := by",
+ "body": "  -- Plan: Use the Euclidean algorithm to find the gcd of (n + 7) and (2 * n + 1)\n  -- Step 1: Compute gcd(n + 7, 2 * n + 1) using the Euclidean algorithm\n  have h₁ : Nat.gcd (n + 7) (2 * n + 1) = Nat.gcd (n + 7) (2 * n + 1 - 2 * (n + 7)) := by\n    have h₂ : 2 * n + 1 = 2 * (n + 7) - (2 * 7 - 1) := by\n      omega\n    rw [h₂]\n    simp [Nat.gcd_comm]\n    <;>\n    simp [Nat.gcd_comm, Nat.gcd_assoc, Nat.gcd_mul_left, Nat.gcd_mul_right, Nat.gcd_one_right]\n    <;>\n    ring_nf at *\n    <;>\n    omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 4
+   },
+   "endPos": {
+    "line": 12,
+    "column": 94
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 4
+   },
+   "endPos": {
+    "line": 16,
+    "column": 9
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a ≥ 1\n  a - b ≥ -6\nwhere\n a := ↑n\n b := ↑((7 + n).gcd (14 + n * 2 - 13))"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 87
+   },
+   "endPos": {
+    "line": 16,
+    "column": 9
+   },
+   "data": "unsolved goals\nn : ℕ\nh₀ : 0 < n\nh₂ : 1 + n * 2 = 14 + n * 2 - 13\n⊢ (7 + n).gcd (14 + n * 2 - 13) = 7 + n"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 90
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nh₀ : 0 < n\nh₁ : (n + 7).gcd (2 * n + 1) = (n + 7).gcd (2 * n + 1 - 2 * (n + 7))\n⊢ (n + 7).gcd (2 * n + 1) ≤ 13"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 0.6881348500028253,
+ "limit": 45
+}

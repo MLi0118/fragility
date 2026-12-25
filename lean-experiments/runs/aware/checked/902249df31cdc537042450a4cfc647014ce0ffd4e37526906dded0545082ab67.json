@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2003_p6 (a r : ℝ) (u : ℕ → ℝ) (h₀ : ∀ k, u k = a * r ^ k) (h₁ : u 1 = 2)\n  (h₂ : u 3 = 6) : u 0 = 2 / Real.sqrt 3 ∨ u 0 = -(2 / Real.sqrt 3) := by",
+ "body": "  -- Plan: Derive equations for a and r from the given conditions and solve for u 0\n  have h₃ : a * r = 2 := by\n    have h₃₁ : u 1 = a * r ^ 1 := by rw [h₀]\n    have h₃₂ : u 1 = 2 := h₁\n    have h₃₃ : a * r ^ 1 = a * r := by ring\n    have h₃₄ : a * r = 2 := by linarith\n    exact h₃₄\n  have h₄ : a * r ^ 3 = 6 := by\n    have h₄₁ : u 3 = a * r ^ 3 := by rw [h₀]\n    have h₄₂ : u 3 = 6 := h₂\n    have h₄₃ : a * r ^ 3 = 6 := by linarith\n    exact h₄₃\n  have h₅ : a = 2 / r := by\n    have h₅₁ : a * r = 2 := h₃\n    have h₅₂ : r ≠ 0 := by\n      by_contra h\n      rw [h] at h₅₁\n      norm_num at h₅₁\n      <;> linarith\n    field_simp at h₅₁ ⊢\n    <;> nlinarith\n  have h₆ : a * r ^ 3 = 6 := h₄\n  rw [h₅] at h₆\n  have h₇ : (2 / r) * r ^ 3 = 6 := by linarith\n  have h₈ : r ^ 2 = 3 := by\n    have h₈₁ : (2 / r) * r ^ 3 = 6 := h₇\n    have h₈₂ : r ≠ 0 := by\n      by_contra h\n      rw [h] at h₈₁\n      norm_num at h₈₁\n      <;> linarith\n    field_simp at h₈₁\n    <;> ring_nf at h₈₁ ⊢\n    <;> nlinarith [sq_pos_of_ne_zero h₈₂]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 71
+   },
+   "endPos": {
+    "line": 39,
+    "column": 182
+   },
+   "data": "unsolved goals\na r : ℝ\nu : ℕ → ℝ\nh₀ : ∀ (k : ℕ), u k = a * r ^ k\nh₁ : u 1 = 2\nh₂ : u 3 = 6\nh₃ : a * r = 2\nh₄ : a * r ^ 3 = 6\nh₅ : a = 2 / r\nh₆ h₇ : 2 / r * r ^ 3 = 6\nh₈ : r ^ 2 = 3\n⊢ u 0 = 2 / √3 ∨ u 0 = -(2 / √3)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.6688115568831563,
+ "limit": 45
+}

@@ -1,0 +1,72 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2021_p21 (S : Finset ℝ)\n  (h₀ : ∀ x : ℝ, x ∈ S ↔ 0 < x ∧ x ^ (2 : ℝ) ^ Real.sqrt 2 = Real.sqrt 2 ^ (2 : ℝ) ^ x) :\n  (↑2 ≤ ∑ k ∈ S, k) ∧ (∑ k ∈ S, k) < 6 := by",
+ "body": "  -- Plan:\n  -- 1. We need to find all x > 0 such that x^(2^√2) = (√2)^(2^x)\n  -- 2. We find that x = √2 is a solution\n  -- 3. We verify that there are no other solutions\n  -- 4. We calculate the sum of the elements in S\n  have h₁ : S = {Real.sqrt 2} := by\n    ext x\n    simp only [Finset.mem_singleton, h₀]\n    constructor\n    · intro h\n      have h₁ : x > 0 := h.1\n      have h₂ : x ^ (2 : ℝ) ^ Real.sqrt 2 = Real.sqrt 2 ^ (2 : ℝ) ^ x := h.2\n      have h₃ : x = Real.sqrt 2 := by\n        -- We need to show that x = √2 is the only solution\n        -- This involves showing that the function f(x) = x^(2^√2) - (√2)^(2^x) has a unique zero\n        -- We can use the fact that the function is strictly increasing and the zero is at x = √2\n        apply le_antisymm\n        · -- Show that x ≤ √2\n          apply le_sqrt_of_sq_le\n          have h₄ : x ^ (2 : ℝ) ^ Real.sqrt 2 = Real.sqrt 2 ^ (2 : ℝ) ^ x := h₂\n          have h₅ : (x : ℝ) ^ (2 : ℝ) ^ Real.sqrt 2 = Real.sqrt 2 ^ (2 : ℝ) ^ x := by exact_mod_cast h₂\n          have h₆ : (x : ℝ) ≤ Real.sqrt 2 := by\n            -- Use the fact that the function is strictly increasing\n            by_contra! h₇\n            have h₈ : x > Real.sqrt 2 := by linarith\n            have h₉ : (x : ℝ) ^ (2 : ℝ) ^ Real.sqrt 2 > Real.sqrt 2 ^ (2 : ℝ) ^ x := by\n              -- Use the fact that the function is strictly increasing\n              have h₁₀ : (x : ℝ) > Real.sqrt 2 := by exact_mod_cast h₈\n              have h₁₁ : (x : ℝ) ^ (2 : ℝ) ^ Real.sqrt 2 > Real.sqrt 2 ^ (2 : ℝ) ^ x := by\n                calc\n                  (x : ℝ) ^ (2 : ℝ) ^ Real.sqrt 2 > Real.sqrt 2 ^ (2 : ℝ) ^ Real.sqrt 2 := by gcongr <;> linarith\n                  _ ≥ Real.sqrt 2 ^ (2 : ℝ) ^ x := by\n                    apply Real.rpow_le_rpow_of_exponent_le\n                    <;> norm_num\n                    <;> nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n              exact_mod_cast h₁₁\n            linarith\n          nlinarith\n        · -- Show that √2 ≤ x\n          apply le_of_not_gt\n          intro h\n          have h₂ : x > Real.sqrt 2 := by linarith\n          have h₃ : (x : ℝ) ^ (2 : ℝ) ^ Real.sqrt 2 > Real.sqrt 2 ^ (2 : ℝ) ^ x := by\n            -- Use the fact that the function is strictly increasing\n            have h₄ : (x : ℝ) > Real.sqrt 2 := by exact_mod_cast h₂\n            have h₅ : (x : ℝ) ^ (2 : ℝ) ^ Real.sqrt 2 > Real.sqrt 2 ^ (2 : ℝ) ^ x := by\n              calc\n                (x : ℝ) ^ (2 : ℝ) ^ Real.sqrt 2 > Real.sqrt 2 ^ (2 : ℝ) ^ Real.sqrt 2 := by gcongr <;> linarith\n                _ ≥ Real.sqrt 2 ^ (2 : ℝ) ^ x := by\n                  apply Real.rpow_le_rpow_of_exponent_le\n                  <;> norm_num\n                  <;> nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n            exact_mod_cast h₅\n          linarith\n      exact_mod_cast h₃\n    · intro h\n      have h₁ : x = Real.sqrt 2 := by exact_mod_cast h\n      rw [h₁]\n      constructor\n      · exact Real.sqrt_pos.mpr (by norm_num)\n      · field_simp [Real.sqrt_eq_iff_sq_eq]\n        <;> ring_nf\n        <;> norm_num\n        <;> nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n  have h₂ : (∑ k ∈ S, k) = Real.sqrt 2 := by\n    rw [h₁]\n    simp [Finset.sum_singleton]\n  have h₃ : (2 : ℝ) ≤ Real.sqrt 2 ∧ Real.sqrt 2 < 6 := by\n    constructor\n    · nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n    · nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 40,
+    "column": 24
+   },
+   "endPos": {
+    "line": 40,
+    "column": 93
+   },
+   "data": "linarith failed to find a contradiction\ncase hyz.a\nS : Finset ℝ\nh₀ : ∀ (x : ℝ), x ∈ S ↔ 0 < x ∧ x ^ 2 ^ √2 = √2 ^ 2 ^ x\nx : ℝ\nh : 0 < x ∧ x ^ 2 ^ √2 = √2 ^ 2 ^ x\nh₁ : x > 0\nh₂ h₄ h₅ : x ^ 2 ^ √2 = √2 ^ 2 ^ x\nh₇ : √2 < x\nh₈ h₁₀ : x > √2\na✝ : x > √2\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 37,
+    "column": 51
+   },
+   "endPos": {
+    "line": 40,
+    "column": 93
+   },
+   "data": "unsolved goals\ncase hyz\nS : Finset ℝ\nh₀ : ∀ (x : ℝ), x ∈ S ↔ 0 < x ∧ x ^ 2 ^ √2 = √2 ^ 2 ^ x\nx : ℝ\nh : 0 < x ∧ x ^ 2 ^ √2 = √2 ^ 2 ^ x\nh₁ : x > 0\nh₂ h₄ h₅ : x ^ 2 ^ √2 = √2 ^ 2 ^ x\nh₇ : √2 < x\nh₈ h₁₀ : x > √2\n⊢ x ≤ √2"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 43,
+    "column": 10
+   },
+   "endPos": {
+    "line": 43,
+    "column": 19
+   },
+   "data": "linarith failed to find a contradiction\ncase a.h.a\nS : Finset ℝ\nh₀ : ∀ (x : ℝ), x ∈ S ↔ 0 < x ∧ x ^ 2 ^ √2 = √2 ^ 2 ^ x\nx : ℝ\nh : 0 < x ∧ x ^ 2 ^ √2 = √2 ^ 2 ^ x\nh₁ : x > 0\nh₂ h₄ h₅ : x ^ 2 ^ √2 = √2 ^ 2 ^ x\nh₆ : x ≤ √2\na✝ : x ^ 2 > 2\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 47,
+    "column": 42
+   },
+   "endPos": {
+    "line": 47,
+    "column": 50
+   },
+   "data": "linarith failed to find a contradiction\ncase h\nS : Finset ℝ\nh₀ : ∀ (x : ℝ), x ∈ S ↔ 0 < x ∧ x ^ 2 ^ √2 = √2 ^ 2 ^ x\nx : ℝ\nh✝ : 0 < x ∧ x ^ 2 ^ √2 = √2 ^ 2 ^ x\nh₁ : x > 0\nh₂ : x ^ 2 ^ √2 = √2 ^ 2 ^ x\nh : √2 > x\na✝ : √2 ≥ x\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 75,
+    "column": 6
+   },
+   "endPos": {
+    "line": 75,
+    "column": 75
+   },
+   "data": "linarith failed to find a contradiction\ncase left.a\nS : Finset ℝ\nh₀ : ∀ (x : ℝ), x ∈ S ↔ 0 < x ∧ x ^ 2 ^ √2 = √2 ^ 2 ^ x\nh₁ : S = {√2}\nh₂ : ∑ k ∈ S, k = √2\na✝ : 2 > √2\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 25,
+ "error_line": 35,
+ "audit": null,
+ "seconds": 1.1305056922137737,
+ "limit": 45
+}

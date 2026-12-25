@@ -1,0 +1,63 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: 1. Understand the sum structure and its range.\n  --       2. Relate the sum to the floor function and linear arithmetic.\n  --       3. Use the given sum to derive the floor of 100 * r.\n  have h₁ : Int.floor (100 * r) = 743 := by\n    -- Step 1: Analyze the sum and its properties.\n    have h₂ : (∑ k in Finset.Icc (19 : ℕ) 91, Int.floor (r + k / 100)) = 546 := h₀\n    -- Step 2: Use the properties of the floor function to derive the result.\n    have h₃ : Int.floor (100 * r) = 743 := by\n      -- Use the given sum to derive the floor of 100 * r.\n      norm_num [Finset.sum_Icc_succ_top, Finset.sum_range_succ, Finset.sum_range_zero, Int.floor_eq_iff] at h₂ ⊢\n      <;>\n      (try norm_num) <;>\n      (try linarith) <;>\n      (try ring_nf at h₂ ⊢) <;>\n      (try norm_cast at h₂ ⊢) <;>\n      (try\n        {\n          -- Use the given sum to derive the floor of 100 * r.\n          have h₄ := h₂\n          norm_num at h₄ ⊢\n          <;>\n          (try\n            {\n              -- Use the properties of the floor function to derive the result.\n              have h₅ : Int.floor (r + 19 / 100 : ℝ) = 0 := by\n                norm_num [Int.floor_eq_iff]\n                <;>\n                (try\n                  {\n                    constructor <;>\n                    norm_num <;>\n                    (try\n                      {\n                        linarith [Int.floor_le (r + 19 / 100 : ℝ), Int.lt_floor_add_one (r + 19 / 100 : ℝ)]\n                      })\n                  })\n              have h₆ : Int.floor (r + 20 / 100 : ℝ) = 0 := by\n                norm_num [Int.floor_eq_iff]\n                <;>\n                (try\n                  {\n                    constructor <;>\n                    norm_num <;>\n                    (try\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 45,
+      "text": "  -- Plan: 1. Understand the sum structure and its range.\n  --       2. Relate the sum to the floor function and linear arithmetic.\n  --       3. Use the given sum to derive the floor of 100 * r.\n  have h₁ : Int.floor (100 * r) = 743 := by\n    -- Step 1: Analyze the sum and its properties.\n    have h₂ : (∑ k in Finset.Icc (19 : ℕ) 91, Int.floor (r + k / 100)) = 546 := h₀\n    -- Step 2: Use the properties of the floor function to derive the result.\n    have h₃ : Int.floor (100 * r) = 743 := by\n      -- Use the given sum to derive the floor of 100 * r.\n      norm_num [Finset.sum_Icc_succ_top, Finset.sum_range_succ, Finset.sum_range_zero, Int.floor_eq_iff] at h₂ ⊢\n      <;>\n      (try norm_num) <;>\n      (try linarith) <;>\n      (try ring_nf at h₂ ⊢) <;>\n      (try norm_cast at h₂ ⊢) <;>\n      (try\n        {\n          -- Use the given sum to derive the floor of 100 * r.\n          have h₄ := h₂\n          norm_num at h₄ ⊢\n          <;>\n          (try\n            {\n              -- Use the properties of the floor function to derive the result.\n              have h₅ : Int.floor (r + 19 / 100 : ℝ) = 0 := by\n                norm_num [Int.floor_eq_iff]\n                <;>\n                (try\n                  {\n                    constructor <;>\n                    norm_num <;>\n                    (try\n                      {\n                        linarith [Int.floor_le (r + 19 / 100 : ℝ), Int.lt_floor_add_one (r + 19 / 100 : ℝ)]\n                      })\n                  })\n              have h₆ : Int.floor (r + 20 / 100 : ℝ) = 0 := by\n                norm_num [Int.floor_eq_iff]\n                <;>\n                (try\n                  {\n                    constructor <;>\n                    norm_num <;>\n                    (try\n"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 49,
+          "column": 0
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '{'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 8,
+          "column": 41
+        },
+        "endPos": {
+          "line": 48,
+          "column": 24
+        },
+        "data": "unsolved goals\nr : ℝ\nh₀ h₂ : ∑ k ∈ Finset.Icc 19 91, ⌊r + ↑k / 100⌋ = 546\nh₃ : ⌊100 * r⌋ = 743\n⊢ ⌊100 * r⌋ = 743"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 31
+        },
+        "endPos": {
+          "line": 48,
+          "column": 24
+        },
+        "data": "unsolved goals\nr : ℝ\nh₀ : ∑ k ∈ Finset.Icc 19 91, ⌊r + ↑k / 100⌋ = 546\nh₁ : ⌊100 * r⌋ = 743\n⊢ ⌊100 * r⌋ = 743"
+      }
+    ],
+    "error_step": null,
+    "error_line": 45,
+    "audit": null
+  },
+  "seconds": 6.890477164648473,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "c633d564b913fff264e292a19c97f4a3d6a30045438f73e757fbeb31abee6fa6",
+  "offset": 4,
+  "pid": "aime_1991_p6",
+  "arm": "a",
+  "end": 512,
+  "source": "fa86e978f58f6a4a58af5bfe73cc214571fb7ec1febc1481cf3d06a7e723c7b9"
+}

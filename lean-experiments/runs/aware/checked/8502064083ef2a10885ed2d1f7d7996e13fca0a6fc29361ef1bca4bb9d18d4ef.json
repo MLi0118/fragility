@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_61450 (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : 1 / (a^2 + 1) + 2 / (b^2 + 1) = 1) : a * (4 * b - a) ≤ 6 := by",
+ "body": "  -- Plan: We will use the given equation to find bounds for a and b, and then use these bounds to prove the inequality.\n  have h₁ : 0 < a * b := mul_pos ha hb\n  have h₂ : 0 < a ^ 2 + 1 := by nlinarith\n  have h₃ : 0 < b ^ 2 + 1 := by nlinarith\n  have h₄ : 0 < a ^ 2 * b ^ 2 := by positivity\n  field_simp [h₂.ne', h₃.ne'] at hab\n  ring_nf at hab\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 136
+   },
+   "endPos": {
+    "line": 11,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nha : 0 < a\nhb : 0 < b\nh₁ : 0 < a * b\nh₂ : 0 < a ^ 2 + 1\nh₃ : 0 < b ^ 2 + 1\nh₄ : 0 < a ^ 2 * b ^ 2\nhab : 3 + b ^ 2 + a ^ 2 * 2 = 1 + b ^ 2 + b ^ 2 * a ^ 2 + a ^ 2\n⊢ a * (4 * b - a) ≤ 6"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.203734583221376,
+ "limit": 45
+}

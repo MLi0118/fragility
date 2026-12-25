@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_35 (S : Finset ℕ) (h₀ : ∀ n : ℕ, n ∈ S ↔ n ∣ Nat.sqrt 196) :\n    (∑ k ∈ S, k) = 24 := by",
+ "body": "   have h₁ : S = {1, 2, 4, 7, 14, 196} := by\n     apply Finset.ext\n     intro n\n     simp only [Finset.mem_insert, Finset.mem_singleton, h₀]\n     constructor\n     · intro h\n       have h₂ : n ∣ Nat.sqrt 196 := by simpa using h\n       have h₃ : n ≤ Nat.sqrt 196 := Nat.le_of_dvd (Nat.sqrt_pos.mpr (by norm_num)) h₂\n       have h₄ : Nat.sqrt 196 = 14 := by norm_num [Nat.sqrt_eq]\n       rw [h₄] at h₂ h₃\n      ",
+ "parsed": "parsed",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 5
+   },
+   "endPos": {
+    "line": 10,
+    "column": 6
+   },
+   "data": "unsolved goals\ncase a.mp\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ n ∣ Nat.sqrt 196\nn : ℕ\nh : n ∣ Nat.sqrt 196\nh₂ : n ∣ 14\nh₃ : n ≤ 14\nh₄ : Nat.sqrt 196 = 14\n⊢ n = 1 ∨ n = 2 ∨ n = 4 ∨ n = 7 ∨ n = 14 ∨ n = 196"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 42
+   },
+   "endPos": {
+    "line": 14,
+    "column": 23
+   },
+   "data": "unsolved goals\ncase a.mpr\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ n ∣ Nat.sqrt 196\nn : ℕ\n⊢ n = 1 ∨ n = 2 ∨ n = 4 ∨ n = 7 ∨ n = 14 ∨ n = 196 → n ∣ Nat.sqrt 196"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 25
+   },
+   "endPos": {
+    "line": 14,
+    "column": 23
+   },
+   "data": "unsolved goals\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ n ∣ Nat.sqrt 196\nh₁ : S = {1, 2, 4, 7, 14, 196}\n⊢ ∑ k ∈ S, k = 24"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 6,
+ "audit": null,
+ "seconds": 0.08677529916167259
+}

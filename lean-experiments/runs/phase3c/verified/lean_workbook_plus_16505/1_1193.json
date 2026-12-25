@@ -1,0 +1,132 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the fact that the power function is concave and the sum of non-negative numbers is non-negative.\n  have h₁ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n    -- Use the fact that the power function is concave and the sum of non-negative numbers is non-negative.\n    have h₂ : ∀ i : Fin n, y i ^ (3 / 2) ≤ y i := by\n      intro i\n      -- For each i, y_i^(3/2) ≤ y_i because y_i is a non-negative real number.\n      have h₃ : y i ^ (3 / 2) ≤ y i := by\n        -- Use the fact that y_i is a non-negative real number.\n        have h₄ : y i ≥ 0 := by exact NNReal.coe_nonneg (y i)\n        have h₅ : (y i : ℝ) ^ (3 / 2) ≤ (y i : ℝ) := by\n          -- Use the fact that y_i is a non-negative real number.\n          have h₆ : (y i : ℝ) ≥ 0 := by exact_mod_cast h₄\n          have h₇ : (y i : ℝ) ^ (3 / 2) ≤ (y i : ℝ) := by\n            -- Use the fact that y_i is a non-negative real number.\n            norm_num at h₆ ⊢\n            <;>\n            (try norm_num) <;>\n            (try\n              {\n                cases' le_or_lt (y i : ℝ) 1 with h₈ h₈ <;>\n                simp_all [pow_two, pow_three] <;>\n                nlinarith [sq_nonneg ((y i : ℝ) - 1)]\n              }) <;>\n            (try\n              {\n                simp_all [pow_two, pow_three] <;>\n                nlinarith [sq_nonneg ((y i : ℝ) - 1)]\n              }) <;>\n            (try\n              {\n                cases' le_or_lt (y i : ℝ) 1 with h₈ h₈ <;>\n                simp_all [pow_two, pow_three] <;>\n                nlinarith [sq_nonneg ((y i : ℝ) - 1)]\n              })\n          exact h₇\n        exact_mod_cast h₅\n      exact h₃\n    -- Use the fact that the sum of non-negative numbers is non-negative.\n    have h₃ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i := by\n      apply Finset.sum_le_sum\n      intro i _\n      exact h₂ i\n    -- Use the fact that the sum of non-negative numbers is non-negative.\n    have h₄ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n      calc\n        (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n          -- Use the fact that the sum of non-negative numbers is non-negative.\n          have h₅ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n            -- Use the fact that the sum of non-negative numbers is non-negative.\n            have h₆ : ∀ i : Fin n, y i ^ (3 / 2) ≤ y i := h₂\n            have h₇ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i := h₃\n            have h₈ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n              -- Use the fact that the sum of non-negative numbers is non-negative.\n              calc\n                (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i := by\n                  -- Use the fact that the sum of non-negative numbers is non-negative.\n                  have h₉ : (∑ i : Fin n, y i) ≥ 0 := by\n                    apply Finset.sum_nonneg\n                    intro i _\n                    exact NNReal.coe_nonneg (y i)\n                  have h₁₀ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i := by\n                    -- Use the fact that the sum of non-negative numbers is non-negative.\n                    cases n with\n                    | zero =>\n                      simp_all\n                    | succ n =>\n                      simp_all [Fin.sum_univ_succ, pow_two, pow_three]\n                      <;>\n                      norm_num at * <;>\n                      nlinarith\n                  exact h₁₀\n                _ ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n                  -- Use the fact that the sum of non-negative numbers is non-negative.\n                  exact h₇\n            exact h₈\n          exact h₅\n        _ = ∑ i : Fin n, y i ^ (3 / 2) := by rfl\n    exact h₄\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 78,
+      "text": "  -- Plan: Use the fact that the power function is concave and the sum of non-negative numbers is non-negative.\n  have h₁ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n    -- Use the fact that the power function is concave and the sum of non-negative numbers is non-negative.\n    have h₂ : ∀ i : Fin n, y i ^ (3 / 2) ≤ y i := by\n      intro i\n      -- For each i, y_i^(3/2) ≤ y_i because y_i is a non-negative real number.\n      have h₃ : y i ^ (3 / 2) ≤ y i := by\n        -- Use the fact that y_i is a non-negative real number.\n        have h₄ : y i ≥ 0 := by exact NNReal.coe_nonneg (y i)\n        have h₅ : (y i : ℝ) ^ (3 / 2) ≤ (y i : ℝ) := by\n          -- Use the fact that y_i is a non-negative real number.\n          have h₆ : (y i : ℝ) ≥ 0 := by exact_mod_cast h₄\n          have h₇ : (y i : ℝ) ^ (3 / 2) ≤ (y i : ℝ) := by\n            -- Use the fact that y_i is a non-negative real number.\n            norm_num at h₆ ⊢\n            <;>\n            (try norm_num) <;>\n            (try\n              {\n                cases' le_or_lt (y i : ℝ) 1 with h₈ h₈ <;>\n                simp_all [pow_two, pow_three] <;>\n                nlinarith [sq_nonneg ((y i : ℝ) - 1)]\n              }) <;>\n            (try\n              {\n                simp_all [pow_two, pow_three] <;>\n                nlinarith [sq_nonneg ((y i : ℝ) - 1)]\n              }) <;>\n            (try\n              {\n                cases' le_or_lt (y i : ℝ) 1 with h₈ h₈ <;>\n                simp_all [pow_two, pow_three] <;>\n                nlinarith [sq_nonneg ((y i : ℝ) - 1)]\n              })\n          exact h₇\n        exact_mod_cast h₅\n      exact h₃\n    -- Use the fact that the sum of non-negative numbers is non-negative.\n    have h₃ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i := by\n      apply Finset.sum_le_sum\n      intro i _\n      exact h₂ i\n    -- Use the fact that the sum of non-negative numbers is non-negative.\n    have h₄ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n      calc\n        (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n          -- Use the fact that the sum of non-negative numbers is non-negative.\n          have h₅ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n            -- Use the fact that the sum of non-negative numbers is non-negative.\n            have h₆ : ∀ i : Fin n, y i ^ (3 / 2) ≤ y i := h₂\n            have h₇ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i := h₃\n            have h₈ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n              -- Use the fact that the sum of non-negative numbers is non-negative.\n              calc\n                (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i := by\n                  -- Use the fact that the sum of non-negative numbers is non-negative.\n                  have h₉ : (∑ i : Fin n, y i) ≥ 0 := by\n                    apply Finset.sum_nonneg\n                    intro i _\n                    exact NNReal.coe_nonneg (y i)\n                  have h₁₀ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i := by\n                    -- Use the fact that the sum of non-negative numbers is non-negative.\n                    cases n with\n                    | zero =>\n                      simp_all\n                    | succ n =>\n                      simp_all [Fin.sum_univ_succ, pow_two, pow_three]\n                      <;>\n                      norm_num at * <;>\n                      nlinarith\n                  exact h₁₀\n                _ ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n                  -- Use the fact that the sum of non-negative numbers is non-negative.\n                  exact h₇\n            exact h₈\n          exact h₅\n        _ = ∑ i : Fin n, y i ^ (3 / 2) := by rfl\n    exact h₄\n"
+    },
+    {
+      "start": 79,
+      "end": 80,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 3,
+          "column": 63
+        },
+        "endPos": {
+          "line": 3,
+          "column": 64
+        },
+        "data": "unused variable `h`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 12
+        },
+        "endPos": {
+          "line": 21,
+          "column": 26
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 12
+        },
+        "endPos": {
+          "line": 27,
+          "column": 16
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 12
+        },
+        "endPos": {
+          "line": 32,
+          "column": 16
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 33,
+          "column": 12
+        },
+        "endPos": {
+          "line": 38,
+          "column": 16
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 73,
+          "column": 22
+        },
+        "endPos": {
+          "line": 73,
+          "column": 35
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 74,
+          "column": 22
+        },
+        "endPos": {
+          "line": 74,
+          "column": 31
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_16505' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 4,
+  "seconds": 0.574670989997685,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "24e078195541d06aa62675646a5c6d31cbcabfa609c7cf63bab84b81fc662398",
+  "pid": "lean_workbook_plus_16505",
+  "arm": 1,
+  "end": 1193,
+  "source": "1b72dff846f621fccfee4b63aabd18de447829e19f26587f6b768840791596b5"
+}

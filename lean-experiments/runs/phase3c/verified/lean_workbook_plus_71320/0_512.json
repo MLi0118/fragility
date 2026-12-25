@@ -1,0 +1,111 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Consider all possible residues of x modulo 4 and check the possible values of x^2 modulo 4.\n  have h_main : ∀ (x : ℤ), (x ^ 2 ≡ 0 [ZMOD 4]) ∨ (x ^ 2 ≡ 1 [ZMOD 4]) := by\n    intro x\n    have h₁ : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by\n      omega\n    rcases h₁ with (h₁ | h₁ | h₁ | h₁)\n    · -- Case x ≡ 0 [ZMOD 4]\n      have h₂ : x ^ 2 ≡ 0 [ZMOD 4] := by\n        -- Prove that x^2 ≡ 0 [ZMOD 4] when x ≡ 0 [ZMOD 4]\n        have h₃ : x % 4 = 0 := h₁\n        have h₄ : x ^ 2 % 4 = 0 := by\n          have h₅ : x % 4 = 0 := h₃\n          have h₆ : x ^ 2 % 4 = 0 := by\n            have h₇ : x % 4 = 0 := h₅\n            have h₈ : x ^ 2 % 4 = 0 := by\n              simp [h₇, pow_two, Int.mul_emod, Int.add_emod]\n            exact h₈\n          exact h₆\n        exact h₄\n      exact Or.inl h₂\n    · -- Case x ≡ 1 [ZMOD 4]\n      have h₂ : x ^ 2 ≡ 1 [ZMOD 4] := by\n        -- Prove that x^2 ≡ 1 [ZMOD 4] when x ≡ 1 [ZMOD 4]\n        have h₃ : x % 4 = 1 := h₁\n        have h₄ : x ^ 2 % 4 = 1 := by\n          have h₅ : x % 4 = 1 := h₃\n          have h₆ : x ^ 2 % 4 = 1 := by\n            have h₇ : x % 4 = ",
+  "steps": [
+    {
+      "start": 1,
+      "end": 28,
+      "text": "  -- Plan: Consider all possible residues of x modulo 4 and check the possible values of x^2 modulo 4.\n  have h_main : ∀ (x : ℤ), (x ^ 2 ≡ 0 [ZMOD 4]) ∨ (x ^ 2 ≡ 1 [ZMOD 4]) := by\n    intro x\n    have h₁ : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by\n      omega\n    rcases h₁ with (h₁ | h₁ | h₁ | h₁)\n    · -- Case x ≡ 0 [ZMOD 4]\n      have h₂ : x ^ 2 ≡ 0 [ZMOD 4] := by\n        -- Prove that x^2 ≡ 0 [ZMOD 4] when x ≡ 0 [ZMOD 4]\n        have h₃ : x % 4 = 0 := h₁\n        have h₄ : x ^ 2 % 4 = 0 := by\n          have h₅ : x % 4 = 0 := h₃\n          have h₆ : x ^ 2 % 4 = 0 := by\n            have h₇ : x % 4 = 0 := h₅\n            have h₈ : x ^ 2 % 4 = 0 := by\n              simp [h₇, pow_two, Int.mul_emod, Int.add_emod]\n            exact h₈\n          exact h₆\n        exact h₄\n      exact Or.inl h₂\n    · -- Case x ≡ 1 [ZMOD 4]\n      have h₂ : x ^ 2 ≡ 1 [ZMOD 4] := by\n        -- Prove that x^2 ≡ 1 [ZMOD 4] when x ≡ 1 [ZMOD 4]\n        have h₃ : x % 4 = 1 := h₁\n        have h₄ : x ^ 2 % 4 = 1 := by\n          have h₅ : x % 4 = 1 := h₃\n          have h₆ : x ^ 2 % 4 = 1 := by\n            have h₇ : x % 4 = "
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 30
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 30,
+          "column": 37
+        },
+        "endPos": {
+          "line": 31,
+          "column": 29
+        },
+        "data": "unsolved goals\ncase h₇\nx : ℤ\nh₁ h₃ h₅ : x % 4 = 1\n⊢ x % 4 = sorryAx ℤ true\n\nx : ℤ\nh₁ h₃ h₅ : x % 4 = 1\nh₇ : x % 4 = sorryAx ℤ true\n⊢ x ^ 2 % 4 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 28,
+          "column": 35
+        },
+        "endPos": {
+          "line": 31,
+          "column": 29
+        },
+        "data": "unsolved goals\nx : ℤ\nh₁ h₃ h₅ : x % 4 = 1\nh₆ : x ^ 2 % 4 = 1\n⊢ x ^ 2 % 4 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 38
+        },
+        "endPos": {
+          "line": 31,
+          "column": 29
+        },
+        "data": "unsolved goals\nx : ℤ\nh₁ h₃ : x % 4 = 1\nh₄ : x ^ 2 % 4 = 1\n⊢ x ^ 2 ≡ 1 [ZMOD 4]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 4
+        },
+        "endPos": {
+          "line": 24,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase inr.inl\nx : ℤ\nh₁ : x % 4 = 1\nh₂ : x ^ 2 ≡ 1 [ZMOD 4]\n⊢ x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 74
+        },
+        "endPos": {
+          "line": 31,
+          "column": 29
+        },
+        "data": "unsolved goals\ncase inr.inr.inl\nx : ℤ\nh₁ : x % 4 = 2\n⊢ x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4]\n\ncase inr.inr.inr\nx : ℤ\nh₁ : x % 4 = 3\n⊢ x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4]"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 93
+        },
+        "endPos": {
+          "line": 31,
+          "column": 29
+        },
+        "data": "unsolved goals\nh_main : ∀ (x : ℤ), x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4]\n⊢ ∀ (x : ℤ), x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4]"
+      }
+    ],
+    "error_step": 25,
+    "error_line": 28,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.1355794221162796,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "3db312333ef3b981cf264c6165af50f35891af99ce3a8e938f060537ed075be9",
+  "pid": "lean_workbook_plus_71320",
+  "arm": 0,
+  "end": 512,
+  "source": "3987a5db17930a6dccfc8bc549c6a1d6abf77b557010523ac87aecffcb241482"
+}

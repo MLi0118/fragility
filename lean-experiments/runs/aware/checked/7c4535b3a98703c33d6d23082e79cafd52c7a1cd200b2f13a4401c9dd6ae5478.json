@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_63175 : ∀ x y z : ℝ, 2 * (Real.sqrt (x * (y^29 + z^2007)) + Real.sqrt (y^29 * (x + z^2007)) + Real.sqrt (z^2007 * (x + y^29))) ≤ 3 * (x + y^29 + z^2007) := by",
+ "body": "  -- Plan: Use the fact that the square root of a non-negative number is less than or equal to the number plus one.\n  intro x y z\n  have h₁ : Real.sqrt (x * (y^29 + z^2007)) ≤ (x + (y^29 + z^2007)) / 2 := by\n    have h₁₁ : 0 ≤ (x - (y^29 + z^2007)) ^ 2 := by nlinarith\n    have h₁₂ : Real.sqrt (x * (y^29 + z^2007)) ≤ (x + (y^29 + z^2007)) / 2 := by\n      apply Real.sqrt_le_iff.mpr\n      constructor\n      · nlinarith\n      · nlinarith [sq_nonneg (x - (y^29 + z^2007))]\n    exact h₁₂\n  have h₂ : Real.sqrt (y^29 * (x + z^2007)) ≤ (y^29 + (x + z^2007)) / 2 := by\n    have h₂₁ : 0 ≤ (y^29 - (x + z^2007)) ^ 2 := by nlinarith\n    have h₂₂ : Real.sqrt (y^29 * (x + z^2007)) ≤ (y^29 + (x + z^2007)) / 2 := by\n      apply Real.sqrt_le_iff.mpr\n      constructor\n      · nlinarith\n      · nlinarith [sq_nonneg (y^29 - (x + z^2007))]\n    exact h₂₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 8
+   },
+   "endPos": {
+    "line": 11,
+    "column": 17
+   },
+   "data": "linarith failed to find a contradiction\ncase left.a\nx y z : ℝ\nh₁₁ : 0 ≤ (x - (y ^ 29 + z ^ 2007)) ^ 2\na✝ : 0 > (x + (y ^ 29 + z ^ 2007)) / 2\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 8
+   },
+   "endPos": {
+    "line": 19,
+    "column": 17
+   },
+   "data": "linarith failed to find a contradiction\ncase left.a\nx y z : ℝ\nh₁ : √(x * (y ^ 29 + z ^ 2007)) ≤ (x + (y ^ 29 + z ^ 2007)) / 2\nh₂₁ : 0 ≤ (y ^ 29 - (x + z ^ 2007)) ^ 2\na✝ : 0 > (y ^ 29 + (x + z ^ 2007)) / 2\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 183
+   },
+   "endPos": {
+    "line": 22,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y z : ℝ\nh₁ : √(x * (y ^ 29 + z ^ 2007)) ≤ (x + (y ^ 29 + z ^ 2007)) / 2\nh₂ : √(y ^ 29 * (x + z ^ 2007)) ≤ (y ^ 29 + (x + z ^ 2007)) / 2\n⊢ 2 * (√(x * (y ^ 29 + z ^ 2007)) + √(y ^ 29 * (x + z ^ 2007)) + √(z ^ 2007 * (x + y ^ 29))) ≤\n    3 * (x + y ^ 29 + z ^ 2007)"
+  }
+ ],
+ "error_step": 7,
+ "error_line": 8,
+ "audit": null,
+ "seconds": 2.399895917624235,
+ "limit": 45
+}

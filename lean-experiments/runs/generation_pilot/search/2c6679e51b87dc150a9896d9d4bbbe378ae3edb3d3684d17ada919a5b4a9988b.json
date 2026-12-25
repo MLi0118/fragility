@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_5598 (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) : (x + y) * (x - y) ^ 2 + 2 * (x - 1) * (y - 1) ≥ 0 := by",
+ "body": "  -- Plan: Expand and simplify the expression to find a non-negative form.\n  have h1 : (x + y) * (x - y) ^ 2 + 2 * (x - 1) * (y - 1) = x ^ 3 - x ^ 2 * y - x * y ^ 2 + y ^ 3 + 2 * x - 2 * y - 2 * x + 2 * y + 2 := by\n    ring\n  rw [h1]\n  -- Simplify the expression further.\n  have h2 : x ^ 3 - x ^ 2 * y - x * y ^ 2 + y ^ 3 + 2 * x - 2 * y - 2 * x + 2 * y + 2 ≥ 0 := by\n    nlinarith [sq_nonneg (x - y), sq_nonneg (x - 1), sq_nonneg (y - 1), mul_nonneg hx hy, mul_nonneg (sq_nonneg (x - y)) hx, mul_nonneg (sq_nonneg (x - y)) hy, mul_nonneg (sq_nonneg (x - 1)) hx, mul_nonneg (sq_nonneg (x - 1)) hy, mul_nonneg (sq_nonneg (y - 1)) hx, mul_nonneg (sq_nonneg (y - 1)) hy, sq_nonneg (x + y - 2), sq_nonneg (x + y - 1)]\n  linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 6,
+    "column": 4
+   },
+   "endPos": {
+    "line": 6,
+    "column": 8
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 137
+   },
+   "endPos": {
+    "line": 6,
+    "column": 8
+   },
+   "data": "unsolved goals\nx y : ℝ\nhx : 0 ≤ x\nhy : 0 ≤ y\n⊢ 2 - x * 2 + x * y * 2 + (-(x * y ^ 2) - x ^ 2 * y) + (x ^ 3 - y * 2) + y ^ 3 =\n    2 + (-(x * y ^ 2) - x ^ 2 * y) + x ^ 3 + y ^ 3"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 2,
+ "audit": null,
+ "seconds": 1.4596922118216753
+}

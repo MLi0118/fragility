@@ -1,0 +1,89 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove each part of the conjunction step by step.\n  intro n\n  have h₁ : (∑ i in Finset.range (n + 1), i) = n * (n + 1) / 2 := by\n    have h₂ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n      -- Use the formula for the sum of the first n natural numbers.\n      have h₃ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n        rw [Finset.sum_range_id]\n        <;>\n        (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n        <;>\n        (try ring_nf)\n        <;>\n        (try omega)\n      exact h₃\n    exact h₂\n  \n  have h₂ : (∑ i in Finset.range (n + 1), choose i 1) = n * (n + 1) / 2 := by\n    have h₃ : ∑ i in Finset.range (n + 1), choose i 1 = ∑ i in Finset.range (n + 1), i := by\n      apply Finset.sum_congr rfl\n      intro i hi\n      have h₄ : i ∈ Finset.range (n + 1) := hi\n      have h₅ : i < n + 1 := Finset.mem_range.mp h₄\n      have h₆ : choose i 1 = i := by\n        simp [choose_one_right]\n        <;>\n        (try omega)\n        <;>\n        (try ring_nf)\n      rw [h₆]\n    rw [h₃]\n    rw [h₁]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n  \n  have h₃ : (∑ i in Finset.range (n + 1), i)^2 = (∑ i in Finset.range (n + 1), choose i 1)^2 := by\n    rw [h₁, h₂]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n  \n  have h₄ : (∑ i in Finset.range (n + 1), choose i 1)^2 = choose (n + 1) 2 ^ 2 := by\n    have h₅ : ∑ i in Finset.range (n + 1), choose i 1 = n * (n + 1) / 2 := h₂\n    have h₆ : choose (n + 1) 2 = n * (n + 1) / 2 := by\n      have h₇ : choose (n + 1) 2 = n * (n + 1) / 2 := by\n        have h₈ : choose (n + 1) 2 = (n + 1).choose 2 := rfl\n        rw [h₈]\n        have h₉ : (n + 1).choose 2 = n * (n + 1) / 2 := by\n          simp [Nat.choose_two_right, Nat.mul_succ, Nat.mul_zero, Nat.add_zero]\n          <;> ring_nf\n          <;> omega\n        rw [h₉]\n      rw [h₇]\n    rw [h₅, h₆]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n  \n  have h₅ : choose (n + 1) 2 ^ 2 = ((n + 1) * n / 2)^2 := by\n    have h₆ : choose (n + 1) 2 = n * (n + 1) / 2 := by\n      have h₇ : choose (n + 1) 2 = (n + 1).choose 2 := rfl\n      rw [h₇]\n      have h₈ : (n + 1).choose 2 = n * (n + 1) / 2 := by\n        simp [Nat.choose_two_right, Nat.mul_succ, Nat.mul_zero, Nat.add_zero]\n        <;> ring_nf\n        <;> omega\n      rw [h₈]\n    rw [h₆]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n  \n  have h₆ : ((n + 1) * n / 2)^2 = n^4 / 4 + n^3 / 2 + n^2 / 4 := by\n    have h₇ : ((n + 1) * n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4 := by\n      have h₈ : n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4 = ((n + 1) * n / 2) ^ 2 := by\n        have h₉ : n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4 = ((n + 1) * n / 2) ^ 2 := by\n          have h₁₀ : n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4 = ((n + 1) * n / 2) ^ 2 := by\n            have h₁₁ : n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4 = ((n + 1) * n / 2) ^ 2 := by\n              rcases n with (_ | _ | _ | _ | n) <;>\n                simp [Nat.mul_succ, Nat.pow_succ, Nat.div_eq_of_lt, Nat.add_assoc] <;>\n                ring_nf at * <;>\n                norm_num <;>\n                (try omega) <;>\n                (try ring_nf at *) <;>\n                (try omega)\n              <;>\n              (try\n                {\n                  ring_nf at *\n                  <;>\n                  omega\n                })\n            exact h₁₁\n          exact h₁₀\n        exact h₉\n      rw [h₈]\n      <;>\n      (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n      <;>\n      (try ring_nf)\n      <;>\n      (try omega)\n    rw [h₇]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n  \n  have h",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Prove each part of the conjunction step by step.\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 15,
+      "text": "  have h₁ : (∑ i in Finset.range (n + 1), i) = n * (n + 1) / 2 := by\n    have h₂ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n      -- Use the formula for the sum of the first n natural numbers.\n      have h₃ : ∑ i in Finset.range (n + 1), i = n * (n + 1) / 2 := by\n        rw [Finset.sum_range_id]\n        <;>\n        (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n        <;>\n        (try ring_nf)\n        <;>\n        (try omega)\n      exact h₃\n    exact h₂\n"
+    },
+    {
+      "start": 16,
+      "end": 37,
+      "text": "  \n  have h₂ : (∑ i in Finset.range (n + 1), choose i 1) = n * (n + 1) / 2 := by\n    have h₃ : ∑ i in Finset.range (n + 1), choose i 1 = ∑ i in Finset.range (n + 1), i := by\n      apply Finset.sum_congr rfl\n      intro i hi\n      have h₄ : i ∈ Finset.range (n + 1) := hi\n      have h₅ : i < n + 1 := Finset.mem_range.mp h₄\n      have h₆ : choose i 1 = i := by\n        simp [choose_one_right]\n        <;>\n        (try omega)\n        <;>\n        (try ring_nf)\n      rw [h₆]\n    rw [h₃]\n    rw [h₁]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n"
+    },
+    {
+      "start": 38,
+      "end": 46,
+      "text": "  \n  have h₃ : (∑ i in Finset.range (n + 1), i)^2 = (∑ i in Finset.range (n + 1), choose i 1)^2 := by\n    rw [h₁, h₂]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n"
+    },
+    {
+      "start": 47,
+      "end": 66,
+      "text": "  \n  have h₄ : (∑ i in Finset.range (n + 1), choose i 1)^2 = choose (n + 1) 2 ^ 2 := by\n    have h₅ : ∑ i in Finset.range (n + 1), choose i 1 = n * (n + 1) / 2 := h₂\n    have h₆ : choose (n + 1) 2 = n * (n + 1) / 2 := by\n      have h₇ : choose (n + 1) 2 = n * (n + 1) / 2 := by\n        have h₈ : choose (n + 1) 2 = (n + 1).choose 2 := rfl\n        rw [h₈]\n        have h₉ : (n + 1).choose 2 = n * (n + 1) / 2 := by\n          simp [Nat.choose_two_right, Nat.mul_succ, Nat.mul_zero, Nat.add_zero]\n          <;> ring_nf\n          <;> omega\n        rw [h₉]\n      rw [h₇]\n    rw [h₅, h₆]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n"
+    },
+    {
+      "start": 67,
+      "end": 83,
+      "text": "  \n  have h₅ : choose (n + 1) 2 ^ 2 = ((n + 1) * n / 2)^2 := by\n    have h₆ : choose (n + 1) 2 = n * (n + 1) / 2 := by\n      have h₇ : choose (n + 1) 2 = (n + 1).choose 2 := rfl\n      rw [h₇]\n      have h₈ : (n + 1).choose 2 = n * (n + 1) / 2 := by\n        simp [Nat.choose_two_right, Nat.mul_succ, Nat.mul_zero, Nat.add_zero]\n        <;> ring_nf\n        <;> omega\n      rw [h₈]\n    rw [h₆]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n"
+    },
+    {
+      "start": 84,
+      "end": 121,
+      "text": "  \n  have h₆ : ((n + 1) * n / 2)^2 = n^4 / 4 + n^3 / 2 + n^2 / 4 := by\n    have h₇ : ((n + 1) * n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4 := by\n      have h₈ : n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4 = ((n + 1) * n / 2) ^ 2 := by\n        have h₉ : n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4 = ((n + 1) * n / 2) ^ 2 := by\n          have h₁₀ : n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4 = ((n + 1) * n / 2) ^ 2 := by\n            have h₁₁ : n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4 = ((n + 1) * n / 2) ^ 2 := by\n              rcases n with (_ | _ | _ | _ | n) <;>\n                simp [Nat.mul_succ, Nat.pow_succ, Nat.div_eq_of_lt, Nat.add_assoc] <;>\n                ring_nf at * <;>\n                norm_num <;>\n                (try omega) <;>\n                (try ring_nf at *) <;>\n                (try omega)\n              <;>\n              (try\n                {\n                  ring_nf at *\n                  <;>\n                  omega\n                })\n            exact h₁₁\n          exact h₁₀\n        exact h₉\n      rw [h₈]\n      <;>\n      (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n      <;>\n      (try ring_nf)\n      <;>\n      (try omega)\n    rw [h₇]\n    <;>\n    (try simp [Nat.mul_succ, Nat.div_eq_of_lt])\n    <;>\n    (try ring_nf)\n    <;>\n    (try omega)\n"
+    },
+    {
+      "start": 122,
+      "end": 123,
+      "text": "  \n  have h"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 7,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 93,
+          "column": 84
+        },
+        "endPos": {
+          "line": 107,
+          "column": 18
+        },
+        "data": "unsolved goals\ncase succ.zero\nh₅ : choose 2 2 ^ 2 = 1\nh₄ : (∑ x ∈ Finset.range 2, x.choose 1) ^ 2 = choose 2 2 ^ 2\nh₃ : 1 = (∑ x ∈ Finset.range 2, x.choose 1) ^ 2\nh₂ : ∑ x ∈ Finset.range 2, x.choose 1 = 1\nh₁ : True\n⊢ False\n\ncase succ.succ.succ.zero\nh₅ : choose 4 2 ^ 2 = 36\nh₄ : (∑ x ∈ Finset.range 4, x.choose 1) ^ 2 = choose 4 2 ^ 2\nh₃ : 36 = (∑ x ∈ Finset.range 4, x.choose 1) ^ 2\nh₂ : ∑ x ∈ Finset.range 4, x.choose 1 = 6\nh₁ : True\n⊢ False\n\ncase succ.succ.succ.succ\nn : ℕ\nh₅ : (5 + n).choose 2 ^ 2 = ((20 + n * 9 + n ^ 2) / 2) ^ 2\nh₄ : (∑ x ∈ Finset.range (5 + n), x.choose 1) ^ 2 = (5 + n).choose 2 ^ 2\nh₃ : (∑ x ∈ Finset.range (5 + n), x) ^ 2 = (∑ x ∈ Finset.range (5 + n), x.choose 1) ^ 2\nh₂ : ∑ x ∈ Finset.range (5 + n), x.choose 1 = (20 + n * 9 + n ^ 2) / 2\nh₁ : ∑ x ∈ Finset.range (5 + n), x = (20 + n * 9 + n ^ 2) / 2\n⊢ (256 + n * 256 + n ^ 2 * 96 + n ^ 3 * 16 + n ^ 4) / 4 + (64 + n * 48 + n ^ 2 * 12 + n ^ 3) / 2 +\n      (16 + n * 8 + n ^ 2) / 4 =\n    ((20 + n * 9 + n ^ 2) / 2) ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 295
+        },
+        "endPos": {
+          "line": 126,
+          "column": 8
+        },
+        "data": "unsolved goals\ncase h\nn : ℕ\nh₁ : ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2\nh₂ : ∑ i ∈ Finset.range (n + 1), i.choose 1 = n * (n + 1) / 2\nh₃ : (∑ i ∈ Finset.range (n + 1), i) ^ 2 = (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2\nh₄ : (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 = (n + 1).choose 2 ^ 2\nh₅ : (n + 1).choose 2 ^ 2 = ((n + 1) * n / 2) ^ 2\nh₆ : ((n + 1) * n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4\n⊢ ?m.173670\n\nn : ℕ\nh₁ : ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2\nh₂ : ∑ i ∈ Finset.range (n + 1), i.choose 1 = n * (n + 1) / 2\nh₃ : (∑ i ∈ Finset.range (n + 1), i) ^ 2 = (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2\nh₄ : (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 = (n + 1).choose 2 ^ 2\nh₅ : (n + 1).choose 2 ^ 2 = ((n + 1) * n / 2) ^ 2\nh₆ : ((n + 1) * n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4\nh : ?m.173670\n⊢ (∑ i ∈ Finset.range (n + 1), i) ^ 2 = (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 ∧\n    (∑ i ∈ Finset.range (n + 1), i.choose 1) ^ 2 = (n + 1).choose 2 ^ 2 ∧\n      (n + 1).choose 2 ^ 2 = ((n + 1) * n / 2) ^ 2 ∧ ((n + 1) * n / 2) ^ 2 = n ^ 4 / 4 + n ^ 3 / 2 + n ^ 2 / 4"
+      }
+    ],
+    "error_step": 83,
+    "error_line": 90,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 2.3013935135677457,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "2c322268f2f37dbe2bd4ede3becfc9c84f4c06ac61dda96b69f8be345348d362",
+  "pid": "lean_workbook_plus_60488",
+  "arm": 0,
+  "end": 1536,
+  "source": "c374afec04ab0ebd8c3785f3e3480d121f5f38cc10c95048de1db9c309628e7e"
+}

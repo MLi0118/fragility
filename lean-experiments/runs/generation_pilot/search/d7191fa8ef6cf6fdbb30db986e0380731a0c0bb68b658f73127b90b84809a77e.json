@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_16247 (x : ℝ) : (x + 1) * (x ^ 2 + 1) * (x ^ 3 + 1) ≤ 4 * (x ^ 6 + 1) := by",
+ "body": "  -- Plan: Expand the left-hand side and use inequalities to compare with the right-hand side.\n  -- Step 1: Expand the product (x + 1)(x² + 1)(x³ + 1)\n  have h₁ : (x + 1) * (x ^ 2 + 1) * (x ^ 3 + 1) = x ^ 6 + x ^ 5 + x ^ 4 + x ^ 3 + x ^ 2 + x + 1 := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  \n  -- Step 2: Rewrite the inequality using the expanded form\n  rw [h₁]\n  -- Step 3: Prove that x^6 + x^5 + x^4 + x^3 + x^2 + x + 1 ≤ 4 * (x^6 + 1)\n  have h₂ : x ^ 6 + x ^ 5 + x ^ 4 + x ^ 3 + x ^ 2 + x + 1 ≤ 4 * (x ^ 6 + 1) := by\n    nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 3 - x), sq_nonneg (x ^ 2 - x), sq_nonneg (x - 1),\n      sq_nonneg (x ^ 3 - 1), sq_nonneg (x ^ 4 - x), sq_nonneg (x ^ 5 - x ^ 2), sq_nonneg (x ^ 6 - x ^ 3),\n      sq_nonneg (x ^ 3 - x ^ 2), sq_nonneg (x ^ 4 - x ^ 2), sq_nonneg (x ^ 5 - x ^ 3), sq_nonneg (x ^ 6 - x ^ 4)]\n  -- Step 4: Use the above inequality to conclude the proof\n  linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 152
+   },
+   "endPos": {
+    "line": 7,
+    "column": 162
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 2.787377924658358
+}

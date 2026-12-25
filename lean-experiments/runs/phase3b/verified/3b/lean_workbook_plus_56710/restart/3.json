@@ -1,0 +1,150 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove this by considering different cases for n.\n  intro n\n  have h_main : (∑ i in Finset.range n, i) / n > (∏ i in Finset.range n, i) ^ (1 / n) := by\n    have h₁ : n = 0 ∨ n = 1 ∨ n ≥ 2 := by\n      by_cases h : n = 0\n      · exact Or.inl h\n      · by_cases h₂ : n = 1\n        · exact Or.inr (Or.inl h₂)\n        · have h₃ : n ≥ 2 := by\n            by_contra h₄\n            have h₅ : n ≤ 1 := by omega\n            interval_cases n <;> simp_all (config := {decide := true})\n          exact Or.inr (Or.inr h₃)\n    rcases h₁ with (rfl | rfl | h₁)\n    · -- Case n = 0\n      simp\n    · -- Case n = 1\n      simp\n    · -- Case n ≥ 2\n      have h₂ : (∑ i in Finset.range n, i) / n ≥ 0 := by\n        apply Nat.zero_le\n      have h₃ : (∏ i in Finset.range n, i) ^ (1 / n) = 0 := by\n        have h₄ : n ≥ 2 := h₁\n        have h₅ : 1 / n = 0 := by\n          apply Nat.div_eq_of_lt\n          <;> omega\n        rw [h₅]\n        simp\n      rw [h₃]\n      have h₄ : (∑ i in Finset.range n, i) / n > 0 := by\n        have h₅ : n ≥ 2 := h₁\n        have h₆ : (∑ i in Finset.range n, i) ≥ n := by\n          have h₇ : ∑ i in Finset.range n, i = n * (n - 1) / 2 := by\n            rw [Finset.sum_range_id]\n            <;>\n            cases n with\n            | zero => contradiction\n            | succ n =>\n              simp [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.mul_one, Nat.mul_add, Nat.add_mul]\n              <;> ring_nf at *\n              <;> omega\n          rw [h₇]\n          have h₈ : n * (n - 1) / 2 ≥ n := by\n            have h₉ : n ≥ 2 := h₁\n            have h₁₀ : n * (n - 1) ≥ 2 * n := by\n              cases n with\n              | zero => contradiction\n              | succ n =>\n                cases n with\n                | zero => contradiction\n                | succ n =>\n                  simp [Nat.mul_succ, Nat.mul_zero, Nat.add_zero]\n                  <;> ring_nf at *\n                  <;> nlinarith\n            have h₁₁ : n * (n - 1) / 2 ≥ n := by\n              omega\n            exact h₁₁\n          omega\n        have h₇ : (∑ i in Finset.range n, i) / n ≥ 1 := by\n          have h₈ : (∑ i in Finset.range n, i) ≥ n := h₆\n          have h₉ : (∑ i in Finset.range n, i) / n ≥ 1 := by\n            apply Nat.le_div_iff_mul_le (by omega)",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will prove this by considering different cases for n.\n  intro n\n"
+    },
+    {
+      "start": 3,
+      "end": 62,
+      "text": "  have h_main : (∑ i in Finset.range n, i) / n > (∏ i in Finset.range n, i) ^ (1 / n) := by\n    have h₁ : n = 0 ∨ n = 1 ∨ n ≥ 2 := by\n      by_cases h : n = 0\n      · exact Or.inl h\n      · by_cases h₂ : n = 1\n        · exact Or.inr (Or.inl h₂)\n        · have h₃ : n ≥ 2 := by\n            by_contra h₄\n            have h₅ : n ≤ 1 := by omega\n            interval_cases n <;> simp_all (config := {decide := true})\n          exact Or.inr (Or.inr h₃)\n    rcases h₁ with (rfl | rfl | h₁)\n    · -- Case n = 0\n      simp\n    · -- Case n = 1\n      simp\n    · -- Case n ≥ 2\n      have h₂ : (∑ i in Finset.range n, i) / n ≥ 0 := by\n        apply Nat.zero_le\n      have h₃ : (∏ i in Finset.range n, i) ^ (1 / n) = 0 := by\n        have h₄ : n ≥ 2 := h₁\n        have h₅ : 1 / n = 0 := by\n          apply Nat.div_eq_of_lt\n          <;> omega\n        rw [h₅]\n        simp\n      rw [h₃]\n      have h₄ : (∑ i in Finset.range n, i) / n > 0 := by\n        have h₅ : n ≥ 2 := h₁\n        have h₆ : (∑ i in Finset.range n, i) ≥ n := by\n          have h₇ : ∑ i in Finset.range n, i = n * (n - 1) / 2 := by\n            rw [Finset.sum_range_id]\n            <;>\n            cases n with\n            | zero => contradiction\n            | succ n =>\n              simp [Nat.mul_sub_left_distrib, Nat.mul_sub_right_distrib, Nat.mul_one, Nat.mul_add, Nat.add_mul]\n              <;> ring_nf at *\n              <;> omega\n          rw [h₇]\n          have h₈ : n * (n - 1) / 2 ≥ n := by\n            have h₉ : n ≥ 2 := h₁\n            have h₁₀ : n * (n - 1) ≥ 2 * n := by\n              cases n with\n              | zero => contradiction\n              | succ n =>\n                cases n with\n                | zero => contradiction\n                | succ n =>\n                  simp [Nat.mul_succ, Nat.mul_zero, Nat.add_zero]\n                  <;> ring_nf at *\n                  <;> nlinarith\n            have h₁₁ : n * (n - 1) / 2 ≥ n := by\n              omega\n            exact h₁₁\n          omega\n        have h₇ : (∑ i in Finset.range n, i) / n ≥ 1 := by\n          have h₈ : (∑ i in Finset.range n, i) ≥ n := h₆\n          have h₉ : (∑ i in Finset.range n, i) / n ≥ 1 := by\n            apply Nat.le_div_iff_mul_le (by omega)"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 18,
+          "column": 4
+        },
+        "endPos": {
+          "line": 18,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase inl\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 4
+        },
+        "endPos": {
+          "line": 20,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase inr.inl\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 60
+        },
+        "endPos": {
+          "line": 31,
+          "column": 12
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : n ≥ 2\nh₂ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₄ : n ≥ 2\nh₅ : 1 / n = 0\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 57,
+          "column": 22
+        },
+        "endPos": {
+          "line": 57,
+          "column": 31
+        },
+        "data": "linarith failed to find a contradiction\ncase succ.succ.a\nn : ℕ\nh₉ : 2 + n ≥ 2\nh₇ : ∑ x ∈ Finset.range (2 + n), x = (n * (2 + n - 1) + (2 + n - 1) * 2) / 2\nh₅ : 2 + n ≥ 2\nh₃ : (∏ x ∈ Finset.range (2 + n), x) ^ (1 / (2 + n)) = 0\nh₂ : (∑ x ∈ Finset.range (2 + n), x) / (2 + n) ≥ 0\nh₁ : 2 + n ≥ 2\na✝ : 4 + n * 2 > 2 + n * 3 + n ^ 2\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 54,
+          "column": 25
+        },
+        "endPos": {
+          "line": 57,
+          "column": 31
+        },
+        "data": "unsolved goals\ncase succ.succ\nn : ℕ\nh₉ : 2 + n ≥ 2\nh₇ : ∑ x ∈ Finset.range (2 + n), x = (n * (2 + n - 1) + (2 + n - 1) * 2) / 2\nh₅ : 2 + n ≥ 2\nh₃ : (∏ x ∈ Finset.range (2 + n), x) ^ (1 / (2 + n)) = 0\nh₂ : (∑ x ∈ Finset.range (2 + n), x) / (2 + n) ≥ 0\nh₁ : 2 + n ≥ 2\n⊢ 4 + n * 2 ≤ 2 + n * 3 + n ^ 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 65,
+          "column": 12
+        },
+        "endPos": {
+          "line": 65,
+          "column": 50
+        },
+        "data": "tactic 'apply' failed, failed to unify\n  ?m.41457 ≤ ?m.41458 / ?m.41456 ↔ ?m.41457 * ?m.41456 ≤ ?m.41458\nwith\n  (∑ i ∈ Finset.range n, i) / n ≥ 1\nn : ℕ\nh₁ : n ≥ 2\nh₂ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₃ : (∏ i ∈ Finset.range n, i) ^ (1 / n) = 0\nh₅ : n ≥ 2\nh₆ h₈ : ∑ i ∈ Finset.range n, i ≥ n\n⊢ (∑ i ∈ Finset.range n, i) / n ≥ 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 62,
+          "column": 56
+        },
+        "endPos": {
+          "line": 65,
+          "column": 50
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : n ≥ 2\nh₂ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₃ : (∏ i ∈ Finset.range n, i) ^ (1 / n) = 0\nh₅ : n ≥ 2\nh₆ h₈ : ∑ i ∈ Finset.range n, i ≥ n\nh₉ : (∑ i ∈ Finset.range n, i) / n ≥ 1\n⊢ (∑ i ∈ Finset.range n, i) / n ≥ 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 33,
+          "column": 54
+        },
+        "endPos": {
+          "line": 65,
+          "column": 50
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : n ≥ 2\nh₂ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₃ : (∏ i ∈ Finset.range n, i) ^ (1 / n) = 0\nh₅ : n ≥ 2\nh₆ : ∑ i ∈ Finset.range n, i ≥ n\nh₇ : (∑ i ∈ Finset.range n, i) / n ≥ 1\n⊢ (∑ i ∈ Finset.range n, i) / n > 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 4
+        },
+        "endPos": {
+          "line": 22,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase inr.inr\nn : ℕ\nh₁ : n ≥ 2\nh₂ : (∑ i ∈ Finset.range n, i) / n ≥ 0\nh₃ : (∏ i ∈ Finset.range n, i) ^ (1 / n) = 0\nh₄ : (∑ i ∈ Finset.range n, i) / n > 0\n⊢ (∑ i ∈ Finset.range n, i) / n > 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 65,
+          "column": 44
+        },
+        "endPos": {
+          "line": 65,
+          "column": 49
+        },
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  a - c ≤ 0\n  b ≥ 0\n  a ≥ 2\nwhere\n a := ↑n\n b := ↑(∑ i ∈ Finset.range n, i) / ↑n\n c := ↑(∑ i ∈ Finset.range n, i)"
+      }
+    ],
+    "error_step": 14,
+    "error_line": 15,
+    "audit": null
+  },
+  "source": "1550b6ded56190968e3f9eec6a510ebaf11fd1678724a188af1bdbd2badb0b15",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 0.6041709072887897
+}

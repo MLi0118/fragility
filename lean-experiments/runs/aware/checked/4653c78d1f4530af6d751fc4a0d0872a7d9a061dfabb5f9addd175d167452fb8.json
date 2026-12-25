@@ -1,0 +1,72 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1978_p5 (n : ℕ) (a : ℕ → ℕ) (h₀ : Function.Injective a) (h₁ : a 0 = 0) (h₂ : 0 < n) :\n  (∑ k ∈ Finset.Icc 1 n, (1 : ℝ) / k) ≤ ∑ k ∈ Finset.Icc 1 n, (a k : ℝ) / k ^ 2 := by",
+ "body": "  -- Plan: We will use the fact that `a` is injective and `a 0 = 0` to bound the sum.\n  have h₃ : ∀ k ∈ Finset.Icc 1 n, (1 : ℝ) / k ≤ (a k : ℝ) / k ^ 2 := by\n    intro k hk\n    have h₄ : 1 ≤ k := by\n      simp [Finset.mem_Icc] at hk\n      linarith\n    have h₅ : k ≤ n := by\n      simp [Finset.mem_Icc] at hk\n      linarith\n    have h₆ : (1 : ℝ) / k ≤ (a k : ℝ) / k ^ 2 := by\n      have h₇ : (a k : ℝ) ≥ 1 := by\n        have h₈ : a k ≥ 1 := by\n          by_contra h\n          have h₉ : a k = 0 := by\n            have h₁₀ : a k ≤ 0 := by linarith\n            have h₁₁ : a k ≥ 0 := by exact Nat.zero_le (a k)\n            linarith\n          have h₁₂ : a k",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 22,
+    "column": 21
+   },
+   "endPos": {
+    "line": 22,
+    "column": 24
+   },
+   "data": "type expected, got\n  (a k : ℕ)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 33
+   },
+   "endPos": {
+    "line": 22,
+    "column": 24
+   },
+   "data": "unsolved goals\nn : ℕ\na : ℕ → ℕ\nh₀ : Function.Injective a\nh₁ : a 0 = 0\nh₂ : 0 < n\nk : ℕ\nhk : k ∈ Finset.Icc 1 n\nh₄ : 1 ≤ k\nh₅ : k ≤ n\nh₈ : a k ≥ 1\n⊢ ↑(a k) ≥ 1"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 49
+   },
+   "endPos": {
+    "line": 22,
+    "column": 24
+   },
+   "data": "unsolved goals\nn : ℕ\na : ℕ → ℕ\nh₀ : Function.Injective a\nh₁ : a 0 = 0\nh₂ : 0 < n\nk : ℕ\nhk : k ∈ Finset.Icc 1 n\nh₄ : 1 ≤ k\nh₅ : k ≤ n\nh₇ : ↑(a k) ≥ 1\n⊢ 1 / ↑k ≤ ↑(a k) / ↑k ^ 2"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 69
+   },
+   "endPos": {
+    "line": 22,
+    "column": 24
+   },
+   "data": "unsolved goals\nn : ℕ\na : ℕ → ℕ\nh₀ : Function.Injective a\nh₁ : a 0 = 0\nh₂ : 0 < n\nk : ℕ\nhk : k ∈ Finset.Icc 1 n\nh₄ : 1 ≤ k\nh₅ : k ≤ n\nh₆ : 1 / ↑k ≤ ↑(a k) / ↑k ^ 2\n⊢ 1 / ↑k ≤ ↑(a k) / ↑k ^ 2"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 83
+   },
+   "endPos": {
+    "line": 22,
+    "column": 24
+   },
+   "data": "unsolved goals\nn : ℕ\na : ℕ → ℕ\nh₀ : Function.Injective a\nh₁ : a 0 = 0\nh₂ : 0 < n\nh₃ : ∀ k ∈ Finset.Icc 1 n, 1 / ↑k ≤ ↑(a k) / ↑k ^ 2\n⊢ ∑ k ∈ Finset.Icc 1 n, 1 / ↑k ≤ ∑ k ∈ Finset.Icc 1 n, ↑(a k) / ↑k ^ 2"
+  }
+ ],
+ "error_step": 17,
+ "error_line": 18,
+ "audit": null,
+ "seconds": 0.38833622727543116,
+ "limit": 45
+}

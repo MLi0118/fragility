@@ -1,0 +1,92 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to prove that if (a - b)^5 + (b - c)^5 + (c - a)^5 = 0, then the product is zero.\n  -- We can use the fact that the product is zero if any of its factors is zero.\n  -- The first factor is 5/2 * (a - c) * (c - b) * (b - a), and the second factor is a sum of squares.\n  -- The sum of squares is always non-negative and is zero only if each term is zero.\n  -- We will show that if the first factor is not zero, then the second factor must be zero, which is impossible because it's a sum of squares.\n  intro h\n  have h₁ : (a - c) * (c - b) * (b - a) = 0 ∨ (a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 = 0 := by\n    by_cases h₂ : (a - c) * (c - b) * (b - a) = 0\n    · exact Or.inl h₂\n    · -- If (a - c) * (c - b) * (b - a) ≠ 0, then we need to show that the sum of squares is zero.\n      have h₃ : (a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 = 0 := by\n        -- Use the given condition to derive a contradiction if the sum of squares is not zero.\n        apply by_contradiction\n        intro h₄\n        -- Use the fact that the sum of squares is not zero to derive a contradiction.\n        have h₅ : (a - b) ^ 5 + (b - c) ^ 5 + (c - a) ^ 5 = 0 := h\n        have h₆ : (a - c) * (c - b) * (b - a) ≠ 0 := h₂\n        have h₇ : (a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 > 0 := by\n          -- Use the fact that the sum of squares is positive if not all terms are zero.\n          have h₈ : (a + c - 2 * b) ^ 2 > 0 ∨ (a + b - 2 * c) ^ 2 > 0 ∨ (b + c - 2 * a) ^ 2 > 0 := by\n            by_contra h₉\n            push_neg at h₉\n            have h₁₀ : (a + c - 2 * b) ^ 2 ≤ 0 := by linarith\n            have h₁₁ : (a + b - 2 * c) ^ 2 ≤ 0 := by linarith\n            have h₁₂ : (b + c - 2 * a) ^ 2 ≤ 0 := by linarith\n            have h₁₃ : (a + c - 2 * b) ^ 2 ≥ 0 := by nlinarith\n            have h₁₄ : (a + b - 2 * c) ^ 2 ≥ 0 := by nlinarith\n            have h₁₅ : (b +",
+  "steps": [
+    {
+      "start": 1,
+      "end": 6,
+      "text": "  -- Plan: We need to prove that if (a - b)^5 + (b - c)^5 + (c - a)^5 = 0, then the product is zero.\n  -- We can use the fact that the product is zero if any of its factors is zero.\n  -- The first factor is 5/2 * (a - c) * (c - b) * (b - a), and the second factor is a sum of squares.\n  -- The sum of squares is always non-negative and is zero only if each term is zero.\n  -- We will show that if the first factor is not zero, then the second factor must be zero, which is impossible because it's a sum of squares.\n  intro h\n"
+    },
+    {
+      "start": 7,
+      "end": 28,
+      "text": "  have h₁ : (a - c) * (c - b) * (b - a) = 0 ∨ (a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 = 0 := by\n    by_cases h₂ : (a - c) * (c - b) * (b - a) = 0\n    · exact Or.inl h₂\n    · -- If (a - c) * (c - b) * (b - a) ≠ 0, then we need to show that the sum of squares is zero.\n      have h₃ : (a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 = 0 := by\n        -- Use the given condition to derive a contradiction if the sum of squares is not zero.\n        apply by_contradiction\n        intro h₄\n        -- Use the fact that the sum of squares is not zero to derive a contradiction.\n        have h₅ : (a - b) ^ 5 + (b - c) ^ 5 + (c - a) ^ 5 = 0 := h\n        have h₆ : (a - c) * (c - b) * (b - a) ≠ 0 := h₂\n        have h₇ : (a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 > 0 := by\n          -- Use the fact that the sum of squares is positive if not all terms are zero.\n          have h₈ : (a + c - 2 * b) ^ 2 > 0 ∨ (a + b - 2 * c) ^ 2 > 0 ∨ (b + c - 2 * a) ^ 2 > 0 := by\n            by_contra h₉\n            push_neg at h₉\n            have h₁₀ : (a + c - 2 * b) ^ 2 ≤ 0 := by linarith\n            have h₁₁ : (a + b - 2 * c) ^ 2 ≤ 0 := by linarith\n            have h₁₂ : (b + c - 2 * a) ^ 2 ≤ 0 := by linarith\n            have h₁₃ : (a + c - 2 * b) ^ 2 ≥ 0 := by nlinarith\n            have h₁₄ : (a + b - 2 * c) ^ 2 ≥ 0 := by nlinarith\n            have h₁₅ : (b +"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 27
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 21,
+          "column": 89
+        },
+        "endPos": {
+          "line": 31,
+          "column": 27
+        },
+        "data": "unsolved goals\na b c : ℝ\nh : (a - b) ^ 5 + (b - c) ^ 5 + (c - a) ^ 5 = 0\nh₂ : ¬(a - c) * (c - b) * (b - a) = 0\nh₄ : ¬(a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 = 0\nh₅ : (a - b) ^ 5 + (b - c) ^ 5 + (c - a) ^ 5 = 0\nh₆ : (a - c) * (c - b) * (b - a) ≠ 0\nh₈ : (a + c - 2 * b) ^ 2 > 0 ∨ (a + b - 2 * c) ^ 2 > 0 ∨ (b + c - 2 * a) ^ 2 > 0\n⊢ (a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 > 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 14,
+          "column": 87
+        },
+        "endPos": {
+          "line": 31,
+          "column": 27
+        },
+        "data": "unsolved goals\ncase a\na b c : ℝ\nh : (a - b) ^ 5 + (b - c) ^ 5 + (c - a) ^ 5 = 0\nh₂ : ¬(a - c) * (c - b) * (b - a) = 0\nh₄ : ¬(a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 = 0\nh₅ : (a - b) ^ 5 + (b - c) ^ 5 + (c - a) ^ 5 = 0\nh₆ : (a - c) * (c - b) * (b - a) ≠ 0\nh₇ : (a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 > 0\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 13,
+          "column": 4
+        },
+        "endPos": {
+          "line": 13,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh : (a - b) ^ 5 + (b - c) ^ 5 + (c - a) ^ 5 = 0\nh₂ : ¬(a - c) * (c - b) * (b - a) = 0\nh₃ : (a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 = 0\n⊢ (a - c) * (c - b) * (b - a) = 0 ∨ (a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 206
+        },
+        "endPos": {
+          "line": 31,
+          "column": 27
+        },
+        "data": "unsolved goals\na b c : ℝ\nh : (a - b) ^ 5 + (b - c) ^ 5 + (c - a) ^ 5 = 0\nh₁ : (a - c) * (c - b) * (b - a) = 0 ∨ (a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2 = 0\n⊢ 5 / 2 * (a - c) * (c - b) * (b - a) * ((a + c - 2 * b) ^ 2 + (a + b - 2 * c) ^ 2 + (b + c - 2 * a) ^ 2) = 0"
+      }
+    ],
+    "error_step": 20,
+    "error_line": 28,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 1.7704857969656587,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "b19ab4f8b7c6c7335f6fc7a80548895326e67ece17d7b3e0c2913f0493bbe5df",
+  "pid": "lean_workbook_plus_20616",
+  "arm": 1,
+  "end": 768,
+  "source": "f849108160d99bb209eea039511e947da0578b68f92782296a473a719df69535"
+}

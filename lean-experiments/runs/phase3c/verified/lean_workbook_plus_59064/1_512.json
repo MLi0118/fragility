@@ -1,0 +1,51 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Simplify each term in the sum to understand the behavior of the expression.\n  have h₁ : (a^2 - b * c) * (a^2 + k * b * c)^(1 / 4) + (b^2 - c * a) * (b^2 + k * c * a)^(1 / 4) + (c^2 - a * b) * (c^2 + k * a * b)^(1 / 4) ≥ 0 := by\n    -- Simplify the expression using the fact that the fourth root is 1 for all positive numbers.\n    norm_num [mul_assoc]\n    <;>\n    (try norm_num) <;>\n    (try\n      {\n        nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n          mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, mul_pos (sub_pos.mpr hab) (sub_pos.mpr hca),\n          mul_pos (sub_pos.mpr hbc) (sub_pos.mpr hab), mul_pos (sub_pos.mpr hca) (sub_pos.mpr hbc)]\n      }) <;>\n    (try\n      {\n        ring_nf at *\n        <;>\n        nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n          mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, mul_pos (sub_pos.mpr hab) (sub_pos.mpr hca),\n          mul_pos (sub_pos.mpr hbc) (sub_pos.mpr hab), mul_pos (sub_pos.mpr hca) (sub_pos.mpr hbc)]\n      }) <;>\n    (try\n      {\n        simp_all [pow_one, pow_two, mul_assoc]\n        <;>\n        nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n          mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, mul_pos (sub_pos.mpr hab) (sub_pos.mpr hca),\n          mul_pos (sub_pos.mpr hbc) (sub_pos.mpr hab), mul_pos (sub_pos.mpr hca) (sub_pos.mpr hbc)]\n      })\n    <;>\n    nlinarith [sq_nonneg",
+  "steps": [
+    {
+      "start": 1,
+      "end": 30,
+      "text": "  -- Plan: Simplify each term in the sum to understand the behavior of the expression.\n  have h₁ : (a^2 - b * c) * (a^2 + k * b * c)^(1 / 4) + (b^2 - c * a) * (b^2 + k * c * a)^(1 / 4) + (c^2 - a * b) * (c^2 + k * a * b)^(1 / 4) ≥ 0 := by\n    -- Simplify the expression using the fact that the fourth root is 1 for all positive numbers.\n    norm_num [mul_assoc]\n    <;>\n    (try norm_num) <;>\n    (try\n      {\n        nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n          mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, mul_pos (sub_pos.mpr hab) (sub_pos.mpr hca),\n          mul_pos (sub_pos.mpr hbc) (sub_pos.mpr hab), mul_pos (sub_pos.mpr hca) (sub_pos.mpr hbc)]\n      }) <;>\n    (try\n      {\n        ring_nf at *\n        <;>\n        nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n          mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, mul_pos (sub_pos.mpr hab) (sub_pos.mpr hca),\n          mul_pos (sub_pos.mpr hbc) (sub_pos.mpr hab), mul_pos (sub_pos.mpr hca) (sub_pos.mpr hbc)]\n      }) <;>\n    (try\n      {\n        simp_all [pow_one, pow_two, mul_assoc]\n        <;>\n        nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n          mul_pos ha hb, mul_pos hb hc, mul_pos hc ha, mul_pos (sub_pos.mpr hab) (sub_pos.mpr hca),\n          mul_pos (sub_pos.mpr hbc) (sub_pos.mpr hab), mul_pos (sub_pos.mpr hca) (sub_pos.mpr hbc)]\n      })\n    <;>\n    nlinarith [sq_nonneg"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 33,
+          "column": 24
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 327
+        },
+        "endPos": {
+          "line": 33,
+          "column": 24
+        },
+        "data": "unsolved goals\na b c : ℝ\nha : 0 < a\nhb : 0 < b\nhc : 0 < c\nhab : a + b > c\nhbc : b + c > a\nhca : a + c > b\nh : a + b + c = 1\nk : ℝ\nhk : 0 ≤ k ∧ k ≤ 16\nh₁ :\n  (a ^ 2 - b * c) * (a ^ 2 + k * b * c) ^ (1 / 4) + (b ^ 2 - c * a) * (b ^ 2 + k * c * a) ^ (1 / 4) +\n      (c ^ 2 - a * b) * (c ^ 2 + k * a * b) ^ (1 / 4) ≥\n    0\n⊢ (a ^ 2 - b * c) * (a ^ 2 + k * b * c) ^ (1 / 4) + (b ^ 2 - c * a) * (b ^ 2 + k * c * a) ^ (1 / 4) +\n      (c ^ 2 - a * b) * (c ^ 2 + k * a * b) ^ (1 / 4) ≥\n    0"
+      }
+    ],
+    "error_step": 28,
+    "error_line": 30,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 1.314178585074842,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "1bd1490d5cb36acc8100c1a3ed16f19a165adba0a3a4a10d780fad3d44787119",
+  "pid": "lean_workbook_plus_59064",
+  "arm": 1,
+  "end": 512,
+  "source": "3139ea4836f7e2f447c395606671b3099775fc4c7875faa14bbd1451107b8ba3"
+}

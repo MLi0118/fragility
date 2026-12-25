@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_126 (x a : ℕ) (h₀ : 0 < x ∧ 0 < a) (h₁ : Nat.gcd a 40 = x + 3)\n  (h₂ : Nat.lcm a 40 = x * (x + 3))\n  (h₃ : ∀ b : ℕ, 0 < b → Nat.gcd b 40 = x + 3 ∧ Nat.lcm b 40 = x * (x + 3) → a ≤ b) : a = 8 := by",
+ "body": "  -- Plan: Use the properties of gcd and lcm to derive the value of `a`.\n  have h₄ := Nat.gcd_mul_lcm a 40\n  simp_all only [mul_comm]\n  ring_nf at h₁ h₂ h₄ ⊢\n  have h₅ : x ≤ 19 := by\n    by_contra h\n    push_neg at h\n    have : x + 3 ≥ 20 := by linarith\n    have : x * (x + 3) ≥ 20 * x := by nlinarith\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 153
+   },
+   "endPos": {
+    "line": 15,
+    "column": 163
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 151
+   },
+   "endPos": {
+    "line": 16,
+    "column": 161
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 4.163868533447385
+}

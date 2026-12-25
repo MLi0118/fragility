@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_64935 : ∑' i : ℕ, (1/2)^i = 1 := by",
+ "body": "  -- Plan: We need to evaluate the infinite sum ∑' i : ℕ, (1/2)^i. However, Lean interprets (1/2)^i as 0 for i ≥ 1 because of integer division.\n  -- Specifically, for i ≥ 1, (1/2)^i = 0 because 1/2 = 0 in integer arithmetic. Thus, the sum reduces to the first term when i = 0, which is (1/2)^0 = 1.\n  -- Therefore, the sum is 1.\n  have h : (∑' i : ℕ, (1 / 2 : ℕ) ^ i) = 1 := by\n    -- We need to show that the sum is 1.\n    -- The sum is a geometric series where the first term a = 1 and the common ratio r = 1/2.\n    -- However, since Lean interprets (1/2)^i as 0 for i ≥ 1, we can directly compute the sum.\n    rw [tsum_eq_single 0]\n    · -- For i = 0, the term is (1/2)^0 = 1.\n      norm_num\n    · -- For i ≠ 0, we need to show that the term is 0.\n      intro i hi\n      -- Since i ≠ 0, i ≥ 1.\n      have h₁ : i ≥ 1 := by\n        by_contra h₁\n        -- If i < 1, then i = 0 because i is a natural number.\n        have h₂ : i = 0 := by omega\n        contradiction\n      -- For i ≥ 1, (1/2)^i = 0.\n      have h₂ : (1 / 2 : ℕ) ^ i = 0 := by\n        have h₃ : i ≥ 1 := h₁\n        have h₄ : (1 / 2 : ℕ) ^ i = 0 := by\n          have h₅ : (1 / 2 : ℕ) = 0 := by norm_num\n          rw [h₅]\n          have h₆ : i ≥ 1 := h₃\n          have h₇ : (0 : ℕ) ^ i = 0 := by\n            cases i with\n            | zero => contradiction\n            | succ i => simp\n          simp_all\n        exact h₄\n      simp_all",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 60
+   },
+   "endPos": {
+    "line": 35,
+    "column": 14
+   },
+   "data": "unsolved goals\nh : ∑' (i : ℕ), (1 / 2) ^ i = 1\n⊢ ∑' (i : ℕ), (1 / 2) ^ i = 1"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.19229148980230093,
+ "limit": 45
+}

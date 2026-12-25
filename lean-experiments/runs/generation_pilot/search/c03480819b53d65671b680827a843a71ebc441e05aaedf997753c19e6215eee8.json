@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_72536 (n : ℕ) (k : ℕ) (h₁ : k > n) (h₂ : 0 < n) : ¬∃ x : ℕ → ℕ, (∑ i in Finset.range n, (x i)^2) = k * ∏ i in Finset.range n, x i := by",
+ "body": "  try\n    have h₃ : ∑ i in Finset.range n, (x i)^2 = k * ∏ i in Finset.range n, x i := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  try\n    have h₄ : ∏ i in Finset.range n, x i ≤ ∑ i in Finset.range n, (x i)^2 := by\n      solve | assumption | rfl | positivity | ring | norm_num | omega | linarith | nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 160
+   },
+   "endPos": {
+    "line": 10,
+    "column": 182
+   },
+   "data": "unsolved goals\nn k : ℕ\nh₁ : k > n\nh₂ : 0 < n\n⊢ ¬∃ x, ∑ i ∈ Finset.range n, x i ^ 2 = k * ∏ i ∈ Finset.range n, x i"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.6838625790551305
+}

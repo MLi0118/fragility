@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1983_p9 (x : ℝ) (h₀ : 0 < x ∧ x < Real.pi) :\n  12 ≤ (9 * (x ^ 2 * Real.sin x ^ 2) + 4) / (x * Real.sin x) := by",
+ "body": "  -- Plan: Prove that 12 ≤ (9 * (x ^ 2 * Real.sin x ^ 2) + 4) / (x * Real.sin x)\n  -- Step 1: Show that 0 < x * sin x\n  have h₁ : 0 < x * Real.sin x := by\n    -- Prove that 0 < x * sin x using the fact that 0 < x < π and sin x > 0 for 0 < x < π\n    have h₁ : 0 < x := by linarith\n    have h₂ : 0 < Real.sin x := by\n      -- Prove that sin x > 0 for 0 < x < π\n      apply Real.sin_pos_of_pos_of_lt_pi\n      · linarith\n      · linarith\n    -- Since x > 0 and sin x > 0, their product is positive\n    exact mul_pos h₁ h₂\n    <;> try norm_num\n    <;> linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 64
+   },
+   "endPos": {
+    "line": 19,
+    "column": 182
+   },
+   "data": "unsolved goals\nx : ℝ\nh₀ : 0 < x ∧ x < π\nh₁ : 0 < x * x.sin\n⊢ 12 ≤ (9 * (x ^ 2 * x.sin ^ 2) + 4) / (x * x.sin)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.42122638411819935,
+ "limit": 45
+}

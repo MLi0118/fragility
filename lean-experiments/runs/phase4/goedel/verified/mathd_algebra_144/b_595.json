@@ -1,0 +1,123 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove that d < 10. We will use the given equations to derive this.\n  -- From (c : ℤ) - b = d, we get c = b + d.\n  -- From (b : ℤ) - a = d, we get b = a + d.\n  -- Substitute these into a + b + c = 60 to get a + (a + d) + (a + d + d) = 60, which simplifies to 3a + 3d = 60 or a + d = 20.\n  -- Since a > 0 and d > 0, we can try possible values of d to find a contradiction if d ≥ 10.\n  -- We will also use the condition a + b > c to ensure the inequalities hold.\n  have h₄ : c = b + d := by\n    have h₄₁ : (c : ℤ) - b = d := h₀\n    have h₄₂ : (c : ℤ) = b + d := by linarith\n    exact_mod_cast h₄₂\n  \n  have h₅ : b = a + d := by\n    have h₅₁ : (b : ℤ) - a = d := h₁\n    have h₅₂ : (b : ℤ) = a + d := by linarith\n    exact_mod_cast h₅₂\n  \n  have h₆ : a + d = 20 := by\n    have h₆₁ : a + b + c = 60 := h₂\n    have h₆₂ : c = b + d := h₄\n    have h₆₃ : b = a + d := h₅\n    have h₆₄ : a + b + c = 60 := h₂\n    rw [h₆₂, h₆₃] at h₆₄\n    ring_nf at h₆₄ ⊢\n    omega\n  \n  have h₇ : d < 10 := by\n    have h₇₁ : a + d = 20 := h₆\n    have h₇₂ : 0 < a := by linarith\n    have h₇₃ : 0 < d := by linarith\n    have h₇₄ : d < 10 := by\n      by_contra h\n      -- Assume d ≥ 10 and derive a contradiction\n      have h₇₅ : d ≥ 10 := by omega\n      have h₇₆ : a ≤ 10 := by omega\n      interval_cases a <;> omega\n    exact h₇₄\n  \n  exact h₇\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 10,
+      "text": "  -- Plan: We need to prove that d < 10. We will use the given equations to derive this.\n  -- From (c : ℤ) - b = d, we get c = b + d.\n  -- From (b : ℤ) - a = d, we get b = a + d.\n  -- Substitute these into a + b + c = 60 to get a + (a + d) + (a + d + d) = 60, which simplifies to 3a + 3d = 60 or a + d = 20.\n  -- Since a > 0 and d > 0, we can try possible values of d to find a contradiction if d ≥ 10.\n  -- We will also use the condition a + b > c to ensure the inequalities hold.\n  have h₄ : c = b + d := by\n    have h₄₁ : (c : ℤ) - b = d := h₀\n    have h₄₂ : (c : ℤ) = b + d := by linarith\n    exact_mod_cast h₄₂\n"
+    },
+    {
+      "start": 11,
+      "end": 15,
+      "text": "  \n  have h₅ : b = a + d := by\n    have h₅₁ : (b : ℤ) - a = d := h₁\n    have h₅₂ : (b : ℤ) = a + d := by linarith\n    exact_mod_cast h₅₂\n"
+    },
+    {
+      "start": 16,
+      "end": 24,
+      "text": "  \n  have h₆ : a + d = 20 := by\n    have h₆₁ : a + b + c = 60 := h₂\n    have h₆₂ : c = b + d := h₄\n    have h₆₃ : b = a + d := h₅\n    have h₆₄ : a + b + c = 60 := h₂\n    rw [h₆₂, h₆₃] at h₆₄\n    ring_nf at h₆₄ ⊢\n    omega\n"
+    },
+    {
+      "start": 25,
+      "end": 36,
+      "text": "  \n  have h₇ : d < 10 := by\n    have h₇₁ : a + d = 20 := h₆\n    have h₇₂ : 0 < a := by linarith\n    have h₇₃ : 0 < d := by linarith\n    have h₇₄ : d < 10 := by\n      by_contra h\n      -- Assume d ≥ 10 and derive a contradiction\n      have h₇₅ : d ≥ 10 := by omega\n      have h₇₆ : a ≤ 10 := by omega\n      interval_cases a <;> omega\n    exact h₇₄\n"
+    },
+    {
+      "start": 37,
+      "end": 39,
+      "text": "  \n  exact h₇\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 9
+        },
+        "endPos": {
+          "line": 12,
+          "column": 12
+        },
+        "data": "unused variable `h₄₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 9
+        },
+        "endPos": {
+          "line": 17,
+          "column": 12
+        },
+        "data": "unused variable `h₅₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 9
+        },
+        "endPos": {
+          "line": 22,
+          "column": 12
+        },
+        "data": "unused variable `h₆₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 33,
+          "column": 9
+        },
+        "endPos": {
+          "line": 33,
+          "column": 12
+        },
+        "data": "unused variable `h₇₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 37,
+          "column": 11
+        },
+        "endPos": {
+          "line": 37,
+          "column": 14
+        },
+        "data": "unused variable `h₇₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'mathd_algebra_144' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 0.844744642265141,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "ca4b1d5229428b965bfa3fcfd6dca7835901af25dfc14868b835eecacf779622",
+  "offset": 4,
+  "pid": "mathd_algebra_144",
+  "arm": "b",
+  "end": 595,
+  "source": "ffa601e73aab55cadf7fe553f76829607f68958af00ea2fd312f94213d473e27"
+}

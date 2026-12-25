@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_55873 (x y : ℤ) (h₁ : 0 < x ∧ 0 < y) (h₂ : 3*y^2 = x^4 + x) : False := by",
+ "body": "  -- Plan:\n  -- 1. We will use the fact that x and y are positive integers to show a contradiction.\n  -- 2. We will consider the equation modulo 8 to find a contradiction.\n  have h₃ := h₂\n  rw [mul_comm] at h₂\n  have h₄ := congr_arg (· % 8) h₂\n  simp at h₄\n  have h₅ : x % 8 = 0 ∨ x % 8 = 1 ∨ x % 8 = 2 ∨ x % 8 = 3 ∨ x % 8 = 4 ∨ x % 8 = 5 ∨ x % 8 = 6 ∨ x % 8 = 7 := by omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 161
+   },
+   "endPos": {
+    "line": 12,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 98
+   },
+   "endPos": {
+    "line": 12,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℤ\nh₁ : 0 < x ∧ 0 < y\nh₂ : y ^ 2 * 3 = x ^ 4 + x\nh₃ : 3 * y ^ 2 = x ^ 4 + x\nh₄ : y ^ 2 * 3 % 8 = (x ^ 4 + x) % 8\nh₅ : x % 8 = 0 ∨ x % 8 = 1 ∨ x % 8 = 2 ∨ x % 8 = 3 ∨ x % 8 = 4 ∨ x % 8 = 5 ∨ x % 8 = 6 ∨ x % 8 = 7\n⊢ False"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 9,
+ "audit": null,
+ "seconds": 0.49849371425807476,
+ "limit": 45
+}

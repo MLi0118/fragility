@@ -1,0 +1,107 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Expand (A - B)^2 and use the given conditions to simplify\n  have h1 : (A - B) ^ 2 = A * A - A * B - B * A + B * B := by\n    calc\n      (A - B) ^ 2 = (A - B) * (A - B) := by\n        simp [pow_two]\n      _ = A * A - A * B - B * A + B * B := by\n        simp [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, Matrix.one_mul]\n        <;>\n        abel\n        <;>\n        simp_all [Matrix.mul_assoc]\n        <;>\n        ring\n        <;>\n        simp_all [Matrix.mul_assoc]\n        <;>\n        ring\n      _ = A * A - A * B - B * A + B * B := by rfl\n  \n  have h2 : A * A - A * B - B * A + B * B = 0 := by\n    have h3 : A * B = A := hAB\n    have h4 : B * A = B := hBA\n    have h5 : A * A - A * B - B * A + B * B = 0 := by\n      calc\n        A * A - A * B - B * A + B * B = A * A - A - B + B * B := by\n          rw [h3, h4]\n          <;>\n          simp [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, Matrix.one_mul]\n          <;>\n          ring\n          <;>\n          simp_all [Matrix.mul_assoc]\n          <;>\n          ring\n        _ = A * A - A - B + B * B := by rfl\n        _ = 0 := by\n          have h6 : A * A = A * B + B * A := by\n            calc\n              A * A = A * B + B * A := by\n                rw [← h3, ← h4]\n                <;>\n                simp [Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc]\n                <;>\n                ring\n                <;>\n                simp_all [Matrix.mul_assoc]\n                <;>\n                ring\n             ",
+  "steps": [
+    {
+      "start": 1,
+      "end": 18,
+      "text": "  -- Plan: Expand (A - B)^2 and use the given conditions to simplify\n  have h1 : (A - B) ^ 2 = A * A - A * B - B * A + B * B := by\n    calc\n      (A - B) ^ 2 = (A - B) * (A - B) := by\n        simp [pow_two]\n      _ = A * A - A * B - B * A + B * B := by\n        simp [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, Matrix.one_mul]\n        <;>\n        abel\n        <;>\n        simp_all [Matrix.mul_assoc]\n        <;>\n        ring\n        <;>\n        simp_all [Matrix.mul_assoc]\n        <;>\n        ring\n      _ = A * A - A * B - B * A + B * B := by rfl\n"
+    },
+    {
+      "start": 19,
+      "end": 49,
+      "text": "  \n  have h2 : A * A - A * B - B * A + B * B = 0 := by\n    have h3 : A * B = A := hAB\n    have h4 : B * A = B := hBA\n    have h5 : A * A - A * B - B * A + B * B = 0 := by\n      calc\n        A * A - A * B - B * A + B * B = A * A - A - B + B * B := by\n          rw [h3, h4]\n          <;>\n          simp [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, Matrix.one_mul]\n          <;>\n          ring\n          <;>\n          simp_all [Matrix.mul_assoc]\n          <;>\n          ring\n        _ = A * A - A - B + B * B := by rfl\n        _ = 0 := by\n          have h6 : A * A = A * B + B * A := by\n            calc\n              A * A = A * B + B * A := by\n                rw [← h3, ← h4]\n                <;>\n                simp [Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc]\n                <;>\n                ring\n                <;>\n                simp_all [Matrix.mul_assoc]\n                <;>\n                ring\n             "
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 47,
+          "column": 16
+        },
+        "endPos": {
+          "line": 47,
+          "column": 20
+        },
+        "data": "Try this: ring_nf"
+      },
+      {
+        "severity": "info",
+        "pos": {
+          "line": 51,
+          "column": 16
+        },
+        "endPos": {
+          "line": 51,
+          "column": 20
+        },
+        "data": "Try this: ring_nf"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 42,
+          "column": 39
+        },
+        "endPos": {
+          "line": 51,
+          "column": 20
+        },
+        "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nh1 : (A - B) ^ 2 = A * A - A - B + B * B\nh3 : A * B = A\nh4 : B * A = B\n⊢ A * (B * (A * A)) = A + B * (A * A)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 39,
+          "column": 17
+        },
+        "endPos": {
+          "line": 51,
+          "column": 20
+        },
+        "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\nh1 : (A - B) ^ 2 = A * A - A * B - B * A + B * B\nh3 : A * B = A\nh4 : B * A = B\nh6 : A * A = A * B + B * A\n⊢ A * A - A - B + B * B = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 23,
+          "column": 49
+        },
+        "endPos": {
+          "line": 51,
+          "column": 20
+        },
+        "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\nh1 : (A - B) ^ 2 = A * A - A * B - B * A + B * B\nh3 : A * B = A\nh4 : B * A = B\nh5 : A * A - A * B - B * A + B * B = 0\n⊢ A * A - A * B - B * A + B * B = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 131
+        },
+        "endPos": {
+          "line": 51,
+          "column": 20
+        },
+        "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\nh1 : (A - B) ^ 2 = A * A - A * B - B * A + B * B\nh2 : A * A - A * B - B * A + B * B = 0\n⊢ (A - B) ^ 2 = 0"
+      }
+    ],
+    "error_step": 37,
+    "error_line": 39,
+    "audit": null
+  },
+  "seconds": 0.9020901937037706,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "e97c5365fdb24db9d0c3a704752463675b1302d4f18eac67a5546cb7db12156f",
+  "offset": 3,
+  "pid": "lean_workbook_plus_51508",
+  "arm": "a",
+  "end": 512,
+  "source": "4f3d19f1a444d1df332175b33810539dd8a22dda16976c030e6d9e8a8f54e149"
+}

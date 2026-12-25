@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_70149 (x y z : ℝ) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) : (x^2 / (x^2 + x * y + y^2) + y^2 / (y^2 + y * z + z^2) + z^2 / (z^2 + z * x + x^2) ≥ 1) := by",
+ "body": "  -- Plan:\n  -- 1. Combine the fractions under a common denominator.\n  -- 2. Simplify the resulting expression.\n  -- 3. Use inequalities to show the sum is at least 1.\n  have h₁ : 0 < x * y := mul_pos hx hy\n  have h₂ : 0 < y * z := mul_pos hy hz\n  have h₃ : 0 < z * x := mul_pos hz hx\n  field_simp [add_assoc]\n  rw [le_div_iff (by positivity), one_mul]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 161
+   },
+   "endPos": {
+    "line": 13,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 177
+   },
+   "endPos": {
+    "line": 13,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y z : ℝ\nhx : 0 < x\nhy : 0 < y\nhz : 0 < z\nh₁ : 0 < x * y\nh₂ : 0 < y * z\nh₃ : 0 < z * x\n⊢ (x ^ 2 + (x * y + y ^ 2)) * (y ^ 2 + (y * z + z ^ 2)) * (z ^ 2 + (z * x + x ^ 2)) ≤\n    (x ^ 2 * (y ^ 2 + (y * z + z ^ 2)) + y ^ 2 * (x ^ 2 + (x * y + y ^ 2))) * (z ^ 2 + (z * x + x ^ 2)) +\n      z ^ 2 * ((x ^ 2 + (x * y + y ^ 2)) * (y ^ 2 + (y * z + z ^ 2)))"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 2.5681428220123053
+}

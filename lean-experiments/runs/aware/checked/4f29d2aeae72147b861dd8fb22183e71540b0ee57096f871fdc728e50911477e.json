@@ -1,0 +1,108 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1991_p6 (r : ℝ) (h₀ : (∑ k ∈ Finset.Icc (19 : ℕ) 91, Int.floor (r + k / 100)) = 546) :\n  Int.floor (100 * r) = 743 := by",
+ "body": "  -- Plan:\n  -- 1. Understand the sum and the goal.\n  -- 2. Recognize the sum of floors and the need to find r.\n  -- 3. Use the properties of the floor function and the sum to find r.\n  -- 4. Verify that the floor of 100 * r is indeed 743.\n  norm_num at h₀ ⊢\n  have h₁ : ∑ k in Finset.Icc 19 91, Int.floor (r + k / 100) = 546 := h₀\n  have h₂ : Int.floor (r + 91 / 100) = Int.floor (r + 0.91) := by norm_num\n  have h₃ : Int.floor (r + 19 / 100) = Int.floor (r + 0.19) := by norm_num\n  have h₄ : ∑ k in Finset.Icc 19 91, Int.floor (r + k / 100) = 546 := h₀\n  have h₅ : Int.floor (100 * r) = 743 := by\n    norm_num [Int.floor_eq_iff] at h₁ h₂ h₃ ⊢\n    <;>\n    (try norm_num at h₁ h₂ h₃) <;>\n    (try linarith) <;>\n    (try ring_nf at h₁ h₂ h₃ ⊢) <;>\n    (try simp_all [Finset.sum_Icc_succ_top]) <;>\n    (try norm_cast at h₁ h₂ h₃ ⊢) <;>\n    (try linarith)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 19
+   },
+   "endPos": {
+    "line": 11,
+    "column": 35
+   },
+   "data": "failed to synthesize\n  LocallyFiniteOrder ℝ\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 70
+   },
+   "endPos": {
+    "line": 11,
+    "column": 72
+   },
+   "data": "type mismatch\n  h₀\nhas type\n  ∑ k ∈ Finset.Icc (@OfNat.ofNat ℕ 19 (instOfNatNat 19)) 91, ⌊r + ↑k / 100⌋ = 546 : Prop\nbut is expected to have type\n  ∑ k ∈ Finset.Icc (@OfNat.ofNat ℝ 19 instOfNatAtLeastTwo) 91, ⌊r + k / 100⌋ = 546 : Prop"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 19
+   },
+   "endPos": {
+    "line": 14,
+    "column": 35
+   },
+   "data": "failed to synthesize\n  LocallyFiniteOrder ℝ\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 70
+   },
+   "endPos": {
+    "line": 14,
+    "column": 72
+   },
+   "data": "type mismatch\n  h₀\nhas type\n  ∑ k ∈ Finset.Icc (@OfNat.ofNat ℕ 19 (instOfNatNat 19)) 91, ⌊r + ↑k / 100⌋ = 546 : Prop\nbut is expected to have type\n  ∑ k ∈ Finset.Icc (@OfNat.ofNat ℝ 19 instOfNatAtLeastTwo) 91, ⌊r + k / 100⌋ = 546 : Prop"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 41
+   },
+   "endPos": {
+    "line": 23,
+    "column": 18
+   },
+   "data": "unsolved goals\nr : ℝ\nh₀✝ : ∑ k ∈ Finset.Icc 19 91, ⌊r + ↑k / 100⌋ = 546\nh₁✝¹ : ∑ k ∈ Finset.Icc 19 91, ⌊r + k / 100⌋ = 546\nh₂✝ : ⌊r + 91 / 100⌋ = ⌊r + 0.91⌋\nh₃✝ : ⌊r + 19 / 100⌋ = ⌊r + 0.19⌋\nh₀ :\n  ⌊r + 0.19⌋ + ⌊r + 20 / 100⌋ + ⌊r + 21 / 100⌋ + ⌊r + 22 / 100⌋ + ⌊r + 23 / 100⌋ + ⌊r + 24 / 100⌋ + ⌊r + 25 / 100⌋ +\n                                                                                                                                        ⌊r +\n                                                                                                                                            26 /\n                                                                                                                                              100⌋ +\n                                                                                                                                      ⌊r +\n                                                                                                                                          27 /\n                                                                                                                                            100⌋ +\n                                                                                                                                    ⌊r +\n                                                                                                                                        28 /\n                                                                                                                                          100⌋ +\n                                                                                                                                  ⌊r +\n                                                                                                                                      29 /\n                                                                                                                                        100⌋ +\n                                                                                                                                ⌊r +\n                                                                                                                                    30 /\n                                                                                                                                      100⌋ +\n                                                                                                                              ⌊r +\n                                                                                                                                  31 /\n                                                                                                                                    100⌋ +\n                                                                                                                            ⌊r +\n                                                                                                                                32 /\n                                                                                                                                  100⌋ +\n                                                                                                                          ⌊r +\n                                                                                                                              33 /\n                                                                                                                                100⌋ +\n                                                                                                                        ⌊r +\n                                                                                                                            34 /\n                                                                                                                              100⌋ +\n                                                                                                                      ⌊r +\n                                                                                                                          35 /\n                                                                                                                            100⌋ +\n                                                                                                                    ⌊r +\n                                                                                                                        36 /\n                                                                                                                          100⌋ +\n                                                                                                                  ⌊r +\n                                                                                                                      37 /\n                                                                                                                        100⌋ +\n                                                                                                                ⌊r +\n                                                                                                                    38 /\n                                                                                                                      100⌋ +\n                                                                                                              ⌊r +\n                                                                                                                  39 /\n                                                                                                                    100⌋ +\n                                                                                                            ⌊r +\n                                                                                                                40 /\n                                                                                                                  100⌋ +\n                                                                                                          ⌊r +\n                                                                                                              41 /\n                                                                                                                100⌋ +\n                                                                                                        ⌊r + 42 / 100⌋ +\n                                                                                                      ⌊r + 43 / 100⌋ +\n                                                                                                    ⌊r + 44 / 100⌋ +\n                                                                                                  ⌊r + 45 / 100⌋ +\n                                                                                                ⌊r + 46 / 100⌋ +\n                                                                                              ⌊r + 47 / 100⌋ +\n                                                                                            ⌊r + 48 / 100⌋ +\n                                                                                          ⌊r + 49 / 100⌋ +\n                                                                                        ⌊r + 50 / 100⌋ +\n                                                                                      ⌊r + 51 / 100⌋ +\n                                                                                    ⌊r + 52 / 100⌋ +\n                                                                                  ⌊r + 53 / 100⌋ +\n                                                                                ⌊r + 54 / 100⌋ +\n                                                                              ⌊r + 55 / 100⌋ +\n                                                                            ⌊r + 56 / 100⌋ +\n                                                                          ⌊r + 57 / 100⌋ +\n                                                                        ⌊r + 58 / 100⌋ +\n                                                                      ⌊r + 59 / 100⌋ +\n                                                                    ⌊r + 60 / 100⌋ +\n                                                                  ⌊r + 61 / 100⌋ +\n                                                                ⌊r + 62 / 100⌋ +\n                                                              ⌊r + 63 / 100⌋ +\n                                                            ⌊r + 64 / 100⌋ +\n                                                          ⌊r + 65 / 100⌋ +\n                                                        ⌊r + 66 / 100⌋ +\n                                                      ⌊r + 67 / 100⌋ +\n                                                    ⌊r + 68 / 100⌋ +\n                                                  ⌊r + 69 / 100⌋ +\n                                                ⌊r + 70 / 100⌋ +\n                                              ⌊r + 71 / 100⌋ +\n                                            ⌊r + 72 / 100⌋ +\n                                          ⌊r + 73 / 100⌋ +\n                                        ⌊r + 74 / 100⌋ +\n                                      ⌊r + 75 / 100⌋ +\n                                    ⌊r + 76 / 100⌋ +\n                                  ⌊r + 77 / 100⌋ +\n                                ⌊r + 78 / 100⌋ +\n                              ⌊r + 79 / 100⌋ +\n                            ⌊r + 80 / 100⌋ +\n                          ⌊r + 81 / 100⌋ +\n                        ⌊r + 82 / 100⌋ +\n                      ⌊r + 83 / 100⌋ +\n                    ⌊r + 84 / 100⌋ +\n                  ⌊r + 85 / 100⌋ +\n                ⌊r + 86 / 100⌋ +\n              ⌊r + 87 / 100⌋ +\n            ⌊r + 88 / 100⌋ +\n          ⌊r + 89 / 100⌋ +\n        ⌊r + 90 / 100⌋ +\n      ⌊r + 0.91⌋ =\n    546\nh₁✝ : ∑ k ∈ Finset.Icc 19 91, ⌊r + k / 100⌋ = 546\nh₂ : ⌊r + 91 / 100⌋ = ⌊r + 0.91⌋\nh₃ : ⌊r + 19 / 100⌋ = ⌊r + 0.19⌋\nh₄ : ∑ k ∈ Finset.Icc 19 91, ⌊r + k / 100⌋ = 546\nh₁ : ∑ x ∈ Finset.Icc 19 91, ⌊r + x * 100⁻¹⌋ = 546\n⊢ 743 ≤ r * 100 ∧ r * 100 < 744"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 161
+   },
+   "endPos": {
+    "line": 24,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 24,
+    "column": 161
+   },
+   "endPos": {
+    "line": 24,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 31
+   },
+   "endPos": {
+    "line": 24,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase refine_2.refine_1\nr : ℝ\nh₀ : ∑ k ∈ Finset.Icc 19 91, ⌊r + ↑k / 100⌋ = 546\nh₁ : ∑ k ∈ Finset.Icc 19 91, ⌊r + k / 100⌋ = 546\nh₂ : ⌊r + 91 / 100⌋ = ⌊r + 0.91⌋\nh₃ : ⌊r + 19 / 100⌋ = ⌊r + 0.19⌋\n⊢ LocallyFiniteOrder ℝ\n\ncase refine_1\nr : ℝ\nh₀ : ∑ k ∈ Finset.Icc 19 91, ⌊r + ↑k / 100⌋ = 546\n⊢ LocallyFiniteOrder ℝ"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 3.2739004995673895,
+ "limit": 45
+}

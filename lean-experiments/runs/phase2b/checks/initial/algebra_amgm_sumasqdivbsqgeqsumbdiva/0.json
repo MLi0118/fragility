@@ -1,0 +1,196 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the AM-GM inequality to prove the desired inequality.\n  -- First, note that the denominators are squares and the numerators are squares.\n  -- We can use the fact that for positive real numbers x, y, z, x^2 + y^2 + z^2 ≥ xy + yz + zx.\n  have h₁ : a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2 ≥ b / a + c / b + a / c := by\n    -- Use the AM-GM inequality to prove the inequality.\n    have h₂ : 0 < a := by linarith\n    have h₃ : 0 < b := by linarith\n    have h₄ : 0 < c := by linarith\n    have h₅ : 0 < a * b := by positivity\n    have h₆ : 0 < b * c := by positivity\n    have h₇ : 0 < c * a := by positivity\n    have h₈ : 0 < a * b * c := by positivity\n    -- Use the AM-GM inequality to prove the inequality.\n    have h₉ : a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2 ≥ 2 * (a / c) := by\n      -- Prove that a^2 / b^2 + b^2 / c^2 ≥ 2 * (a / c).\n      field_simp [h₂.ne', h₃.ne', h₄.ne']\n      rw [div_le_div_iff (by positivity) (by positivity)]\n      nlinarith [sq_nonneg (a * c - b ^ 2), sq_nonneg (b * a - c * b), sq_nonneg (c * b - a * c),\n        sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b)]\n    have h₁₀ : b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2 ≥ 2 * (b / a) := by\n      -- Prove that b^2 / c^2 + c^2 / a^2 ≥ 2 * (b / a).\n      field_simp [h₂.ne', h₃.ne', h₄.ne']\n      rw [div_le_div_iff (by positivity) (by positivity)]\n      nlinarith [sq_nonneg (b * a - c ^ 2), sq_nonneg (c * b - a * c), sq_nonneg (a * c - b * a),\n        sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b), sq_nonneg (a * b - b * c)]\n    have h₁₁ : c ^ 2 / a ^ 2 + a ^ 2 / b ^ 2 ≥ 2 * (c / b) := by\n      -- Prove that c^2 / a^2 + a^2 / b^2 ≥ 2 * (c / b).\n      field_simp [h₂.ne', h₃.ne', h₄.ne']\n      rw [div_le_div_iff (by positivity) (by positivity)]\n      nlinarith [sq_nonneg (c * b - a ^ 2), sq_nonneg (a * c - b * a), sq_nonneg (b * a - c * b),\n        sq_nonneg (c * a - a * b), sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a)]\n    -- Combine the inequalities to get the final result.\n    have h₁₂ : a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2 ≥ b / a + c / b + a / c := by\n      -- Combine the inequalities to get the final result.\n      have h₁₃ : a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2 ≥ b / a + c / b + a / c := by\n        -- Use the inequalities to get the final result.\n        have h₁₄ : a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2 = (a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2) / 2 + (b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2) / 2 + (c ^ 2 / a ^ 2 + a ^ 2 / b ^ 2) / 2 := by ring\n        rw [h₁₄]\n        have h₁₅ : (a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2) / 2 ≥ (2 * (a / c)) / 2 := by\n          linarith\n        have h₁₆ : (b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2) / 2 ≥ (2 * (b / a)) / 2 := by\n          linarith\n        have h₁₇ : (c ^ 2 / a ^ 2 + a ^ 2 / b ^ 2) / 2 ≥ (2 * (c / b)) / 2 := by\n          linarith\n        have h₁₈ : (2 * (a / c)) / 2 = a / c := by ring\n        have h₁₉ : (2 * (b / a)) / 2 = b / a := by ring\n        have h₂₀ : (2 * (c / b)) / 2 = c / b := by ring\n        have h₂₁ : (a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2) / 2 + (b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2) / 2 + (c ^ 2 / a ^ 2 + a ^ 2 / b ^ 2) / 2 ≥ a / c + b / a + c / b := by\n          linarith\n        linarith\n      linarith\n    linarith\n  linarith\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 52,
+      "text": "  -- Plan: Use the AM-GM inequality to prove the desired inequality.\n  -- First, note that the denominators are squares and the numerators are squares.\n  -- We can use the fact that for positive real numbers x, y, z, x^2 + y^2 + z^2 ≥ xy + yz + zx.\n  have h₁ : a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2 ≥ b / a + c / b + a / c := by\n    -- Use the AM-GM inequality to prove the inequality.\n    have h₂ : 0 < a := by linarith\n    have h₃ : 0 < b := by linarith\n    have h₄ : 0 < c := by linarith\n    have h₅ : 0 < a * b := by positivity\n    have h₆ : 0 < b * c := by positivity\n    have h₇ : 0 < c * a := by positivity\n    have h₈ : 0 < a * b * c := by positivity\n    -- Use the AM-GM inequality to prove the inequality.\n    have h₉ : a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2 ≥ 2 * (a / c) := by\n      -- Prove that a^2 / b^2 + b^2 / c^2 ≥ 2 * (a / c).\n      field_simp [h₂.ne', h₃.ne', h₄.ne']\n      rw [div_le_div_iff (by positivity) (by positivity)]\n      nlinarith [sq_nonneg (a * c - b ^ 2), sq_nonneg (b * a - c * b), sq_nonneg (c * b - a * c),\n        sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b)]\n    have h₁₀ : b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2 ≥ 2 * (b / a) := by\n      -- Prove that b^2 / c^2 + c^2 / a^2 ≥ 2 * (b / a).\n      field_simp [h₂.ne', h₃.ne', h₄.ne']\n      rw [div_le_div_iff (by positivity) (by positivity)]\n      nlinarith [sq_nonneg (b * a - c ^ 2), sq_nonneg (c * b - a * c), sq_nonneg (a * c - b * a),\n        sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b), sq_nonneg (a * b - b * c)]\n    have h₁₁ : c ^ 2 / a ^ 2 + a ^ 2 / b ^ 2 ≥ 2 * (c / b) := by\n      -- Prove that c^2 / a^2 + a^2 / b^2 ≥ 2 * (c / b).\n      field_simp [h₂.ne', h₃.ne', h₄.ne']\n      rw [div_le_div_iff (by positivity) (by positivity)]\n      nlinarith [sq_nonneg (c * b - a ^ 2), sq_nonneg (a * c - b * a), sq_nonneg (b * a - c * b),\n        sq_nonneg (c * a - a * b), sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a)]\n    -- Combine the inequalities to get the final result.\n    have h₁₂ : a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2 ≥ b / a + c / b + a / c := by\n      -- Combine the inequalities to get the final result.\n      have h₁₃ : a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2 ≥ b / a + c / b + a / c := by\n        -- Use the inequalities to get the final result.\n        have h₁₄ : a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2 = (a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2) / 2 + (b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2) / 2 + (c ^ 2 / a ^ 2 + a ^ 2 / b ^ 2) / 2 := by ring\n        rw [h₁₄]\n        have h₁₅ : (a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2) / 2 ≥ (2 * (a / c)) / 2 := by\n          linarith\n        have h₁₆ : (b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2) / 2 ≥ (2 * (b / a)) / 2 := by\n          linarith\n        have h₁₇ : (c ^ 2 / a ^ 2 + a ^ 2 / b ^ 2) / 2 ≥ (2 * (c / b)) / 2 := by\n          linarith\n        have h₁₈ : (2 * (a / c)) / 2 = a / c := by ring\n        have h₁₉ : (2 * (b / a)) / 2 = b / a := by ring\n        have h₂₀ : (2 * (c / b)) / 2 = c / b := by ring\n        have h₂₁ : (a ^ 2 / b ^ 2 + b ^ 2 / c ^ 2) / 2 + (b ^ 2 / c ^ 2 + c ^ 2 / a ^ 2) / 2 + (c ^ 2 / a ^ 2 + a ^ 2 / b ^ 2) / 2 ≥ a / c + b / a + c / b := by\n          linarith\n        linarith\n      linarith\n    linarith\n"
+    },
+    {
+      "start": 53,
+      "end": 54,
+      "text": "  linarith\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 9
+        },
+        "endPos": {
+          "line": 13,
+          "column": 11
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 9
+        },
+        "endPos": {
+          "line": 14,
+          "column": 11
+        },
+        "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 9
+        },
+        "endPos": {
+          "line": 15,
+          "column": 11
+        },
+        "data": "unused variable `h₇`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 16,
+          "column": 9
+        },
+        "endPos": {
+          "line": 16,
+          "column": 11
+        },
+        "data": "unused variable `h₈`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 37,
+          "column": 9
+        },
+        "endPos": {
+          "line": 37,
+          "column": 12
+        },
+        "data": "unused variable `h₁₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 39,
+          "column": 11
+        },
+        "endPos": {
+          "line": 39,
+          "column": 14
+        },
+        "data": "unused variable `h₁₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 43,
+          "column": 13
+        },
+        "endPos": {
+          "line": 43,
+          "column": 16
+        },
+        "data": "unused variable `h₁₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 45,
+          "column": 13
+        },
+        "endPos": {
+          "line": 45,
+          "column": 16
+        },
+        "data": "unused variable `h₁₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 47,
+          "column": 13
+        },
+        "endPos": {
+          "line": 47,
+          "column": 16
+        },
+        "data": "unused variable `h₁₇`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 49,
+          "column": 13
+        },
+        "endPos": {
+          "line": 49,
+          "column": 16
+        },
+        "data": "unused variable `h₁₈`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 50,
+          "column": 13
+        },
+        "endPos": {
+          "line": 50,
+          "column": 16
+        },
+        "data": "unused variable `h₁₉`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 51,
+          "column": 13
+        },
+        "endPos": {
+          "line": 51,
+          "column": 16
+        },
+        "data": "unused variable `h₂₀`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 52,
+          "column": 13
+        },
+        "endPos": {
+          "line": 52,
+          "column": 16
+        },
+        "data": "unused variable `h₂₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'algebra_amgm_sumasqdivbsqgeqsumbdiva' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "source": "ddde310dc7bf5fce3290357d43953a5d6aafe4d63cdc595e128263e16192785c"
+}

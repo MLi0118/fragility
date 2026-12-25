@@ -1,0 +1,90 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove this by induction on n.\n  have h_main : ∀ n : ℕ, (fib n / (2 * fib (n + 2))) + (fib (n + 1) / (2 * fib (n + 2))) + (fib (n + 2) / (2 * fib (n + 2))) = 1 := by\n    intro n\n    have h₁ : fib n / (2 * fib (n + 2)) = 0 := by\n      have h₂ : fib n ≤ fib (n + 2) := by\n        have h₃ : ∀ k : ℕ, fib k ≤ fib (k + 2) := by\n          intro k\n          induction k with\n          | zero => simp [fib_one, fib_two]\n          | succ k ih =>\n            cases k with\n            | zero => simp [fib_one, fib_two, fib_add_two]\n            | succ k =>\n              simp_all [fib_add_two, Nat.succ_eq_add_one]\n              <;> nlinarith\n        exact h₃ n\n      have h₃ : 2 * fib (n + 2) > fib n := by\n        have h₄ : ∀ k : ℕ, 2 * fib (k + 2) > fib k := by\n          intro k\n          induction k with\n          | zero => simp [fib_one, fib_two]\n          | succ k ih =>\n            cases k with\n            | zero => simp [fib_one, fib_two, fib_add_two]\n            | succ k =>\n              simp_all [fib_add_two, Nat.succ_eq_add_one]\n              <;> nlinarith\n        exact h₄ n\n      have h₄ : fib n / (2 * fib (n + 2)) = 0 := by\n        apply Nat.div_eq_of_lt\n        <;> omega\n      exact h₄\n    have h₂ : fib (n + 1) / (2 * fib (n + 2)) = 0 := by\n      have h₃ : fib (n + 1) ≤ fib (n + 2) := by\n        have h₄ : ∀ k : ℕ, fib k ≤ fib (k + 1) := by\n          intro k\n          induction k with\n          | zero => simp [fib_one, fib_two]\n          | succ k ih =>\n            cases k with\n            | zero => simp [fib_one, fib_two, fib_add_two]\n            | succ k =>\n              simp_all [fib_add_two, Nat.succ_eq_add_one]\n              <;> nlinarith\n        exact h₄ (n + 1)\n      have h₄ : 2 * fib (n + 2) > fib (n + 1) := by\n        have h₅ : ∀ k : ℕ, 2 * fib (k + 2) > fib k := by\n          intro k\n          induction k with\n          | zero => simp [fib_one, fib_two]\n          | succ k ih =>\n            cases k with\n            | zero => simp [fib_one, fib_two, fib_add_two]\n            | succ k =>\n              simp_all [fib_add_two, Nat.succ_eq_add_one]\n              <;> nlinarith\n        have h₆ : 2 * fib (n + 2) > fib (n + 1) := by\n          have h₇ : 2 * fib ((n + 1) + 2) > fib (n + 1) := h₅ (n + 1)\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 59,
+      "text": "  -- Plan: We will prove this by induction on n.\n  have h_main : ∀ n : ℕ, (fib n / (2 * fib (n + 2))) + (fib (n + 1) / (2 * fib (n + 2))) + (fib (n + 2) / (2 * fib (n + 2))) = 1 := by\n    intro n\n    have h₁ : fib n / (2 * fib (n + 2)) = 0 := by\n      have h₂ : fib n ≤ fib (n + 2) := by\n        have h₃ : ∀ k : ℕ, fib k ≤ fib (k + 2) := by\n          intro k\n          induction k with\n          | zero => simp [fib_one, fib_two]\n          | succ k ih =>\n            cases k with\n            | zero => simp [fib_one, fib_two, fib_add_two]\n            | succ k =>\n              simp_all [fib_add_two, Nat.succ_eq_add_one]\n              <;> nlinarith\n        exact h₃ n\n      have h₃ : 2 * fib (n + 2) > fib n := by\n        have h₄ : ∀ k : ℕ, 2 * fib (k + 2) > fib k := by\n          intro k\n          induction k with\n          | zero => simp [fib_one, fib_two]\n          | succ k ih =>\n            cases k with\n            | zero => simp [fib_one, fib_two, fib_add_two]\n            | succ k =>\n              simp_all [fib_add_two, Nat.succ_eq_add_one]\n              <;> nlinarith\n        exact h₄ n\n      have h₄ : fib n / (2 * fib (n + 2)) = 0 := by\n        apply Nat.div_eq_of_lt\n        <;> omega\n      exact h₄\n    have h₂ : fib (n + 1) / (2 * fib (n + 2)) = 0 := by\n      have h₃ : fib (n + 1) ≤ fib (n + 2) := by\n        have h₄ : ∀ k : ℕ, fib k ≤ fib (k + 1) := by\n          intro k\n          induction k with\n          | zero => simp [fib_one, fib_two]\n          | succ k ih =>\n            cases k with\n            | zero => simp [fib_one, fib_two, fib_add_two]\n            | succ k =>\n              simp_all [fib_add_two, Nat.succ_eq_add_one]\n              <;> nlinarith\n        exact h₄ (n + 1)\n      have h₄ : 2 * fib (n + 2) > fib (n + 1) := by\n        have h₅ : ∀ k : ℕ, 2 * fib (k + 2) > fib k := by\n          intro k\n          induction k with\n          | zero => simp [fib_one, fib_two]\n          | succ k ih =>\n            cases k with\n            | zero => simp [fib_one, fib_two, fib_add_two]\n            | succ k =>\n              simp_all [fib_add_two, Nat.succ_eq_add_one]\n              <;> nlinarith\n        have h₆ : 2 * fib (n + 2) > fib (n + 1) := by\n          have h₇ : 2 * fib ((n + 1) + 2) > fib (n + 1) := h₅ (n + 1)\n"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 60,
+          "column": 51
+        },
+        "endPos": {
+          "line": 61,
+          "column": 69
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : n.fib / (2 * (n + 2).fib) = 0\nh₃ : (n + 1).fib ≤ (n + 2).fib\nh₅ : ∀ (k : ℕ), 2 * (k + 2).fib > k.fib\nh₇ : 2 * (n + 1 + 2).fib > (n + 1).fib\n⊢ 2 * (n + 2).fib > (n + 1).fib"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 49,
+          "column": 49
+        },
+        "endPos": {
+          "line": 61,
+          "column": 69
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : n.fib / (2 * (n + 2).fib) = 0\nh₃ : (n + 1).fib ≤ (n + 2).fib\nh₅ : ∀ (k : ℕ), 2 * (k + 2).fib > k.fib\nh₆ : 2 * (n + 2).fib > (n + 1).fib\n⊢ 2 * (n + 2).fib > (n + 1).fib"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 53
+        },
+        "endPos": {
+          "line": 61,
+          "column": 69
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : n.fib / (2 * (n + 2).fib) = 0\nh₃ : (n + 1).fib ≤ (n + 2).fib\nh₄ : 2 * (n + 2).fib > (n + 1).fib\n⊢ (n + 1).fib / (2 * (n + 2).fib) = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 132
+        },
+        "endPos": {
+          "line": 61,
+          "column": 69
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : n.fib / (2 * (n + 2).fib) = 0\nh₂ : (n + 1).fib / (2 * (n + 2).fib) = 0\n⊢ n.fib / (2 * (n + 2).fib) + (n + 1).fib / (2 * (n + 2).fib) + (n + 2).fib / (2 * (n + 2).fib) = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 151
+        },
+        "endPos": {
+          "line": 61,
+          "column": 69
+        },
+        "data": "unsolved goals\nh_main : ∀ (n : ℕ), n.fib / (2 * (n + 2).fib) + (n + 1).fib / (2 * (n + 2).fib) + (n + 2).fib / (2 * (n + 2).fib) = 1\n⊢ ∀ (n : ℕ), n.fib / (2 * (n + 2).fib) + (n + 1).fib / (2 * (n + 2).fib) + (n + 2).fib / (2 * (n + 2).fib) = 1"
+      }
+    ],
+    "error_step": 56,
+    "error_line": 57,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.5809491677209735,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "27d187a49c362b1f90fda7c9d6134eff1578b49ce4785adbe4333b1f4da7f5ad",
+  "pid": "lean_workbook_plus_16755",
+  "arm": 0,
+  "end": 768,
+  "source": "46738c2a8188590a59a3b70dd90a877ea84a4839e633ef27a44a6770a510b67a"
+}

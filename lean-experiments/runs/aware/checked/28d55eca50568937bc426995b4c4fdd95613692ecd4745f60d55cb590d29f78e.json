@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem imo_1964_p1_2 (n : ℕ) : ¬7 ∣ 2 ^ n + 1 := by",
+ "body": "  -- Plan: We will use modular arithmetic to show that 2^n + 1 is never divisible by 7 for any natural number n.\n  have h : ∀ n : ℕ, 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 8 % 7 ∨ 2 ^ n % 7 = 16 % 7 ∨ 2 ^ n % 7 = 32 % 7 := by\n    intro n\n    induction n with\n    | zero => simp\n    | succ n ih =>\n      rcases ih with (h | h | h | h | h | h) <;>\n      simp [pow_succ, Nat.mul_mod, h, Nat.add_mod, Nat.mod_mod]\n      <;>\n      (try omega) <;>\n      (try norm_num) <;>\n      (try omega) <;>\n      (try\n        {\n          omega\n        }) <;>\n      (try\n        {\n          norm_num at *\n          <;> omega\n        })\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 161
+   },
+   "endPos": {
+    "line": 25,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 50
+   },
+   "endPos": {
+    "line": 25,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nh :\n  ∀ (n : ℕ), 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 = 4 ∨ 2 ^ n % 7 = 8 % 7 ∨ 2 ^ n % 7 = 16 % 7 ∨ 2 ^ n % 7 = 32 % 7\n⊢ ¬7 ∣ 2 ^ n + 1"
+  }
+ ],
+ "error_step": 21,
+ "error_line": 22,
+ "audit": null,
+ "seconds": 0.42392073664814234,
+ "limit": 45
+}

@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_3326 :  ∀ a b c : ℝ, a^2 * b^2 + a^2 * c^2 + b^2 * c^2 ≥ 2 * (a^2 * b * c + a * b^2 * c + a * b * c^2) := by",
+ "body": "  -- Plan: Use the non-negativity of squares to prove the inequality.\n  intro a b c\n  have h₁ : 0 ≤ (a * b - a * c)^2 + (a * c - b * c)^2 + (a * b - b * c)^2 := by\n    nlinarith [sq_nonneg (a * b - a * c), sq_nonneg (a * c - b * c), sq_nonneg (a * b - b * c)]\n  -- Expand the squares to relate them to the original inequality.\n  have h₂ : (a * b - a * c)^2 + (a * c - b * c)^2 + (a * b - b * c)^2 = 2 * (a^2 * b^2 + a^2 * c^2 + b^2 * c^2) - 2 * (a^2 * b * c + a * b^2 * c + a * b * c^2) := by\n    ring_nf\n    <;>\n    (try ring_nf) <;>\n    (try nlinarith) <;>\n    (try linarith)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 133
+   },
+   "endPos": {
+    "line": 15,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nh₁ : 0 ≤ (a * b - a * c) ^ 2 + (a * c - b * c) ^ 2 + (a * b - b * c) ^ 2\nh₂ :\n  (a * b - a * c) ^ 2 + (a * c - b * c) ^ 2 + (a * b - b * c) ^ 2 =\n    2 * (a ^ 2 * b ^ 2 + a ^ 2 * c ^ 2 + b ^ 2 * c ^ 2) - 2 * (a ^ 2 * b * c + a * b ^ 2 * c + a * b * c ^ 2)\n⊢ a ^ 2 * b ^ 2 + a ^ 2 * c ^ 2 + b ^ 2 * c ^ 2 ≥ 2 * (a ^ 2 * b * c + a * b ^ 2 * c + a * b * c ^ 2)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.43507797177881
+}

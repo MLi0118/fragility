@@ -1,0 +1,49 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_109 (v : ℕ → ℕ) (h₀ : ∀ n, v n = 2 * n - 1) :\n  (∑ k ∈ Finset.Icc 1 100, v k) % 7 = 4 := by",
+ "body": "  -- Plan: Calculate the sum of v(k) for k from 1 to 100 and find its modulo 7.\n  -- Given v(k) = 2k - 1, we first compute the sum of (2k - 1) for k from 1 to 100.\n  -- The sum of (2k - 1) for k from 1 to n is n². Here, n = 100, so the sum is 100² = 10000.\n  -- Now, compute 10000 mod 7. Since 7 * 1428 = 9996 and 10000 - 9996 = 4, we have 10000 ≡ 4 mod 7.\n  -- Therefore, the sum modulo 7 is 4.\n  have h₁ : (∑ k in Finset.Icc 1 100, v k) = 10000 := by\n    -- Prove that the sum of (2k - 1) for k from 1 to 100 is 10000.\n    have h₂ : (∑ k in Finset.Icc 1 100, v k) = ∑ k in Finset.Icc 1 100, (2 * k - 1) := by\n      apply Finset.sum_congr rfl\n      intro k hk\n      rw [h₀]\n    rw [h₂]\n    -- Use the formula for the sum of the first n odd numbers: ∑ (2k - 1) = n².\n    rfl\n  rw [h₁]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 14,
+    "column": 14
+   },
+   "endPos": {
+    "line": 14,
+    "column": 16
+   },
+   "data": "unused variable `hk`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 20,
+    "column": 12
+   },
+   "endPos": {
+    "line": 20,
+    "column": 182
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'mathd_numbertheory_109' depends on axioms: [propext, Quot.sound, Classical.choice]"
+  }
+ ],
+ "seconds": 0.21682172920554876,
+ "limit": 45
+}

@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_46829 (a x : ℕ) (h : 4 * a * (a + 1) = 8 * x) : ∃ k : ℕ, k * (k + 1) / 2 = x := by",
+ "body": "  -- Plan: We will find a suitable k such that k * (k + 1) / 2 = x.\n  -- We start by analyzing the given equation 4 * a * (a + 1) = 8 * x.\n  -- This can be simplified to a * (a + 1) = 2 * x, and we need to find k such that k * (k + 1) / 2 = x.\n  -- We will use the fact that a * (a + 1) is always even to find a suitable k.\n  have h₁ : a * (a + 1) = 2 * x := by\n    -- Simplify the given equation to a * (a + 1) = 2 * x.\n    ring_nf at h ⊢\n    omega\n  -- We need to find k such that k * (k + 1) / 2 = x.\n  -- We will use the fact that a * (a + 1) is always even to find a suitable k.\n  have h₂ : a * (a + 1) % 2 = 0 := by\n    -- Prove that a * (a + 1) is always even.\n    have h₃ : a * (a + 1) % 2 = 0 := by\n      have h₄ : a % 2 = 0 ∨ a % 2 = 1 := by omega\n      rcases h₄ with (h₄ | h₄) <;> simp [h₄, Nat.mul_mod, Nat.add_mod, Nat.mod_mod]\n      <;> omega\n    exact h₃\n  -- We will use the fact that a * (a + 1) is always even to find a suitable k.\n  have h₃ : ∃ k : ℕ, k * (k + 1) / 2 = x := by\n    -- We will use the fact that a * (a + 1) is always even to find a suitable k.\n    have h₄ : a * (a + 1) = 2 * x := by omega\n    -- We will use the fact that a * (a + 1) is always even to find a suitable k.\n    have h₅ : ∃ k : ℕ, k * (k + 1) / 2 = x := by\n      -- We will use the fact that a * (a + 1) is always even to find a suitable k.\n      use (a + 1) / 2\n      have h₆ : a % 2 = 0 ∨ a % 2 = 1 := by omega\n      rcases h₆ with (h₆ | h₆)\n      · -- Case 1: a is even.\n        have h₇ : a = 2 * ((a + 1) / 2) - 1 := by\n          omega\n        rw [h₇] at h₄\n        ring_nf at h₄ ⊢\n        <;> omega\n      · -- Case 2: a is odd.\n        have h₇ : a = 2 * ((a + 1) / 2) := by\n          omega\n        rw [h₇] at h₄\n        ring_nf at h₄ ⊢\n        <;> omega\n    exact h₅\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 33,
+    "column": 10
+   },
+   "endPos": {
+    "line": 33,
+    "column": 15
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 1\n  b ≥ 0\nwhere\n b := ↑(a * (a + 1)) / 2\n c := ↑(a + 1) / 2"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 36,
+    "column": 12
+   },
+   "endPos": {
+    "line": 36,
+    "column": 17
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  -1 ≤ 2*c - d ≤ 0\n  b ≥ 0\n  b - c ≥ 1\n  d ≥ 0\n  b ≥ 0\nwhere\n b := ↑(a * (a + 1)) / 2\n c := ↑((1 + a) / 2 + ((1 + a) / 2) ^ 2) / 2\n d := ↑(((1 + a) / 2) ^ 2)"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 31,
+    "column": 6
+   },
+   "endPos": {
+    "line": 31,
+    "column": 7
+   },
+   "data": "unsolved goals\ncase h.inl\na x : ℕ\nh : 4 * a * (a + 1) = 8 * x\nh₁ : a * (a + 1) = 2 * x\nh₂ : a * (a + 1) % 2 = 0\nh₆ : a % 2 = 0\nh₇ : a = 2 * ((a + 1) / 2) - 1\nh₄ : (1 + a) / 2 * 2 - 1 + ((1 + a) / 2 * 2 - 1) ^ 2 = x * 2\n⊢ ((1 + a) / 2 + ((1 + a) / 2) ^ 2) / 2 = x"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 39,
+    "column": 10
+   },
+   "endPos": {
+    "line": 39,
+    "column": 15
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  c ≥ 1\nwhere\n b := ↑(a * (a + 1)) / 2\n c := ↑(a + 1) / 2"
+  }
+ ],
+ "error_step": 18,
+ "error_line": 30,
+ "audit": null,
+ "seconds": 0.6835893550887704,
+ "limit": 45
+}

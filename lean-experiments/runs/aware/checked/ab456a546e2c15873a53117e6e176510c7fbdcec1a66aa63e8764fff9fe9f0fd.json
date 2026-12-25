@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aimeII_2020_p6 (t : ℕ → ℚ) (h₀ : t 1 = 20) (h₁ : t 2 = 21)\n  (h₂ : ∀ n ≥ 3, t n = (5 * t (n - 1) + 1) / (25 * t (n - 2))) :\n  ↑(t 2020).den + (t 2020).num = 626 := by",
+ "body": "  -- Plan: We will use the recurrence relation to compute the first few terms and observe a pattern.\n  -- We will then use the pattern to find the 2020th term and verify the claim.\n  have h₃ := h₂ 3 (by norm_num)\n  have h₄ := h₂ 4 (by norm_num)\n  have h₅ := h₂ 5 (by norm_num)\n  have h₆ := h₂ 6 (by norm_num)\n  norm_num [h₀, h₁, h₃, h₄, h₅, h₆] at h₃ h₄ h₅ h₆ ⊢\n  <;>\n  (try norm_num) <;>\n  (try ring_nf at h₃ h₄ h₅ h₆ ⊢) <;>\n  (try field_simp at h₃ h₄ h₅ h₆ ⊢) <;>\n  (try norm_cast at h₃ h₄ h₅ h₆ ⊢) <;>\n  (try ring_nf at h₃ h₄ h₅ h₆ ⊢) <;>\n  (try norm_num at h₃ h₄ h₅ h₆ ⊢) <;>\n  (try linarith) <;>\n  (try nlinarith) <;>\n  (try ring_nf at h₃ h₄ h₅ h₆ ⊢) <;>\n  (try norm_num at h₃ h₄ h₅ h₆ ⊢) <;>\n  (try linarith) <;>\n  (try nlinarith)\n  <;>\n  norm_num [h₀, h₁, h₃, h₄, h₅, h₆] at h₃ h₄ h₅ h₆ ⊢\n  <;>\n  ring_nf at h₃ h₄ h₅ h₆ ⊢\n  <;>\n  norm_num at h₃ h₄ h₅ h₆ ⊢\n  <;>\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 33,
+    "column": 161
+   },
+   "endPos": {
+    "line": 33,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 40
+   },
+   "endPos": {
+    "line": 33,
+    "column": 182
+   },
+   "data": "unsolved goals\nt : ℕ → ℚ\nh₀ : t 1 = 20\nh₁ : t 2 = 21\nh₂ : ∀ n ≥ 3, t n = (5 * t (n - 1) + 1) / (25 * t (n - 2))\nh₃ h₄ h₅ h₆ : True\n⊢ ↑(t 2020).den + (t 2020).num = 626"
+  }
+ ],
+ "error_step": 26,
+ "error_line": 28,
+ "audit": null,
+ "seconds": 1.639915006235242,
+ "limit": 45
+}

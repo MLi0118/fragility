@@ -1,0 +1,72 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_3415 (f : ℝ → ℝ) (hf : ∀ x, f (f x) = 1 - x) : f (1 / 4) + f (3 / 4) = 1 := by",
+ "body": "  -- Plan: Use the given functional equation to derive the value of f(1/4) + f(3/4)\n  have h1 : f (f (1 / 4)) = 1 - (1 / 4 : ℝ) := by\n    apply hf\n  have h2 : f (f (3 / 4)) = 1 - (3 / 4 : ℝ) := by\n    apply hf\n  have h3 : f (1 / 4) + f (3 / 4) = 1 := by\n    have h4 : f (f (1 / 4)) = 3 / 4 := by\n      norm_num at h1 ⊢\n      <;> linarith\n    have h5 : f (f (3 / 4)) = 1 / 4 := by\n      norm_num at h2 ⊢\n      <;> linarith\n    have h6 : f (1 / 4) = 3 / 4 ∨ f (1 / 4) = 1 / 4 := by\n      have h7 : f (f (1 / 4)) = 3 / 4 := by linarith\n      have h8 : f (f (1 / 4)) = 1 - (1 / 4 : ℝ) := by apply hf\n      have h9 : f (1 / 4) = 3 / 4 ∨ f (1 / 4) = 1 / 4 := by\n        apply or_iff_not_imp_left.mpr\n        intro h10\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h10)\n        nlinarith\n      exact h9\n    have h7 : f (3 / 4) = 1 / 4 ∨ f (3 / 4) = 3 / 4 := by\n      have h8 : f (f (3 / 4)) = 1 / 4 := by linarith\n      have h9 : f (f (3 / 4)) = 1 - (3 / 4 : ℝ) := by apply hf\n      have h10 : f (3 / 4) = 1 / 4 ∨ f (3 / 4) = 3 / 4 := by\n        apply or_iff_not_imp_left.mpr\n        intro h11\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h11)\n        nlinarith\n      exact h10\n    -- Consider all combinations of the possible values for f(1/4) and f(3/4)\n    rcases h6 with (h6 | h6) <;> rcases h7 with (h7 | h7) <;> simp [h6, h7] at h4 h5 ⊢ <;> nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 23,
+    "column": 8
+   },
+   "endPos": {
+    "line": 23,
+    "column": 17
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), f (f x) = 1 - x\nh1 : f (f (1 / 4)) = 1 - 1 / 4\nh2 : f (f (3 / 4)) = 1 - 3 / 4\nh4 : f (f (1 / 4)) = 3 / 4\nh5 : f (f (3 / 4)) = 1 / 4\nh7 : f (f (1 / 4)) = 3 / 4\nh8 : f (f (1 / 4)) = 1 - 1 / 4\nh10 : ¬f (1 / 4) = 3 / 4\na✝ : (f (1 / 4) - 3 / 4) * f (1 / 4) < (f (1 / 4) - 3 / 4) * (1 / 4)\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 32,
+    "column": 8
+   },
+   "endPos": {
+    "line": 32,
+    "column": 17
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), f (f x) = 1 - x\nh1 : f (f (1 / 4)) = 1 - 1 / 4\nh2 : f (f (3 / 4)) = 1 - 3 / 4\nh4 : f (f (1 / 4)) = 3 / 4\nh5 : f (f (3 / 4)) = 1 / 4\nh6 : f (1 / 4) = 3 / 4 ∨ f (1 / 4) = 1 / 4\nh8 : f (f (3 / 4)) = 1 / 4\nh9 : f (f (3 / 4)) = 1 - 3 / 4\nh11 : ¬f (3 / 4) = 1 / 4\na✝ : (f (3 / 4) - 1 / 4) * f (3 / 4) < (f (3 / 4) - 1 / 4) * (3 / 4)\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 35,
+    "column": 91
+   },
+   "endPos": {
+    "line": 35,
+    "column": 100
+   },
+   "data": "linarith failed to find a contradiction\ncase inl.inl.h1.h\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), f (f x) = 1 - x\nh1 : f (f (1 / 4)) = 1 - 1 / 4\nh2 : f (f (3 / 4)) = 1 - 3 / 4\nh6 : f (1 / 4) = 3 / 4\nh7 : f (3 / 4) = 1 / 4\nh4 : f (f 4⁻¹) = 3 / 4\nh5 : f 4⁻¹ = 4⁻¹\na✝ : f 4⁻¹ + 4⁻¹ < 1\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 35,
+    "column": 91
+   },
+   "endPos": {
+    "line": 35,
+    "column": 100
+   },
+   "data": "linarith failed to find a contradiction\ncase inr.inl.h1.h\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), f (f x) = 1 - x\nh1 : f (f (1 / 4)) = 1 - 1 / 4\nh2 : f (f (3 / 4)) = 1 - 3 / 4\nh6 : f (1 / 4) = 1 / 4\nh7 : f (3 / 4) = 1 / 4\nh4 : f (f 4⁻¹) = 3 / 4\nh5 : f 4⁻¹ = 4⁻¹\na✝ : f 4⁻¹ + 4⁻¹ < 1\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 41
+   },
+   "endPos": {
+    "line": 35,
+    "column": 100
+   },
+   "data": "unsolved goals\ncase inl.inl\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), f (f x) = 1 - x\nh1 : f (f (1 / 4)) = 1 - 1 / 4\nh2 : f (f (3 / 4)) = 1 - 3 / 4\nh6 : f (1 / 4) = 3 / 4\nh7 : f (3 / 4) = 1 / 4\nh4 : f (f 4⁻¹) = 3 / 4\nh5 : f 4⁻¹ = 4⁻¹\n⊢ f 4⁻¹ + 4⁻¹ = 1\n\ncase inr.inl\nf : ℝ → ℝ\nhf : ∀ (x : ℝ), f (f x) = 1 - x\nh1 : f (f (1 / 4)) = 1 - 1 / 4\nh2 : f (f (3 / 4)) = 1 - 3 / 4\nh6 : f (1 / 4) = 1 / 4\nh7 : f (3 / 4) = 1 / 4\nh4 : f (f 4⁻¹) = 3 / 4\nh5 : f 4⁻¹ = 4⁻¹\n⊢ f 4⁻¹ + 4⁻¹ = 1"
+  }
+ ],
+ "error_step": 19,
+ "error_line": 20,
+ "audit": null,
+ "seconds": 1.5427520908415318,
+ "limit": 45
+}

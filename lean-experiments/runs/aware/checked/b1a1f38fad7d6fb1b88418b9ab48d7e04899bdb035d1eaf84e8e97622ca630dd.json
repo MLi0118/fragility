@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_530 (n k : ℕ) (h₀ : 0 < n ∧ 0 < k) (h₀ : (n : ℝ) / k < 6)\n  (h₁ : (5 : ℝ) < n / k) : 22 ≤ Nat.lcm n k / Nat.gcd n k := by",
+ "body": "  -- Plan: Use the properties of lcm and gcd to show that the ratio is at least 22.\n  have h₂ : 0 < n := by linarith\n  have h₃ : 0 < k := by linarith\n  have h₄ : 0 < n * k := by positivity\n  have h₅ : (n : ℝ) / k < 6 := by assumption\n  have h₆ : (5 : ℝ) < n / k := by assumption\n  field_simp at h₅ h₆\n  rw [div_lt_iff (by positivity)] at h₅\n  rw [lt_div_iff (by positivity)] at h₆\n  norm_cast at h₅ h₆\n  have h₇ : n < 6 * k := by linarith\n  have h₈ : 5 * k < n := by linarith\n  have h₉ : n ≥ 5 * k := by linarith\n  have h₁₀ : k ≤ n := by linarith\n  have h₁₁ : n < 6 * k := by linarith\n  have h₁₂ : n ≥ 5 * k := by linarith\n  have h₁₃ : Nat.lcm n k / Nat.gcd n k ≥ 22 := by\n    -- Use the properties of lcm and gcd to show that the ratio is at least 22.\n    rw [Nat.lcm, Nat.gcd_comm]\n    norm_num\n    apply Nat.le_div_iff_mul_le (by positivity) |>.mpr\n    norm_num\n    nlinarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 36
+   },
+   "endPos": {
+    "line": 25,
+    "column": 46
+   },
+   "data": "failed to prove strict positivity, but it would be possible to prove nonnegativity if desired"
+  }
+ ],
+ "error_step": 19,
+ "error_line": 21,
+ "audit": null,
+ "seconds": 0.9016733849421144,
+ "limit": 45
+}

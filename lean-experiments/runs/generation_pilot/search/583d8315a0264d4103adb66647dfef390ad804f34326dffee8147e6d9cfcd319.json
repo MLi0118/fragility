@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_24342 (p : ℕ) (hp : p.Prime) (hp_mod_4_eq_3 : p ≡ 3 [ZMOD 4]) : ¬∃ (x y z : ℕ), (x ^ 4 + p * y ^ 4 = z ^ 4) := by",
+ "body": "  try\n    rintro ⟨x, y, z, hx⟩\n  try\n    have h₁ := hp.eq_two_or_odd\n  try\n    have h₂ := hp.two_le\n  try\n    have h₃ : (p : ℤ) ≡ 3 [ZMOD 4] := hp_mod_4_eq_3\n  try\n    have h₄ : ¬∃ (x y z : ℕ), (x ^ 4 + p * y ^ 4 = z ^ 4) := by\n      intro h\n      rcases h with ⟨x, y, z, hx⟩\n      have h₅ : x ^ 4 % 4 = 0 ∨ x ^ 4 % 4 = 1 := by\n        have : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n        rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n      have h₆ : y ^ 4 % 4 = 0 ∨ y ^ 4 % 4 = 1 := by\n        have : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n        rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n      have h₇ : z ^ 4 % 4 = 0 ∨ z ^ 4 % 4 = 1 := by\n        have : z % 4 = 0 ∨ z % 4 = 1 ∨ z % 4 = 2 ∨ z % 4 = 3 := by omega\n        rcases this with (h | h | h | h) <;> simp [h, pow_succ, Nat.mul_mod, Nat.add_mod]\n      have h₈ : (p * y ^ 4) % 4 = 0 := by\n        have : (p : ℕ) % 4 = 3 := by\n          rw [Int.ModEq] at h₃\n          omega\n        have : (y ^ 4 : ℕ) % 4 = 0 ∨ (y ^ 4 : ℕ) % 4 = 1 := h₆\n        rcases this with (h₉ | h₉) <;> simp [h₉, Nat.mul_mod, this]\n      have h₉ : (x ^ 4 + p * y ^ 4) % 4 = (x ^ 4 % 4 + 0) % 4 := by\n        omega\n      have h₁₀ : (z ^ 4 : ℕ) % 4 = 0 ∨ (z ^ 4 : ℕ) % 4 = 1 := h₇\n      rcases h₁₀ with (h₁₁ | h₁₁) <;> omega\n  try\n    exact h₄ ⟨x, y, z, hx⟩\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 37,
+    "column": 161
+   },
+   "endPos": {
+    "line": 37,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 138
+   },
+   "endPos": {
+    "line": 37,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase intro.intro.intro\np : ℕ\nhp : p.Prime\nhp_mod_4_eq_3 : ↑p ≡ 3 [ZMOD 4]\nx y z : ℕ\nhx : x ^ 4 + p * y ^ 4 = z ^ 4\nh₁ : p = 2 ∨ p % 2 = 1\nh₂ : 2 ≤ p\nh₃ : ↑p ≡ 3 [ZMOD 4]\n⊢ False"
+  }
+ ],
+ "error_step": 34,
+ "error_line": 34,
+ "audit": null,
+ "seconds": 1.246487507596612
+}

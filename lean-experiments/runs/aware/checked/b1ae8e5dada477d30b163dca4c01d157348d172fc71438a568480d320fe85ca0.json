@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1991_p1 (x y : ℕ) (h₀ : 0 < x ∧ 0 < y) (h₁ : x * y + (x + y) = 71)\n  (h₂ : x ^ 2 * y + x * y ^ 2 = 880) : x ^ 2 + y ^ 2 = 146 := by",
+ "body": "  -- Plan: Use the given equations to find possible values of x and y, then verify the result.\n  have h₃ : x ≤ 71 := by\n    by_contra h\n    have h₄ : x ≥ 72 := by omega\n    have h₅ : y ≤ 71 := by\n      nlinarith\n    interval_cases y <;> norm_num at h₁ h₂ ⊢ <;>\n      (try omega) <;>\n      (try nlinarith) <;>\n      (try\n        {\n          nlinarith\n        }) <;>\n      (try\n        {\n          ring_nf at h₁ h₂ ⊢\n          nlinarith\n        })\n  have h₄ : y ≤ 71 := by\n    by_contra h\n    have h₅ : y ≥ 72 := by omega\n    have h₆ : x ≤ 71 := by\n      nlinarith\n    interval_cases x <;> norm_num at h₁ h₂ ⊢ <;>\n      (try omega) <;>\n      (try nlinarith) <;>\n      (try\n        {\n          nlinarith\n        }) <;>\n      (try\n        {\n          ring_nf at h₁ h₂ ⊢\n          nlinarith\n        })\n  -- We now have bounds on x and y, so we can check all possible values.\n  have h₅ : x ≤ 71 := by omega\n  have h₆ : y ≤ 71 := by omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 43,
+    "column": 161
+   },
+   "endPos": {
+    "line": 43,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 62
+   },
+   "endPos": {
+    "line": 43,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℕ\nh₀ : 0 < x ∧ 0 < y\nh₁ : x * y + (x + y) = 71\nh₂ : x ^ 2 * y + x * y ^ 2 = 880\nh₃ : x ≤ 71\nh₄ : y ≤ 71\nh₅ : x ≤ 71\nh₆ : y ≤ 71\n⊢ x ^ 2 + y ^ 2 = 146"
+  }
+ ],
+ "error_step": 37,
+ "error_line": 39,
+ "audit": null,
+ "seconds": 6.287106188945472,
+ "limit": 45
+}

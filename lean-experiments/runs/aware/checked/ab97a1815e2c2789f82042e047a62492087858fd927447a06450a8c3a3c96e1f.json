@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_247 (t s : ℝ) (n : ℤ) (h₀ : t = 2 * s - s ^ 2) (h₁ : s = n ^ 2 - 2 ^ n + 1)\n  (_ : n = 3) : t = 0 := by",
+ "body": "  -- Plan: 1. Substitute n = 3 into the expression for s.\n  --       2. Calculate s = 3^2 - 2^3 + 1 = 9 - 8 + 1 = 2.\n  --       3. Substitute s = 2 into the expression for t: t = 2 * 2 - 2^2 = 4 - 4 = 0.\n  --       4. Conclude that t = 0.\n  subst_vars\n  norm_num [h₀, h₁, pow_succ, mul_assoc] at *\n  <;>\n  ring_nf at *\n  <;>\n  norm_num at *\n  <;>\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 12
+   },
+   "endPos": {
+    "line": 10,
+    "column": 14
+   },
+   "data": "unknown identifier 'h₀'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 16
+   },
+   "endPos": {
+    "line": 10,
+    "column": 18
+   },
+   "data": "unknown identifier 'h₁'"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 6,
+ "audit": null,
+ "seconds": 0.10718935634940863,
+ "limit": 45
+}

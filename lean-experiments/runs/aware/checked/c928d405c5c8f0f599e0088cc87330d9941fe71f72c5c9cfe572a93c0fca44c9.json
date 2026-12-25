@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_323 (σ : Equiv ℝ ℝ) (h : ∀ x, σ.1 x = x ^ 3 - 8) : σ.2 (σ.1 (σ.2 19)) = 3 := by",
+ "body": "  -- Plan: 1. Compute σ.1 (σ.2 19) using the given property of σ.\n  -- 2. Use the property of σ to find σ.2 (σ.1 (σ.2 19)) = 3.\n  have h₁ : σ.2 (σ.1 (σ.2 19)) = 3 := by\n    -- Step 1: Compute σ.1 (σ.2 19) = (σ.2 19)^3 - 8\n    have h₂ : σ.1 (σ.2 19) = (σ.2 19) ^ 3 - 8 := by\n      rw [h]\n    -- Step 2: Compute σ.2 (σ.1 (σ.2 19)) = σ.2 ((σ.2 19)^3 - 8)\n    have h₃ : σ.2 (σ.1 (σ.2 19)) = σ.2 ((σ.2 19) ^ 3 - 8) := by\n      rw [h₂]\n    rw [h₃]\n    -- Step 3: Use the property of σ to simplify σ.2 ((σ.2 19)^3 - 8)\n    have h₄ : σ.2 ((σ.2 19) ^ 3 - 8) = 3 := by\n      have h₅ : σ.2 (σ.2 19) = 19 := by\n        -- Prove that σ.2 (σ.2 19) = 19 using the property of σ\n        have h₆ := σ.symm_apply_apply (σ.2 19)\n        have h₇ := σ.symm_apply_apply 19\n        simp [h, pow_three] at h₆ h₇ ⊢\n        <;>\n        (try ring_nf at h₆ h₇ ⊢) <;>\n        (try nlinarith [sq_nonneg (σ.2 19 - 2), sq_nonneg (σ.2 19 + 2), sq_nonneg (σ.2 19 ^ 2 - 4),\n          sq_nonneg (σ.2 19 ^ 2 + 4), sq_nonneg (σ.2 19 ^ 2 - 2 * σ.2 19), sq_nonneg (σ.2 19 ^ 2 + 2 * σ.2 19)]) <;>\n        (try linarith) <;>\n        (try nlinarith) <;>\n        (try ring_nf at h₆ h₇ ⊢) <;>\n        (try nlinarith [sq_nonneg (σ.2 19 - 2), sq_nonneg (σ.2 19 + 2), sq_nonneg (σ.2 19 ^ 2 - 4),\n          sq_nonneg (σ.2 19 ^ 2 + 4), sq_nonneg (σ.2 19 ^ 2 - 2 * σ.2 19), sq_nonneg (σ.2 19 ^ 2 + 2 * σ.2 19)])\n      -- Use the simplified form to find σ.2 ((σ.2 19)^3 - 8) = 3\n      have h₆ := σ.symm_apply_apply ((σ.2 19) ^ 3 - 8)\n      have h₇ := σ.symm_apply_apply 3\n      simp [h, pow_three] at h₆ h₇ ⊢\n      <;>\n      (try ring_nf at h₆ h₇ ⊢) <;>\n      (try nlinarith [sq_nonneg (σ.2 19 - 2), sq_nonneg (σ.2 19 + 2), sq_nonneg (σ.2 19 ^ 2 - 4),\n        sq_nonneg (σ.2 19 ^ 2 + 4), sq_nonneg (σ.2 19 ^ 2 - 2 * σ.2 19), sq_nonneg (σ.2 19 ^ 2 + 2 * σ.2 19)]) <;>\n      (try linarith) <;>\n      (try nlinarith) <;>\n      (try ring_nf at h₆ h₇ ⊢) <;>\n      (try nlinarith [sq_nonneg (σ.2 19 - 2), sq_nonneg (σ.2 19 + 2), sq_nonneg (σ.2 19 ^ 2 - 4),\n        sq_nonneg (σ.2 19 ^ 2 + 4), sq_nonneg (σ.2 19 ^ 2 - 2 * σ.2 19), sq_nonneg (σ.2 19 ^ 2 + 2 * σ.2 19)])\n    rw [h₄]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 37
+   },
+   "endPos": {
+    "line": 29,
+    "column": 112
+   },
+   "data": "unsolved goals\nσ : ℝ ≃ ℝ\nh : ∀ (x : ℝ), σ.toFun x = x ^ 3 - 8\nh₂ : σ.toFun (σ.invFun 19) = σ.invFun 19 ^ 3 - 8\nh₃ : σ.invFun (σ.toFun (σ.invFun 19)) = σ.invFun (σ.invFun 19 ^ 3 - 8)\nh₆ h₇ : True\n⊢ σ.symm (σ.symm 19) = 19"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 44
+   },
+   "endPos": {
+    "line": 42,
+    "column": 110
+   },
+   "data": "unsolved goals\nσ : ℝ ≃ ℝ\nh : ∀ (x : ℝ), σ.toFun x = x ^ 3 - 8\nh₂ : σ.toFun (σ.invFun 19) = σ.invFun 19 ^ 3 - 8\nh₃ : σ.invFun (σ.toFun (σ.invFun 19)) = σ.invFun (σ.invFun 19 ^ 3 - 8)\nh₅ : σ.invFun (σ.invFun 19) = 19\nh₆ h₇ : True\n⊢ σ.symm (-8 + σ.symm 19 ^ 3) = 3"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 13,
+ "audit": null,
+ "seconds": 2.416435423307121,
+ "limit": 45
+}

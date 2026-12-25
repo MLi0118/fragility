@@ -1,0 +1,131 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will use the given hypothesis and the fact that the square root of a product is the product of the square roots.\n  intro h\n  have h₁ : Real.sin α ^ 2 + Real.cos α ^ 2 = 1 := by\n    rw [Real.sin_sq_add_cos_sq]\n  have h₂ : Real.sin β ^ 2 + Real.cos β ^ 2 = 1 := by\n    rw [Real.sin_sq_add_cos_sq]\n  have h₃ : Real.sqrt (2 * (Real.sin α ^ 2 + Real.cos α ^ 2)) = Real.sqrt 2 := by\n    rw [h₁]\n    <;> ring_nf\n  have h₄ : Real.sqrt (2 * (Real.sin β ^ 2 + Real.cos β ^ 2)) = Real.sqrt 2 := by\n    rw [h₂]\n    <;> ring_nf\n  have h₅ : Real.sqrt (2 * (Real.sin α ^ 2 + Real.cos α ^ 2)) * Real.sqrt (2 * (Real.sin β ^ 2 + Real.cos β ^ 2)) = Real.sqrt 2 * Real.sqrt 2 := by\n    rw [h₃, h₄]\n  have h₆ : Real.sqrt 2 * Real.sqrt 2 = 2 := by\n    have h₇ : Real.sqrt 2 ≥ 0 := Real.sqrt_nonneg _\n    have h₈ : Real.sqrt 2 * Real.sqrt 2 = 2 := by\n      nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n    exact h₈\n  have h₇ : 2 ≤ Real.sqrt (2 * (Real.sin α ^ 2 + Real.cos α ^ 2)) * Real.sqrt (2 * (Real.sin β ^ 2 + Real.cos β ^ 2)) := by\n    rw [h₅]\n    nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n  exact h₇\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will use the given hypothesis and the fact that the square root of a product is the product of the square roots.\n  intro h\n"
+    },
+    {
+      "start": 3,
+      "end": 4,
+      "text": "  have h₁ : Real.sin α ^ 2 + Real.cos α ^ 2 = 1 := by\n    rw [Real.sin_sq_add_cos_sq]\n"
+    },
+    {
+      "start": 5,
+      "end": 6,
+      "text": "  have h₂ : Real.sin β ^ 2 + Real.cos β ^ 2 = 1 := by\n    rw [Real.sin_sq_add_cos_sq]\n"
+    },
+    {
+      "start": 7,
+      "end": 9,
+      "text": "  have h₃ : Real.sqrt (2 * (Real.sin α ^ 2 + Real.cos α ^ 2)) = Real.sqrt 2 := by\n    rw [h₁]\n    <;> ring_nf\n"
+    },
+    {
+      "start": 10,
+      "end": 12,
+      "text": "  have h₄ : Real.sqrt (2 * (Real.sin β ^ 2 + Real.cos β ^ 2)) = Real.sqrt 2 := by\n    rw [h₂]\n    <;> ring_nf\n"
+    },
+    {
+      "start": 13,
+      "end": 14,
+      "text": "  have h₅ : Real.sqrt (2 * (Real.sin α ^ 2 + Real.cos α ^ 2)) * Real.sqrt (2 * (Real.sin β ^ 2 + Real.cos β ^ 2)) = Real.sqrt 2 * Real.sqrt 2 := by\n    rw [h₃, h₄]\n"
+    },
+    {
+      "start": 15,
+      "end": 19,
+      "text": "  have h₆ : Real.sqrt 2 * Real.sqrt 2 = 2 := by\n    have h₇ : Real.sqrt 2 ≥ 0 := Real.sqrt_nonneg _\n    have h₈ : Real.sqrt 2 * Real.sqrt 2 = 2 := by\n      nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n    exact h₈\n"
+    },
+    {
+      "start": 20,
+      "end": 22,
+      "text": "  have h₇ : 2 ≤ Real.sqrt (2 * (Real.sin α ^ 2 + Real.cos α ^ 2)) * Real.sqrt (2 * (Real.sin β ^ 2 + Real.cos β ^ 2)) := by\n    rw [h₅]\n    nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n"
+    },
+    {
+      "start": 23,
+      "end": 24,
+      "text": "  exact h₇\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 5,
+          "column": 8
+        },
+        "endPos": {
+          "line": 5,
+          "column": 9
+        },
+        "data": "unused variable `h`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 9
+        },
+        "endPos": {
+          "line": 19,
+          "column": 11
+        },
+        "data": "unused variable `h₇`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 4
+        },
+        "endPos": {
+          "line": 12,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 4
+        },
+        "endPos": {
+          "line": 15,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_36127' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 1.7566427076235414,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "60d353b7dad1dc7cd1a70fb6fb89db6766d9ceeede36a4dc6a6451969a05ad4c",
+  "pid": "lean_workbook_plus_36127",
+  "arm": 1,
+  "end": 443,
+  "source": "f188049c8ca09157b4aa728ef3b1f7edc5ab60a58b1252e69bc4a4c434467506"
+}

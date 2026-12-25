@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_19487 (x y z : ℝ) (h1 : x + y + z = 0) (h2 : x*y + y*z + z*x = -3) : x^3*y + y^3*z + z^3*x = -9 := by",
+ "body": "  try\n    have h3 : z = -x - y := by\n      have h3₁ : x + y + z = 0 := h1\n      have h3₂ : z = -x - y := by linarith\n      exact h3₂\n  try\n    have h4 : x^3*y + y^3*z + z^3*x = -9 := by\n      rw [h3]\n      ring_nf at h2 ⊢\n      nlinarith [sq_nonneg (x + y), sq_nonneg (x - y), sq_nonneg (x - 2 * y), sq_nonneg (2 * x - y),\n        sq_nonneg (x + 2 * y), sq_nonneg (2 * x + y), sq_nonneg (x^2 + y^2 + x * y),\n        sq_nonneg (x^2 - y^2), sq_nonneg (x^2 + 2 * x * y + y^2)]\n  try\n    exact h4\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 161
+   },
+   "endPos": {
+    "line": 18,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 126
+   },
+   "endPos": {
+    "line": 18,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y z : ℝ\nh1 : x + y + z = 0\nh2 : x * y + y * z + z * x = -3\nh3 : z = -x - y\n⊢ x ^ 3 * y + y ^ 3 * z + z ^ 3 * x = -9"
+  }
+ ],
+ "error_step": 15,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 2.0612229518592358
+}

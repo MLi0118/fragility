@@ -1,0 +1,90 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use contradiction to prove the statement.\n  have h₂ : 22 ≤ Nat.lcm n k / Nat.gcd n k := by\n    -- Assume the contrary and derive a contradiction.\n    by_contra h\n    -- Use the fact that if the statement is false, then the LCM divided by the GCD is less than 22.\n    have h₃ : Nat.lcm n k / Nat.gcd n k < 22 := by\n      omega\n    -- Use the properties of LCM and GCD to derive a contradiction.\n    have h₄ : n > 0 := by linarith\n    have h₅ : k > 0 := by linarith\n    have h₆ : (n : ℝ) / k < 6 := h₀\n    have h₇ : (5 : ℝ) < n / k := h₁\n    have h₈ : n < 6 * k := by\n      have h₈₁ : (n : ℝ) / k < 6 := h₀\n      have h₈₂ : (n : ℝ) < 6 * k := by\n        have h₈₃ : (k : ℝ) > 0 := by exact_mod_cast h₅\n        have h₈₄ : (n : ℝ) / k < 6 := h₀\n        have h₈₅ : (n : ℝ) < 6 * k := by\n          calc\n            (n : ℝ) = ((n : ℝ) / k) * k := by field_simp [h₅.ne'] <;> ring\n            _ < 6 * k := by\n              have h₈₆ : (n : ℝ) / k < 6 := h₀\n              have h₈₇ : (k : ℝ) > 0 := by exact_mod_cast h₅\n              nlinarith\n            _ = 6 * k := by ring\n        exact h₈₅\n      exact_mod_cast h₈₂\n    have h₉ : n ≥ 5 * k := by\n      have h₉₁ : (5 : ℝ) < n / k := h₁\n      have h₉₂ : (5 : ℝ) * k < n := by\n        have h₉₃ : (k : ℝ) > 0 := by exact_mod_cast h",
+  "steps": [
+    {
+      "start": 1,
+      "end": 31,
+      "text": "  -- Plan: Use contradiction to prove the statement.\n  have h₂ : 22 ≤ Nat.lcm n k / Nat.gcd n k := by\n    -- Assume the contrary and derive a contradiction.\n    by_contra h\n    -- Use the fact that if the statement is false, then the LCM divided by the GCD is less than 22.\n    have h₃ : Nat.lcm n k / Nat.gcd n k < 22 := by\n      omega\n    -- Use the properties of LCM and GCD to derive a contradiction.\n    have h₄ : n > 0 := by linarith\n    have h₅ : k > 0 := by linarith\n    have h₆ : (n : ℝ) / k < 6 := h₀\n    have h₇ : (5 : ℝ) < n / k := h₁\n    have h₈ : n < 6 * k := by\n      have h₈₁ : (n : ℝ) / k < 6 := h₀\n      have h₈₂ : (n : ℝ) < 6 * k := by\n        have h₈₃ : (k : ℝ) > 0 := by exact_mod_cast h₅\n        have h₈₄ : (n : ℝ) / k < 6 := h₀\n        have h₈₅ : (n : ℝ) < 6 * k := by\n          calc\n            (n : ℝ) = ((n : ℝ) / k) * k := by field_simp [h₅.ne'] <;> ring\n            _ < 6 * k := by\n              have h₈₆ : (n : ℝ) / k < 6 := h₀\n              have h₈₇ : (k : ℝ) > 0 := by exact_mod_cast h₅\n              nlinarith\n            _ = 6 * k := by ring\n        exact h₈₅\n      exact_mod_cast h₈₂\n    have h₉ : n ≥ 5 * k := by\n      have h₉₁ : (5 : ℝ) < n / k := h₁\n      have h₉₂ : (5 : ℝ) * k < n := by\n        have h₉₃ : (k : ℝ) > 0 := by exact_mod_cast h"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 35,
+          "column": 37
+        },
+        "endPos": {
+          "line": 35,
+          "column": 53
+        },
+        "data": "mod_cast has type\n  ¬22 ≤ n.lcm k / n.gcd k : Prop\nbut is expected to have type\n  0 < k : Prop"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 34,
+          "column": 36
+        },
+        "endPos": {
+          "line": 35,
+          "column": 53
+        },
+        "data": "unsolved goals\nn k : ℕ\nh₀✝ : 0 < n ∧ 0 < k\nh₀ : ↑n / ↑k < 6\nh₁ : 5 < ↑n / ↑k\nh : ¬22 ≤ n.lcm k / n.gcd k\nh₃ : n.lcm k / n.gcd k < 22\nh₄ : n > 0\nh₅ : k > 0\nh₆ : ↑n / ↑k < 6\nh₇ : 5 < ↑n / ↑k\nh₈ : n < 6 * k\nh₉₁ : 5 < ↑n / ↑k\nh₉₃ : ↑k > 0\n⊢ 5 * ↑k < ↑n"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 32,
+          "column": 27
+        },
+        "endPos": {
+          "line": 35,
+          "column": 53
+        },
+        "data": "unsolved goals\nn k : ℕ\nh₀✝ : 0 < n ∧ 0 < k\nh₀ : ↑n / ↑k < 6\nh₁ : 5 < ↑n / ↑k\nh : ¬22 ≤ n.lcm k / n.gcd k\nh₃ : n.lcm k / n.gcd k < 22\nh₄ : n > 0\nh₅ : k > 0\nh₆ : ↑n / ↑k < 6\nh₇ : 5 < ↑n / ↑k\nh₈ : n < 6 * k\nh₉₁ : 5 < ↑n / ↑k\nh₉₂ : 5 * ↑k < ↑n\n⊢ n ≥ 5 * k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 46
+        },
+        "endPos": {
+          "line": 35,
+          "column": 53
+        },
+        "data": "unsolved goals\nn k : ℕ\nh₀✝ : 0 < n ∧ 0 < k\nh₀ : ↑n / ↑k < 6\nh₁ : 5 < ↑n / ↑k\nh : ¬22 ≤ n.lcm k / n.gcd k\nh₃ : n.lcm k / n.gcd k < 22\nh₄ : n > 0\nh₅ : k > 0\nh₆ : ↑n / ↑k < 6\nh₇ : 5 < ↑n / ↑k\nh₈ : n < 6 * k\nh₉ : n ≥ 5 * k\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 61
+        },
+        "endPos": {
+          "line": 35,
+          "column": 53
+        },
+        "data": "unsolved goals\nn k : ℕ\nh₀✝ : 0 < n ∧ 0 < k\nh₀ : ↑n / ↑k < 6\nh₁ : 5 < ↑n / ↑k\nh₂ : 22 ≤ n.lcm k / n.gcd k\n⊢ 22 ≤ n.lcm k / n.gcd k"
+      }
+    ],
+    "error_step": 27,
+    "error_line": 31,
+    "audit": null
+  },
+  "seconds": 0.6635664543136954,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "18a58561d1b022f85fc453bc72a1eca9d89c335a1ae273ada62f8f80521e649f",
+  "offset": 4,
+  "pid": "mathd_numbertheory_530",
+  "arm": "a",
+  "end": 512,
+  "source": "3219eedaa7c60779a67dd7b7f72a35f63831c29ed53a6126fd83700fb535531b"
+}

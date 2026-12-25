@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_35878 : ¬ ∃ a : ℚ, a = (2 : ℝ)^(1/3) + (4 : ℝ)^(1/3) := by",
+ "body": "  -- Plan: Prove that the sum of the cube roots of 2 and 4 cannot be a rational number.\n  intro h\n  rcases h with ⟨a, ha⟩\n  have h₁ : a = (2 : ℝ)^(1/3) + (4 : ℝ)^(1/3) := by simpa using ha\n  have h₂ : a = (2 : ℝ)^(1/3) + (4 : ℝ)^(1/3) := by simpa using h₁\n  norm_num [pow_one] at h₁ h₂\n  <;>\n  (try norm_num at h₁ h₂) <;>\n  (try simp_all [Rat.cast_add, Rat.cast_one, Rat.cast_mul, Rat.cast_ofNat]) <;>\n  (try norm_num) <;>\n  (try ring_nf at * ) <;>\n  (try field_simp at * ) <;>\n  (try norm_cast at * ) <;>\n  (try norm_num at * ) <;>\n  (try linarith) <;>\n  (try nlinarith [sq_nonneg (a - 1), sq_nonneg (a + 1), sq_nonneg (a ^ 2 - 1), sq_nonneg (a ^ 2 + 1)])\n  <;>\n  (try\n    {\n      norm_num at h₁ h₂\n      <;>\n      simp_all [Rat.cast_add, Rat.cast_one, Rat.cast_mul, Rat.cast_ofNat]\n      <;>\n      norm_num at *\n      <;>\n      nlinarith [sq_nonneg (a - 1), sq_nonneg (a + 1), sq_nonneg (a ^ 2 - 1), sq_nonneg (a ^ 2 + 1)]\n    })\n  <;>\n  (try\n    {\n      norm_num at h₁ h₂\n      <;>\n      simp_all [Rat.cast_add, Rat.cast_one, Rat.cast_mul, Rat.cast_ofNat]\n      <;>\n      norm_num at *\n      <;>\n      nlinarith [sq_nonneg (a - 1), sq_nonneg (a + 1), sq_nonneg (a ^ 2 - 1), sq_nonneg (a ^ 2 + 1)]\n    })\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 42,
+    "column": 161
+   },
+   "endPos": {
+    "line": 42,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 83
+   },
+   "endPos": {
+    "line": 42,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase intro\na : ℚ\nh₂ : a = 2\nha : True\n⊢ False"
+  }
+ ],
+ "error_step": 38,
+ "error_line": 39,
+ "audit": null,
+ "seconds": 0.48231011256575584
+}

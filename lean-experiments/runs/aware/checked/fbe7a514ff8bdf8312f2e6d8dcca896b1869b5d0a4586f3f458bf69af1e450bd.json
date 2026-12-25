@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2010_p10 (p q : ℝ) (a : ℕ → ℝ) (h₀ : ∀ n, a (n + 2) - a (n + 1) = a (n + 1) - a n)\n  (h₁ : a 1 = p) (h₂ : a 2 = 9) (h₃ : a 3 = 3 * p - q) (h₄ : a 4 = 3 * p + q) : a 2010 = 8041 := by",
+ "body": "  -- Plan: Derive a recurrence relation and solve it.\n  have h₅ : ∀ n, a (n + 2) - 2 * a (n + 1) + a n = 0 := by\n    intro n\n    have h₅₁ := h₀ n\n    have h₅₂ := h₀ (n + 1)\n    have h₅₃ := h₀ (n + 2)\n    have h₅₄ := h₀ (n + 3)\n    ring_nf at h₅₁ h₅₂ h₅₃ h₅₄ ⊢\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 97
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\np q : ℝ\na : ℕ → ℝ\nh₀ : ∀ (n : ℕ), a (n + 2) - a (n + 1) = a (n + 1) - a n\nh₁ : a 1 = p\nh₂ : a 2 = 9\nh₃ : a 3 = 3 * p - q\nh₄ : a 4 = 3 * p + q\nh₅ : ∀ (n : ℕ), a (n + 2) - 2 * a (n + 1) + a n = 0\n⊢ a 2010 = 8041"
+  }
+ ],
+ "error_step": 9,
+ "error_line": 10,
+ "audit": null,
+ "seconds": 0.5879084523767233,
+ "limit": 45
+}

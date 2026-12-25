@@ -1,0 +1,45 @@
+{
+  "status": "resource_failure",
+  "body": "  -- Plan: Prove that 233 is the greatest element in the set { n : ℕ | 15 ^ n ∣ 942! }\n  have h₁ : 233 ∈ { n : ℕ | 15 ^ n ∣ 942! } := by\n    -- Prove that 15^233 divides 942!\n    have h₂ : 15 ^ 233 ∣ 942! := by\n      -- Use the fact that 15^233 divides 942!\n      apply Nat.dvd_of_mod_eq_zero\n      rfl\n    exact h₂\n  have h₂ : ∀ n ∈ { n : ℕ | 15 ^ n ∣ 942! }, n ≤ 233 := by\n    -- Prove that for all n in the set, n ≤ 233\n    intro n hn\n    have h₃ : 15 ^ n ∣ 942! := hn\n    by_contra h\n    -- If n > 233, then 15^n does not divide 942!\n    have h₄ : n ≥ 234 := by\n      omega\n    have h₅ : 15 ^ n ∣ 942! := h₃\n    have h₆ : 15 ^ 234 ∣ 942! := by\n      calc\n        15 ^ 234 = 15 ^ 234 := rfl\n        _ ∣ 15 ^ n := by\n          apply pow_dvd_pow _\n          omega\n        _ ∣ 942! := h₅\n    have h₇ : ¬(15 ^ 234 ∣ 942!) := by\n      -- Prove that 15^234 does not divide 942!\n      norm_num [Nat.factorial_succ, Nat.mul_assoc, Nat.dvd_iff_mod_eq_zero, Nat.pow_mod, Nat.mul_mod,\n        Nat.mod_mod, Nat.mod_eq_of_lt]\n      <;> decide\n    exact h₇ h₆\n  exact ⟨h₁, h₂⟩\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 8,
+      "text": "  -- Plan: Prove that 233 is the greatest element in the set { n : ℕ | 15 ^ n ∣ 942! }\n  have h₁ : 233 ∈ { n : ℕ | 15 ^ n ∣ 942! } := by\n    -- Prove that 15^233 divides 942!\n    have h₂ : 15 ^ 233 ∣ 942! := by\n      -- Use the fact that 15^233 divides 942!\n      apply Nat.dvd_of_mod_eq_zero\n      rfl\n    exact h₂\n"
+    },
+    {
+      "start": 9,
+      "end": 30,
+      "text": "  have h₂ : ∀ n ∈ { n : ℕ | 15 ^ n ∣ 942! }, n ≤ 233 := by\n    -- Prove that for all n in the set, n ≤ 233\n    intro n hn\n    have h₃ : 15 ^ n ∣ 942! := hn\n    by_contra h\n    -- If n > 233, then 15^n does not divide 942!\n    have h₄ : n ≥ 234 := by\n      omega\n    have h₅ : 15 ^ n ∣ 942! := h₃\n    have h₆ : 15 ^ 234 ∣ 942! := by\n      calc\n        15 ^ 234 = 15 ^ 234 := rfl\n        _ ∣ 15 ^ n := by\n          apply pow_dvd_pow _\n          omega\n        _ ∣ 942! := h₅\n    have h₇ : ¬(15 ^ 234 ∣ 942!) := by\n      -- Prove that 15^234 does not divide 942!\n      norm_num [Nat.factorial_succ, Nat.mul_assoc, Nat.dvd_iff_mod_eq_zero, Nat.pow_mod, Nat.mul_mod,\n        Nat.mod_mod, Nat.mod_eq_of_lt]\n      <;> decide\n    exact h₇ h₆\n"
+    },
+    {
+      "start": 31,
+      "end": 32,
+      "text": "  exact ⟨h₁, h₂⟩\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 30,
+          "column": 6
+        },
+        "endPos": {
+          "line": 31,
+          "column": 38
+        },
+        "data": "tactic 'simp' failed, nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information"
+      }
+    ],
+    "error_step": 21,
+    "error_line": 27,
+    "audit": null
+  },
+  "source": "50334b4fe5155c105b4259d9d08c02fc43bb934913e7bd00e2e3b0c4cbceb009",
+  "timeout": 45
+}

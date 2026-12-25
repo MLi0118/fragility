@@ -1,0 +1,152 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will show that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n  have h₄ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n    -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n    have h₅ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) := by\n      -- We will show that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i).\n      have h₅₁ : ∀ i ∈ Finset.Icc 1 n, c i ∣ c (m + i) := by\n        intro i hi\n        have h₅₂ : c i = i * (i + 1) := by rw [h₁]\n        have h₅₃ : c (m + i) = (m + i) * (m + i + 1) := by rw [h₁]\n        rw [h₅₂, h₅₃]\n        -- We need to show that i * (i + 1) divides (m + i) * (m + i + 1).\n        -- This is trivially true because i divides m + i and i + 1 divides m + i + 1.\n        have h₅₄ : i ∣ m + i := by\n          use 1 + m / i\n          have h₅₅ : i * (1 + m / i) = m + i := by\n            have h₅₆ : i ∣ m := by\n              -- Since i divides m + i, i divides m.\n              have h₅₇ : i ∣ m + i := by\n                use 1 + m / i\n                have h₅₈ : i * (1 + m / i) = m + i := by\n                  have h₅₉ : i ∣ m + i := by\n                    use 1 + m / i\n                    <;>\n                    simp [Nat.mul_add, Nat.add_mul, Nat.div_add_mod, Nat.mod_eq_of_lt]\n                    <;>\n                    ring_nf at hi ⊢ <;>\n                    omega\n                  omega\n                omega\n              omega\n            have h₅₉ : i ∣ m + i := by\n              use 1 + m / i\n              have h₅₁₀ : i * (1 + m / i) = m + i := by\n                have h₅₁₁ : i ∣ m := by\n                  omega\n                have h₅₁₂ : i * (1 + m / i) = m + i := by\n                  have h₅₁₃ : i * (1 + m / i) = i + i * (m / i) := by\n                    ring\n                  rw [h₅₁₃]\n                  have h₅₁₄ : i * (m / i) = m - (m % i) := by\n                    have h₅₁₅ : i * (m / i) = m - (m % i) := by\n                      have h₅₁₆ := Nat.div_add_mod m i\n                      omega\n                    exact h₅₁₅\n                  rw [h₅₁₄]\n                  have h₅₁₅ : m % i < i := Nat.mod_lt m (Finset.mem_Icc.mp hi).1\n                  omega\n                exact h₅₁₂\n              omega\n            omega\n          omega\n        have h₅₅ : i + 1 ∣ m + i + 1 := by\n          use (m + i + 1) / (i + 1)\n          have h₅₆ : (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1 := by\n            have h₅₇ : i + 1 ∣ m + i + 1 := by\n              -- Since i + 1 divides m + i + 1, we can use the fact that (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1.\n              have h₅₈ : i + 1 ∣ m + i + 1 := by\n                -- Use the fact that i + 1 divides m + i + 1.\n                have h₅₉ : i + 1 ∣ m + i + 1 := by\n                  -- Use the fact that i + 1 divides m + i + 1.\n                  omega\n                exact h₅₉\n              omega\n            have h₅₉ : (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1 := by\n              have h₅₁₀ : (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1 := by\n                have h₅₁₁ : i + 1 ∣ m + i + 1 := by\n                  omega\n                have h₅₁₂ : (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1 := by\n                  rw [Nat.mul_div_cancel' h₅₁₁]\n                exact h₅₁₂\n              exact h₅₁₀\n            exact h₅₉\n          omega\n        -- Since i divides m + i and i + 1 divides m + i + 1, the product i * (i + 1) divides (m + i) * (m + i + 1).\n        exact Nat.dvd_trans (by\n          -- We need to show that i * (i + 1) divides (m + i) * (m + i + 1).\n          -- This is trivially true because i divides m + i and i + 1 divides m + i + 1.\n          simp [Nat.mul_dvd_mul_left, Nat.mul_dvd_mul_right, h₅₄, h₅₅]\n          ) (by\n          -- We need to show that i * (i + 1) divides (m + i) * (m + i + 1).\n          -- This is trivially true because i divides m + i and i + 1 divides m + i + 1.\n          simp [Nat.mul_dvd_mul_left, Nat.mul_dvd_mul_right, h₅₄, h₅₅]\n          )\n      -- We have shown that for each i in the product, c i divides c (m + i).\n      -- Therefore, the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i).\n      have h₅₂ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) := by\n        apply Finset.prod_dvd_prod_of_dvd\n        intro i hi\n        exact h₅₁ i hi\n      exact h₅₂\n    have h₆ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n      -- We will show that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n      have h₆₁ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) := h₅\n      have h₆₂ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n        -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n        have h₆₃ : c k = k * (k + 1) := by rw [h₁]\n        have h₆₄ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n          -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n          have h₆₅ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) := h₅\n          have h₆₆ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n            -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n            have h₆₇ : c k = k * (k + 1) := by rw [h₁]\n            have h₆₈ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n              -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n              have h₆₉ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) := h₅\n              have h₇₀ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n                -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n                have h₇₁ : c k = k * (k + 1) := by rw [h₁]\n                have h₇₂ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n                  -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m +",
+  "steps": [
+    {
+      "start": 1,
+      "end": 110,
+      "text": "  -- Plan: We will show that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n  have h₄ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n    -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n    have h₅ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) := by\n      -- We will show that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i).\n      have h₅₁ : ∀ i ∈ Finset.Icc 1 n, c i ∣ c (m + i) := by\n        intro i hi\n        have h₅₂ : c i = i * (i + 1) := by rw [h₁]\n        have h₅₃ : c (m + i) = (m + i) * (m + i + 1) := by rw [h₁]\n        rw [h₅₂, h₅₃]\n        -- We need to show that i * (i + 1) divides (m + i) * (m + i + 1).\n        -- This is trivially true because i divides m + i and i + 1 divides m + i + 1.\n        have h₅₄ : i ∣ m + i := by\n          use 1 + m / i\n          have h₅₅ : i * (1 + m / i) = m + i := by\n            have h₅₆ : i ∣ m := by\n              -- Since i divides m + i, i divides m.\n              have h₅₇ : i ∣ m + i := by\n                use 1 + m / i\n                have h₅₈ : i * (1 + m / i) = m + i := by\n                  have h₅₉ : i ∣ m + i := by\n                    use 1 + m / i\n                    <;>\n                    simp [Nat.mul_add, Nat.add_mul, Nat.div_add_mod, Nat.mod_eq_of_lt]\n                    <;>\n                    ring_nf at hi ⊢ <;>\n                    omega\n                  omega\n                omega\n              omega\n            have h₅₉ : i ∣ m + i := by\n              use 1 + m / i\n              have h₅₁₀ : i * (1 + m / i) = m + i := by\n                have h₅₁₁ : i ∣ m := by\n                  omega\n                have h₅₁₂ : i * (1 + m / i) = m + i := by\n                  have h₅₁₃ : i * (1 + m / i) = i + i * (m / i) := by\n                    ring\n                  rw [h₅₁₃]\n                  have h₅₁₄ : i * (m / i) = m - (m % i) := by\n                    have h₅₁₅ : i * (m / i) = m - (m % i) := by\n                      have h₅₁₆ := Nat.div_add_mod m i\n                      omega\n                    exact h₅₁₅\n                  rw [h₅₁₄]\n                  have h₅₁₅ : m % i < i := Nat.mod_lt m (Finset.mem_Icc.mp hi).1\n                  omega\n                exact h₅₁₂\n              omega\n            omega\n          omega\n        have h₅₅ : i + 1 ∣ m + i + 1 := by\n          use (m + i + 1) / (i + 1)\n          have h₅₆ : (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1 := by\n            have h₅₇ : i + 1 ∣ m + i + 1 := by\n              -- Since i + 1 divides m + i + 1, we can use the fact that (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1.\n              have h₅₈ : i + 1 ∣ m + i + 1 := by\n                -- Use the fact that i + 1 divides m + i + 1.\n                have h₅₉ : i + 1 ∣ m + i + 1 := by\n                  -- Use the fact that i + 1 divides m + i + 1.\n                  omega\n                exact h₅₉\n              omega\n            have h₅₉ : (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1 := by\n              have h₅₁₀ : (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1 := by\n                have h₅₁₁ : i + 1 ∣ m + i + 1 := by\n                  omega\n                have h₅₁₂ : (i + 1) * ((m + i + 1) / (i + 1)) = m + i + 1 := by\n                  rw [Nat.mul_div_cancel' h₅₁₁]\n                exact h₅₁₂\n              exact h₅₁₀\n            exact h₅₉\n          omega\n        -- Since i divides m + i and i + 1 divides m + i + 1, the product i * (i + 1) divides (m + i) * (m + i + 1).\n        exact Nat.dvd_trans (by\n          -- We need to show that i * (i + 1) divides (m + i) * (m + i + 1).\n          -- This is trivially true because i divides m + i and i + 1 divides m + i + 1.\n          simp [Nat.mul_dvd_mul_left, Nat.mul_dvd_mul_right, h₅₄, h₅₅]\n          ) (by\n          -- We need to show that i * (i + 1) divides (m + i) * (m + i + 1).\n          -- This is trivially true because i divides m + i and i + 1 divides m + i + 1.\n          simp [Nat.mul_dvd_mul_left, Nat.mul_dvd_mul_right, h₅₄, h₅₅]\n          )\n      -- We have shown that for each i in the product, c i divides c (m + i).\n      -- Therefore, the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i).\n      have h₅₂ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) := by\n        apply Finset.prod_dvd_prod_of_dvd\n        intro i hi\n        exact h₅₁ i hi\n      exact h₅₂\n    have h₆ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n      -- We will show that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n      have h₆₁ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) := h₅\n      have h₆₂ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n        -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n        have h₆₃ : c k = k * (k + 1) := by rw [h₁]\n        have h₆₄ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n          -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n          have h₆₅ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) := h₅\n          have h₆₆ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n            -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n            have h₆₇ : c k = k * (k + 1) := by rw [h₁]\n            have h₆₈ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n              -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n              have h₆₉ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) := h₅\n              have h₇₀ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n                -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k.\n                have h₇₁ : c k = k * (k + 1) := by rw [h₁]\n                have h₇₂ : (∏ i ∈ Finset.Icc 1 n, c i) ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k := by\n                  -- We will use the fact that the product ∏ i ∈ Finset.Icc 1 n, c i divides ∏ i ∈ Finset.Icc 1 n, c (m +"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 115,
+          "column": 121
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '{'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 26,
+          "column": 42
+        },
+        "endPos": {
+          "line": 32,
+          "column": 25
+        },
+        "data": "unsolved goals\ncase h\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\ni : ℕ\nhi : i ∈ Finset.Icc 1 n\nh₅₂ : c i = i * (i + 1)\nh₅₃ : c (m + i) = (m + i) * (m + i + 1)\n⊢ m + i = i + i * (m / i)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 114,
+          "column": 98
+        },
+        "endPos": {
+          "line": 114,
+          "column": 100
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ h₆₁ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆₃ : c k = k * (k + 1)\nh₆₅ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆₇ : c k = k * (k + 1)\nh₆₉ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₇₁ : c k = k * (k + 1)\n⊢ ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 111,
+          "column": 96
+        },
+        "endPos": {
+          "line": 114,
+          "column": 100
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ h₆₁ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆₃ : c k = k * (k + 1)\nh₆₅ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆₇ : c k = k * (k + 1)\nh₆₉ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₇₁ : c k = k * (k + 1)\nh₇₂ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k\n⊢ ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 108,
+          "column": 94
+        },
+        "endPos": {
+          "line": 114,
+          "column": 100
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ h₆₁ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆₃ : c k = k * (k + 1)\nh₆₅ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆₇ : c k = k * (k + 1)\nh₆₉ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₇₀ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k\n⊢ ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 105,
+          "column": 92
+        },
+        "endPos": {
+          "line": 114,
+          "column": 100
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ h₆₁ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆₃ : c k = k * (k + 1)\nh₆₅ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆₇ : c k = k * (k + 1)\nh₆₈ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k\n⊢ ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 102,
+          "column": 90
+        },
+        "endPos": {
+          "line": 114,
+          "column": 100
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ h₆₁ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆₃ : c k = k * (k + 1)\nh₆₅ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆₆ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k\n⊢ ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 99,
+          "column": 88
+        },
+        "endPos": {
+          "line": 114,
+          "column": 100
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ h₆₁ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆₃ : c k = k * (k + 1)\nh₆₄ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k\n⊢ ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 96,
+          "column": 85
+        },
+        "endPos": {
+          "line": 114,
+          "column": 100
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ h₆₁ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆₂ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k\n⊢ ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 7,
+          "column": 83
+        },
+        "endPos": {
+          "line": 114,
+          "column": 100
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₅ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i)\nh₆ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k\n⊢ ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 73
+        },
+        "endPos": {
+          "line": 114,
+          "column": 100
+        },
+        "data": "unsolved goals\nk m n : ℕ\nc : ℕ → ℕ\nh₀ : 0 < k ∧ 0 < m ∧ 0 < n\nh₁ : ∀ (s : ℕ), c s = s * (s + 1)\nh₂ : (k + m + 1).Prime\nh₃ : n + 1 < k + m + 1\nh₄ : ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k\n⊢ ∏ i ∈ Finset.Icc 1 n, c i ∣ ∏ i ∈ Finset.Icc 1 n, c (m + i) - c k"
+      }
+    ],
+    "error_step": null,
+    "error_line": 110,
+    "audit": null
+  },
+  "source": "f831bbaed80546f117b7e243d08b8616d3e5cf6fff0c1d12ec60138223277186",
+  "timeout": 45
+}

@@ -1,0 +1,443 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Derive equations for a and r from the given conditions and solve for u 0\n  have h₃ : a * r = 2 := by\n    have h₃₁ : u 1 = a * r ^ 1 := by rw [h₀]\n    have h₃₂ : u 1 = 2 := h₁\n    have h₃₃ : a * r ^ 1 = a * r := by ring\n    have h₃₄ : a * r = 2 := by linarith\n    exact h₃₄\n  have h₄ : a * r ^ 3 = 6 := by\n    have h₄₁ : u 3 = a * r ^ 3 := by rw [h₀]\n    have h₄₂ : u 3 = 6 := h₂\n    have h₄₃ : a * r ^ 3 = 6 := by linarith\n    exact h₄₃\n  have h₅ : a = 2 / r := by\n    have h₅₁ : a * r = 2 := h₃\n    have h₅₂ : r ≠ 0 := by\n      by_contra h\n      rw [h] at h₅₁\n      norm_num at h₅₁\n      <;> linarith\n    field_simp at h₅₁ ⊢\n    <;> nlinarith\n  have h₆ : a * r ^ 3 = 6 := h₄\n  rw [h₅] at h₆\n  have h₇ : (2 / r) * r ^ 3 = 6 := by linarith\n  have h₈ : r ^ 2 = 3 := by\n    have h₈₁ : (2 / r) * r ^ 3 = 6 := h₇\n    have h₈₂ : r ≠ 0 := by\n      by_contra h\n      rw [h] at h₈₁\n      norm_num at h₈₁\n      <;> linarith\n    field_simp at h₈₁\n    <;> ring_nf at h₈₁ ⊢\n    <;> nlinarith [sq_pos_of_ne_zero h₈₂]\n  have h₉ : u 0 = 2 / Real.sqrt 3 ∨ u 0 = -(2 / Real.sqrt 3) := by\n    have h₉₁ : u 0 = a * r ^ 0 := by rw [h₀]\n    have h₉₂ : u 0 = a := by\n      rw [h₉₁]\n      <;> simp\n    rw [h₉₂]\n    have h₉₃ : a = 2 / r := h₅\n    rw [h₉₃]\n    have h₉₄ : r ^ 2 = 3 := h₈\n    have h₉₅ : r = Real.sqrt 3 ∨ r = -Real.sqrt 3 := by\n      have h₉₅₁ : r ^ 2 = 3 := h₈\n      have h₉₅₂ : r = Real.sqrt 3 ∨ r = -Real.sqrt 3 := by\n        apply or_iff_not_imp_left.mpr\n        intro h₉₅₃\n        apply eq_of_sub_eq_zero\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₉₅₃)\n        nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num), Real.sqrt_nonneg 3]\n      exact h₉₅₂\n    cases h₉₅ with\n    | inl h₉₅ =>\n      rw [h₉₅]\n      have h₉₆ : (2 : ℝ) / Real.sqrt 3 = 2 / Real.sqrt 3 := by rfl\n      have h₉₇ : (2 : ℝ) / Real.sqrt 3 = 2 / Real.sqrt 3 := by rfl\n      norm_num at *\n      <;>\n      (try norm_num) <;>\n      (try\n        {\n          field_simp [Real.sqrt_eq_iff_sq_eq]\n          <;> ring_nf\n          <;> norm_num\n          <;>\n          (try\n            {\n              nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n            })\n        }) <;>\n      (try\n        {\n          apply Or.inl\n          <;>\n          field_simp [Real.sqrt_eq_iff_sq_eq]\n          <;> ring_nf\n          <;> norm_num\n          <;>\n          (try\n            {\n              nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n            })\n        }) <;>\n      (try\n        {\n          apply Or.inr\n          <;>\n          field_simp [Real.sqrt_eq_iff_sq_eq]\n          <;> ring_nf\n          <;> norm_num\n          <;>\n          (try\n            {\n              nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n            })\n        })\n    | inr h₉₅ =>\n      rw [h₉₅]\n      have h₉₆ : (2 : ℝ) / -Real.sqrt 3 = -(2 / Real.sqrt 3) := by\n        field_simp [Real.sqrt_eq_iff_sq_eq]\n        <;> ring_nf\n        <;> norm_num\n        <;>\n        (try\n          {\n            nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n          })\n      rw [h₉₆]\n      <;>\n      (try\n        {\n          apply Or.inl\n          <;>\n          field_simp [Real.sqrt_eq_iff_sq_eq]\n          <;> ring_nf\n          <;> norm_num\n          <;>\n          (try\n            {\n              nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n            })\n        }) <;>\n      (try\n        {\n          apply Or.inr\n          <;>\n          field_simp [Real.sqrt_eq_iff_sq_eq]\n          <;> ring_nf\n          <;> norm_num\n          <;>\n          (try\n            {\n              nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n            })\n        })\n  exact h₉\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 7,
+      "text": "  -- Plan: Derive equations for a and r from the given conditions and solve for u 0\n  have h₃ : a * r = 2 := by\n    have h₃₁ : u 1 = a * r ^ 1 := by rw [h₀]\n    have h₃₂ : u 1 = 2 := h₁\n    have h₃₃ : a * r ^ 1 = a * r := by ring\n    have h₃₄ : a * r = 2 := by linarith\n    exact h₃₄\n"
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "text": "  have h₄ : a * r ^ 3 = 6 := by\n    have h₄₁ : u 3 = a * r ^ 3 := by rw [h₀]\n    have h₄₂ : u 3 = 6 := h₂\n    have h₄₃ : a * r ^ 3 = 6 := by linarith\n    exact h₄₃\n"
+    },
+    {
+      "start": 13,
+      "end": 21,
+      "text": "  have h₅ : a = 2 / r := by\n    have h₅₁ : a * r = 2 := h₃\n    have h₅₂ : r ≠ 0 := by\n      by_contra h\n      rw [h] at h₅₁\n      norm_num at h₅₁\n      <;> linarith\n    field_simp at h₅₁ ⊢\n    <;> nlinarith\n"
+    },
+    {
+      "start": 22,
+      "end": 22,
+      "text": "  have h₆ : a * r ^ 3 = 6 := h₄\n"
+    },
+    {
+      "start": 23,
+      "end": 23,
+      "text": "  rw [h₅] at h₆\n"
+    },
+    {
+      "start": 24,
+      "end": 24,
+      "text": "  have h₇ : (2 / r) * r ^ 3 = 6 := by linarith\n"
+    },
+    {
+      "start": 25,
+      "end": 34,
+      "text": "  have h₈ : r ^ 2 = 3 := by\n    have h₈₁ : (2 / r) * r ^ 3 = 6 := h₇\n    have h₈₂ : r ≠ 0 := by\n      by_contra h\n      rw [h] at h₈₁\n      norm_num at h₈₁\n      <;> linarith\n    field_simp at h₈₁\n    <;> ring_nf at h₈₁ ⊢\n    <;> nlinarith [sq_pos_of_ne_zero h₈₂]\n"
+    },
+    {
+      "start": 35,
+      "end": 136,
+      "text": "  have h₉ : u 0 = 2 / Real.sqrt 3 ∨ u 0 = -(2 / Real.sqrt 3) := by\n    have h₉₁ : u 0 = a * r ^ 0 := by rw [h₀]\n    have h₉₂ : u 0 = a := by\n      rw [h₉₁]\n      <;> simp\n    rw [h₉₂]\n    have h₉₃ : a = 2 / r := h₅\n    rw [h₉₃]\n    have h₉₄ : r ^ 2 = 3 := h₈\n    have h₉₅ : r = Real.sqrt 3 ∨ r = -Real.sqrt 3 := by\n      have h₉₅₁ : r ^ 2 = 3 := h₈\n      have h₉₅₂ : r = Real.sqrt 3 ∨ r = -Real.sqrt 3 := by\n        apply or_iff_not_imp_left.mpr\n        intro h₉₅₃\n        apply eq_of_sub_eq_zero\n        apply mul_left_cancel₀ (sub_ne_zero.mpr h₉₅₃)\n        nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num), Real.sqrt_nonneg 3]\n      exact h₉₅₂\n    cases h₉₅ with\n    | inl h₉₅ =>\n      rw [h₉₅]\n      have h₉₆ : (2 : ℝ) / Real.sqrt 3 = 2 / Real.sqrt 3 := by rfl\n      have h₉₇ : (2 : ℝ) / Real.sqrt 3 = 2 / Real.sqrt 3 := by rfl\n      norm_num at *\n      <;>\n      (try norm_num) <;>\n      (try\n        {\n          field_simp [Real.sqrt_eq_iff_sq_eq]\n          <;> ring_nf\n          <;> norm_num\n          <;>\n          (try\n            {\n              nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n            })\n        }) <;>\n      (try\n        {\n          apply Or.inl\n          <;>\n          field_simp [Real.sqrt_eq_iff_sq_eq]\n          <;> ring_nf\n          <;> norm_num\n          <;>\n          (try\n            {\n              nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n            })\n        }) <;>\n      (try\n        {\n          apply Or.inr\n          <;>\n          field_simp [Real.sqrt_eq_iff_sq_eq]\n          <;> ring_nf\n          <;> norm_num\n          <;>\n          (try\n            {\n              nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n            })\n        })\n    | inr h₉₅ =>\n      rw [h₉₅]\n      have h₉₆ : (2 : ℝ) / -Real.sqrt 3 = -(2 / Real.sqrt 3) := by\n        field_simp [Real.sqrt_eq_iff_sq_eq]\n        <;> ring_nf\n        <;> norm_num\n        <;>\n        (try\n          {\n            nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n          })\n      rw [h₉₆]\n      <;>\n      (try\n        {\n          apply Or.inl\n          <;>\n          field_simp [Real.sqrt_eq_iff_sq_eq]\n          <;> ring_nf\n          <;> norm_num\n          <;>\n          (try\n            {\n              nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n            })\n        }) <;>\n      (try\n        {\n          apply Or.inr\n          <;>\n          field_simp [Real.sqrt_eq_iff_sq_eq]\n          <;> ring_nf\n          <;> norm_num\n          <;>\n          (try\n            {\n              nlinarith [Real.sq_sqrt (show 0 ≤ 3 by norm_num)]\n            })\n        })\n"
+    },
+    {
+      "start": 137,
+      "end": 138,
+      "text": "  exact h₉\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 9
+        },
+        "endPos": {
+          "line": 8,
+          "column": 12
+        },
+        "data": "unused variable `h₃₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 9,
+          "column": 9
+        },
+        "endPos": {
+          "line": 9,
+          "column": 12
+        },
+        "data": "unused variable `h₃₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 9
+        },
+        "endPos": {
+          "line": 14,
+          "column": 12
+        },
+        "data": "unused variable `h₄₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 47,
+          "column": 9
+        },
+        "endPos": {
+          "line": 47,
+          "column": 12
+        },
+        "data": "unused variable `h₉₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 49,
+          "column": 11
+        },
+        "endPos": {
+          "line": 49,
+          "column": 15
+        },
+        "data": "unused variable `h₉₅₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 60,
+          "column": 11
+        },
+        "endPos": {
+          "line": 60,
+          "column": 14
+        },
+        "data": "unused variable `h₉₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 61,
+          "column": 11
+        },
+        "endPos": {
+          "line": 61,
+          "column": 14
+        },
+        "data": "unused variable `h₉₇`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 10
+        },
+        "endPos": {
+          "line": 23,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 35,
+          "column": 10
+        },
+        "endPos": {
+          "line": 35,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 64,
+          "column": 6
+        },
+        "endPos": {
+          "line": 64,
+          "column": 20
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 65,
+          "column": 6
+        },
+        "endPos": {
+          "line": 75,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 76,
+          "column": 6
+        },
+        "endPos": {
+          "line": 88,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 89,
+          "column": 6
+        },
+        "endPos": {
+          "line": 101,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 106,
+          "column": 12
+        },
+        "endPos": {
+          "line": 106,
+          "column": 19
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 107,
+          "column": 12
+        },
+        "endPos": {
+          "line": 107,
+          "column": 20
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 109,
+          "column": 8
+        },
+        "endPos": {
+          "line": 112,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 133,
+          "column": 14
+        },
+        "endPos": {
+          "line": 133,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 134,
+          "column": 14
+        },
+        "endPos": {
+          "line": 134,
+          "column": 22
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 136,
+          "column": 10
+        },
+        "endPos": {
+          "line": 139,
+          "column": 14
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 4
+        },
+        "endPos": {
+          "line": 25,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 37,
+          "column": 4
+        },
+        "endPos": {
+          "line": 37,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 38,
+          "column": 4
+        },
+        "endPos": {
+          "line": 38,
+          "column": 7
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 43,
+          "column": 6
+        },
+        "endPos": {
+          "line": 43,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 114,
+          "column": 6
+        },
+        "endPos": {
+          "line": 114,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 118,
+          "column": 10
+        },
+        "endPos": {
+          "line": 118,
+          "column": 13
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 120,
+          "column": 10
+        },
+        "endPos": {
+          "line": 120,
+          "column": 13
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 121,
+          "column": 10
+        },
+        "endPos": {
+          "line": 121,
+          "column": 13
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 122,
+          "column": 10
+        },
+        "endPos": {
+          "line": 122,
+          "column": 13
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 127,
+          "column": 11
+        },
+        "endPos": {
+          "line": 127,
+          "column": 14
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 131,
+          "column": 10
+        },
+        "endPos": {
+          "line": 131,
+          "column": 13
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'amc12b_2003_p6' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 3.4467001194134355,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "5a692cb5d6adff05521f1d723dc8b73e51042cc4fd01ddabc0c838bf39197042",
+  "offset": 4,
+  "pid": "amc12b_2003_p6",
+  "arm": "a",
+  "end": 1413,
+  "source": "c1aea457780a2e102195f35ecb5577d760170f5825eb283af2da9f85f96efb69"
+}

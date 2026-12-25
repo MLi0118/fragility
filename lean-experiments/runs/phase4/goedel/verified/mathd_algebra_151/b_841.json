@@ -1,0 +1,185 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to show that the ceiling of the square root of 27 minus the floor of the square root of 26 equals 1.\n  -- Step 1: Find the integer bounds for the square roots.\n  have h₁ : Int.floor (Real.sqrt 26) = 5 := by\n    -- Prove that the floor of sqrt(26) is 5.\n    have h₁₁ : (5 : ℝ) ≤ Real.sqrt 26 := by\n      -- Show that 5 ≤ sqrt(26).\n      have h₁₁₁ : (5 : ℝ) ^ 2 ≤ 26 := by norm_num\n      apply Real.le_sqrt_of_sq_le\n      <;> norm_num\n    have h₁₂ : Real.sqrt 26 < 6 := by\n      -- Show that sqrt(26) < 6.\n      have h₁₂₁ : (6 : ℝ) ^ 2 > 26 := by norm_num\n      nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show 0 ≤ (26 : ℝ) by norm_num)]\n    -- Combine the inequalities to get the floor value.\n    have h₁₃ : Int.floor (Real.sqrt 26) = 5 := by\n      rw [Int.floor_eq_iff]\n      norm_num at h₁₁ h₁₂ ⊢\n      constructor <;> norm_num <;>\n      (try norm_num) <;>\n      (try linarith) <;>\n      (try nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show 0 ≤ (26 : ℝ) by norm_num)])\n    exact h₁₃\n  have h₂ : Int.ceil (Real.sqrt 27) = 6 := by\n    -- Prove that the ceiling of sqrt(27) is 6.\n    have h₂₁ : (6 : ℝ) - 1 < Real.sqrt 27 := by\n      -- Show that 5 < sqrt(27).\n      have h₂₁₁ : (5 : ℝ) ^ 2 < 27 := by norm_num\n      have h₂₁₂ : Real.sqrt 27 > 5 := by\n        nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num)]\n      linarith\n    have h₂₂ : Real.sqrt 27 ≤ (6 : ℝ) := by\n      -- Show that sqrt(27) ≤ 6.\n      have h₂₂₁ : (6 : ℝ) ^ 2 ≥ 27 := by norm_num\n      nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num)]\n    -- Combine the inequalities to get the ceiling value.\n    have h₂₃ : Int.ceil (Real.sqrt 27) = 6 := by\n      rw [Int.ceil_eq_iff]\n      norm_num at h₂₁ h₂₂ ⊢\n      constructor <;> norm_num <;>\n      (try norm_num) <;>\n      (try linarith) <;>\n      (try nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num)])\n    exact h₂₃\n  -- Step 2: Substitute the values and simplify.\n  rw [h₁, h₂]\n  <;> norm_num\n  <;> simp_all [Int.ceil_eq_iff, Int.floor_eq_iff]\n  <;> norm_num\n  <;> linarith [Real.sqrt_nonneg 27, Real.sqrt_nonneg 26, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num),\n    Real.sq_sqrt (show 0 ≤ (26 : ℝ) by norm_num)]\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 22,
+      "text": "  -- Plan: We need to show that the ceiling of the square root of 27 minus the floor of the square root of 26 equals 1.\n  -- Step 1: Find the integer bounds for the square roots.\n  have h₁ : Int.floor (Real.sqrt 26) = 5 := by\n    -- Prove that the floor of sqrt(26) is 5.\n    have h₁₁ : (5 : ℝ) ≤ Real.sqrt 26 := by\n      -- Show that 5 ≤ sqrt(26).\n      have h₁₁₁ : (5 : ℝ) ^ 2 ≤ 26 := by norm_num\n      apply Real.le_sqrt_of_sq_le\n      <;> norm_num\n    have h₁₂ : Real.sqrt 26 < 6 := by\n      -- Show that sqrt(26) < 6.\n      have h₁₂₁ : (6 : ℝ) ^ 2 > 26 := by norm_num\n      nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show 0 ≤ (26 : ℝ) by norm_num)]\n    -- Combine the inequalities to get the floor value.\n    have h₁₃ : Int.floor (Real.sqrt 26) = 5 := by\n      rw [Int.floor_eq_iff]\n      norm_num at h₁₁ h₁₂ ⊢\n      constructor <;> norm_num <;>\n      (try norm_num) <;>\n      (try linarith) <;>\n      (try nlinarith [Real.sqrt_nonneg 26, Real.sq_sqrt (show 0 ≤ (26 : ℝ) by norm_num)])\n    exact h₁₃\n"
+    },
+    {
+      "start": 23,
+      "end": 43,
+      "text": "  have h₂ : Int.ceil (Real.sqrt 27) = 6 := by\n    -- Prove that the ceiling of sqrt(27) is 6.\n    have h₂₁ : (6 : ℝ) - 1 < Real.sqrt 27 := by\n      -- Show that 5 < sqrt(27).\n      have h₂₁₁ : (5 : ℝ) ^ 2 < 27 := by norm_num\n      have h₂₁₂ : Real.sqrt 27 > 5 := by\n        nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num)]\n      linarith\n    have h₂₂ : Real.sqrt 27 ≤ (6 : ℝ) := by\n      -- Show that sqrt(27) ≤ 6.\n      have h₂₂₁ : (6 : ℝ) ^ 2 ≥ 27 := by norm_num\n      nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num)]\n    -- Combine the inequalities to get the ceiling value.\n    have h₂₃ : Int.ceil (Real.sqrt 27) = 6 := by\n      rw [Int.ceil_eq_iff]\n      norm_num at h₂₁ h₂₂ ⊢\n      constructor <;> norm_num <;>\n      (try norm_num) <;>\n      (try linarith) <;>\n      (try nlinarith [Real.sqrt_nonneg 27, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num)])\n    exact h₂₃\n"
+    },
+    {
+      "start": 44,
+      "end": 51,
+      "text": "  -- Step 2: Substitute the values and simplify.\n  rw [h₁, h₂]\n  <;> norm_num\n  <;> simp_all [Int.ceil_eq_iff, Int.floor_eq_iff]\n  <;> norm_num\n  <;> linarith [Real.sqrt_nonneg 27, Real.sqrt_nonneg 26, Real.sq_sqrt (show 0 ≤ (27 : ℝ) by norm_num),\n    Real.sq_sqrt (show 0 ≤ (26 : ℝ) by norm_num)]\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 11
+        },
+        "endPos": {
+          "line": 10,
+          "column": 15
+        },
+        "data": "unused variable `h₁₁₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 11
+        },
+        "endPos": {
+          "line": 15,
+          "column": 15
+        },
+        "data": "unused variable `h₁₂₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 30,
+          "column": 11
+        },
+        "endPos": {
+          "line": 30,
+          "column": 15
+        },
+        "data": "unused variable `h₂₁₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 36,
+          "column": 11
+        },
+        "endPos": {
+          "line": 36,
+          "column": 15
+        },
+        "data": "unused variable `h₂₂₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 24,
+          "column": 6
+        },
+        "endPos": {
+          "line": 24,
+          "column": 89
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 45,
+          "column": 6
+        },
+        "endPos": {
+          "line": 45,
+          "column": 89
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 50,
+          "column": 6
+        },
+        "endPos": {
+          "line": 50,
+          "column": 50
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 51,
+          "column": 6
+        },
+        "endPos": {
+          "line": 51,
+          "column": 14
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 52,
+          "column": 6
+        },
+        "endPos": {
+          "line": 53,
+          "column": 49
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 6
+        },
+        "endPos": {
+          "line": 12,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 49,
+          "column": 2
+        },
+        "endPos": {
+          "line": 49,
+          "column": 5
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'mathd_algebra_151' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 0.7667885096743703,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "6c5d418c545fd5dbc0ec35e543069491568ec225444affa39843732bcdc49461",
+  "offset": 3,
+  "pid": "mathd_algebra_151",
+  "arm": "b",
+  "end": 841,
+  "source": "0557c5f44137107e4f9395ef684556593d31560c7adabfe126255f966baa44bc"
+}

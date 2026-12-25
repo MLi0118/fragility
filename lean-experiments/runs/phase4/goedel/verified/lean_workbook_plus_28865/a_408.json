@@ -1,0 +1,95 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: We will use the trigonometric identity tan(90 - x) = cot x = 1 / tan x\n  have h_main : ∀ x : ℝ, Real.tan (90 - x) * Real.tan x = 1 := by\n    intro x\n    have h1 : Real.tan (90 - x) = 1 / Real.tan x := by\n      rw [Real.tan_eq_sin_div_cos]\n      rw [Real.tan_eq_sin_div_cos]\n      have h2 : Real.sin (90 - x) = Real.cos x := by\n        rw [Real.sin_sub, Real.sin_pi_div_two]\n        <;> simp [Real.cos_pi_div_two]\n        <;> ring_nf\n        <;> field_simp\n      have h3 : Real.cos (90 - x) = Real.sin x := by\n        rw [Real.cos_sub, Real.cos_pi_div_two]\n        <;> simp [Real.sin_pi_div_two]\n        <;> ring_nf\n        <;> field_simp\n      rw [h2, h3]\n      by_cases h4 : Real.tan x = 0 <;>\n        field_simp [h4, Real.tan_eq_sin_div_cos]\n      <;>\n        ring_nf\n      <;>\n        simp_all [Real.tan_eq_sin_div_cos]\n      <;>\n        field_simp [h4]\n      <;>\n        ring_nf\n      <;>\n        linarith\n    rw [h1]\n    by_cases h5 : Real.tan x = 0 <;>\n      field_simp [h5]\n    <;>\n      ring_nf\n    <;>\n      simp_all [Real.tan_eq_sin_div_cos]\n    <;>\n      field_simp [h5]\n    <;>\n      ring_nf\n    <;>\n      linarith\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 42,
+      "text": "  -- Plan: We will use the trigonometric identity tan(90 - x) = cot x = 1 / tan x\n  have h_main : ∀ x : ℝ, Real.tan (90 - x) * Real.tan x = 1 := by\n    intro x\n    have h1 : Real.tan (90 - x) = 1 / Real.tan x := by\n      rw [Real.tan_eq_sin_div_cos]\n      rw [Real.tan_eq_sin_div_cos]\n      have h2 : Real.sin (90 - x) = Real.cos x := by\n        rw [Real.sin_sub, Real.sin_pi_div_two]\n        <;> simp [Real.cos_pi_div_two]\n        <;> ring_nf\n        <;> field_simp\n      have h3 : Real.cos (90 - x) = Real.sin x := by\n        rw [Real.cos_sub, Real.cos_pi_div_two]\n        <;> simp [Real.sin_pi_div_two]\n        <;> ring_nf\n        <;> field_simp\n      rw [h2, h3]\n      by_cases h4 : Real.tan x = 0 <;>\n        field_simp [h4, Real.tan_eq_sin_div_cos]\n      <;>\n        ring_nf\n      <;>\n        simp_all [Real.tan_eq_sin_div_cos]\n      <;>\n        field_simp [h4]\n      <;>\n        ring_nf\n      <;>\n        linarith\n    rw [h1]\n    by_cases h5 : Real.tan x = 0 <;>\n      field_simp [h5]\n    <;>\n      ring_nf\n    <;>\n      simp_all [Real.tan_eq_sin_div_cos]\n    <;>\n      field_simp [h5]\n    <;>\n      ring_nf\n    <;>\n      linarith\n"
+    },
+    {
+      "start": 43,
+      "end": 44,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 11,
+          "column": 26
+        },
+        "endPos": {
+          "line": 11,
+          "column": 45
+        },
+        "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (π / 2).sin\nx : ℝ\n⊢ sin 90 * x.cos - cos 90 * x.sin = x.cos"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 26
+        },
+        "endPos": {
+          "line": 16,
+          "column": 45
+        },
+        "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (π / 2).cos\nx : ℝ\nh2 : (90 - x).sin = x.cos\n⊢ cos 90 * x.cos + sin 90 * x.sin = x.sin"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 6
+        },
+        "endPos": {
+          "line": 41,
+          "column": 21
+        },
+        "data": "simp made no progress"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 45,
+          "column": 6
+        },
+        "endPos": {
+          "line": 45,
+          "column": 14
+        },
+        "data": "linarith failed to find a contradiction\ncase pos\nx : ℝ\nh1 : (90 - x).sin / (90 - x).cos = x.cos / x.sin\nh5 : x.sin = 0 ∨ x.cos = 0\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 63
+        },
+        "endPos": {
+          "line": 45,
+          "column": 14
+        },
+        "data": "unsolved goals\ncase pos\nx : ℝ\nh1 : (90 - x).sin / (90 - x).cos = x.cos / x.sin\nh5 : x.sin = 0 ∨ x.cos = 0\n⊢ False"
+      }
+    ],
+    "error_step": 7,
+    "error_line": 8,
+    "audit": null
+  },
+  "seconds": 0.24908768013119698,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "95b45f70e146d356c2ba73004aae3b19eeb6de4b95b780408d243b84deefc67c",
+  "offset": 3,
+  "pid": "lean_workbook_plus_28865",
+  "arm": "a",
+  "end": 408,
+  "source": "0011065c5c5c34296b3d269335939b00b145958ef2648020e59a5407d13aedab"
+}

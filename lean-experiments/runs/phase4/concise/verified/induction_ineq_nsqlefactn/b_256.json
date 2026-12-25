@@ -1,0 +1,59 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove by induction on n ≥ 4 that n² ≤ n!\n  have h₁ : ∀ k : ℕ, 4 ≤ k → k ^ 2 ≤ k ! := by\n    intro k hk\n    induction' hk with k hk IH\n    · -- Base case: k = 4\n      norm_num [Nat.factorial]\n    · -- Inductive step: assume true for k, prove for k + 1\n      cases k with\n      | zero => contradiction -- k cannot be zero since hk : 4 ≤ k\n      | succ k' =>\n        cases k' with\n        | zero => contradiction -- k cannot be one since hk : 4 ≤ k\n        | succ k'' =>\n          cases k'' with\n          | zero => contradiction -- k cannot be two since hk : 4 ≤ k\n          | succ k''' =>\n            cases k''' with\n            | zero => contradiction -- k cannot be three since hk : 4 ≤ k\n            | succ k'''' =>\n              simp_all [Nat.factorial, Nat.mul_assoc]\n              <;>\n                nlinarith\n  -- Apply the general result to n\n  have h₂ : n ^ 2 ≤ n ! := h",
+  "steps": [
+    {
+      "start": 1,
+      "end": 22,
+      "text": "  -- Plan: Prove by induction on n ≥ 4 that n² ≤ n!\n  have h₁ : ∀ k : ℕ, 4 ≤ k → k ^ 2 ≤ k ! := by\n    intro k hk\n    induction' hk with k hk IH\n    · -- Base case: k = 4\n      norm_num [Nat.factorial]\n    · -- Inductive step: assume true for k, prove for k + 1\n      cases k with\n      | zero => contradiction -- k cannot be zero since hk : 4 ≤ k\n      | succ k' =>\n        cases k' with\n        | zero => contradiction -- k cannot be one since hk : 4 ≤ k\n        | succ k'' =>\n          cases k'' with\n          | zero => contradiction -- k cannot be two since hk : 4 ≤ k\n          | succ k''' =>\n            cases k''' with\n            | zero => contradiction -- k cannot be three since hk : 4 ≤ k\n            | succ k'''' =>\n              simp_all [Nat.factorial, Nat.mul_assoc]\n              <;>\n                nlinarith\n"
+    },
+    {
+      "start": 23,
+      "end": 24,
+      "text": "  -- Apply the general result to n\n  have h₂ : n ^ 2 ≤ n ! := h"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 27,
+          "column": 27
+        },
+        "endPos": {
+          "line": 27,
+          "column": 28
+        },
+        "data": "unknown identifier 'h'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 72
+        },
+        "endPos": {
+          "line": 27,
+          "column": 28
+        },
+        "data": "unsolved goals\nn : ℕ\nh₀ : 4 ≤ n\nh₁ : ∀ (k : ℕ), 4 ≤ k → k ^ 2 ≤ k !\nh₂ : n ^ 2 ≤ n !\n⊢ n ^ 2 ≤ n !"
+      }
+    ],
+    "error_step": 22,
+    "error_line": 24,
+    "audit": null
+  },
+  "seconds": 0.5060648350045085,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "a742b0874da34720b30e7773bca8b4b8cb1ebd0c86365a5329eb915db12cc7ef",
+  "offset": 3,
+  "pid": "induction_ineq_nsqlefactn",
+  "arm": "b",
+  "end": 256,
+  "source": "edfbd1853336f3091c2499504249832f3cbdaf35c0e62615202f19bea8810dfe"
+}

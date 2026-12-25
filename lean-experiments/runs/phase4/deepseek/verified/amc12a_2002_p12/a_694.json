@@ -1,0 +1,116 @@
+{
+  "status": "resource_failure",
+  "body": "  -- Plan:\n  -- 1. Expand the given functions and use the fact that f(a) = 0 and f(b) = 0 to set up equations.\n  -- 2. Subtract the two equations to eliminate the constant term and solve for k.\n  -- 3. Use the fact that a and b are distinct primes to simplify the equations and find k.\n  have h₄ := h₀ a\n  have h₅ := h₀ b\n  simp [h₁.1, h₁.2] at h₄ h₅\n  have h₆ : (a : ℝ) ≠ b := by exact_mod_cast h₂\n  have h₇ : (a : ℝ) ^ 2 - 63 * a + k = 0 := by linarith\n  have h₈ : (b : ℝ) ^ 2 - 63 * b + k = 0 := by linarith\n  have h₉ : (a : ℝ) ^ 2 - b ^ 2 - 63 * a + 63 * b = 0 := by linarith\n  have h₁₀ : ((a : ℝ) - b) * ((a : ℝ) + b) - 63 * (a - b) = 0 := by linarith\n  have h₁₁ : ((a : ℝ) - b) * ((a : ℝ) + b - 63) = 0 := by linarith\n  have h₁₂ : (a : ℝ) + b - 63 = 0 ∨ (a : ℝ) - b = 0 := by apply eq_zero_or_eq_zero_of_mul_eq_zero; linarith\n  cases h₁₂ with\n  | inl h₁₂ =>\n    have h₁₃ : (a : ℝ) + b = 63 := by linarith\n    have h₁₄ : a + b = 63 := by exact_mod_cast h₁₃\n    have h₁₅ : a ≤ 63 := by linarith [Nat.Prime.two_le h₃.1, Nat.Prime.two_le h₃.2]\n    have h₁₆ : b ≤ 63 := by linarith [Nat.Prime.two_le h₃.1, Nat.Prime.two_le h₃.2]\n    interval_cases a <;> interval_cases b <;> norm_num at h₃ h₁₄ ⊢ <;> simp_all (config := {decide := true})\n    <;> nlinarith\n  | inr h₁₂ =>\n    have h₁₃ : (a : ℝ) - b = 0 := by linarith\n    have h₁₄ : a = b := by linarith\n    exfalso\n    exact h₂ h₁₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan:\n  -- 1. Expand the given functions and use the fact that f(a) = 0 and f(b) = 0 to set up equations.\n  -- 2. Subtract the two equations to eliminate the constant term and solve for k.\n  -- 3. Use the fact that a and b are distinct primes to simplify the equations and find k.\n  have h₄ := h₀ a\n"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "text": "  have h₅ := h₀ b\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  simp [h₁.1, h₁.2] at h₄ h₅\n"
+    },
+    {
+      "start": 8,
+      "end": 8,
+      "text": "  have h₆ : (a : ℝ) ≠ b := by exact_mod_cast h₂\n"
+    },
+    {
+      "start": 9,
+      "end": 9,
+      "text": "  have h₇ : (a : ℝ) ^ 2 - 63 * a + k = 0 := by linarith\n"
+    },
+    {
+      "start": 10,
+      "end": 10,
+      "text": "  have h₈ : (b : ℝ) ^ 2 - 63 * b + k = 0 := by linarith\n"
+    },
+    {
+      "start": 11,
+      "end": 11,
+      "text": "  have h₉ : (a : ℝ) ^ 2 - b ^ 2 - 63 * a + 63 * b = 0 := by linarith\n"
+    },
+    {
+      "start": 12,
+      "end": 12,
+      "text": "  have h₁₀ : ((a : ℝ) - b) * ((a : ℝ) + b) - 63 * (a - b) = 0 := by linarith\n"
+    },
+    {
+      "start": 13,
+      "end": 13,
+      "text": "  have h₁₁ : ((a : ℝ) - b) * ((a : ℝ) + b - 63) = 0 := by linarith\n"
+    },
+    {
+      "start": 14,
+      "end": 14,
+      "text": "  have h₁₂ : (a : ℝ) + b - 63 = 0 ∨ (a : ℝ) - b = 0 := by apply eq_zero_or_eq_zero_of_mul_eq_zero; linarith\n"
+    },
+    {
+      "start": 15,
+      "end": 28,
+      "text": "  cases h₁₂ with\n  | inl h₁₂ =>\n    have h₁₃ : (a : ℝ) + b = 63 := by linarith\n    have h₁₄ : a + b = 63 := by exact_mod_cast h₁₃\n    have h₁₅ : a ≤ 63 := by linarith [Nat.Prime.two_le h₃.1, Nat.Prime.two_le h₃.2]\n    have h₁₆ : b ≤ 63 := by linarith [Nat.Prime.two_le h₃.1, Nat.Prime.two_le h₃.2]\n    interval_cases a <;> interval_cases b <;> norm_num at h₃ h₁₄ ⊢ <;> simp_all (config := {decide := true})\n    <;> nlinarith\n  | inr h₁₂ =>\n    have h₁₃ : (a : ℝ) - b = 0 := by linarith\n    have h₁₄ : a = b := by linarith\n    exfalso\n    exact h₂ h₁₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 11,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 71
+        },
+        "endPos": {
+          "line": 25,
+          "column": 108
+        },
+        "data": "tactic 'simp' failed, nested error:\n(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 91
+        },
+        "endPos": {
+          "line": 25,
+          "column": 107
+        },
+        "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 28,
+          "column": 4
+        },
+        "endPos": {
+          "line": 28,
+          "column": 8
+        },
+        "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      }
+    ],
+    "error_step": 17,
+    "error_line": 21,
+    "audit": null
+  },
+  "seconds": 11.226184695959091,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "2ae7d67bce7e5d12b3baca8011eb8cb24ec5e7c5825a1beab1d11fcd8577b4dc",
+  "offset": 4,
+  "pid": "amc12a_2002_p12",
+  "arm": "a",
+  "end": 694,
+  "source": "31ffba3a93484c15df3299bc7214702c42e19c64452a10cb602e11feab2382b9"
+}

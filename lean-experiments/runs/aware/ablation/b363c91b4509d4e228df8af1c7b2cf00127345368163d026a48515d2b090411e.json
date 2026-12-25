@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_22 : Real.logb (5 ^ 2) (5 ^ 4) = 2 := by",
+ "body": "  -- Plan: Use the definition of logb and simplify using logarithm properties\n  have h₁ : Real.logb (5 ^ 2) (5 ^ 4) = Real.log (5 ^ 4) / Real.log (5 ^ 2) := by\n    rw [Real.logb]\n    <;> simp [Real.log_rpow]\n    <;> ring_nf\n  rw [h₁]\n  have h₂ : Real.log (5 ^ 4) = 4 * Real.log 5 := by\n    rw [Real.log_pow]\n    <;> ring_nf\n  have h₃ : Real.log (5 ^ 2) = 2 * Real.log 5 := by\n    rw [Real.log_pow]\n    <;> ring_nf\n  rw [h₂, h₃]\n  have h₄ : Real.log 5 ≠ 0 := by\n    -- Prove that the natural logarithm of 5 is not zero\n    have h₅ : Real.log 5 > 0 := Real.log_pos (by norm_num)\n    linarith",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 60
+   },
+   "endPos": {
+    "line": 20,
+    "column": 12
+   },
+   "data": "unsolved goals\nh₁ : (5 ^ 2).logb (5 ^ 4) = (5 ^ 4).log / (5 ^ 2).log\nh₂ : (5 ^ 4).log = 4 * Real.log 5\nh₃ : (5 ^ 2).log = 2 * Real.log 5\nh₄ : Real.log 5 ≠ 0\n⊢ 4 * Real.log 5 / (2 * Real.log 5) = 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 2.302804384380579,
+ "limit": 45
+}

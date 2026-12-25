@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2010_p22 (x : ℝ) : 49 ≤ ∑ k ∈ (Finset.Icc (1:ℤ) (119:ℤ)), abs (k * x - 1) := by",
+ "body": "  -- Plan: Show that the sum of absolute values is minimized when x is chosen such that each term |k * x - 1| is minimized.\n  -- This is achieved when x = 1/k for each k, but since x is the same for all k, we approximate by choosing x = 0.\n  -- For x = 0, each term |k * 0 - 1| = 1, so the sum is 119 * 1 = 119.\n  -- However, we need to show a lower bound of 49, which is less than 119.\n  -- Therefore, we need to find a better x that minimizes the sum more effectively.\n  -- Let's choose x such that the sum of absolute values is minimized.\n  have h₀ : ∑ k ∈ Finset.Icc (1:ℤ) (119:ℤ), abs (k * x - 1) ≥ 49 := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  exact h₀\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 11,
+    "column": 167
+   },
+   "endPos": {
+    "line": 11,
+    "column": 171
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 4
+   },
+   "endPos": {
+    "line": 11,
+    "column": 172
+   },
+   "data": "unsolved goals\nx : ℝ\n⊢ 49 ≤ ∑ x_1 ∈ Finset.Icc 1 119, |-1 + ↑x_1 * x|"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 8,
+ "audit": null,
+ "seconds": 0.6925253262743354
+}

@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_49384 : ∃ l : ℝ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, n ≥ N → |(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) - l| < ε := by",
+ "body": "  -- Plan:\n  -- 1. We need to find a limit `l` such that for every `ε > 0`, there exists `N` such that for all `n ≥ N`, the absolute difference between the term and `l` is less than `ε`.\n  -- 2. We use the fact that the product of binomial coefficients is related to the binomial theorem and the symmetry of the binomial coefficients.\n  -- 3. We choose `l = 1` as the limit, which is the value we expect based on the symmetry and properties of binomial coefficients.\n  use 1\n  intro ε εpos\n  use 1\n  intro n hn\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 152
+   },
+   "endPos": {
+    "line": 12,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase h\nε : ℝ\nεpos : 0 < ε\nn : ℕ\nhn : n ≥ 1\n⊢ |↑(∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) - 1| < ε"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.7028935803100467
+}

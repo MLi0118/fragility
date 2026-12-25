@@ -1,0 +1,101 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Prove that sin x * cos x = (t² - 1) / 2 and |t| ≤ sqrt(2)\n  have h1 : sin x * cos x = (t^2 - 1) / 2 := by\n    have h2 : t^2 = (sin x + cos x)^2 := by rw [ht]\n    have h3 : t^2 = sin x ^ 2 + cos x ^ 2 + 2 * sin x * cos x := by\n      rw [h2]\n      ring_nf\n      <;> nlinarith [sin_sq_add_cos_sq x]\n    have h4 : sin x ^ 2 + cos x ^ 2 = 1 := by rw [sin_sq_add_cos_sq]\n    have h5 : t^2 = 1 + 2 * sin x * cos x := by\n      linarith\n    have h6 : sin x * cos x = (t^2 - 1) / 2 := by\n      linarith\n    exact h6\n  \n  have h7 : |t| ≤ Real.sqrt 2 := by\n    have h8 : t = sin x + cos x := ht\n    have h9 : t ^ 2 ≤ 2 := by\n      have h10 : t ^ 2 = (sin x + cos x) ^ 2 := by rw [h8]\n      have h11 : (sin x + cos x) ^ 2 ≤ 2 := by\n        nlinarith [sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x),\n          sq_nonneg (sin x + cos x - Real.sqrt 2), sq_nonneg (sin x + cos x + Real.sqrt 2)]\n      nlinarith\n    have h12 : |t| ≤ Real.sqrt 2 := by\n      have h13 : t ^ 2 ≤ 2 := h9\n      have h14 : |t| ≤ Real.sqrt 2 := by\n        apply abs_le_sqrt\n        nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n      exact h14\n    exact h12\n  \n  exact ⟨h1, h7⟩\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 13,
+      "text": "  -- Plan: Prove that sin x * cos x = (t² - 1) / 2 and |t| ≤ sqrt(2)\n  have h1 : sin x * cos x = (t^2 - 1) / 2 := by\n    have h2 : t^2 = (sin x + cos x)^2 := by rw [ht]\n    have h3 : t^2 = sin x ^ 2 + cos x ^ 2 + 2 * sin x * cos x := by\n      rw [h2]\n      ring_nf\n      <;> nlinarith [sin_sq_add_cos_sq x]\n    have h4 : sin x ^ 2 + cos x ^ 2 = 1 := by rw [sin_sq_add_cos_sq]\n    have h5 : t^2 = 1 + 2 * sin x * cos x := by\n      linarith\n    have h6 : sin x * cos x = (t^2 - 1) / 2 := by\n      linarith\n    exact h6\n"
+    },
+    {
+      "start": 14,
+      "end": 29,
+      "text": "  \n  have h7 : |t| ≤ Real.sqrt 2 := by\n    have h8 : t = sin x + cos x := ht\n    have h9 : t ^ 2 ≤ 2 := by\n      have h10 : t ^ 2 = (sin x + cos x) ^ 2 := by rw [h8]\n      have h11 : (sin x + cos x) ^ 2 ≤ 2 := by\n        nlinarith [sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x),\n          sq_nonneg (sin x + cos x - Real.sqrt 2), sq_nonneg (sin x + cos x + Real.sqrt 2)]\n      nlinarith\n    have h12 : |t| ≤ Real.sqrt 2 := by\n      have h13 : t ^ 2 ≤ 2 := h9\n      have h14 : |t| ≤ Real.sqrt 2 := by\n        apply abs_le_sqrt\n        nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n      exact h14\n    exact h12\n"
+    },
+    {
+      "start": 30,
+      "end": 32,
+      "text": "  \n  exact ⟨h1, h7⟩\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 7,
+          "column": 9
+        },
+        "endPos": {
+          "line": 7,
+          "column": 11
+        },
+        "data": "unused variable `h3`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 9
+        },
+        "endPos": {
+          "line": 12,
+          "column": 11
+        },
+        "data": "unused variable `h5`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 11
+        },
+        "endPos": {
+          "line": 27,
+          "column": 14
+        },
+        "data": "unused variable `h13`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 10
+        },
+        "endPos": {
+          "line": 10,
+          "column": 41
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_46977' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 1.586598881520331,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "b73d3fc7902066f549c24b0132aa4c09b99a75eee5b07c6441e0477ad0fa7fb6",
+  "pid": "lean_workbook_plus_46977",
+  "arm": 1,
+  "end": 495,
+  "source": "8b4c86588e665833b95515b382985af3ee5510f05c8102e48cf9a00c29269cee"
+}

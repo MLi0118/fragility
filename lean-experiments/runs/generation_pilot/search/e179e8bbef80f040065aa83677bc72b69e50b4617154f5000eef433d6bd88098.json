@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_451 (σ : Equiv ℝ ℝ) (h₀ : σ.2 (-15) = 0) (h₁ : σ.2 0 = 3) (h₂ : σ.2 3 = 9)\n    (h₃ : σ.2 9 = 20) : σ.1 (σ.1 9) = 0 := by",
+ "body": "  try\n    have h₄ : σ.1 0 = 9 := by\n      have h₄₁ : σ.2 (σ.1 0) = σ.2 9 := by\n        have h₄₂ := σ.symm_apply_apply 0\n        simp_all [Equiv.symm_apply_apply]\n        <;> linarith\n      have h₄₂ : σ.2 (σ.1 0) = 20 := by\n        rw [h₄₁]\n        exact h₃\n      have h₄₃ : σ.2 9 = 20 := h₃\n      have h₄₄ : σ.2 (σ.1 0) = σ.2 9 := by linarith\n      have h₄₅ : σ.1 0 = 9 := by\n        apply σ.injective\n        simp_all [Equiv.symm_apply_apply]\n        <;> linarith\n      exact h₄₅\n  try\n    have h₅ : σ.1 (σ.1 9) = 0 := by\n      have h₅₁ : σ.1 9 = 0 := by\n        have h₅₂ : σ.2 (σ.1 9) = σ.2 0 := by\n          have h₅₃ := σ.symm_apply_apply 9\n          simp_all [Equiv.symm_apply_apply]\n          <;> linarith\n        have h₅₄ : σ.2 (σ.1 9) = 3 := by\n          rw [h₅₂]\n          exact h₁\n        have h₅₅ : σ.2 9 = 20 := h₃\n        have h₅₆ : σ.2 (σ.1 9) = 3 := h₅₄\n        have h₅₇ : σ.1 9 = 0 := by\n          apply σ.injective\n          simp_all [Equiv.symm_apply_apply]\n          <;> linarith\n        exact h₅₇\n      rw [h₅₁]\n      have h₅₈ : σ.1 0 = 9 := h₄\n      have h₅₉ : σ.1 (σ.1 9) = σ.1 0 := by\n        rw [h₅₁]\n        <;> simp [h₅₈]\n        <;> linarith\n      rw [h₅₉]\n      linarith\n  try\n    exact h₅\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 43
+   },
+   "endPos": {
+    "line": 48,
+    "column": 182
+   },
+   "data": "unsolved goals\nσ : ℝ ≃ ℝ\nh₀ : σ.invFun (-15) = 0\nh₁ : σ.invFun 0 = 3\nh₂ : σ.invFun 3 = 9\nh₃ : σ.invFun 9 = 20\n⊢ σ.toFun (σ.toFun 9) = 0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.0923266289755702
+}

@@ -1,0 +1,65 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Simplify the goal using the given condition h₁\n  have h₂ : 1 / a + 1 / b + 1 / c = 1 := h₁\n  have h₃ : a * b + b * c + c * a ≥ 3 * (a + b + c) / (1 / a + 1 / b + 1 / c) := by\n    -- Use the given condition h₂ to simplify the denominator\n    have h₄ : 3 * (a + b + c) / (1 / a + 1 / b + 1 / c) = 3 * (a + b + c) / 1 := by\n      rw [h₂]\n      <;> ring\n    rw [h₄]\n    -- Use the fact that 1 / a + 1 / b + 1 / c = 1 to simplify the goal\n    have h₅ : 3 * (a + b + c) / 1 = 3 * (a + b + c) := by\n      ring\n    rw [h₅]\n    -- Use the AM-GM inequality to prove the goal\n    have h₆ : a * b + b * c + c * a ≥ 3 * (a + b + c) := by\n      -- Use nlinarith to prove the inequality\n      have h₇ : 0 < a := by linarith\n      have h₈ : 0 < b := by linarith\n      have h₉ : 0 < c := by linarith\n      have h₁₀ : 0 < a * b := by positivity\n      have h₁₁ : 0 < b * c := by positivity\n      have h₁₂ : 0 < c * a := by positivity\n      field_simp [h₇.ne', h₈.ne', h₉.ne'] at h₂\n      nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n        sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b)]\n    linarith\n  exact h₃\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Simplify the goal using the given condition h₁\n  have h₂ : 1 / a + 1 / b + 1 / c = 1 := h₁\n"
+    },
+    {
+      "start": 3,
+      "end": 25,
+      "text": "  have h₃ : a * b + b * c + c * a ≥ 3 * (a + b + c) / (1 / a + 1 / b + 1 / c) := by\n    -- Use the given condition h₂ to simplify the denominator\n    have h₄ : 3 * (a + b + c) / (1 / a + 1 / b + 1 / c) = 3 * (a + b + c) / 1 := by\n      rw [h₂]\n      <;> ring\n    rw [h₄]\n    -- Use the fact that 1 / a + 1 / b + 1 / c = 1 to simplify the goal\n    have h₅ : 3 * (a + b + c) / 1 = 3 * (a + b + c) := by\n      ring\n    rw [h₅]\n    -- Use the AM-GM inequality to prove the goal\n    have h₆ : a * b + b * c + c * a ≥ 3 * (a + b + c) := by\n      -- Use nlinarith to prove the inequality\n      have h₇ : 0 < a := by linarith\n      have h₈ : 0 < b := by linarith\n      have h₉ : 0 < c := by linarith\n      have h₁₀ : 0 < a * b := by positivity\n      have h₁₁ : 0 < b * c := by positivity\n      have h₁₂ : 0 < c * a := by positivity\n      field_simp [h₇.ne', h₈.ne', h₉.ne'] at h₂\n      nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n        sq_nonneg (a * b - b * c), sq_nonneg (b * c - c * a), sq_nonneg (c * a - a * b)]\n    linarith\n"
+    },
+    {
+      "start": 26,
+      "end": 27,
+      "text": "  exact h₃\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 10
+        },
+        "endPos": {
+          "line": 13,
+          "column": 14
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_72797' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 6,
+  "seconds": 4.0848984234035015,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "061eb0d9d517ff9f93b3e5a95c0c2f7042806e295ad79ffbea55c88998dde91c",
+  "pid": "lean_workbook_plus_72797",
+  "arm": 0,
+  "end": 486,
+  "source": "c315acb144a23850970b1fbf3ad804e405e5a28062a164a04ef413bad7fae575"
+}

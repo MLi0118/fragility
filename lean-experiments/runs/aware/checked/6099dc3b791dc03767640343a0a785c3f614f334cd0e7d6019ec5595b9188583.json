@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_51508 {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) (hAB : A * B = A) (hBA : B * A = B) : (A - B) ^ 2 = 0 := by",
+ "body": "  -- Plan: Use the given conditions to simplify (A - B)^2\n  have h1 : (A - B) ^ 2 = A * A - A * B - B * A + B * B := by\n    -- Expand (A - B)^2 using matrix algebra\n    calc\n      (A - B) ^ 2 = (A - B) * (A - B) := by simp [pow_two]\n      _ = A * A - A * B - B * A + B * B := by\n        -- Use the distributive property and simplify\n        simp [Matrix.mul_sub, Matrix.sub_mul, pow_two, add_mul, mul_add, mul_comm, mul_left_comm, mul_assoc]\n        <;> abel\n        <;> simp_all [Matrix.mul_add, Matrix.add_mul, pow_two, mul_assoc, mul_comm, mul_left_comm]\n        <;> abel\n        <;> simp_all [Matrix.mul_add, Matrix.add_mul, pow_two, mul_assoc, mul_comm, mul_left_comm]\n        <;> abel\n      _ = A * A - A * B - B * A + B * B := by rfl\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 161
+   },
+   "endPos": {
+    "line": 18,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 131
+   },
+   "endPos": {
+    "line": 18,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\nh1 : (A - B) ^ 2 = A * A - A * B - B * A + B * B\n⊢ (A - B) ^ 2 = 0"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 1.219148900359869,
+ "limit": 45
+}

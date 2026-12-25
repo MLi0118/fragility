@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_50748 (n : ℕ) (x y : ℕ → ℕ) (h₁ : ∑ i in Finset.range n, x i ≥ y i) (h₂ : y i ≥ x i ^ 2) : x i ^ 2 * y i ≤ y i ^ 2 ∧ y i ^ 2 ≤ (∑ i in Finset.range n, x i) ^ 2 := by",
+ "body": "  -- Plan: We need to prove two inequalities:\n  -- 1. x_i^2 * y_i ≤ y_i^2\n  -- 2. y_i^2 ≤ (∑ x_j)^2\n  have h₃ : x i ^ 2 * y i ≤ y i ^ 2 := by\n    have h₄ : y i ≥ x i ^ 2 := h₂\n    have h₅ : x i ^ 2 * y i ≤ y i * y i := by\n      nlinarith\n    have h₆ : y i * y i = y i ^ 2 := by ring\n    rw [h₆] at h₅\n    exact h₅\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 190
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\ni n : ℕ\nx y : ℕ → ℕ\nh₁ : ∑ i ∈ Finset.range n, x i ≥ y i\nh₂ : y i ≥ x i ^ 2\nh₃ : x i ^ 2 * y i ≤ y i ^ 2\n⊢ x i ^ 2 * y i ≤ y i ^ 2 ∧ y i ^ 2 ≤ (∑ i ∈ Finset.range n, x i) ^ 2"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 11,
+ "audit": null,
+ "seconds": 0.8910218784585595
+}

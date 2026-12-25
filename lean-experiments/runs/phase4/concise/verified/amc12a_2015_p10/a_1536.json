@@ -1,0 +1,64 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Find all integer solutions (x, y) to the equation x + y + xy = 80 with 0 < y < x\n  -- Step 1: Rearrange the equation to find a relationship between x and y\n  have h₃ : x * y + x + y = 80 := by linarith\n  have h₄ : x > 0 := by linarith\n  -- Step 2: Solve for x in terms of y or vice versa\n  have h₅ : x * (y + 1) + (y + 1) = 81 := by linarith\n  have h₆ : (x + 1) * (y + 1) = 81 := by linarith\n  -- Step 3: Find all factor pairs of 81\n  have h₇ : x + 1 = 81 ∨ x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81 := by\n    have h₇₁ : (x + 1 : ℤ) ∣ 81 := by\n      use y + 1\n      linarith\n    have h₇₂ : x + 1 = 81 ∨ x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81 := by\n      have h₇₃ : x + 1 = 81 ∨ x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81 := by\n        rw [← Int.natAbs_dvd_natAbs] at h₇₁\n        -- Convert the divisibility condition to natural numbers\n        have h₇₄ : (x + 1 : ℤ).natAbs ∣ 81 := by\n          simpa [Int.natAbs] using h₇₁\n        -- Find all divisors of 81\n        have h₇₅ : (x + 1 : ℤ).natAbs = 1 ∨ (x + 1 : ℤ).natAbs = 3 ∨ (x + 1 : ℤ).natAbs = 9 ∨ (x + 1 : ℤ).natAbs = 27 ∨ (x + 1 : ℤ).natAbs = 81 := by\n          have h₇₆ : (x + 1 : ℤ).natAbs ∣ 81 := h₇₄\n          have h₇₇ : (x + 1 : ℤ).natAbs ≤ 81 := Nat.le_of_dvd (by norm_num) h₇₆\n          interval_cases (x + 1 : ℤ).natAbs <;> norm_num at h₇₆ ⊢ <;> omega\n        -- Convert back to integers\n        rcases h₇₅ with (h₇₅ | h₇₅ | h₇₅ | h₇₅ | h₇₅) <;>\n          (try omega) <;>\n          (try {\n            have h₇₈ : x + 1 = 1 ∨ x + 1 = -1 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          }) <;>\n          (try {\n            have h₇₈ : x + 1 = 3 ∨ x + 1 = -3 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          }) <;>\n          (try {\n            have h₇₈ : x + 1 = 9 ∨ x + 1 = -9 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          }) <;>\n          (try {\n            have h₇₈ : x + 1 = 27 ∨ x + 1 = -27 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          }) <;>\n          (try {\n            have h₇₈ : x + 1 = 81 ∨ x + 1 = -81 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          })\n        <;> omega\n      exact h₇₃\n    exact h₇₂\n  -- Step 4: Check each possible value of x + 1 to find x and y\n  rcases h₇ with (h₇ | h₇ | h₇ | h₇ | h₇ | h₇ | h₇ | h₇ | h₇ | h₇) <;>\n    (try {\n      have h₈ : x = 26 := by\n        nlinarith\n      exact h₈\n    }) <;>\n    (try {\n      have h₈ : x = 26 := by\n        nlinarith\n      exact h₈\n    }) <;>\n    (try {\n      have h₈ : x = 26 := by\n        nlinarith\n      exact h₈\n    }) <;>\n    (try {\n      have h₈ : x = 26 := by\n        nlinarith\n      exact h₈\n    }) <;>\n    (try {\n      have h₈ : x = 26 := by\n        nlinarith\n      exact h₈\n    }) <;>\n   ",
+  "steps": [
+    {
+      "start": 1,
+      "end": 3,
+      "text": "  -- Plan: Find all integer solutions (x, y) to the equation x + y + xy = 80 with 0 < y < x\n  -- Step 1: Rearrange the equation to find a relationship between x and y\n  have h₃ : x * y + x + y = 80 := by linarith\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₄ : x > 0 := by linarith\n"
+    },
+    {
+      "start": 5,
+      "end": 6,
+      "text": "  -- Step 2: Solve for x in terms of y or vice versa\n  have h₅ : x * (y + 1) + (y + 1) = 81 := by linarith\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  have h₆ : (x + 1) * (y + 1) = 81 := by linarith\n"
+    },
+    {
+      "start": 8,
+      "end": 54,
+      "text": "  -- Step 3: Find all factor pairs of 81\n  have h₇ : x + 1 = 81 ∨ x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81 := by\n    have h₇₁ : (x + 1 : ℤ) ∣ 81 := by\n      use y + 1\n      linarith\n    have h₇₂ : x + 1 = 81 ∨ x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81 := by\n      have h₇₃ : x + 1 = 81 ∨ x + 1 = 27 ∨ x + 1 = 9 ∨ x + 1 = 3 ∨ x + 1 = 1 ∨ x + 1 = -1 ∨ x + 1 = -3 ∨ x + 1 = -9 ∨ x + 1 = -27 ∨ x + 1 = -81 := by\n        rw [← Int.natAbs_dvd_natAbs] at h₇₁\n        -- Convert the divisibility condition to natural numbers\n        have h₇₄ : (x + 1 : ℤ).natAbs ∣ 81 := by\n          simpa [Int.natAbs] using h₇₁\n        -- Find all divisors of 81\n        have h₇₅ : (x + 1 : ℤ).natAbs = 1 ∨ (x + 1 : ℤ).natAbs = 3 ∨ (x + 1 : ℤ).natAbs = 9 ∨ (x + 1 : ℤ).natAbs = 27 ∨ (x + 1 : ℤ).natAbs = 81 := by\n          have h₇₆ : (x + 1 : ℤ).natAbs ∣ 81 := h₇₄\n          have h₇₇ : (x + 1 : ℤ).natAbs ≤ 81 := Nat.le_of_dvd (by norm_num) h₇₆\n          interval_cases (x + 1 : ℤ).natAbs <;> norm_num at h₇₆ ⊢ <;> omega\n        -- Convert back to integers\n        rcases h₇₅ with (h₇₅ | h₇₅ | h₇₅ | h₇₅ | h₇₅) <;>\n          (try omega) <;>\n          (try {\n            have h₇₈ : x + 1 = 1 ∨ x + 1 = -1 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          }) <;>\n          (try {\n            have h₇₈ : x + 1 = 3 ∨ x + 1 = -3 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          }) <;>\n          (try {\n            have h₇₈ : x + 1 = 9 ∨ x + 1 = -9 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          }) <;>\n          (try {\n            have h₇₈ : x + 1 = 27 ∨ x + 1 = -27 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          }) <;>\n          (try {\n            have h₇₈ : x + 1 = 81 ∨ x + 1 = -81 := by\n              omega\n            rcases h₇₈ with (h₇₈ | h₇₈) <;> simp [h₇₈] at h₇₁ ⊢ <;> omega\n          })\n        <;> omega\n      exact h₇₃\n    exact h₇₂\n"
+    },
+    {
+      "start": 55,
+      "end": 82,
+      "text": "  -- Step 4: Check each possible value of x + 1 to find x and y\n  rcases h₇ with (h₇ | h₇ | h₇ | h₇ | h₇ | h₇ | h₇ | h₇ | h₇ | h₇) <;>\n    (try {\n      have h₈ : x = 26 := by\n        nlinarith\n      exact h₈\n    }) <;>\n    (try {\n      have h₈ : x = 26 := by\n        nlinarith\n      exact h₈\n    }) <;>\n    (try {\n      have h₈ : x = 26 := by\n        nlinarith\n      exact h₈\n    }) <;>\n    (try {\n      have h₈ : x = 26 := by\n        nlinarith\n      exact h₈\n    }) <;>\n    (try {\n      have h₈ : x = 26 := by\n        nlinarith\n      exact h₈\n    }) <;>\n   "
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 6,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 85,
+          "column": 3
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '['"
+      }
+    ],
+    "error_step": null,
+    "error_line": 82,
+    "audit": null
+  },
+  "seconds": 8.218201811425388,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "45c147d5b1c0ab39a74052ec652037aab619af6d6477e99bb3ee36799706516a",
+  "offset": 3,
+  "pid": "amc12a_2015_p10",
+  "arm": "a",
+  "end": 1536,
+  "source": "048c24e1074bacad9aff21f4434e5100782a64c9e03825ba93b7d0f5fafebcc5"
+}

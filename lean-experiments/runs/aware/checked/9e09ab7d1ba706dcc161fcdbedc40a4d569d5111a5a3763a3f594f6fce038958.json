@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_5776 (x y z : ℂ) (h : x * y * z = (1 - x) * (1 - y) * (1 - z)) :\n  2 * x * y * z + x + y + z = x * y + y * z + z * x + 1 := by",
+ "body": "  -- Plan: Expand the given equation and simplify to match the target expression.\n  have h1 : 2 * x * y * z + x + y + z = x * y + y * z + z * x + 1 := by\n    have h2 : x * y * z = (1 - x) * (1 - y) * (1 - z) := h\n    have h3 : 2 * x * y * z + x + y + z = x * y + y * z + z * x + 1 := by\n      -- Expand the right-hand side of the given equation\n      ring_nf at h2 ⊢\n      -- Simplify the equation using the expanded form\n      rw [← sub_eq_zero]\n      ring_nf at h2 ⊢\n      -- Use the given equation to simplify further\n      rw [h2]\n      <;> ring_nf\n      <;> simp [Complex.ext_iff, pow_two, pow_three, Complex.ext_iff, pow_two, pow_three]\n      <;> ring_nf at *\n      <;> norm_num at *\n      <;>\n      (try\n        {\n          constructor <;> nlinarith [sq_nonneg (x.re - 1 / 2), sq_nonneg (x.im - 1 / 2), sq_nonneg (y.re - 1 / 2), sq_nonneg (y.im - 1 / 2), sq_nonneg (z.re - 1 / 2), sq_nonneg (z.im - 1 / 2), sq_nonneg (x.re + y.re + z.re - 1), sq_nonneg (x.im + y.im + z.im - 1)]\n        }) <;>\n      (try\n        {\n          nlinarith [sq_nonneg (x.re - 1 / 2), sq_nonneg (x.im - 1 / 2), sq_nonneg (y.re - 1 / 2), sq_nonneg (y.im - 1 / 2), sq_nonneg (z.re - 1 / 2), sq_nonneg (z.im - 1 / 2), sq_nonneg (x.re + y.re + z.re - 1), sq_nonneg (x.im + y.im + z.im - 1)]\n        })\n    exact h3\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 8,
+    "column": 71
+   },
+   "endPos": {
+    "line": 28,
+    "column": 10
+   },
+   "data": "unsolved goals\nx y z : ℂ\nh2 h : x * y * z = 1 - x + (x * y - x * y * z) + (x * z - y) + (y * z - z)\n⊢ 1 - x.re + (x.re * y.re - x.re * y.re * z.re * 2) + x.re * y.im * z.im * 2 + (x.re * z.re - y.re) +\n              y.re * x.im * z.im * 2 +\n            (y.re * z.re - x.im * y.im) +\n          (x.im * y.im * z.re * 2 - x.im * z.im) +\n        (-(y.im * z.im) - z.re) =\n      0 ∧\n    -(x.re * y.re * z.im * 2) + (x.re * y.im - x.re * y.im * z.re * 2) + x.re * z.im +\n                (y.re * x.im - y.re * x.im * z.re * 2) +\n              (y.re * z.im - x.im) +\n            x.im * y.im * z.im * 2 +\n          (x.im * z.re - y.im) +\n        (y.im * z.re - z.im) =\n      0"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 4.09484207816422,
+ "limit": 45
+}

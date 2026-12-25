@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_66779 (x y : ℝ)\n  (h₀ : y ≠ 0)\n  (h₁ : 72 * x^3 + 4 * x * y^2 = 11 * y^3) :\n  72 * (x / y)^3 + 4 * (x / y) - 11 = 0 ∧ x = 2 * y := by",
+ "body": "  try\n    have h₂ : 72 * (x / y)^3 + 4 * (x / y) - 11 = 0 := by\n      have h₃ : y ≠ 0 := h₀\n      have h₄ : 72 * x ^ 3 + 4 * x * y ^ 2 = 11 * y ^ 3 := h₁\n      have h₅ : 72 * (x / y) ^ 3 + 4 * (x / y) - 11 = 0 := by\n        have h₆ : 72 * (x / y) ^ 3 + 4 * (x / y) - 11 = (72 * x ^ 3 + 4 * x * y ^ 2 - 11 * y ^ 3) / y ^ 3 := by\n          field_simp [h₃, pow_three, mul_assoc]\n          <;> ring\n          <;> field_simp [h₃]\n          <;> ring\n        rw [h₆]\n        have h₇ : 72 * x ^ 3 + 4 * x * y ^ 2 - 11 * y ^ 3 = 0 := by\n          linarith\n        rw [h₇]\n        <;> field_simp [h₃]\n        <;> ring\n      exact h₅\n  try\n    have h₃ : x = 2 * y := by\n      have h₄ : y ≠ 0 := h₀\n      have h₅ : 72 * x ^ 3 + 4 * x * y ^ 2 = 11 * y ^ 3 := h₁\n      have h₆ : x = 2 * y := by\n        have h₇ : (x - 2 * y) * (72 * x ^ 2 + 148 * x * y + 11 * y ^ 2) = 0 := by\n          nlinarith [sq_nonneg (x - 2 * y), sq_nonneg (x + y), sq_nonneg (x - y),\n            sq_nonneg (x + 2 * y), sq_nonneg (x - 3 * y), sq_nonneg (x + 3 * y)]\n        have h₈ : x - 2 * y = 0 ∨ 72 * x ^ 2 + 148 * x * y + 11 * y ^ 2 = 0 := by\n          apply eq_zero_or_eq_zero_of_mul_eq_zero h₇\n        cases h₈ with\n        | inl h₈ =>\n          have h₉ : x = 2 * y := by linarith\n          exact h₉\n        | inr h₈ =>\n          have h₉ : 72 * x ^ 2 + 148 * x * y + 11 * y ^ 2 = 0 := h₈\n          have h₁₀ : x = 2 * y := by\n            have h₁₁ : y ≠ 0 := h₄\n            have h₁₂ : 72 * x ^ 2 + 148 * x * y + 11 * y ^ 2 = 0 := h₉\n            have h₁₃ : (x + y) ^ 2 ≥ 0 := by nlinarith\n            have h₁₄ : (x - y) ^ 2 ≥ 0 := by nlinarith\n            have h₁₅ : (x + 2 * y) ^ 2 ≥ 0 := by nlinarith\n            have h₁₆ : (x - 2 * y) ^ 2 ≥ 0 := by nlinarith\n            have h₁₇ : x = 2 * y := by\n              by_contra h\n              have h₁₈ : x ≠ 2 * y := h\n              have h₁₉ : 72 * x ^ 2 + 148 * x * y + 11 * y ^ 2 > 0 := by\n                nlinarith [sq_pos_of_ne_zero h₁₁, sq_pos_of_ne_zero (sub_ne_zero.mpr h₁₈),\n                  sq_nonneg (x + y), sq_nonneg (x - y), sq_nonneg (x + 2 * y), sq_nonneg (x - 2 * y)]\n              linarith\n            exact h₁₇\n          exact h₁₀\n      exact h₆\n  try\n    exact ⟨h₂, h₃⟩\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 55
+   },
+   "endPos": {
+    "line": 59,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₀ : y ≠ 0\nh₁ : 72 * x ^ 3 + 4 * x * y ^ 2 = 11 * y ^ 3\nh₂ : 72 * (x / y) ^ 3 + 4 * (x / y) - 11 = 0\n⊢ 72 * (x / y) ^ 3 + 4 * (x / y) - 11 = 0 ∧ x = 2 * y"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 2.2185114789754152
+}

@@ -1,0 +1,253 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Simplify the left-hand side (LHS) and the right-hand side (RHS) to show they are equal.\n  intro x\n  have h₁ : 1 - cos x ^ 2 = sin x ^ 2 := by\n    -- Prove the Pythagorean identity: 1 - cos² x = sin² x\n    have h₁ : sin x ^ 2 + cos x ^ 2 = 1 := by exact Real.sin_sq_add_cos_sq x\n    linarith\n  \n  have h₂ : sin x * (1 - cos x) / (1 - cos x ^ 2) - sin x * (1 + cos x) / (1 - cos x ^ 2) = -2 * cos x * sin x / sin x ^ 2 := by\n    rw [h₁]\n    by_cases h₃ : sin x = 0\n    · -- Case: sin x = 0\n      simp [h₃]\n      <;> ring_nf\n      <;> simp_all [Real.sin_sq, Real.cos_sq]\n      <;> ring_nf\n      <;> field_simp [h₃]\n      <;> ring_nf\n      <;> simp_all [Real.sin_sq, Real.cos_sq]\n      <;> linarith\n    · -- Case: sin x ≠ 0\n      have h₄ : sin x ^ 2 ≠ 0 := by\n        exact pow_ne_zero 2 h₃\n      field_simp [h₃, h₄]\n      <;> ring_nf\n      <;> field_simp [h₃, h₄]\n      <;> ring_nf\n      <;> nlinarith [Real.sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x)]\n  \n  rw [h₂]\n  <;>\n  simp_all\n  <;>\n  ring_nf\n  <;>\n  field_simp\n  <;>\n  nlinarith [Real.sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x)]\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Simplify the left-hand side (LHS) and the right-hand side (RHS) to show they are equal.\n  intro x\n"
+    },
+    {
+      "start": 3,
+      "end": 6,
+      "text": "  have h₁ : 1 - cos x ^ 2 = sin x ^ 2 := by\n    -- Prove the Pythagorean identity: 1 - cos² x = sin² x\n    have h₁ : sin x ^ 2 + cos x ^ 2 = 1 := by exact Real.sin_sq_add_cos_sq x\n    linarith\n"
+    },
+    {
+      "start": 7,
+      "end": 27,
+      "text": "  \n  have h₂ : sin x * (1 - cos x) / (1 - cos x ^ 2) - sin x * (1 + cos x) / (1 - cos x ^ 2) = -2 * cos x * sin x / sin x ^ 2 := by\n    rw [h₁]\n    by_cases h₃ : sin x = 0\n    · -- Case: sin x = 0\n      simp [h₃]\n      <;> ring_nf\n      <;> simp_all [Real.sin_sq, Real.cos_sq]\n      <;> ring_nf\n      <;> field_simp [h₃]\n      <;> ring_nf\n      <;> simp_all [Real.sin_sq, Real.cos_sq]\n      <;> linarith\n    · -- Case: sin x ≠ 0\n      have h₄ : sin x ^ 2 ≠ 0 := by\n        exact pow_ne_zero 2 h₃\n      field_simp [h₃, h₄]\n      <;> ring_nf\n      <;> field_simp [h₃, h₄]\n      <;> ring_nf\n      <;> nlinarith [Real.sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x)]\n"
+    },
+    {
+      "start": 28,
+      "end": 30,
+      "text": "  \n  rw [h₂]\n  <;>\n"
+    },
+    {
+      "start": 31,
+      "end": 32,
+      "text": "  simp_all\n  <;>\n"
+    },
+    {
+      "start": 33,
+      "end": 34,
+      "text": "  ring_nf\n  <;>\n"
+    },
+    {
+      "start": 35,
+      "end": 36,
+      "text": "  field_simp\n  <;>\n"
+    },
+    {
+      "start": 37,
+      "end": 38,
+      "text": "  nlinarith [Real.sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x)]\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 16,
+          "column": 10
+        },
+        "endPos": {
+          "line": 16,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 17,
+          "column": 10
+        },
+        "endPos": {
+          "line": 17,
+          "column": 45
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 10
+        },
+        "endPos": {
+          "line": 18,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 10
+        },
+        "endPos": {
+          "line": 19,
+          "column": 25
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 20,
+          "column": 10
+        },
+        "endPos": {
+          "line": 20,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 21,
+          "column": 10
+        },
+        "endPos": {
+          "line": 21,
+          "column": 45
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 22,
+          "column": 10
+        },
+        "endPos": {
+          "line": 22,
+          "column": 18
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 28,
+          "column": 10
+        },
+        "endPos": {
+          "line": 28,
+          "column": 29
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 29,
+          "column": 10
+        },
+        "endPos": {
+          "line": 29,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 30,
+          "column": 10
+        },
+        "endPos": {
+          "line": 30,
+          "column": 100
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 34,
+          "column": 2
+        },
+        "endPos": {
+          "line": 34,
+          "column": 10
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 36,
+          "column": 2
+        },
+        "endPos": {
+          "line": 36,
+          "column": 9
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 38,
+          "column": 2
+        },
+        "endPos": {
+          "line": 38,
+          "column": 12
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 40,
+          "column": 2
+        },
+        "endPos": {
+          "line": 40,
+          "column": 92
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 27,
+          "column": 6
+        },
+        "endPos": {
+          "line": 27,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_47397' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "source": "544b2ce97bf4f86b88bd24cc7ac4cac65921aa14e9522a19128e3c324dc256ce",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 0.6441794866696
+}

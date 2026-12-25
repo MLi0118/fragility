@@ -1,0 +1,71 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: We will first find a relationship between a and b using the given equations for b.\n  have h₅ : a ^ 2 + 4 * a + 6 = 1 / 2 * a ^ 2 + a + 6 := by linarith\n  have h₆ : a = 2 := by\n    -- Simplify the equation to find a = 2\n    ring_nf at h₅ ⊢\n    nlinarith [sq_nonneg (a - 2)]\n  -- Now we know a = 2, we can find a relationship between c and d.\n  have h₇ : c ^ 2 + 4 * c + 6 = 1 / 2 * c ^ 2 + c + 6 := by linarith\n  have h₈ : c = 2 := by\n    -- Simplify the equation to find c = 2\n    ring_nf at h₇ ⊢\n    nlinarith [sq_nonneg (c - 2)]\n  -- Substitute a = 2 and c = 2 into the goal c - a = 6.\n  have h₉ : c - a = 6 := by\n    rw [h₆, h₈]\n    <;> norm_num\n  exact h₉\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will first find a relationship between a and b using the given equations for b.\n  have h₅ : a ^ 2 + 4 * a + 6 = 1 / 2 * a ^ 2 + a + 6 := by linarith\n"
+    },
+    {
+      "start": 3,
+      "end": 6,
+      "text": "  have h₆ : a = 2 := by\n    -- Simplify the equation to find a = 2\n    ring_nf at h₅ ⊢\n    nlinarith [sq_nonneg (a - 2)]\n"
+    },
+    {
+      "start": 7,
+      "end": 8,
+      "text": "  -- Now we know a = 2, we can find a relationship between c and d.\n  have h₇ : c ^ 2 + 4 * c + 6 = 1 / 2 * c ^ 2 + c + 6 := by linarith\n"
+    },
+    {
+      "start": 9,
+      "end": 12,
+      "text": "  have h₈ : c = 2 := by\n    -- Simplify the equation to find c = 2\n    ring_nf at h₇ ⊢\n    nlinarith [sq_nonneg (c - 2)]\n"
+    },
+    {
+      "start": 13,
+      "end": 16,
+      "text": "  -- Substitute a = 2 and c = 2 into the goal c - a = 6.\n  have h₉ : c - a = 6 := by\n    rw [h₆, h₈]\n    <;> norm_num\n"
+    },
+    {
+      "start": 17,
+      "end": 18,
+      "text": "  exact h₉\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 11,
+          "column": 4
+        },
+        "endPos": {
+          "line": 11,
+          "column": 33
+        },
+        "data": "linarith failed to find a contradiction\ncase h1.h\na b c d : ℝ\nh₀ : b = a ^ 2 + 4 * a + 6\nh₁ : b = 1 / 2 * a ^ 2 + a + 6\nh₂ : d = c ^ 2 + 4 * c + 6\nh₃ : d = 1 / 2 * c ^ 2 + c + 6\nh₄ : a < c\nh₅ : 6 + a * 4 + a ^ 2 = 6 + a + a ^ 2 * (1 / 2)\na✝ : a < 2\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 25
+        },
+        "endPos": {
+          "line": 21,
+          "column": 16
+        },
+        "data": "unsolved goals\na b c d : ℝ\nh₀ : b = a ^ 2 + 4 * a + 6\nh₁ : b = 1 / 2 * a ^ 2 + a + 6\nh₂ : d = c ^ 2 + 4 * c + 6\nh₃ : d = 1 / 2 * c ^ 2 + c + 6\nh₄ : a < c\nh₅ : a ^ 2 + 4 * a + 6 = 1 / 2 * a ^ 2 + a + 6\nh₆ : a = 2\nh₇ : c ^ 2 + 4 * c + 6 = 1 / 2 * c ^ 2 + c + 6\nh₈ : c = 2\n⊢ False"
+      }
+    ],
+    "error_step": 4,
+    "error_line": 6,
+    "audit": null
+  },
+  "source": "0f22bb9b1e45c331bb9f195a37b49ebc61c85d12e7be60d0ac708a45e9cc7bd3"
+}

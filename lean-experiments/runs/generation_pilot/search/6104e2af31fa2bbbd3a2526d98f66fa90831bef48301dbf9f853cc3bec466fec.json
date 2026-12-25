@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2021_p21 (S : Finset ℝ)\n  (h₀ : ∀ x : ℝ, x ∈ S ↔ 0 < x ∧ x ^ (2 : ℝ) ^ Real.sqrt 2 = Real.sqrt 2 ^ (2 : ℝ) ^ x) :\n  (↑2 ≤ ∑ k ∈ S, k) ∧ (∑ k ∈ S, k) < 6 := by",
+ "body": "  try\n    have h₁ : S = {Real.sqrt 2} := by\n      ext x\n      simp only [Finset.mem_singleton, h₀]\n      constructor\n      · intro h\n        have h₁ : 0 < x := h.1\n        have h₂ : x ^ (2 : ℝ) ^ Real.sqrt 2 = Real.sqrt 2 ^ (2 : ℝ) ^ x := h.2\n        have h₃ : x = Real.sqrt 2 := by\n          apply le_antisymm\n          · -- Show that x ≤ sqrt(2)\n            apply le_of_not_gt\n            intro hgt\n            have h₄ : x ^ (2 : ℝ) ^ Real.sqrt 2 > Real.sqrt 2 ^ (2 : ℝ) ^ x := by\n              simp_all [Real.sqrt_eq_iff_sq_eq, le_of_lt, Real.rpow_lt_rpow_iff]\n              <;> nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num), Real.sqrt_nonneg 2, Real.rpow_pos_of_pos (by norm_num : (0 : ℝ) < 2) (Real.sqrt 2)]\n            linarith\n          · -- Show that x ≥ sqrt(2)\n            apply le_of_not_gt\n            intro hgt\n            have h₄ : x ^ (2 : ℝ) ^ Real.sqrt 2 < Real.sqrt 2 ^ (2 : ℝ) ^ x := by\n              simp_all [Real.sqrt_eq_iff_sq_eq, le_of_lt, Real.rpow_lt_rpow_iff]\n              <;> nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num), Real.sqrt_nonneg 2, Real.rpow_pos_of_pos (by norm_num : (0 : ℝ) < 2) (Real.sqrt 2)]\n            linarith\n        simp_all\n      · intro h\n        have h₁ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n        have h₂ : Real.sqrt 2 ^ (2 : ℝ) ^ Real.sqrt 2 = Real.sqrt 2 ^ (2 : ℝ) ^ Real.sqrt 2 := by rfl\n        simp_all [h₁, h₂]\n        <;> norm_num\n        <;>\n        nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num), Real.sqrt_nonneg 2, Real.rpow_pos_of_pos (by norm_num : (0 : ℝ) < 2) (Real.sqrt 2)]\n  try\n    have h₂ : (∑ k ∈ S, k) = Real.sqrt 2 := by\n      simp_all [Finset.sum_singleton]\n  try\n    rw [h₁] at *\n  try\n    have h₃ : Real.sqrt 2 ≥ 2 := by\n      have h₄ : Real.sqrt 2 ≥ 2 := by\n        apply le_sqrt_of_sq_le\n        norm_num\n      linarith\n  try\n    have h₄ : Real.sqrt 2 < 6 := by\n      have h₅ : Real.sqrt 2 < 6 := by\n        nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n      linarith\n  try\n    constructor <;> nlinarith [Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 56,
+    "column": 161
+   },
+   "endPos": {
+    "line": 56,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 42
+   },
+   "endPos": {
+    "line": 56,
+    "column": 182
+   },
+   "data": "unsolved goals\nS : Finset ℝ\nh₀ : ∀ (x : ℝ), x ∈ S ↔ 0 < x ∧ x ^ 2 ^ √2 = √2 ^ 2 ^ x\nh₄ : √2 < 6\n⊢ 2 ≤ ∑ k ∈ S, k ∧ ∑ k ∈ S, k < 6"
+  }
+ ],
+ "error_step": 51,
+ "error_line": 51,
+ "audit": null,
+ "seconds": 0.6469946093857288
+}

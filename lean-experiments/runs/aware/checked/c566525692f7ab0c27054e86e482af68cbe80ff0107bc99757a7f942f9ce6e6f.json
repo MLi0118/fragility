@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_75045 : ∀ a b c d : ℝ, (Real.sqrt (a + 1) + Real.sqrt (b + 1) + Real.sqrt (c + 1) + Real.sqrt (d + 1)) ≥ (Real.sqrt (a * b + 1) + Real.sqrt (b * c + 1) + Real.sqrt (c * d + 1) + Real.sqrt (a * d + 1)) := by",
+ "body": "  -- Plan: Use the fact that sqrt(x + 1) ≥ sqrt(x * y + 1) for x, y ≥ -1, and apply it to each term.\n  have h_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → Real.sqrt (x + 1) ≥ Real.sqrt (x * y + 1) := by\n    intro x y hx hy\n    have h₁ : x + 1 ≥ 0 := by linarith\n    have h₂ : x * y + 1 ≥ 0 := by\n      nlinarith [mul_nonneg (sub_nonneg.mpr hx) (sub_nonneg.mpr hy)]\n    have h₃ : Real.sqrt (x + 1) ≥ Real.sqrt (x * y + 1) := by\n      apply Real.sqrt_le_sqrt\n      nlinarith [sq_nonneg (x - y), sq_nonneg (x + 1), sq_nonneg (x * y + 1)]\n    exact h₃\n  -- Apply the main inequality to each term in the sum.\n  intro a b c d\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 6
+   },
+   "endPos": {
+    "line": 9,
+    "column": 68
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nx y : ℝ\nhx : x ≥ -1\nhy : y ≥ -1\nh₁ : x + 1 ≥ 0\na✝ : 0 > x * y + 1\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 6
+   },
+   "endPos": {
+    "line": 12,
+    "column": 77
+   },
+   "data": "linarith failed to find a contradiction\ncase h.a\nx y : ℝ\nhx : x ≥ -1\nhy : y ≥ -1\nh₁ : x + 1 ≥ 0\nh₂ : x * y + 1 ≥ 0\na✝ : x * y + 1 > x + 1\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 231
+   },
+   "endPos": {
+    "line": 16,
+    "column": 182
+   },
+   "data": "unsolved goals\nh_main : ∀ (x y : ℝ), x ≥ -1 → y ≥ -1 → √(x + 1) ≥ √(x * y + 1)\na b c d : ℝ\n⊢ √(a + 1) + √(b + 1) + √(c + 1) + √(d + 1) ≥ √(a * b + 1) + √(b * c + 1) + √(c * d + 1) + √(a * d + 1)"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 6,
+ "audit": null,
+ "seconds": 1.5362820979207754,
+ "limit": 45
+}

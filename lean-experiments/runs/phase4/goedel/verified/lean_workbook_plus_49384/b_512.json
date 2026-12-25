@@ -1,0 +1,51 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will choose `l = 1` and show that the sequence converges to `1`.\n  have h_main : ∃ l : ℝ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, n ≥ N → |(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) - l| < ε := by\n    use 1\n    intro ε εpos\n    use 1\n    intro n hn\n    have h₁ : (n.choose 0 : ℝ) = 1 := by\n      norm_num [Nat.choose_zero_right]\n    have h₂ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n      have h₃ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n        have h₄ : ∀ k : ℕ, k ∈ Finset.range (n + 1) → (n.choose k : ℝ) ≥ 0 := by\n          intro k hk\n          exact Nat.cast_nonneg _\n        have h₅ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n          calc\n            (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ ∏ k in Finset.range (n + 1), (1 : ℝ) := by\n              apply Finset.prod_le_prod\n              · intro i _\n                exact by positivity\n              · intro i _\n                have h₆ : (n.choose i : ℝ) ≥ 1 := by\n                  have h₇ : n.choose i ≥ 1 := by\n                    have h₈ : i < n + 1 := Finset.mem_range.mp ‹_›\n                    have h₉ : i ≤ n := by linarith\n                    have h₁₀ : n.choose i ≥ 1 := by\n                      apply Nat.succ_le_of_lt\n                      apply Nat.choose_pos\n                      omega\n                    exact h₁₀\n                  exact_mod_cast h₇\n                linarith\n            _ = 1 := by simp\n        exact h₅\n      exact h₃\n    have h₃ : (1 : ℝ) ≤ (∏ k in Finset.range",
+  "steps": [
+    {
+      "start": 1,
+      "end": 35,
+      "text": "  -- Plan: We will choose `l = 1` and show that the sequence converges to `1`.\n  have h_main : ∃ l : ℝ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, n ≥ N → |(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) - l| < ε := by\n    use 1\n    intro ε εpos\n    use 1\n    intro n hn\n    have h₁ : (n.choose 0 : ℝ) = 1 := by\n      norm_num [Nat.choose_zero_right]\n    have h₂ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n      have h₃ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n        have h₄ : ∀ k : ℕ, k ∈ Finset.range (n + 1) → (n.choose k : ℝ) ≥ 0 := by\n          intro k hk\n          exact Nat.cast_nonneg _\n        have h₅ : (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ 1 := by\n          calc\n            (∏ k in Finset.range (n + 1), (n.choose k : ℝ)) ≥ ∏ k in Finset.range (n + 1), (1 : ℝ) := by\n              apply Finset.prod_le_prod\n              · intro i _\n                exact by positivity\n              · intro i _\n                have h₆ : (n.choose i : ℝ) ≥ 1 := by\n                  have h₇ : n.choose i ≥ 1 := by\n                    have h₈ : i < n + 1 := Finset.mem_range.mp ‹_›\n                    have h₉ : i ≤ n := by linarith\n                    have h₁₀ : n.choose i ≥ 1 := by\n                      apply Nat.succ_le_of_lt\n                      apply Nat.choose_pos\n                      omega\n                    exact h₁₀\n                  exact_mod_cast h₇\n                linarith\n            _ = 1 := by simp\n        exact h₅\n      exact h₃\n    have h₃ : (1 : ℝ) ≤ (∏ k in Finset.range"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 44
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ','"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 152
+        },
+        "endPos": {
+          "line": 38,
+          "column": 44
+        },
+        "data": "unsolved goals\nh_main : ∃ l, ∀ (ε : ℝ), 0 < ε → ∃ N, ∀ n ≥ N, |↑(∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) - l| < ε\n⊢ ∃ l, ∀ (ε : ℝ), 0 < ε → ∃ N, ∀ n ≥ N, |↑(∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) - l| < ε"
+      }
+    ],
+    "error_step": 34,
+    "error_line": 35,
+    "audit": null
+  },
+  "seconds": 0.3287324504926801,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "887b60ebed35db01fe67e51b0c618aa33b4c5ef1f1e8576d5084345e53af3569",
+  "offset": 3,
+  "pid": "lean_workbook_plus_49384",
+  "arm": "b",
+  "end": 512,
+  "source": "69a3d7a9cea7b1aec0298cee027ea2e7122b59f9d4e2412fa28d04bc470d34da"
+}

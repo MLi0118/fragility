@@ -1,0 +1,102 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Simplify the expression using properties of exponents and square roots\n  have h₁ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by\n    -- Use the identity for the difference of powers to simplify the expression\n    have h₂ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (1 : ℝ) * Real.sqrt (52 + 6 * Real.sqrt 43) := by\n      have h₃ : (52 + 6 * Real.sqrt 43 : ℝ) > 0 := by positivity\n      have h₄ : (52 + 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43 : ℝ) ^ (1 : ℝ) * Real.sqrt (52 + 6 * Real.sqrt 43) := by\n        -- Use the property of exponents to simplify the expression\n        have h₅ : (52 + 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43 : ℝ) ^ (1 : ℝ) * (52 + 6 * Real.sqrt 43 : ℝ) ^ ((1 : ℝ) / 2) := by\n          rw [← Real.rpow_add (by positivity : (0 : ℝ) < 52 + 6 * Real.sqrt 43)]\n          <;> ring_nf <;> field_simp <;> ring_nf\n          <;> norm_num\n        rw [h₅]\n        have h₆ : (52 + 6 * Real.sqrt 43 : ℝ) ^ ((1 : ℝ) / 2) = Real.sqrt (52 + 6 * Real.sqrt 43) := by\n          rw [Real.sqrt_eq_rpow]\n          <;> simp [Real.rpow_def_of_pos]\n          <;> ring_nf\n          <;> field_simp\n          <;> ring_nf\n        rw [h₆]\n        <;> simp [Real.sqrt_eq_rpow]\n        <;> ring_nf\n        <;> field_simp\n        <;> ring_nf\n      rw [h₄]\n    have h₃ : (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (1 : ℝ) * Real.sqrt (52 - 6 * Real.sqrt 43) := by\n      have h₄ : (52 - 6 * Real.sqrt 43 : ℝ) > 0 := by\n        nlinarith [Real.sqrt_nonneg 43, Real.sq_sqrt (show 0 ≤ 43 by norm_num)]\n      have h₅ : (52 - 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43 : ℝ) ^ (1 : ℝ) * Real.sqrt (52 - 6 * Real.sqrt 43) := by\n        have h₆ : (52 - 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43 : ℝ) ^ (1 : ℝ) * (52 - 6 * Real.sqrt 43 : ℝ) ^ ((1 : ℝ) / 2) := by\n          rw [← Real.rpow_add (by positivity : (0 : ℝ) < 52 - 6 * Real.sqrt 43)]\n          <;> ring_nf <;> field_simp <;> ring_nf <;> norm_num\n        rw [h₆]\n        have h₇ : (52 - 6 * Real.sqrt 43 : ℝ) ^ ((1 : ℝ) / 2) = Real.sqrt (52 - 6 * Real.sqrt 43) := by\n          rw [Real.sqrt_eq_rpow]\n          <;> simp [Real.rpow_def_of_pos]\n          <;> ring_nf\n          <;> field_simp\n          <;> ring_nf\n        rw [h₇]\n        <;> simp [Real.sqrt_eq_rpow]\n        <;> ring_nf\n        <;> field_simp\n        <;> ring_nf\n      rw [h₅]\n    rw [h₂, h₃]\n    have h₄ : Real.sqrt (52 + 6 * Real.sqrt 43) = Real.sqrt 43 + 52 / (2 * Real.sqrt 43) := by\n      have h₅ : 0 < Real.sqrt 43 := by positivity\n      have h₆ : 0 < 2 * Real.sqrt 43 := by positivity\n      have h₇ : 0 < Real.sqrt 43 * (2 * Real.sqrt 43) := by positivity\n      have h₈ : Real.sqrt (52 + 6 * Real.sqrt 43) = Real.sqrt 43 + 52 / (2 * Real.sqrt 43) := by\n        have h₉ : Real.sqrt (52 + 6 * Real.sqrt 43) = Real.sqrt 43 + 52 / (2 * Real.sqrt 43) := by\n          have h₁₀ : 0 < Real.sqrt 43 := by positivity\n          have h₁₁ : 0 < 2 * Real.sqrt 43 := by positivity\n          have h₁₂ : 0 < Real.sqrt 43 * (2 * Real.sqrt 43) := by positivity\n          -- Use the identity for the square root of a sum of squares\n          have h₁₃ : Real.sqrt (52 + 6 * Real.sqrt 43) = Real.sqrt 43 + 52 / (2 * Real.sqrt 43) := by\n            rw [Real.sqrt_eq_iff_sq_eq (by positivity) (by positivity)]\n            field_simp [h₁₀.ne', h₁₁.ne', h₁₂.ne']\n            nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43,\n              mul_self_nonneg (Real.sqrt 43 - 1)]\n          rw [h₁₃]\n        rw [h₉]\n      rw [h₈]\n    have h₅ : Real.sqrt (52 - 6 * Real.sqrt 43) = 52 / (2 * Real.sqrt 43) - Real.sqrt 43 := by\n      have h₆ : 0 < Real.sqrt 43 := by positivity",
+  "steps": [
+    {
+      "start": 1,
+      "end": 65,
+      "text": "  -- Plan: Simplify the expression using properties of exponents and square roots\n  have h₁ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) - (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = 828 := by\n    -- Use the identity for the difference of powers to simplify the expression\n    have h₂ : (52 + 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43) ^ (1 : ℝ) * Real.sqrt (52 + 6 * Real.sqrt 43) := by\n      have h₃ : (52 + 6 * Real.sqrt 43 : ℝ) > 0 := by positivity\n      have h₄ : (52 + 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43 : ℝ) ^ (1 : ℝ) * Real.sqrt (52 + 6 * Real.sqrt 43) := by\n        -- Use the property of exponents to simplify the expression\n        have h₅ : (52 + 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 + 6 * Real.sqrt 43 : ℝ) ^ (1 : ℝ) * (52 + 6 * Real.sqrt 43 : ℝ) ^ ((1 : ℝ) / 2) := by\n          rw [← Real.rpow_add (by positivity : (0 : ℝ) < 52 + 6 * Real.sqrt 43)]\n          <;> ring_nf <;> field_simp <;> ring_nf\n          <;> norm_num\n        rw [h₅]\n        have h₆ : (52 + 6 * Real.sqrt 43 : ℝ) ^ ((1 : ℝ) / 2) = Real.sqrt (52 + 6 * Real.sqrt 43) := by\n          rw [Real.sqrt_eq_rpow]\n          <;> simp [Real.rpow_def_of_pos]\n          <;> ring_nf\n          <;> field_simp\n          <;> ring_nf\n        rw [h₆]\n        <;> simp [Real.sqrt_eq_rpow]\n        <;> ring_nf\n        <;> field_simp\n        <;> ring_nf\n      rw [h₄]\n    have h₃ : (52 - 6 * Real.sqrt 43) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43) ^ (1 : ℝ) * Real.sqrt (52 - 6 * Real.sqrt 43) := by\n      have h₄ : (52 - 6 * Real.sqrt 43 : ℝ) > 0 := by\n        nlinarith [Real.sqrt_nonneg 43, Real.sq_sqrt (show 0 ≤ 43 by norm_num)]\n      have h₅ : (52 - 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43 : ℝ) ^ (1 : ℝ) * Real.sqrt (52 - 6 * Real.sqrt 43) := by\n        have h₆ : (52 - 6 * Real.sqrt 43 : ℝ) ^ ((3 : ℝ) / 2) = (52 - 6 * Real.sqrt 43 : ℝ) ^ (1 : ℝ) * (52 - 6 * Real.sqrt 43 : ℝ) ^ ((1 : ℝ) / 2) := by\n          rw [← Real.rpow_add (by positivity : (0 : ℝ) < 52 - 6 * Real.sqrt 43)]\n          <;> ring_nf <;> field_simp <;> ring_nf <;> norm_num\n        rw [h₆]\n        have h₇ : (52 - 6 * Real.sqrt 43 : ℝ) ^ ((1 : ℝ) / 2) = Real.sqrt (52 - 6 * Real.sqrt 43) := by\n          rw [Real.sqrt_eq_rpow]\n          <;> simp [Real.rpow_def_of_pos]\n          <;> ring_nf\n          <;> field_simp\n          <;> ring_nf\n        rw [h₇]\n        <;> simp [Real.sqrt_eq_rpow]\n        <;> ring_nf\n        <;> field_simp\n        <;> ring_nf\n      rw [h₅]\n    rw [h₂, h₃]\n    have h₄ : Real.sqrt (52 + 6 * Real.sqrt 43) = Real.sqrt 43 + 52 / (2 * Real.sqrt 43) := by\n      have h₅ : 0 < Real.sqrt 43 := by positivity\n      have h₆ : 0 < 2 * Real.sqrt 43 := by positivity\n      have h₇ : 0 < Real.sqrt 43 * (2 * Real.sqrt 43) := by positivity\n      have h₈ : Real.sqrt (52 + 6 * Real.sqrt 43) = Real.sqrt 43 + 52 / (2 * Real.sqrt 43) := by\n        have h₉ : Real.sqrt (52 + 6 * Real.sqrt 43) = Real.sqrt 43 + 52 / (2 * Real.sqrt 43) := by\n          have h₁₀ : 0 < Real.sqrt 43 := by positivity\n          have h₁₁ : 0 < 2 * Real.sqrt 43 := by positivity\n          have h₁₂ : 0 < Real.sqrt 43 * (2 * Real.sqrt 43) := by positivity\n          -- Use the identity for the square root of a sum of squares\n          have h₁₃ : Real.sqrt (52 + 6 * Real.sqrt 43) = Real.sqrt 43 + 52 / (2 * Real.sqrt 43) := by\n            rw [Real.sqrt_eq_iff_sq_eq (by positivity) (by positivity)]\n            field_simp [h₁₀.ne', h₁₁.ne', h₁₂.ne']\n            nlinarith [Real.sq_sqrt (show 0 ≤ 43 by norm_num), Real.sqrt_nonneg 43,\n              mul_self_nonneg (Real.sqrt 43 - 1)]\n          rw [h₁₃]\n        rw [h₉]\n      rw [h₈]\n    have h₅ : Real.sqrt (52 - 6 * Real.sqrt 43) = 52 / (2 * Real.sqrt 43) - Real.sqrt 43 := by\n      have h₆ : 0 < Real.sqrt 43 := by positivity"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 101
+        },
+        "endPos": {
+          "line": 22,
+          "column": 21
+        },
+        "data": "unsolved goals\nh₃ : 52 + 6 * √43 > 0\nh₅ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) ^ 1 * (52 + 6 * √43) ^ (1 / 2)\n⊢ (52 + rexp (Real.log 43 * (1 / 2)) * 6) ^ (1 / 2) = √(52 + rexp (Real.log 43 * (1 / 2)) * 6)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 37,
+          "column": 101
+        },
+        "endPos": {
+          "line": 42,
+          "column": 21
+        },
+        "data": "unsolved goals\nh₂ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) ^ 1 * √(52 + 6 * √43)\nh₄ : 52 - 6 * √43 > 0\nh₆ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) ^ 1 * (52 - 6 * √43) ^ (1 / 2)\n⊢ (52 - rexp (Real.log 43 * (1 / 2)) * 6) ^ (1 / 2) = √(52 - rexp (Real.log 43 * (1 / 2)) * 6)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 63,
+          "column": 12
+        },
+        "endPos": {
+          "line": 64,
+          "column": 49
+        },
+        "data": "linarith failed to find a contradiction\ncase h2.h\nh₂ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) ^ 1 * √(52 + 6 * √43)\nh₃ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) ^ 1 * √(52 - 6 * √43)\nh₅ : 0 < √43\nh₆ : 0 < 2 * √43\nh₇ : 0 < √43 * (2 * √43)\nh₁₀ : 0 < √43\nh₁₁ : 0 < 2 * √43\nh₁₂ : 0 < √43 * (2 * √43)\na✝ : (52 + 6 * √43) * (2 * √43) ^ 2 < (√43 * (2 * √43) + 52) ^ 2\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 68,
+          "column": 92
+        },
+        "endPos": {
+          "line": 69,
+          "column": 49
+        },
+        "data": "unsolved goals\nh₂ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) ^ 1 * √(52 + 6 * √43)\nh₃ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) ^ 1 * √(52 - 6 * √43)\nh₄ : √(52 + 6 * √43) = √43 + 52 / (2 * √43)\nh₆ : 0 < √43\n⊢ √(52 - 6 * √43) = 52 / (2 * √43) - √43"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 103
+        },
+        "endPos": {
+          "line": 69,
+          "column": 49
+        },
+        "data": "unsolved goals\nh₂ : (52 + 6 * √43) ^ (3 / 2) = (52 + 6 * √43) ^ 1 * √(52 + 6 * √43)\nh₃ : (52 - 6 * √43) ^ (3 / 2) = (52 - 6 * √43) ^ 1 * √(52 - 6 * √43)\nh₄ : √(52 + 6 * √43) = √43 + 52 / (2 * √43)\nh₅ : √(52 - 6 * √43) = 52 / (2 * √43) - √43\n⊢ (52 + 6 * √43) ^ 1 * √(52 + 6 * √43) - (52 - 6 * √43) ^ 1 * √(52 - 6 * √43) = 828"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 93
+        },
+        "endPos": {
+          "line": 69,
+          "column": 49
+        },
+        "data": "unsolved goals\nh₁ : (52 + 6 * √43) ^ (3 / 2) - (52 - 6 * √43) ^ (3 / 2) = 828\n⊢ (52 + 6 * √43) ^ (3 / 2) - (52 - 6 * √43) ^ (3 / 2) = 828"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 13,
+    "audit": null
+  },
+  "seconds": 2.1825440926477313,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "d67e117341961ce46dac8175d6ac4bfc49dcec089cd263da661361792d9351cf",
+  "offset": 4,
+  "pid": "aime_1990_p2",
+  "arm": "b",
+  "end": 1536,
+  "source": "79836f480500c2ad96ec80a25caa6b4e8113b9569ff57107496cc051811c269b"
+}

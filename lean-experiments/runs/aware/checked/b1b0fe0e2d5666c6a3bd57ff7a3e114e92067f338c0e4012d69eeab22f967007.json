@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_405 (a b c : ℕ) (t : ℕ → ℕ) (h₀ : t 0 = 0) (h₁ : t 1 = 1)\n  (h₂ : ∀ n > 1, t n = t (n - 2) + t (n - 1)) (h₃ : a ≡ 5 [MOD 16]) (h₄ : b ≡ 10 [MOD 16])\n  (h₅ : c ≡ 15 [MOD 16]) : (t a + t b + t c) % 7 = 5 := by",
+ "body": "  -- Plan: Compute the sequence t(n) modulo 7 for n up to 16 and use periodicity to simplify the problem.\n  have h₆ : ∀ n, t n % 7 = t (n % 16) % 7 := by\n    intro n\n    have h₇ : ∀ n, t n % 7 = t (n % 16) % 7 := by\n      intro n\n      induction n using Nat.strong_induction_on with\n      | h n ih =>\n        match n with\n        | 0 => simp [h₀]\n        | 1 => simp [h₁]\n        | 2 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 3 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 4 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 5 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 6 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 7 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 8 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 9 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 10 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 11 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 12 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 13 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 14 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | 15 => simp [h₀, h₁, h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod]\n        | n + 16 =>\n          have h₈ := ih ((n + 16) - 2) (by omega)\n          have h₉ := ih ((n + 16) - 1) (by omega)\n          have h₁₀ := ih ((n + 16) - 16) (by omega)\n          have h₁₁ := ih ((n + 16) - 17) (by omega)\n          simp [h₂, Nat.add_mod, Nat.mul_mod, Nat.mod_mod] at h₈ h₉ h₁₀ h₁₁ ⊢\n          <;> omega\n    exact h₇ n\n  have h₇ : (t a + t b + t c) % 7 = 5 := by\n    have h₈ : a % 16 = 5 := by\n      rw [Nat.ModEq] at h₃\n      omega\n    have h₉ : b % 16 = 10 := by\n      rw [Nat.ModEq] at h₄\n      omega\n    have h₁₀ : c % 16 = 15 := by\n      rw [Nat.ModEq] at h₅\n      omega\n    have h₁₁ : t a % 7 = t (a % 16) % 7 := by\n      apply h₆\n    have h₁₂ : t b % 7 = t (b % 16) % 7 := by\n      apply h₆\n    have h₁₃ : t c % 7 = t (c % 16) % 7 := by\n      apply h₆\n    have h₁₄ : t a % 7 = t 5 % 7 := by\n      rw [h₁₁]\n      rw [h₈]\n      <;> rfl\n    have h₁₅ : t b % 7 = t 10 % 7 := by\n      rw [h₁₂]\n      rw [h₉]\n      <;> rfl\n    have h₁₆ : t c % 7 = t 15 % 7 := by\n      rw [h₁₃]\n      rw [h₁₀]\n      <;> rfl\n    have h₁₇ : t 5 % 7 = 1 := by\n      have h₁₈ : t 5 = 5 := by\n        norm_num [h₀, h₁, h₂]\n      rw [h₁₈]\n      <;> norm_num\n    have h₁₈ : t 10 % 7 = 6 := by\n      have h₁₉ : t 10 = 55 := by\n        norm_num [h₀, h₁, h₂]\n      rw [h₁₉]\n      <;> norm_num\n    have h₁₉ : t 15 % 7 = 0 := by\n      have h₂₀ : t 15 = 610 := by\n        norm_num [h₀, h₁, h₂]\n      rw [h₂₀]\n      <;> norm_num\n    have h₂₀ : (t a + t b + t c) % 7 = 5 := by\n      omega\n    exact h₂₀\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 36,
+    "column": 14
+   },
+   "endPos": {
+    "line": 36,
+    "column": 19
+   },
+   "data": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 37,
+    "column": 10
+   },
+   "endPos": {
+    "line": 37,
+    "column": 14
+   },
+   "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 38,
+    "column": 2
+   },
+   "endPos": {
+    "line": 38,
+    "column": 6
+   },
+   "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  }
+ ],
+ "error_step": 30,
+ "error_line": 31,
+ "audit": null,
+ "seconds": 7.518805243074894,
+ "limit": 45
+}

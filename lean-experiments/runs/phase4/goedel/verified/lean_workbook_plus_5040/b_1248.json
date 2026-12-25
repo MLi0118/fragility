@@ -1,0 +1,69 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: We will prove that for all non-negative real numbers x, the inequality 14 + sqrt(2 - x²) ≥ |x⁴ - 9x²| holds.\n  -- The proof will be divided into two cases based on the sign of x⁴ - 9x².\n  intro x hx\n  have h₁ : x ^ 2 ≤ 2 → 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n    -- Case 1: x² ≤ 2\n    intro h\n    have h₂ : 0 ≤ Real.sqrt (2 - x ^ 2) := Real.sqrt_nonneg _\n    have h₃ : Real.sqrt (2 - x ^ 2) ≥ 0 := Real.sqrt_nonneg _\n    have h₄ : |x ^ 4 - 9 * x ^ 2| ≤ 14 + Real.sqrt (2 - x ^ 2) := by\n      -- Prove that |x⁴ - 9x²| ≤ 14 + sqrt(2 - x²)\n      have h₅ : x ^ 4 - 9 * x ^ 2 ≤ 14 + Real.sqrt (2 - x ^ 2) := by\n        -- Prove that x⁴ - 9x² ≤ 14 + sqrt(2 - x²)\n        nlinarith [Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by linarith), sq_nonneg (x ^ 2 - 1),\n          sq_nonneg (x ^ 2 - 4), sq_nonneg (x ^ 2 - 2), sq_nonneg (x - 1),\n          sq_nonneg (x - 2), sq_nonneg (x + 1), sq_nonneg (x + 2)]\n      have h₆ : -(14 + Real.sqrt (2 - x ^ 2)) ≤ x ^ 4 - 9 * x ^ 2 := by\n        -- Prove that -(14 + sqrt(2 - x²)) ≤ x⁴ - 9x²\n        nlinarith [Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by linarith), sq_nonneg (x ^ 2 - 1),\n          sq_nonneg (x ^ 2 - 4), sq_nonneg (x ^ 2 - 2), sq_nonneg (x - 1),\n          sq_nonneg (x - 2), sq_nonneg (x + 1), sq_nonneg (x + 2)]\n      -- Combine the inequalities to get |x⁴ - 9x²| ≤ 14 + sqrt(2 - x²)\n      cases' le_total 0 (x ^ 4 - 9 * x ^ 2) with h₇ h₇ <;> simp_all [abs_of_nonneg, abs_of_nonpos, le_of_lt]\n      <;> nlinarith\n    linarith\n  have h₂ : x ^ 2 > 2 → 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n    -- Case 2: x² > 2\n    intro h\n    have h₃ : Real.sqrt (2 - x ^ 2) = 0 := by\n      -- Prove that sqrt(2 - x²) = 0 when x² > 2\n      have h₄ : 2 - x ^ 2 ≤ 0 := by nlinarith\n      have h₅ : Real.sqrt (2 - x ^ 2) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      exact h₅\n    have h₄ : 14 + Real.sqrt (2 - x ^ 2) = 14 := by rw [h₃] <;> norm_num\n    have h₅ : |x ^ 4 - 9 * x ^ 2| ≤ 14 := by\n      -- Prove that |x⁴ - 9x²| ≤ 14\n      have h₆ : x ^ 4 - 9 * x ^ 2 ≤ 14 := by\n        nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 4), sq_nonneg (x - 1),\n          sq_nonneg (x - 2), sq_nonneg (x + 1), sq_nonneg (x + 2)]\n      have h₇ : -(14 : ℝ) ≤ x ^ 4 - 9 * x ^ 2 := by\n        nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 4), sq_nonneg (x - 1),\n          sq_nonneg (x - 2), sq_nonneg (x + 1), sq_nonneg (x + 2)]\n      cases' le_total 0 (x ^ 4 - 9 * x ^ 2) with h₈ h₈ <;> simp_all [abs_of_nonneg, abs_of_nonpos, le_of_lt]\n      <;> nlinarith\n    linarith\n  -- Combine the cases to prove the final result\n  by_cases h₃ : x ^ 2 ≤ 2\n  · exact h₁ h₃\n  · have h₄ : x ^ 2 > 2 := by\n      by_contra h₄\n      have h₅ : x ^ 2 ≤ 2 := by\n        linarith\n      contradiction\n    exact h₂ h₄\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 3,
+      "text": "  -- Plan: We will prove that for all non-negative real numbers x, the inequality 14 + sqrt(2 - x²) ≥ |x⁴ - 9x²| holds.\n  -- The proof will be divided into two cases based on the sign of x⁴ - 9x².\n  intro x hx\n"
+    },
+    {
+      "start": 4,
+      "end": 24,
+      "text": "  have h₁ : x ^ 2 ≤ 2 → 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n    -- Case 1: x² ≤ 2\n    intro h\n    have h₂ : 0 ≤ Real.sqrt (2 - x ^ 2) := Real.sqrt_nonneg _\n    have h₃ : Real.sqrt (2 - x ^ 2) ≥ 0 := Real.sqrt_nonneg _\n    have h₄ : |x ^ 4 - 9 * x ^ 2| ≤ 14 + Real.sqrt (2 - x ^ 2) := by\n      -- Prove that |x⁴ - 9x²| ≤ 14 + sqrt(2 - x²)\n      have h₅ : x ^ 4 - 9 * x ^ 2 ≤ 14 + Real.sqrt (2 - x ^ 2) := by\n        -- Prove that x⁴ - 9x² ≤ 14 + sqrt(2 - x²)\n        nlinarith [Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by linarith), sq_nonneg (x ^ 2 - 1),\n          sq_nonneg (x ^ 2 - 4), sq_nonneg (x ^ 2 - 2), sq_nonneg (x - 1),\n          sq_nonneg (x - 2), sq_nonneg (x + 1), sq_nonneg (x + 2)]\n      have h₆ : -(14 + Real.sqrt (2 - x ^ 2)) ≤ x ^ 4 - 9 * x ^ 2 := by\n        -- Prove that -(14 + sqrt(2 - x²)) ≤ x⁴ - 9x²\n        nlinarith [Real.sq_sqrt (show 0 ≤ 2 - x ^ 2 by linarith), sq_nonneg (x ^ 2 - 1),\n          sq_nonneg (x ^ 2 - 4), sq_nonneg (x ^ 2 - 2), sq_nonneg (x - 1),\n          sq_nonneg (x - 2), sq_nonneg (x + 1), sq_nonneg (x + 2)]\n      -- Combine the inequalities to get |x⁴ - 9x²| ≤ 14 + sqrt(2 - x²)\n      cases' le_total 0 (x ^ 4 - 9 * x ^ 2) with h₇ h₇ <;> simp_all [abs_of_nonneg, abs_of_nonpos, le_of_lt]\n      <;> nlinarith\n    linarith\n"
+    },
+    {
+      "start": 25,
+      "end": 45,
+      "text": "  have h₂ : x ^ 2 > 2 → 14 + Real.sqrt (2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2| := by\n    -- Case 2: x² > 2\n    intro h\n    have h₃ : Real.sqrt (2 - x ^ 2) = 0 := by\n      -- Prove that sqrt(2 - x²) = 0 when x² > 2\n      have h₄ : 2 - x ^ 2 ≤ 0 := by nlinarith\n      have h₅ : Real.sqrt (2 - x ^ 2) = 0 := by\n        rw [Real.sqrt_eq_zero_of_nonpos] <;> nlinarith\n      exact h₅\n    have h₄ : 14 + Real.sqrt (2 - x ^ 2) = 14 := by rw [h₃] <;> norm_num\n    have h₅ : |x ^ 4 - 9 * x ^ 2| ≤ 14 := by\n      -- Prove that |x⁴ - 9x²| ≤ 14\n      have h₆ : x ^ 4 - 9 * x ^ 2 ≤ 14 := by\n        nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 4), sq_nonneg (x - 1),\n          sq_nonneg (x - 2), sq_nonneg (x + 1), sq_nonneg (x + 2)]\n      have h₇ : -(14 : ℝ) ≤ x ^ 4 - 9 * x ^ 2 := by\n        nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg (x ^ 2 - 4), sq_nonneg (x - 1),\n          sq_nonneg (x - 2), sq_nonneg (x + 1), sq_nonneg (x + 2)]\n      cases' le_total 0 (x ^ 4 - 9 * x ^ 2) with h₈ h₈ <;> simp_all [abs_of_nonneg, abs_of_nonpos, le_of_lt]\n      <;> nlinarith\n    linarith\n"
+    },
+    {
+      "start": 46,
+      "end": 55,
+      "text": "  -- Combine the cases to prove the final result\n  by_cases h₃ : x ^ 2 ≤ 2\n  · exact h₁ h₃\n  · have h₄ : x ^ 2 > 2 := by\n      by_contra h₄\n      have h₅ : x ^ 2 ≤ 2 := by\n        linarith\n      contradiction\n    exact h₂ h₄\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 8
+        },
+        "endPos": {
+          "line": 42,
+          "column": 66
+        },
+        "data": "linarith failed to find a contradiction\ncase a\nx : ℝ\nhx : x ≥ 0\nh₁ : x ^ 2 ≤ 2 → 14 + √(2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2|\nh : x ^ 2 > 2\nh₃ : √(2 - x ^ 2) = 0\nh₄ : 14 + √(2 - x ^ 2) = 14\na✝ : x ^ 4 - 9 * x ^ 2 > 14\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 44,
+          "column": 8
+        },
+        "endPos": {
+          "line": 45,
+          "column": 66
+        },
+        "data": "linarith failed to find a contradiction\ncase a\nx : ℝ\nhx : x ≥ 0\nh₁ : x ^ 2 ≤ 2 → 14 + √(2 - x ^ 2) ≥ |x ^ 4 - 9 * x ^ 2|\nh : x ^ 2 > 2\nh₃ : √(2 - x ^ 2) = 0\nh₄ : 14 + √(2 - x ^ 2) = 14\nh₆ : x ^ 4 - 9 * x ^ 2 ≤ 14\na✝ : -14 > x ^ 4 - 9 * x ^ 2\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 28,
+    "error_line": 38,
+    "audit": null
+  },
+  "seconds": 5.586472595110536,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "c249b5d38b5f2cfe1efd7e232ffc622f8113f3a4b0f3c5abe77c673d19c2d1de",
+  "offset": 3,
+  "pid": "lean_workbook_plus_5040",
+  "arm": "b",
+  "end": 1248,
+  "source": "8202e7f158d0852bcdb3cab4e6e5e4a63e583276fe1cca740750216cf0d031b8"
+}

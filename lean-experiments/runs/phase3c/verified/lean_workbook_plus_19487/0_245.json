@@ -1,0 +1,52 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Use the given equations to find a relationship between the variables and simplify the expression.\n  have h3 : z = -x - y := by\n    have h3₁ : x + y + z = 0 := h1\n    have h3₂ : z = -x - y := by linarith\n    exact h3₂\n  have h4 : x^3*y + y^3*z + z^3*x = -9 := by\n    rw [h3]\n    -- Substitute z = -x - y into the expression and simplify.\n    ring_nf at h2 ⊢\n    nlinarith [sq_nonneg (x + y), sq_nonneg (x - y), sq_nonneg (x - 2 * y), sq_nonneg (2 * x - y),\n      sq_nonneg (x + 2 * y), sq_nonneg (2 * x + y), sq_nonneg (x^2 + y^2 + x * y),\n      sq_nonneg (x^2 - y^2), sq_nonneg (x^2 + 2 * x * y + y^2)]\n  exact h4\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Use the given equations to find a relationship between the variables and simplify the expression.\n  have h3 : z = -x - y := by\n    have h3₁ : x + y + z = 0 := h1\n    have h3₂ : z = -x - y := by linarith\n    exact h3₂\n"
+    },
+    {
+      "start": 6,
+      "end": 12,
+      "text": "  have h4 : x^3*y + y^3*z + z^3*x = -9 := by\n    rw [h3]\n    -- Substitute z = -x - y into the expression and simplify.\n    ring_nf at h2 ⊢\n    nlinarith [sq_nonneg (x + y), sq_nonneg (x - y), sq_nonneg (x - 2 * y), sq_nonneg (2 * x - y),\n      sq_nonneg (x + 2 * y), sq_nonneg (2 * x + y), sq_nonneg (x^2 + y^2 + x * y),\n      sq_nonneg (x^2 - y^2), sq_nonneg (x^2 + 2 * x * y + y^2)]\n"
+    },
+    {
+      "start": 13,
+      "end": 14,
+      "text": "  exact h4\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 13,
+          "column": 4
+        },
+        "endPos": {
+          "line": 15,
+          "column": 63
+        },
+        "data": "linarith failed to find a contradiction\ncase h1.h\nx y z : ℝ\nh1 : x + y + z = 0\nh3 : z = -x - y\nh2 : x * y + x * z + y * z = -3\na✝ : -(x * y ^ 3 * 2) + (-(x ^ 2 * y ^ 2 * 3) - x ^ 3 * y * 2) + (-x ^ 4 - y ^ 4) < -9\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 8,
+    "error_line": 10,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 1.3187058363109827,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "27a6c511cd6a3614d451240f9a6809495d62bfc6dc80a4d0766a2a07dbe41169",
+  "pid": "lean_workbook_plus_19487",
+  "arm": 0,
+  "end": 245,
+  "source": "f9864a6e168428ef392e066740fefcb3c38b0b351177a0f459d4de7679d8d803"
+}

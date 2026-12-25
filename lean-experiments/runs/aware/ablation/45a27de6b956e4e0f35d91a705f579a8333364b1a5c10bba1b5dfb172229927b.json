@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_71320 : ∀ (x : ℤ), (x ^ 2 ≡ 0 [ZMOD 4]) ∨ (x ^ 2 ≡ 1 [ZMOD 4]) := by",
+ "body": "  -- Plan: For any integer x, consider its possible residues modulo 4 and check the square of each residue.\n  intro x\n  have h : x ^ 2 % 4 = 0 ∨ x ^ 2 % 4 = 1 := by\n    have h₁ : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by\n      omega\n    rcases h₁ with (h₁ | h₁ | h₁ | h₁)\n    · -- Case x ≡ 0 mod 4\n      have h₂ : x ^ 2 % 4 = 0 := by\n        have h₃ : x % 4 = 0 := h₁\n        have h₄ : x ^ 2 % 4 = 0 := by\n          have h₅ : x % 4 = 0 := h₃\n          have h₆ : x ^ 2 % 4 = 0 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inl h₂\n    · -- Case x ≡ 1 mod 4\n      have h₂ : x ^ 2 % 4 = 1 := by\n        have h₃ : x % 4 = 1 := h₁\n        have h₄ : x ^ 2 % 4 = 1 := by\n          have h₅ : x % 4 = 1 := h₃\n          have h₆ : x ^ 2 % 4 = 1 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inr h₂\n    · -- Case x ≡ 2 mod 4\n      have h₂ : x ^ 2 % 4 = 0 := by\n        have h₃ : x % 4 = 2 := h₁\n        have h₄ : x ^ 2 % 4 = 0 := by\n          have h₅ : x % 4 = 2 := h₃\n          have h₆ : x ^ 2 % 4 = 0 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inl h₂\n    · -- Case x ≡ 3 mod 4\n      have h₂ : x ^ 2 % 4 = 1 := by\n        have h₃ : x % 4 = 3 := h₁\n        have h₄ : x ^ 2 % 4 = 1 := by\n          have h₅ : x % 4 = 3 := h₃\n          have h₆ : x ^ 2 % 4 = 1 := by\n            simp [h₅, pow_two, Int.mul_emod, Int.add_emod]\n          exact h₆\n        exact h₄\n      exact Or.inr h₂",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 93
+   },
+   "endPos": {
+    "line": 49,
+    "column": 21
+   },
+   "data": "unsolved goals\nx : ℤ\nh : x ^ 2 % 4 = 0 ∨ x ^ 2 % 4 = 1\n⊢ x ^ 2 ≡ 0 [ZMOD 4] ∨ x ^ 2 ≡ 1 [ZMOD 4]"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.20664714835584164,
+ "limit": 45
+}

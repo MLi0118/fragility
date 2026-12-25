@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_49384 : ∃ l : ℝ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, n ≥ N → |(∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) - l| < ε := by",
+ "body": "  -- Plan: We choose l = 1 and show that for any ε > 0, we can find N such that for all n ≥ N, the absolute difference between the term and l is less than ε.\n  use 1\n  intro ε εpos\n  use 1\n  intro n hn\n  have h₁ : (∏ k in Finset.range (n+1), (n.choose k))^(1/(n+1)) = 1 := by\n    rcases n with (_ | _) <;> simp_all [Finset.prod_range_succ', Nat.div_eq_of_lt, Nat.succ_le_iff]\n    <;> norm_num\n    <;> aesop\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 152
+   },
+   "endPos": {
+    "line": 13,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase h\nε : ℝ\nεpos : 0 < ε\nn : ℕ\nhn : n ≥ 1\nh₁ : (∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) = 1\n⊢ |↑(∏ k ∈ Finset.range (n + 1), n.choose k) ^ (1 / (n + 1)) - 1| < ε"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.8303429670631886,
+ "limit": 45
+}

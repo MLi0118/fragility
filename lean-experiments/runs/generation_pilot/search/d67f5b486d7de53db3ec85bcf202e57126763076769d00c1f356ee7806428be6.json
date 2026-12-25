@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_59517 : ∀ a b c : ℝ, a^2 * b^2 + a^2 * c^2 - a^4 + b^4 + b^2 * c^2 - a^2 * b^2 + b^2 * c^2 + c^4 - a^2 * c^2 - 3 * b^2 * c^2 = 0 := by",
+ "body": "  -- Plan: Simplify the expression by combining like terms and showing that the result is zero.\n  intro a b c\n  have h1 : a^2 * b^2 + a^2 * c^2 - a^4 + b^4 + b^2 * c^2 - a^2 * b^2 + b^2 * c^2 + c^4 - a^2 * c^2 - 3 * b^2 * c^2 = 0 := by\n    ring_nf\n    <;>\n    (try norm_num) <;>\n    (try ring_nf) <;>\n    (try linarith [sq_nonneg (a^2 - b^2), sq_nonneg (b^2 - c^2), sq_nonneg (a^2 - c^2), sq_nonneg (a^2 + b^2), sq_nonneg (b^2 + c^2), sq_nonneg (a^2 + c^2)]) <;>\n    (try nlinarith [sq_nonneg (a^2 - b^2), sq_nonneg (b^2 - c^2), sq_nonneg (a^2 - c^2), sq_nonneg (a^2 + b^2), sq_nonneg (b^2 + c^2), sq_nonneg (a^2 + c^2)])\n  exact h1\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 123
+   },
+   "endPos": {
+    "line": 12,
+    "column": 158
+   },
+   "data": "unsolved goals\na b c : ℝ\n⊢ -a ^ 4 - b ^ 2 * c ^ 2 + b ^ 4 + c ^ 4 = 0"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 1.4237768584862351
+}

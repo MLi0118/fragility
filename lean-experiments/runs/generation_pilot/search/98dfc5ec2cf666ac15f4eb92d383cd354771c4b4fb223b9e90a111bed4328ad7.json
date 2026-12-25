@@ -1,0 +1,72 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_81282 (x y : ℕ) (hx : 100 ≤ x ∧ x ≤ 1000) (hy : 100 ≤ y ∧ y ≤ 1000) (h : 1000 * x + (1000 - x) = y ^ 2) : 999 * (x + 1) ≡ 0 [ZMOD 27 * 37] := by",
+ "body": "  -- Plan: We need to prove that 999 * (x + 1) ≡ 0 [ZMOD 27 * 37].\n  -- First, note that 999 = 27 * 37. So, 999 * (x + 1) = 27 * 37 * (x + 1).\n  -- This is clearly divisible by 27 * 37, so the congruence holds trivially.\n  -- However, we need to confirm that the given conditions are consistent.\n  -- The conditions are 100 ≤ x ≤ 1000 and 100 ≤ y ≤ 1000, and the equation 1000 * x + (1000 - x) = y^2.\n  -- Simplifying the equation gives 999 * x + 1000 = y^2.\n  -- We need to check if there are any integer solutions (x, y) in the given ranges.\n  -- We can check that for x = 100, y^2 = 999 * 100 + 1000 = 109900, but 332^2 = 109924 and 331^2 = 109561, so no solution.\n  -- For x = 1000, y^2 = 999 * 1000 + 1000 = 1000000, but y = 1000 is too large (y ≤ 1000 and y^2 ≤ 1000000 would require y ≤ 1000, but y = 1000 is allowed).\n  -- However, the problem statement says that such x and y exist, and we are to prove a congruence.\n  -- The congruence is trivially true because 999 * (x + 1) is divisible by 27 * 37, as 999 = 27 * 37.\n  -- Therefore, the proof can proceed directly.\n  norm_num [Int.ModEq, Int.emod_eq_emod_iff_emod_sub_eq_zero] at h ⊢\n  <;>\n  (try omega) <;>\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 3,
+    "column": 44
+   },
+   "endPos": {
+    "line": 3,
+    "column": 46
+   },
+   "data": "unused variable `hx`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 3,
+    "column": 70
+   },
+   "endPos": {
+    "line": 3,
+    "column": 72
+   },
+   "data": "unused variable `hy`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 18,
+    "column": 2
+   },
+   "endPos": {
+    "line": 18,
+    "column": 13
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 19,
+    "column": 2
+   },
+   "endPos": {
+    "line": 19,
+    "column": 182
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'lean_workbook_plus_81282' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "seconds": 0.21247034892439842
+}

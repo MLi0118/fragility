@@ -1,0 +1,102 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the cosine addition and subtraction formulas to simplify the right-hand side.\n  intro a b\n  have h1 : cos a + cos b = 2 * cos ((a + b) / 2) * cos ((a - b) / 2) := by\n    have h1 : cos a = cos (((a + b) / 2) + ((a - b) / 2)) := by\n      ring_nf\n      <;> field_simp\n      <;> ring_nf\n    have h2 : cos b = cos (((a + b) / 2) - ((a - b) / 2)) := by\n      ring_nf\n      <;> field_simp\n      <;> ring_nf\n    rw [h1, h2]\n    have h3 : cos (((a + b) / 2) + ((a - b) / 2)) = cos ((a + b) / 2) * cos ((a - b) / 2) - sin ((a + b) / 2) * sin ((a - b) / 2) := by\n      rw [cos_add]\n    have h4 : cos (((a + b) / 2) - ((a - b) / 2)) = cos ((a + b) / 2) * cos ((a - b) / 2) + sin ((a + b) / 2) * sin ((a - b) / 2) := by\n      rw [cos_sub]\n    rw [h3, h4]\n    ring_nf\n    <;> simp [sin_add, cos_add, sin_sub, cos_sub]\n    <;> ring_nf\n    <;> linarith [sin_le_one ((a + b) / 2), sin_le_one ((a - b) / 2), cos_le_one ((a + b) / 2), cos_le_one ((a - b) / 2)]\n  have h2 : 2 * cos (a + b) / 2 * cos (a - b) / 2 = cos (a + b) / 2 * cos (a - b) := by\n    ring\n  have h3 : cos a + cos b = 2 * cos (a + b) / 2 * cos (a - b) / 2 := by\n    rw [h1]\n    have h4 : 2 * cos ((a + b) / 2) * cos ((a - b) / 2) = 2 * cos (a + b) / 2 * cos (a - b) / 2 := by\n      have h5 : cos (a + b) = 2 * cos ((a + b) / 2) ^ 2 - 1 := by\n        have h5₁ : cos (a + b) = cos (2 * ((a + b) / 2)) := by ring\n        rw [h5₁]\n        have h5₂ : cos (2 * ((a + b) / 2)) = 2 * cos ((a + b) / 2) ^ 2 - 1 := by\n          rw [cos_two_mul]\n          <;> ring_nf\n          <;> simp [sin_sq]\n          <;> ring_nf\n        rw [h5₂]\n        <;> ring_nf\n      have h6 : cos (a - b) = 2 * cos ((a - b) / 2) ^ 2 - 1 := by\n        have h6₁ : cos (a - b) = cos (2 * ((a - b) / 2)) := by ring\n        rw [h6₁]\n        have h6₂ : cos (2 * ((a - b) / 2)) = 2 * cos ((a - b) / 2) ^ 2 - 1 := by\n          rw [cos_two_mul]\n          <;> ring_nf\n          <;> simp [sin_sq]\n          <;> ring_nf\n        rw [h6₂]\n        <;> ring_nf\n      have h7 : 2 * cos ((a + b) / 2) * cos ((a - b) / 2) = 2 * cos (a + b) / 2 * cos (a - b) / 2 := by\n        rw [h5, h6]\n        <;> ring_nf\n        <;> field_simp\n        <;> ring_nf\n        <;> nlinarith [sin_le_one ((a + b) / 2), sin_le_one ((a - b) / 2), cos_le_one ((a + b) / 2), cos_le_one ((a - b) / 2),\n          sin_le_one a,",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use the cosine addition and subtraction formulas to simplify the right-hand side.\n  intro a b\n"
+    },
+    {
+      "start": 3,
+      "end": 21,
+      "text": "  have h1 : cos a + cos b = 2 * cos ((a + b) / 2) * cos ((a - b) / 2) := by\n    have h1 : cos a = cos (((a + b) / 2) + ((a - b) / 2)) := by\n      ring_nf\n      <;> field_simp\n      <;> ring_nf\n    have h2 : cos b = cos (((a + b) / 2) - ((a - b) / 2)) := by\n      ring_nf\n      <;> field_simp\n      <;> ring_nf\n    rw [h1, h2]\n    have h3 : cos (((a + b) / 2) + ((a - b) / 2)) = cos ((a + b) / 2) * cos ((a - b) / 2) - sin ((a + b) / 2) * sin ((a - b) / 2) := by\n      rw [cos_add]\n    have h4 : cos (((a + b) / 2) - ((a - b) / 2)) = cos ((a + b) / 2) * cos ((a - b) / 2) + sin ((a + b) / 2) * sin ((a - b) / 2) := by\n      rw [cos_sub]\n    rw [h3, h4]\n    ring_nf\n    <;> simp [sin_add, cos_add, sin_sub, cos_sub]\n    <;> ring_nf\n    <;> linarith [sin_le_one ((a + b) / 2), sin_le_one ((a - b) / 2), cos_le_one ((a + b) / 2), cos_le_one ((a - b) / 2)]\n"
+    },
+    {
+      "start": 22,
+      "end": 23,
+      "text": "  have h2 : 2 * cos (a + b) / 2 * cos (a - b) / 2 = cos (a + b) / 2 * cos (a - b) := by\n    ring\n"
+    },
+    {
+      "start": 24,
+      "end": 53,
+      "text": "  have h3 : cos a + cos b = 2 * cos (a + b) / 2 * cos (a - b) / 2 := by\n    rw [h1]\n    have h4 : 2 * cos ((a + b) / 2) * cos ((a - b) / 2) = 2 * cos (a + b) / 2 * cos (a - b) / 2 := by\n      have h5 : cos (a + b) = 2 * cos ((a + b) / 2) ^ 2 - 1 := by\n        have h5₁ : cos (a + b) = cos (2 * ((a + b) / 2)) := by ring\n        rw [h5₁]\n        have h5₂ : cos (2 * ((a + b) / 2)) = 2 * cos ((a + b) / 2) ^ 2 - 1 := by\n          rw [cos_two_mul]\n          <;> ring_nf\n          <;> simp [sin_sq]\n          <;> ring_nf\n        rw [h5₂]\n        <;> ring_nf\n      have h6 : cos (a - b) = 2 * cos ((a - b) / 2) ^ 2 - 1 := by\n        have h6₁ : cos (a - b) = cos (2 * ((a - b) / 2)) := by ring\n        rw [h6₁]\n        have h6₂ : cos (2 * ((a - b) / 2)) = 2 * cos ((a - b) / 2) ^ 2 - 1 := by\n          rw [cos_two_mul]\n          <;> ring_nf\n          <;> simp [sin_sq]\n          <;> ring_nf\n        rw [h6₂]\n        <;> ring_nf\n      have h7 : 2 * cos ((a + b) / 2) * cos ((a - b) / 2) = 2 * cos (a + b) / 2 * cos (a - b) / 2 := by\n        rw [h5, h6]\n        <;> ring_nf\n        <;> field_simp\n        <;> ring_nf\n        <;> nlinarith [sin_le_one ((a + b) / 2), sin_le_one ((a - b) / 2), cos_le_one ((a + b) / 2), cos_le_one ((a - b) / 2),\n          sin_le_one a,"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 56,
+          "column": 23
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 50,
+          "column": 101
+        },
+        "endPos": {
+          "line": 56,
+          "column": 23
+        },
+        "data": "unsolved goals\na b : ℝ\nh1 : a.cos + b.cos = 2 * ((a + b) / 2).cos * ((a - b) / 2).cos\nh2 : 2 * (a + b).cos / 2 * (a - b).cos / 2 = (a + b).cos / 2 * (a - b).cos\nh5 : (a + b).cos = 2 * ((a + b) / 2).cos ^ 2 - 1\nh6 : (a - b).cos = 2 * ((a - b) / 2).cos ^ 2 - 1\n⊢ (a * (1 / 2) + b * (1 / 2)).cos * (a * (1 / 2) + b * (-1 / 2)).cos * 4 =\n    1 - (a * (1 / 2) + b * (1 / 2)).cos ^ 2 * 2 +\n      ((a * (1 / 2) + b * (1 / 2)).cos ^ 2 * (a * (1 / 2) + b * (-1 / 2)).cos ^ 2 * 4 -\n        (a * (1 / 2) + b * (-1 / 2)).cos ^ 2 * 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 99
+        },
+        "endPos": {
+          "line": 56,
+          "column": 23
+        },
+        "data": "unsolved goals\na b : ℝ\nh1 : a.cos + b.cos = 2 * ((a + b) / 2).cos * ((a - b) / 2).cos\nh2 : 2 * (a + b).cos / 2 * (a - b).cos / 2 = (a + b).cos / 2 * (a - b).cos\nh5 : (a + b).cos = 2 * ((a + b) / 2).cos ^ 2 - 1\nh6 : (a - b).cos = 2 * ((a - b) / 2).cos ^ 2 - 1\nh7 : 2 * ((a + b) / 2).cos * ((a - b) / 2).cos = 2 * (a + b).cos / 2 * (a - b).cos / 2\n⊢ 2 * ((a + b) / 2).cos * ((a - b) / 2).cos = 2 * (a + b).cos / 2 * (a - b).cos / 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 27,
+          "column": 69
+        },
+        "endPos": {
+          "line": 56,
+          "column": 23
+        },
+        "data": "unsolved goals\na b : ℝ\nh1 : a.cos + b.cos = 2 * ((a + b) / 2).cos * ((a - b) / 2).cos\nh2 : 2 * (a + b).cos / 2 * (a - b).cos / 2 = (a + b).cos / 2 * (a - b).cos\nh4 : 2 * ((a + b) / 2).cos * ((a - b) / 2).cos = 2 * (a + b).cos / 2 * (a - b).cos / 2\n⊢ 2 * ((a + b) / 2).cos * ((a - b) / 2).cos = 2 * (a + b).cos / 2 * (a - b).cos / 2"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 103
+        },
+        "endPos": {
+          "line": 56,
+          "column": 23
+        },
+        "data": "unsolved goals\na b : ℝ\nh1 : a.cos + b.cos = 2 * ((a + b) / 2).cos * ((a - b) / 2).cos\nh2 : 2 * (a + b).cos / 2 * (a - b).cos / 2 = (a + b).cos / 2 * (a - b).cos\nh3 : a.cos + b.cos = 2 * (a + b).cos / 2 * (a - b).cos / 2\n⊢ a.cos + b.cos = 2 * (a + b).cos / 2 * (a - b).cos / 2"
+      }
+    ],
+    "error_step": 52,
+    "error_line": 53,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.7422566963359714,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "70baaa3f513973af0391979846dc264bf02371db2bde26451429bef610535853",
+  "pid": "lean_workbook_plus_52216",
+  "arm": 0,
+  "end": 1024,
+  "source": "1d7da2ff0f52e12fb8e0960688cf756218aa07c123ca756599c131d1686b4da6"
+}

@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2020_p21 (S : Finset ℕ)\n  (h₀ : ∀ n : ℕ, n ∈ S ↔ 5 ∣ n ∧ Nat.lcm 5! n = 5 * Nat.gcd 10! n) : S.card = 48 := by",
+ "body": "  -- Plan: We will first characterize the elements of S and then compute its cardinality.\n  -- Step 1: Understand the condition `5 ∣ n ∧ Nat.lcm 5! n = 5 * Nat.gcd 10! n`.\n  -- Step 2: Simplify the condition using properties of LCM and GCD.\n  -- Step 3: Find all natural numbers `n` that satisfy the condition.\n  -- Step 4: Verify that the cardinality of S is 48.\n\n  -- Step 1: Simplify the condition `Nat.lcm 5! n = 5 * Nat.gcd 10! n`.\n  have h₁ : ∀ n : ℕ, n ∈ S ↔ 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n := by\n    intro n\n    rw [h₀]\n    <;> simp [Nat.factorial]\n    <;> ring_nf\n    <;> norm_num\n    <;> aesop\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 161
+   },
+   "endPos": {
+    "line": 19,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 84
+   },
+   "endPos": {
+    "line": 19,
+    "column": 182
+   },
+   "data": "unsolved goals\nS : Finset ℕ\nh₀ : ∀ (n : ℕ), n ∈ S ↔ 5 ∣ n ∧ 5!.lcm n = 5 * 10!.gcd n\nh₁ : ∀ (n : ℕ), n ∈ S ↔ 5 ∣ n ∧ Nat.lcm 120 n = 5 * Nat.gcd 3628800 n\n⊢ S.card = 48"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 0.45157905016094446,
+ "limit": 45
+}

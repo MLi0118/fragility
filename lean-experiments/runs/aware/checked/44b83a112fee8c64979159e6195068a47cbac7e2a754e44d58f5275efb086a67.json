@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_32242 (z1 z2 z3 : ℂ) (hz1 : z1 ≠ z2) (hz2 : z1 ≠ z3) (hz3 : z2 ≠ z3) (h1 : z1 ^ 3 = z2 ^ 3) (h2 : z1 ^ 3 = z3 ^ 3) (h3 : z2 ^ 3 = z3 ^ 3) : z1 + z2 + z3 = 0 := by",
+ "body": "  -- Plan: Use the fact that z1^3 = z2^3 = z3^3 to deduce that z1, z2, z3 are roots of unity or zero.\n  -- Since z1, z2, z3 are distinct, we can use the fact that the cube roots of unity are distinct to show that z1 + z2 + z3 = 0.\n  have h4 : z1 ^ 3 - z2 ^ 3 = 0 := by\n    rw [h1]\n    <;> simp [sub_self]\n  have h5 : z1 ^ 3 - z3 ^ 3 = 0 := by\n    rw [h2]\n    <;> simp [sub_self]\n  have h6 : z2 ^ 3 - z3 ^ 3 = 0 := by\n    rw [h3]\n    <;> simp [sub_self]\n  have h7 : (z1 - z2) * (z1 ^ 2 + z1 * z2 + z2 ^ 2) = 0 := by\n    ring_nf at h4 ⊢\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n  have h8 : (z1 - z3) * (z1 ^ 2 + z1 * z3 + z3 ^ 2) = 0 := by\n    ring_nf at h5 ⊢\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n  have h9 : (z2 - z3) * (z2 ^ 2 + z2 * z3 + z3 ^ 2) = 0 := by\n    ring_nf at h6 ⊢\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n  -- Since z1, z2, z3 are distinct, we can use the fact that the product of distinct non-zero complex numbers is non-zero.\n  have h10 : z1 - z2 ≠ 0 := by\n    intro h\n    apply hz1\n    rw [sub_eq_zero] at h\n    exact h\n  have h11 : z1 - z3 ≠ 0 := by\n    intro h\n    apply hz2\n    rw [sub_eq_zero] at h\n    exact h\n  have h12 : z2 - z3 ≠ 0 := by\n    intro h\n    apply hz3\n    rw [sub_eq_zero] at h\n    exact h\n  have h13 : z1 ^ 2 + z1 * z2 + z2 ^ 2 = 0 := by\n    apply mul_left_cancel₀ h10\n    rw [← sub_eq_zero]\n    ring_nf at h7 ⊢\n    simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n  have h14 : z1 ^ 2 + z1 * z3 + z3 ^ 2 = 0 := by\n    apply mul_left_cancel₀ h11\n    rw [← sub_eq_zero]\n    ring_nf at h8 ⊢\n    simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n  have h15 : z2 ^ 2 + z2 * z3 + z3 ^ 2 = 0 := by\n    apply mul_left_cancel₀ h12\n    rw [← sub_eq_zero]\n    ring_nf at h9 ⊢\n    simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n    <;> ring_nf at *\n    <;> simp_all [sub_eq_add_neg, add_assoc]\n  -- Now we can solve for z1 + z2 + z3.\n  have h16 : z1 + z2 + z3 = 0 := by\n    have h17 : z1 ^ 2 + z1 * z2 + z2 ^ 2 = 0 := h13\n    have h18 : z1 ^ 2 + z1 * z3 + z3 ^ 2 = 0 := h14\n    have h19 : z2 ^ 2 + z2 * z3 + z3 ^ 2 = 0 := h15\n    -- Use the above equations to solve for z1 + z2 + z3.\n    have h20 : z1 + z2 + z3 = 0 := by\n      -- Use the fact that the sum of the roots of the polynomial x^3 - (z1 + z2 + z3)x^2 + (z1z2 + z1z3 + z2z3)x - z1z2z3 = 0 is zero.\n      apply eq_of_sub_eq_zero\n      ring_nf at h17 h18 h19 ⊢\n      simp_all [Complex.ext_iff, pow_two, pow_three]\n      <;>\n      (try ring_nf at * <;> simp_all [Complex.ext_iff, pow_two, pow_three]) <;>\n      (try norm_num) <;>\n      (try ring_nf at * <;> simp_all [Complex.ext_iff, pow_two, pow_three]) <;>\n      (try norm_num) <;>\n      (try\n        {\n          constructor <;>\n          nlinarith [sq_nonneg (z1.re - z2.re), sq_nonneg (z1.im - z2.im), sq_nonneg (z1.re - z3.re), sq_nonneg (z1.im - z3.im), sq_nonneg (z2.re - z3.re), sq_nonneg (z2.im - z3.im)]\n        })\n    exact h20\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 95,
+    "column": 6
+   },
+   "endPos": {
+    "line": 95,
+    "column": 52
+   },
+   "data": "tactic 'simp' failed, nested error:\n(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 106,
+    "column": 10
+   },
+   "endPos": {
+    "line": 106,
+    "column": 13
+   },
+   "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 187
+   },
+   "endPos": {
+    "line": 107,
+    "column": 182
+   },
+   "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+  }
+ ],
+ "error_step": 86,
+ "error_line": 92,
+ "audit": null,
+ "seconds": 5.340271563269198,
+ "limit": 45
+}

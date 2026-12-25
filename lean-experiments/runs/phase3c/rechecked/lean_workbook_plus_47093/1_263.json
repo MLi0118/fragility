@@ -1,0 +1,65 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will choose y(n) = 0 for all n, which will make the term inside the absolute value zero.\n  use fun n => 0\n  -- We need to show that the series is summable. Since y(n) = 0, the term inside the absolute value is zero.\n  have h₁ : Summable (fun n : ℕ => c n * |Real.sin (n * (0 : ℕ) * a)|) := by\n    -- Simplify the expression inside the absolute value.\n    have h₂ : ∀ n : ℕ, Real.sin (n * (0 : ℕ) * a) = 0 := by\n      intro n\n      simp [mul_zero, sin_zero]\n    -- Use the fact that the term is zero to simplify the series.\n    have h₃ : (fun n : ℕ => c n * |Real.sin (n * (0 : ℕ) * a)|) = fun n : ℕ => 0 := by\n      funext n\n      rw [h₂ n]\n      simp [abs_of_nonneg, hc]\n    rw [h₃]\n    -- The series is trivially summable since all terms are zero.\n    exact summable_zero\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will choose y(n) = 0 for all n, which will make the term inside the absolute value zero.\n  use fun n => 0\n"
+    },
+    {
+      "start": 3,
+      "end": 16,
+      "text": "  -- We need to show that the series is summable. Since y(n) = 0, the term inside the absolute value is zero.\n  have h₁ : Summable (fun n : ℕ => c n * |Real.sin (n * (0 : ℕ) * a)|) := by\n    -- Simplify the expression inside the absolute value.\n    have h₂ : ∀ n : ℕ, Real.sin (n * (0 : ℕ) * a) = 0 := by\n      intro n\n      simp [mul_zero, sin_zero]\n    -- Use the fact that the term is zero to simplify the series.\n    have h₃ : (fun n : ℕ => c n * |Real.sin (n * (0 : ℕ) * a)|) = fun n : ℕ => 0 := by\n      funext n\n      rw [h₂ n]\n      simp [abs_of_nonneg, hc]\n    rw [h₃]\n    -- The series is trivially summable since all terms are zero.\n    exact summable_zero\n"
+    },
+    {
+      "start": 17,
+      "end": 18,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 6,
+          "column": 10
+        },
+        "endPos": {
+          "line": 6,
+          "column": 11
+        },
+        "data": "unused variable `n`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_47093' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 4,
+  "seconds": 0.34987083449959755,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "73ccd79a223df5aad717463200409fa401811f53da6c735106965563c600b29f",
+  "pid": "lean_workbook_plus_47093",
+  "arm": 1,
+  "end": 263,
+  "source": "17093716f7279febf225bfeeaff1f25053ebf0b10747d79eae47492458050d80"
+}

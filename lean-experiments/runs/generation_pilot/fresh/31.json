@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_51508 {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) (hAB : A * B = A) (hBA : B * A = B) : (A - B) ^ 2 = 0 := by",
+ "body": "   have h1 : (A - B) ^ 2 = 0 := by\n     calc\n       (A - B) ^ 2 = (A - B) * (A - B) := by simp [pow_two]\n       _ = A * A - A * B - B * A + B * B := by\n         simp [Matrix.mul_sub, Matrix.sub_mul, pow_two]\n         <;>\n         abel\n       _ = A * A - A - B + B * B := by rw [hAB, hBA]\n       _ = A * A - A - B + B * B := by rfl\n       _ = 0 := by\n         have h2 : A * A = A := by\n           calc\n             A",
+ "parsed": "parsed",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 11
+   },
+   "endPos": {
+    "line": 16,
+    "column": 14
+   },
+   "data": "'calc' tactic failed, has type\n  A = A\nbut it is expected to have type\n  A * A = A"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 13,
+    "column": 16
+   },
+   "endPos": {
+    "line": 16,
+    "column": 14
+   },
+   "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\nh2 : A * A = A\n⊢ A * A - A - B + B * B = 0"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 131
+   },
+   "endPos": {
+    "line": 16,
+    "column": 14
+   },
+   "data": "unsolved goals\nn : ℕ\nA B : Matrix (Fin n) (Fin n) ℂ\nhAB : A * B = A\nhBA : B * A = B\nh1 : (A - B) ^ 2 = 0\n⊢ (A - B) ^ 2 = 0"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 12,
+ "audit": null,
+ "seconds": 0.3443251522257924
+}

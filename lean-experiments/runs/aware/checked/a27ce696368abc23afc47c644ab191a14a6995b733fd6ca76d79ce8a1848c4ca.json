@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem algebra_manipexpr_apbeq2cceqiacpbceqm2 (a b c : ℂ) (h₀ : a + b = 2 * c)\n  (h₁ : c = Complex.I) : a * c + b * c = -2 := by",
+ "body": "  -- Plan: Substitute \\( c = i \\) into the given equations and simplify.\n  subst h₁\n  -- Substitute \\( c = i \\) into the equation \\( a + b = 2c \\).\n  have h₂ : a + b = 2 * Complex.I := by simpa using h₀\n  -- Simplify the expression \\( a \\cdot i + b \\cdot i \\).\n  simp_all only [mul_assoc, mul_comm, mul_left_comm, mul_one, mul_neg, mul_zero,\n    mul_neg_one, neg_mul, neg_neg, neg_zero]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 161
+   },
+   "endPos": {
+    "line": 12,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 47
+   },
+   "endPos": {
+    "line": 12,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℂ\nh₂ : a + b = Complex.I * 2\n⊢ a * Complex.I + b * Complex.I = -2"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 8,
+ "audit": null,
+ "seconds": 0.19371978286653757,
+ "limit": 45
+}

@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_27022 : ∀ n ≥ 1, (n + 2 / 5) ^ 2 < n ^ 2 + n ∧ n ^ 2 + n < (n + 1 / 2) ^ 2 := by",
+ "body": "  try\n    intro n hn\n  try\n    have h₁ : (n + 2 / 5) ^ 2 < n ^ 2 + n := by\n      rcases n with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | n) <;> norm_num at hn ⊢ <;>\n        (try omega) <;>\n        (try ring_nf at * <;> norm_num <;> nlinarith) <;>\n        (try omega)\n      <;>\n      (try ring_nf at * <;> norm_num <;> nlinarith)\n      <;>\n      (try omega)\n  try\n    have h₂ : n ^ 2 + n < (n + 1 / 2) ^ 2 := by\n      rcases n with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | n) <;> norm_num at hn ⊢ <;>\n        (try omega) <;>\n        (try ring_nf at * <;> norm_num <;> nlinarith) <;>\n        (try omega)\n      <;>\n      (try ring_nf at * <;> norm_num <;> nlinarith)\n      <;>\n      (try omega)\n  try\n    exact ⟨h₁, h₂⟩\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 28,
+    "column": 161
+   },
+   "endPos": {
+    "line": 28,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 105
+   },
+   "endPos": {
+    "line": 28,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nhn : n ≥ 1\nh₁ : (n + 2 / 5) ^ 2 < n ^ 2 + n\n⊢ (n + 2 / 5) ^ 2 < n ^ 2 + n ∧ n ^ 2 + n < (n + 1 / 2) ^ 2"
+  }
+ ],
+ "error_step": 25,
+ "error_line": 25,
+ "audit": null,
+ "seconds": 2.195466475561261
+}

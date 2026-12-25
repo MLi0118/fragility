@@ -1,0 +1,78 @@
+{
+  "status": "censored",
+  "body": "  -- Plan:\n  -- 1. Verify that 112 satisfies the condition.\n  -- 2. Show that no larger number satisfies the condition.\n  refine' ⟨⟨by norm_num, _⟩, fun n hn => _⟩\n  -- Verify that 112 satisfies the condition.\n  · use 97\n    constructor\n    · norm_num\n      <;> norm_num [div_lt_div_iff, mul_comm]\n      <;> ring_nf\n      <;> norm_num\n    · intro k hk\n      have h₁ := hk.1\n      have h₂ := hk.2\n      have h₃ : k = 97 := by\n        norm_num at h₁ h₂\n        field_simp at h₁ h₂\n        rw [← sub_pos] at h₁ h₂\n        field_simp at h₁ h₂\n        ring_nf at h₁ h₂\n        norm_cast at h₁ h₂\n        omega\n      simp_all\n  -- Show that no larger number satisfies the condition.\n  · have h₁ := hn.1\n    have h₂ := hn.2\n    have h₃ : n ≤ 112 := by\n      by_contra! h\n      have h₄ := h₂\n      obtain ⟨k, hk, hk'⟩ := h₂\n      have h₅ := hk'\n      have h₆ := hk\n      have h₇ : (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13 := by simpa using hk\n      have h₈ : n > 112 := by linarith\n      have h₉ : (n : ℝ) > 112 := by exact_mod_cast h₈\n      have h₁₀ : (n : ℝ) / (n + k) < 7 / 13 := h₇.2\n      have h₁₁ : (8 : ℝ) / 15",
+  "steps": [
+    {
+      "start": 1,
+      "end": 37,
+      "text": "  -- Plan:\n  -- 1. Verify that 112 satisfies the condition.\n  -- 2. Show that no larger number satisfies the condition.\n  refine' ⟨⟨by norm_num, _⟩, fun n hn => _⟩\n  -- Verify that 112 satisfies the condition.\n  · use 97\n    constructor\n    · norm_num\n      <;> norm_num [div_lt_div_iff, mul_comm]\n      <;> ring_nf\n      <;> norm_num\n    · intro k hk\n      have h₁ := hk.1\n      have h₂ := hk.2\n      have h₃ : k = 97 := by\n        norm_num at h₁ h₂\n        field_simp at h₁ h₂\n        rw [← sub_pos] at h₁ h₂\n        field_simp at h₁ h₂\n        ring_nf at h₁ h₂\n        norm_cast at h₁ h₂\n        omega\n      simp_all\n  -- Show that no larger number satisfies the condition.\n  · have h₁ := hn.1\n    have h₂ := hn.2\n    have h₃ : n ≤ 112 := by\n      by_contra! h\n      have h₄ := h₂\n      obtain ⟨k, hk, hk'⟩ := h₂\n      have h₅ := hk'\n      have h₆ := hk\n      have h₇ : (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13 := by simpa using hk\n      have h₈ : n > 112 := by linarith\n      have h₉ : (n : ℝ) > 112 := by exact_mod_cast h₈\n      have h₁₀ : (n : ℝ) / (n + k) < 7 / 13 := h₇.2\n      have h₁₁ : (8 : ℝ) / 15"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 21,
+          "column": 8
+        },
+        "endPos": {
+          "line": 21,
+          "column": 27
+        },
+        "data": "simp made no progress"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 41,
+          "column": 17
+        },
+        "endPos": {
+          "line": 41,
+          "column": 29
+        },
+        "data": "failed to synthesize\n  HDiv ℝ ℕ (Sort ?u.23893)\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 25
+        },
+        "endPos": {
+          "line": 41,
+          "column": 29
+        },
+        "data": "unsolved goals\ncase h₁₁\nn : ℕ\nhn : n ∈ {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13}\nh₁ : 0 < n\nh : 112 < n\nh₄ : ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13\nk : ℕ\nhk : 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13\nhk' h₅ : ∀ (y : ℕ), (fun k => 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13) y → y = k\nh₆ h₇ : 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13\nh₈ : n > 112\nh₉ : ↑n > 112\nh₁₀ : ↑n / (↑n + ↑k) < 7 / 13\n⊢ 8 / 15\n\ncase intro.intro\nn : ℕ\nhn : n ∈ {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13}\nh₁ : 0 < n\nh : 112 < n\nh₄ : ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13\nk : ℕ\nhk : 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13\nhk' h₅ : ∀ (y : ℕ), (fun k => 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13) y → y = k\nh₆ h₇ : 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13\nh₈ : n > 112\nh₉ : ↑n > 112\nh₁₀ : ↑n / (↑n + ↑k) < 7 / 13\nh₁₁ : 8 / 15\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 2
+        },
+        "endPos": {
+          "line": 29,
+          "column": 3
+        },
+        "data": "unsolved goals\ncase refine'_2\nn : ℕ\nhn : n ∈ {n | 0 < n ∧ ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13}\nh₁ : 0 < n\nh₂ : ∃! k, 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13\nh₃ : n ≤ 112\n⊢ n ≤ 112"
+      }
+    ],
+    "error_step": 13,
+    "error_line": 17,
+    "audit": null
+  },
+  "seconds": 0.5493823913857341,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "245242f2ed86813a372da6be8a68fb0a732e56cbe7b2347a69a45398b1299b0b",
+  "offset": 4,
+  "pid": "aime_1987_p8",
+  "arm": "a",
+  "end": 512,
+  "source": "fa112ea1fd7204b9ace993a9980275bef2c8fc672ce53da8228db8fd41da799c"
+}

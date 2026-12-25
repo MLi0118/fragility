@@ -1,0 +1,61 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the fact that the sum of a/b is 1/6 for each term and simplify the general term.\n  have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n    intro k hk\n    have hk' : k ≥ 1 := by simp_all [Finset.mem_Icc]\n    have hk'' : k ≤ n := by simp_all [Finset.mem_Icc]\n    have h₁ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      apply Nat.div_eq_of_lt\n      have : k * (k + 1) * (k + 3) ≥ k * (k + 1) * (k + 3) := by nlinarith\n      have : 3 + k < k * (k + 1) * (k + 3) := by\n        nlinarith [mul_pos (by nlinarith : 0 < k) (by nlinarith : 0 < k + 1),\n          mul_pos (by nlinarith : 0 < k + 1) (by nlinarith : 0 < k + 3)]\n      nlinarith\n    simp_all\n  have h₂ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n    apply Finset.sum_eq_zero\n    intro k hk\n    exact h₁ k hk\n  have h₃ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n    cases n with\n    | zero => norm_num\n    | succ n =>\n      cases n with\n      | zero => norm_num\n      | succ n =>\n        simp_all [Nat.div_eq_of_lt,",
+  "steps": [
+    {
+      "start": 1,
+      "end": 13,
+      "text": "  -- Plan: Use the fact that the sum of a/b is 1/6 for each term and simplify the general term.\n  have h₁ : ∀ k : ℕ, k ∈ Finset.Icc 1 n → (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n    intro k hk\n    have hk' : k ≥ 1 := by simp_all [Finset.mem_Icc]\n    have hk'' : k ≤ n := by simp_all [Finset.mem_Icc]\n    have h₁ : (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n      apply Nat.div_eq_of_lt\n      have : k * (k + 1) * (k + 3) ≥ k * (k + 1) * (k + 3) := by nlinarith\n      have : 3 + k < k * (k + 1) * (k + 3) := by\n        nlinarith [mul_pos (by nlinarith : 0 < k) (by nlinarith : 0 < k + 1),\n          mul_pos (by nlinarith : 0 < k + 1) (by nlinarith : 0 < k + 3)]\n      nlinarith\n    simp_all\n"
+    },
+    {
+      "start": 14,
+      "end": 17,
+      "text": "  have h₂ : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0 := by\n    apply Finset.sum_eq_zero\n    intro k hk\n    exact h₁ k hk\n"
+    },
+    {
+      "start": 18,
+      "end": 25,
+      "text": "  have h₃ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0 := by\n    cases n with\n    | zero => norm_num\n    | succ n =>\n      cases n with\n      | zero => norm_num\n      | succ n =>\n        simp_all [Nat.div_eq_of_lt,"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 3,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 28,
+          "column": 35
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 164
+        },
+        "endPos": {
+          "line": 28,
+          "column": 35
+        },
+        "data": "unsolved goals\nn : ℕ\nh₁ : ∀ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₂ : ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 0\nh₃ : 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) = 0\n⊢ ∑ k ∈ Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3))"
+      }
+    ],
+    "error_step": 24,
+    "error_line": 25,
+    "audit": null
+  },
+  "seconds": 1.596128324046731,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "cc40628abfe7caa181aa1a8fbdfe3c12be5e45666f79caef8c7ee01da856db72",
+  "offset": 3,
+  "pid": "lean_workbook_plus_35818",
+  "arm": "b",
+  "end": 512,
+  "source": "65ff64aab8abcfe5bf53dc7e525095182431a71e4cd5527142416f8ce5428c7c"
+}

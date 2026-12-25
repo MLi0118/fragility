@@ -1,0 +1,92 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Prove that 39 is the least element in the set { x : ℕ | 30 * x ≡ 42 [MOD 47] }\n  have h₁ : 39 ∈ { x : ℕ | 30 * x ≡ 42 [MOD 47] } := by\n    -- Prove that 39 is in the set\n    norm_num [Nat.ModEq, Nat.ModEq]\n    <;> decide\n  \n  have h₂ : ∀ (x : ℕ), x ∈ { x : ℕ | 30 * x ≡ 42 [MOD 47] } → 39 ≤ x := by\n    intro x hx\n    -- Prove that 39 is the least element in the set\n    have h₃ : 30 * x % 47 = 42 % 47 := by\n      simpa [Nat.ModEq] using hx\n    have h₄ : x ≥ 39 := by\n      by_contra h\n      -- If x < 39, then x ≤ 38\n      have h₅ : x ≤ 38 := by linarith\n      interval_cases x <;> norm_num [Nat.ModEq, Nat.ModEq] at h₃ ⊢ <;> omega\n    linarith\n  \n  -- Combine the results to prove that 39 is the least element in the set\n  refine' ⟨h₁, _⟩\n  intro x hx\n  have h₃ := h₂ x hx\n  linarith\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 5,
+      "text": "  -- Plan: Prove that 39 is the least element in the set { x : ℕ | 30 * x ≡ 42 [MOD 47] }\n  have h₁ : 39 ∈ { x : ℕ | 30 * x ≡ 42 [MOD 47] } := by\n    -- Prove that 39 is in the set\n    norm_num [Nat.ModEq, Nat.ModEq]\n    <;> decide\n"
+    },
+    {
+      "start": 6,
+      "end": 17,
+      "text": "  \n  have h₂ : ∀ (x : ℕ), x ∈ { x : ℕ | 30 * x ≡ 42 [MOD 47] } → 39 ≤ x := by\n    intro x hx\n    -- Prove that 39 is the least element in the set\n    have h₃ : 30 * x % 47 = 42 % 47 := by\n      simpa [Nat.ModEq] using hx\n    have h₄ : x ≥ 39 := by\n      by_contra h\n      -- If x < 39, then x ≤ 38\n      have h₅ : x ≤ 38 := by linarith\n      interval_cases x <;> norm_num [Nat.ModEq, Nat.ModEq] at h₃ ⊢ <;> omega\n    linarith\n"
+    },
+    {
+      "start": 18,
+      "end": 20,
+      "text": "  \n  -- Combine the results to prove that 39 is the least element in the set\n  refine' ⟨h₁, _⟩\n"
+    },
+    {
+      "start": 21,
+      "end": 21,
+      "text": "  intro x hx\n"
+    },
+    {
+      "start": 22,
+      "end": 22,
+      "text": "  have h₃ := h₂ x hx\n"
+    },
+    {
+      "start": 23,
+      "end": 24,
+      "text": "  linarith\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 8
+        },
+        "endPos": {
+          "line": 8,
+          "column": 14
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 19,
+          "column": 71
+        },
+        "endPos": {
+          "line": 19,
+          "column": 76
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'mathd_numbertheory_64' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "seconds": 0.4419950684532523,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "53167799429576084aa20bb83f1e3f0a2d2f0b9a3fcad54fb2e0f082dbee413a",
+  "offset": 3,
+  "pid": "mathd_numbertheory_64",
+  "arm": "b",
+  "end": 338,
+  "source": "d1f7ac15d3a877fa9149eea5a20ce87b0a5f3577abb41fbc64f45a386a5bcc33"
+}

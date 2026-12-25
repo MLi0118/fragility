@@ -1,0 +1,42 @@
+{
+  "status": "failed",
+  "body": "  -- Plan:\n  -- 1. Verify that 112 is in the set.\n  -- 2. Verify that 112 is the greatest element in the set.\n  refine' ⟨_, fun n hn => _⟩\n  -- 1. Verify that 112 is in the set.\n  -- We need to show that 112 satisfies the conditions 0 < n and ∃! k : ℕ, (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13.\n  · norm_num [Set.mem_setOf_eq]\n    use 97\n    constructor\n    · norm_num\n    · intro k hk\n      have h₁ := hk.1\n      have h₂ := hk.2\n      field_simp at h₁ h₂ ⊢\n      rw [div_lt_div_iff] at h₁ h₂ <;> norm_cast at h₁ h₂ ⊢ <;>\n        ring_nf at h₁ h₂ ⊢ <;>\n        omega\n  -- 2. Verify that 112 is the greatest element in the set.\n  -- We need to show that for any n in the set, n ≤ 112.\n  · norm_num [Set.mem_setOf_eq] at hn\n    rcases hn with ⟨hn₁, k, hn₂, hn₃⟩\n    have h₁ := hn₂\n    have h₂ := hn₃\n    field_simp at h₁ h₂ ⊢\n    rw [div_lt_div_iff] at h₁ h₂ <;> norm_cast at h₁ h₂ ⊢ <;>\n      ring_nf at h₁ h₂ ⊢ <;>\n      omega\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 28,
+      "text": "  -- Plan:\n  -- 1. Verify that 112 is in the set.\n  -- 2. Verify that 112 is the greatest element in the set.\n  refine' ⟨_, fun n hn => _⟩\n  -- 1. Verify that 112 is in the set.\n  -- We need to show that 112 satisfies the conditions 0 < n and ∃! k : ℕ, (8 : ℝ) / 15 < n / (n + k) ∧ (n : ℝ) / (n + k) < 7 / 13.\n  · norm_num [Set.mem_setOf_eq]\n    use 97\n    constructor\n    · norm_num\n    · intro k hk\n      have h₁ := hk.1\n      have h₂ := hk.2\n      field_simp at h₁ h₂ ⊢\n      rw [div_lt_div_iff] at h₁ h₂ <;> norm_cast at h₁ h₂ ⊢ <;>\n        ring_nf at h₁ h₂ ⊢ <;>\n        omega\n  -- 2. Verify that 112 is the greatest element in the set.\n  -- We need to show that for any n in the set, n ≤ 112.\n  · norm_num [Set.mem_setOf_eq] at hn\n    rcases hn with ⟨hn₁, k, hn₂, hn₃⟩\n    have h₁ := hn₂\n    have h₂ := hn₃\n    field_simp at h₁ h₂ ⊢\n    rw [div_lt_div_iff] at h₁ h₂ <;> norm_cast at h₁ h₂ ⊢ <;>\n      ring_nf at h₁ h₂ ⊢ <;>\n      omega\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 29,
+          "column": 8
+        },
+        "endPos": {
+          "line": 29,
+          "column": 22
+        },
+        "data": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ?m.83824 / ?m.83825 < ?m.83826 / ?m.83827\ncase refine'_2.intro.intro.intro\nn : ℕ\nhn₁ : 0 < n\nk : ℕ\nhn₂ : 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13\nhn₃ : ∀ (y : ℕ), (fun k => 8 / 15 < ↑n / (↑n + ↑k) ∧ ↑n / (↑n + ↑k) < 7 / 13) y → y = k\nh₁ : 8 * (↑n + ↑k) < ↑n * 15 ∧ ↑n / (↑n + ↑k) < 7 / 13\nh₂ : ∀ (y : ℕ), 8 / 15 < ↑n / (↑n + ↑y) → ↑n / (↑n + ↑y) < 7 / 13 → y = k\n⊢ n ≤ 112"
+      }
+    ],
+    "error_step": 18,
+    "error_line": 25,
+    "audit": null
+  },
+  "seconds": 1.055126073770225,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "c44ad8ae4265e6312cfb1b314a43fbf18f713bb085b7f983a6d862058e05f39c",
+  "offset": 4,
+  "pid": "aime_1987_p8",
+  "arm": "new1",
+  "end": 463,
+  "source": "b04b3af66798a3a96180be254c5dc3dec97862c010ac9c7f7b9e1f08a6edac6e"
+}

@@ -1,0 +1,82 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Expand both sides and compare term by term.\n  -- We will use non-linear arithmetic to prove the inequality.\n  have h₁ : 0 < x * y := by positivity\n  have h₂ : 0 < y * z := by positivity\n  have h₃ : 0 < z * t := by positivity\n  have h₄ : 0 < t * x := by positivity\n  have h₅ : 0 < x * y * z := by positivity\n  have h₆ : 0 < y * z * t := by positivity\n  have h₇ : 0 < z * t * x := by positivity\n  have h₈ : 0 < t * x * y := by positivity\n  have h₉ : 0 < x * y * z * t := by positivity\n  -- Use nlinarith to handle the inequality.\n  nlinarith [sq_nonneg (x - y), sq_nonneg (y - z), sq_nonneg (z - t), sq_nonneg (t - x),\n    sq_nonneg (x * y - y * z), sq_nonneg (y * z - z * t), sq_nonneg (z * t - t * x),\n    sq_nonneg (t * x - x * y), mul_nonneg hx.le hy.le, mul_nonneg hy.le hz.le, mul_nonneg hz.le ht.le,\n    mul_nonneg ht.le hx.le, mul_nonneg (sq_nonneg (x - y)) hz.le, mul_nonneg (sq_nonneg (y - z)) ht.le,\n    mul_nonneg (sq_nonneg (z - t)) hx.le, mul_nonneg (sq_nonneg (t - x)) hy.le]\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 3,
+      "text": "  -- Plan: Expand both sides and compare term by term.\n  -- We will use non-linear arithmetic to prove the inequality.\n  have h₁ : 0 < x * y := by positivity\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₂ : 0 < y * z := by positivity\n"
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "text": "  have h₃ : 0 < z * t := by positivity\n"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "text": "  have h₄ : 0 < t * x := by positivity\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  have h₅ : 0 < x * y * z := by positivity\n"
+    },
+    {
+      "start": 8,
+      "end": 8,
+      "text": "  have h₆ : 0 < y * z * t := by positivity\n"
+    },
+    {
+      "start": 9,
+      "end": 9,
+      "text": "  have h₇ : 0 < z * t * x := by positivity\n"
+    },
+    {
+      "start": 10,
+      "end": 10,
+      "text": "  have h₈ : 0 < t * x * y := by positivity\n"
+    },
+    {
+      "start": 11,
+      "end": 11,
+      "text": "  have h₉ : 0 < x * y * z * t := by positivity\n"
+    },
+    {
+      "start": 12,
+      "end": 18,
+      "text": "  -- Use nlinarith to handle the inequality.\n  nlinarith [sq_nonneg (x - y), sq_nonneg (y - z), sq_nonneg (z - t), sq_nonneg (t - x),\n    sq_nonneg (x * y - y * z), sq_nonneg (y * z - z * t), sq_nonneg (z * t - t * x),\n    sq_nonneg (t * x - x * y), mul_nonneg hx.le hy.le, mul_nonneg hy.le hz.le, mul_nonneg hz.le ht.le,\n    mul_nonneg ht.le hx.le, mul_nonneg (sq_nonneg (x - y)) hz.le, mul_nonneg (sq_nonneg (y - z)) ht.le,\n    mul_nonneg (sq_nonneg (z - t)) hx.le, mul_nonneg (sq_nonneg (t - x)) hy.le]\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 10,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 16,
+          "column": 2
+        },
+        "endPos": {
+          "line": 20,
+          "column": 79
+        },
+        "data": "linarith failed to find a contradiction\ncase a\nx y z t : ℝ\nhx : 0 < x\nhy : 0 < y\nhz : 0 < z\nht : 0 < t\nh₁ : 0 < x * y\nh₂ : 0 < y * z\nh₃ : 0 < z * t\nh₄ : 0 < t * x\nh₅ : 0 < x * y * z\nh₆ : 0 < y * z * t\nh₇ : 0 < z * t * x\nh₈ : 0 < t * x * y\nh₉ : 0 < x * y * z * t\na✝ : (x + y + z + t) * (x * y * z + y * z * t + z * t * x + t * x * y) > (x + y) * (y + z) * (z + t) * (t + x)\n⊢ False\nfailed"
+      }
+    ],
+    "error_step": 10,
+    "error_line": 13,
+    "audit": null
+  },
+  "source": "8737ebdc59a96c54b67cc2c5dfe9603d926dd350d72f1ddf3c9301e7b51fdf03",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 15.247172904200852
+}

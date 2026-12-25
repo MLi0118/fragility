@@ -1,0 +1,85 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_74166 (a b c : ℕ) (h : a * b * c = 1) : a = 1 ∧ b = 1 ∧ c = 1 := by",
+ "body": "  -- Plan: We will use the fact that the product of natural numbers is 1 to deduce that each of them must be 1.\n  have h₁ : a = 1 := by\n    -- Prove that a = 1\n    have h₂ : a ∣ 1 := by\n      -- Since a * b * c = 1, a divides 1\n      use b * c\n      linarith\n    -- The only positive divisors of 1 are 1 and 1, so a must be 1\n    have h₃ : a ≤ 1 := Nat.le_of_dvd (by norm_num) h₂\n    have h₄ : a ≥ 1 := by\n      by_contra h₅\n      -- If a is not ≥ 1, then a = 0, which contradicts a * b * c = 1\n      have h₆ : a = 0 := by\n        omega\n      rw [h₆] at h\n      norm_num at h ⊢\n      <;> simp_all [Nat.mul_assoc]\n      <;> nlinarith\n    -- Since a is a natural number and 1 ≤ a ≤ 1, a must be 1\n    omega\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": true,
+ "messages": [
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 20,
+    "column": 10
+   },
+   "endPos": {
+    "line": 20,
+    "column": 34
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 21,
+    "column": 10
+   },
+   "endPos": {
+    "line": 21,
+    "column": 19
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 24,
+    "column": 148
+   },
+   "endPos": {
+    "line": 24,
+    "column": 156
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 24,
+    "column": 160
+   },
+   "endPos": {
+    "line": 24,
+    "column": 181
+   },
+   "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+  },
+  {
+   "severity": "warning",
+   "pos": {
+    "line": 24,
+    "column": 117
+   },
+   "endPos": {
+    "line": 24,
+    "column": 120
+   },
+   "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  }
+ ],
+ "error_step": null,
+ "error_line": null,
+ "audit": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 1,
+    "column": 0
+   },
+   "endPos": {
+    "line": 1,
+    "column": 6
+   },
+   "data": "'lean_workbook_plus_74166' depends on axioms: [propext, Quot.sound, Classical.choice]"
+  }
+ ],
+ "seconds": 0.572508386336267,
+ "limit": 45
+}

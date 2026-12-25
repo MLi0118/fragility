@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_42484 (a b c : ℝ) (h : a + b + c = 1) : 1 - (a ^ 2 + b ^ 2 + c ^ 2) ≤ 3 / 4 := by",
+ "body": "  -- Plan: Use the identity (a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca) to relate a, b, c to a^2 + b^2 + c^2.\n  have h1 : a ^ 2 + b ^ 2 + c ^ 2 = (a + b + c) ^ 2 - 2 * (a * b + b * c + c * a) := by\n    ring\n  rw [h1]\n  -- Substitute a + b + c = 1 into the identity to simplify the expression.\n  rw [h]\n  -- Simplify the expression to get 1 - (1 - 2(ab + bc + ca)) ≤ 3/4.\n  have h2 : 1 - (1 - 2 * (a * b + b * c + c * a)) ≤ 3 / 4 := by\n    -- Prove that 1 - (1 - 2(ab + bc + ca)) ≤ 3/4, which is equivalent to 2(ab + bc + ca) ≤ 3/4.\n    have h3 : a * b + b * c + c * a ≤ 3 / 4 := by\n      -- Use the inequality (a - b)^2 + (b - c)^2 + (c - a)^2 ≥ 0 to bound ab + bc + ca.\n      nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a),\n        sq_nonneg (a + b + c), sq_nonneg (a + b + c - 2 * a), sq_nonneg (a + b + c - 2 * b),\n        sq_nonneg (a + b + c - 2 * c)]\n    -- Use the bound on ab + bc + ca to prove the inequality.\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  -- Conclude the proof by using the established inequality.\n  linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 19,
+    "column": 168
+   },
+   "endPos": {
+    "line": 19,
+    "column": 172
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 19,
+    "column": 5
+   },
+   "endPos": {
+    "line": 19,
+    "column": 173
+   },
+   "data": "unsolved goals\na b c : ℝ\nh : a + b + c = 1\nh1 : a ^ 2 + b ^ 2 + c ^ 2 = (a + b + c) ^ 2 - 2 * (a * b + b * c + c * a)\nh3 : a * b + b * c + c * a ≤ 3 / 4\n⊢ a * b * 2 + a * c * 2 + b * c * 2 ≤ 3 / 4"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 2.679656677879393
+}

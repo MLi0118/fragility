@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_46977 (x : ℝ) (t : ℝ) (ht : t = sin x + cos x) : sin x * cos x = (t^2 - 1) / 2 ∧ |t| ≤ Real.sqrt 2 := by",
+ "body": "  try\n    have h1 : sin x * cos x = (t^2 - 1) / 2 := by\n      rw [ht]\n      have h1 : (sin x + cos x) ^ 2 = sin x ^ 2 + cos x ^ 2 + 2 * (sin x * cos x) := by\n        ring\n      have h2 : sin x ^ 2 + cos x ^ 2 = 1 := by\n        rw [Real.sin_sq_add_cos_sq]\n      have h3 : (sin x + cos x) ^ 2 = 1 + 2 * (sin x * cos x) := by\n        linarith\n      have h4 : (sin x + cos x) ^ 2 = t ^ 2 := by\n        rw [ht]\n        <;> ring\n      have h5 : t ^ 2 = 1 + 2 * (sin x * cos x) := by\n        linarith\n      have h6 : sin x * cos x = (t ^ 2 - 1) / 2 := by\n        linarith\n      exact h6\n  try\n    have h2 : |t| ≤ Real.sqrt 2 := by\n      rw [ht]\n      have h3 : (sin x + cos x) ^ 2 ≤ 2 := by\n        nlinarith [sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x), sq_nonneg (sin x + cos x),\n          sq_nonneg (sin x - cos x + sin x + cos x), sq_nonneg (sin x - cos x - sin x - cos x)]\n      have h4 : |sin x + cos x| ≤ Real.sqrt 2 := by\n        rw [abs_le]\n        constructor <;> nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (show 0 ≤ 2 by norm_num),\n          Real.sin_sq_add_cos_sq x, sq_nonneg (sin x - cos x)]\n      exact h4\n  try\n    exact ⟨h1, h2⟩\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 129
+   },
+   "endPos": {
+    "line": 34,
+    "column": 182
+   },
+   "data": "unsolved goals\nx t : ℝ\nht : t = x.sin + x.cos\nh2 : |t| ≤ √2\n⊢ x.sin * x.cos = (t ^ 2 - 1) / 2 ∧ |t| ≤ √2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.8651403123512864
+}

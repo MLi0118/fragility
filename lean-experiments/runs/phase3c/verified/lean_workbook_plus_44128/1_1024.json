@@ -1,0 +1,155 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove this by considering the cases where the denominators are zero or non-zero and using the fact that the inequality is trivially true in some cases.\n  intro a b c\n  have h₁ : a / (b + c) ≥ 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) := by\n    -- We will use the fact that the inequality is trivially true in some cases.\n    by_cases h : b + c = 0\n    · -- Case 1: b + c = 0\n      have h₂ : a / (b + c) = 0 := by\n        rw [h]\n        simp\n      rw [h₂]\n      have h₃ : 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) ≤ 0 := by\n        by_cases h₄ : a^(3 / 2) + b^(3 / 2) + c^(3 / 2) = 0\n        · -- Subcase 1: a^(3 / 2) + b^(3 / 2) + c^(3 / 2) = 0\n          rw [h₄]\n          simp\n        · -- Subcase 2: a^(3 / 2) + b^(3 / 2) + c^(3 / 2) ≠ 0\n          have h₅ : 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) ≤ 0 := by\n            apply div_nonpos_of_nonneg_of_nonpos\n            · -- Prove 3 * a^(3 / 2) ≥ 0\n              norm_num [pow_three]\n              <;>\n              (try positivity) <;>\n              (try ring_nf) <;>\n              (try nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c)])\n            · -- Prove 2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2)) ≤ 0\n              norm_num [pow_three] at h₄ ⊢\n              <;>\n              (try ring_nf at h₄ ⊢) <;>\n              (try nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c)])\n          exact h₅\n      linarith\n    · -- Case 2: b + c ≠ 0\n      have h₂ : a / (b + c) ≥ 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) := by\n        -- Use the fact that the inequality is trivially true in some cases.\n        by_cases h₃ : a^(3 / 2) + b^(3 / 2) + c^(3 / 2) = 0\n        · -- Subcase 1: a^(3 / 2) + b^(3 / 2) + c^(3 / 2) = 0\n          have h₄ : 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) = 0 := by\n            rw [h₃]\n            simp\n          rw [h₄]\n          have h₅ : a / (b + c) ≥ 0 := by\n            -- Prove that a / (b + c) ≥ 0\n            by_cases h₅ : a ≥ 0\n            · -- Subcase 1: a ≥ 0\n              have h₆ : a / (b + c) ≥ 0 := by\n                apply div_nonneg\n                · linarith\n                · -- Prove that b + c ≥ 0\n                  by_contra h₆\n                  have h₇ : b + c < 0 := by linarith\n                  have h₈ : a / (b + c) < 0 := by\n                    apply div_neg_of_pos_of_neg\n                    · linarith\n                    · linarith\n                  linarith\n              exact h₆\n            · -- Subcase 2: a < 0\n              have h₆ : a / (b + c) ≥ 0 := by\n                have h₇ : a < 0 := by linarith",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will prove this by considering the cases where the denominators are zero or non-zero and using the fact that the inequality is trivially true in some cases.\n  intro a b c\n"
+    },
+    {
+      "start": 3,
+      "end": 59,
+      "text": "  have h₁ : a / (b + c) ≥ 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) := by\n    -- We will use the fact that the inequality is trivially true in some cases.\n    by_cases h : b + c = 0\n    · -- Case 1: b + c = 0\n      have h₂ : a / (b + c) = 0 := by\n        rw [h]\n        simp\n      rw [h₂]\n      have h₃ : 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) ≤ 0 := by\n        by_cases h₄ : a^(3 / 2) + b^(3 / 2) + c^(3 / 2) = 0\n        · -- Subcase 1: a^(3 / 2) + b^(3 / 2) + c^(3 / 2) = 0\n          rw [h₄]\n          simp\n        · -- Subcase 2: a^(3 / 2) + b^(3 / 2) + c^(3 / 2) ≠ 0\n          have h₅ : 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) ≤ 0 := by\n            apply div_nonpos_of_nonneg_of_nonpos\n            · -- Prove 3 * a^(3 / 2) ≥ 0\n              norm_num [pow_three]\n              <;>\n              (try positivity) <;>\n              (try ring_nf) <;>\n              (try nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c)])\n            · -- Prove 2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2)) ≤ 0\n              norm_num [pow_three] at h₄ ⊢\n              <;>\n              (try ring_nf at h₄ ⊢) <;>\n              (try nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c)])\n          exact h₅\n      linarith\n    · -- Case 2: b + c ≠ 0\n      have h₂ : a / (b + c) ≥ 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) := by\n        -- Use the fact that the inequality is trivially true in some cases.\n        by_cases h₃ : a^(3 / 2) + b^(3 / 2) + c^(3 / 2) = 0\n        · -- Subcase 1: a^(3 / 2) + b^(3 / 2) + c^(3 / 2) = 0\n          have h₄ : 3 * a^(3 / 2) / (2 * (a^(3 / 2) + b^(3 / 2) + c^(3 / 2))) = 0 := by\n            rw [h₃]\n            simp\n          rw [h₄]\n          have h₅ : a / (b + c) ≥ 0 := by\n            -- Prove that a / (b + c) ≥ 0\n            by_cases h₅ : a ≥ 0\n            · -- Subcase 1: a ≥ 0\n              have h₆ : a / (b + c) ≥ 0 := by\n                apply div_nonneg\n                · linarith\n                · -- Prove that b + c ≥ 0\n                  by_contra h₆\n                  have h₇ : b + c < 0 := by linarith\n                  have h₈ : a / (b + c) < 0 := by\n                    apply div_neg_of_pos_of_neg\n                    · linarith\n                    · linarith\n                  linarith\n              exact h₆\n            · -- Subcase 2: a < 0\n              have h₆ : a / (b + c) ≥ 0 := by\n                have h₇ : a < 0 := by linarith"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 22,
+          "column": 12
+        },
+        "endPos": {
+          "line": 22,
+          "column": 13
+        },
+        "data": "unsolved goals\ncase ha\na b c : ℝ\nh : b + c = 0\nh₂ : a / (b + c) = 0\nh₄ : ¬a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2) = 0\n⊢ 0 ≤ a"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 28,
+          "column": 12
+        },
+        "endPos": {
+          "line": 28,
+          "column": 13
+        },
+        "data": "unsolved goals\ncase hb\na b c : ℝ\nh : b + c = 0\nh₂ : a / (b + c) = 0\nh₄ : ¬a + b + c = 0\n⊢ a * 2 + b * 2 + c * 2 ≤ 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 56,
+          "column": 22
+        },
+        "endPos": {
+          "line": 56,
+          "column": 30
+        },
+        "data": "linarith failed to find a contradiction\ncase ha.h\na b c : ℝ\nh : ¬b + c = 0\nh₃ : a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2) = 0\nh₄ : 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2))) = 0\nh₅ : a ≥ 0\nh₆ : ¬0 ≤ b + c\nh₇ : b + c < 0\na✝ : 0 ≥ a\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 58,
+          "column": 18
+        },
+        "endPos": {
+          "line": 58,
+          "column": 26
+        },
+        "data": "linarith failed to find a contradiction\ncase hb\na b c : ℝ\nh : ¬b + c = 0\nh₃ : a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2) = 0\nh₄ : 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2))) = 0\nh₅ : a ≥ 0\nh₆ : ¬0 ≤ b + c\nh₇ : b + c < 0\nh₈ : a / (b + c) < 0\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 61,
+          "column": 43
+        },
+        "endPos": {
+          "line": 62,
+          "column": 46
+        },
+        "data": "unsolved goals\na b c : ℝ\nh : ¬b + c = 0\nh₃ : a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2) = 0\nh₄ : 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2))) = 0\nh₅ : ¬a ≥ 0\nh₇ : a < 0\n⊢ a / (b + c) ≥ 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 60,
+          "column": 12
+        },
+        "endPos": {
+          "line": 60,
+          "column": 13
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh : ¬b + c = 0\nh₃ : a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2) = 0\nh₄ : 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2))) = 0\nh₅ : ¬a ≥ 0\nh₆ : a / (b + c) ≥ 0\n⊢ a / (b + c) ≥ 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 39,
+          "column": 8
+        },
+        "endPos": {
+          "line": 39,
+          "column": 9
+        },
+        "data": "unsolved goals\ncase pos\na b c : ℝ\nh : ¬b + c = 0\nh₃ : a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2) = 0\nh₄ : 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2))) = 0\nh₅ : a / (b + c) ≥ 0\n⊢ a / (b + c) ≥ 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 91
+        },
+        "endPos": {
+          "line": 62,
+          "column": 46
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh : ¬b + c = 0\nh₃ : ¬a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2) = 0\n⊢ a / (b + c) ≥ 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2)))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 35,
+          "column": 4
+        },
+        "endPos": {
+          "line": 35,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh : ¬b + c = 0\nh₂ : a / (b + c) ≥ 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2)))\n⊢ a / (b + c) ≥ 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2)))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 123
+        },
+        "endPos": {
+          "line": 62,
+          "column": 46
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ : a / (b + c) ≥ 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2)))\n⊢ a / (b + c) ≥ 3 * a ^ (3 / 2) / (2 * (a ^ (3 / 2) + b ^ (3 / 2) + c ^ (3 / 2)))"
+      }
+    ],
+    "error_step": 17,
+    "error_line": 19,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.8190939798951149,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "ea179ebff569b918374248c9cd47236135dee76939b1c07733f6f7147f5d7f1a",
+  "pid": "lean_workbook_plus_44128",
+  "arm": 1,
+  "end": 1024,
+  "source": "5cdd4a1bbbbc17110046e354f174cdc5d71d79d055364051eaf08e048e11565d"
+}

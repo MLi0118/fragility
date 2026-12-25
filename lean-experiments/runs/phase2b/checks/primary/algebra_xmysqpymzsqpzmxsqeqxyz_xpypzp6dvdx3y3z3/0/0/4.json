@@ -1,0 +1,168 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We need to show that x + y + z + 6 divides x^3 + y^3 + z^3. \n  -- We will use the given equation (x - y)^2 + (y - z)^2 + (z - x)^2 = x * y * z to derive a relationship.\n  -- First, expand the left-hand side and simplify it.\n  -- Then, we will use polynomial identities to find a relationship between x, y, z and their cubes.\n  -- Finally, we will use the relationship to show divisibility.\n  have h₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z := by\n    ring_nf\n    <;> omega\n  \n  have h₂ : x + y + z + 6 ∣ x ^ 3 + y ^ 3 + z ^ 3 := by\n    rw [h₁]\n    have h₃ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z := by\n      have h₄ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z := h₀\n      have h₅ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 := by linarith\n      have h₆ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n        rw [h₅]\n        <;> ring_nf\n        <;> omega\n      rw [h₆]\n      have h₇ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n        use (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)\n        have h₈ : (x + y + z + 6) * ((x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n          have h₉ : (x + y + z + 6) ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n            use 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)\n            have h₁₀ : (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) = 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n              have h₁₁ : (x + y + z + 6) ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n                -- Prove that x + y + z + 6 divides 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\n                use 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)\n                <;>\n                (try omega) <;>\n                (try ring_nf at h₅ ⊢ <;> omega)\n              exact by\n                have h₁₂ := h₁₁\n                have h₁₃ : (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) = 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n                  apply Int.mul_ediv_cancel'\n                  <;>\n                  (try omega) <;>\n                  (try ring_nf at h₅ ⊢ <;> omega)\n                exact h₁₃\n            exact by\n              linarith\n          have h₁₀ : (x + y + z + 6) ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := h₉\n          have h₁₁ : (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) = 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n            apply Int.mul_ediv_cancel'\n            <;>\n            (try omega) <;>\n            (try ring_nf at h₅ ⊢ <;> omega)\n          have h₁₂ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) = (x + y + z + 6) * ((x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) := by\n            have h₁₃ : (x + y + z + 6) ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := h₉\n            have h₁₄ : (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) = 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n              apply Int.mul_ediv_cancel'\n              <;>\n              (try omega) <;>\n              (try ring_nf at h₅ ⊢ <;> omega)\n            have h₁₅ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) = (x + y + z + 6) * ((x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) := by\n              have h₁₆ : (x + y",
+  "steps": [
+    {
+      "start": 1,
+      "end": 8,
+      "text": "  -- Plan: We need to show that x + y + z + 6 divides x^3 + y^3 + z^3. \n  -- We will use the given equation (x - y)^2 + (y - z)^2 + (z - x)^2 = x * y * z to derive a relationship.\n  -- First, expand the left-hand side and simplify it.\n  -- Then, we will use polynomial identities to find a relationship between x, y, z and their cubes.\n  -- Finally, we will use the relationship to show divisibility.\n  have h₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z := by\n    ring_nf\n    <;> omega\n"
+    },
+    {
+      "start": 9,
+      "end": 56,
+      "text": "  \n  have h₂ : x + y + z + 6 ∣ x ^ 3 + y ^ 3 + z ^ 3 := by\n    rw [h₁]\n    have h₃ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z := by\n      have h₄ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z := h₀\n      have h₅ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 := by linarith\n      have h₆ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n        rw [h₅]\n        <;> ring_nf\n        <;> omega\n      rw [h₆]\n      have h₇ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n        use (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)\n        have h₈ : (x + y + z + 6) * ((x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n          have h₉ : (x + y + z + 6) ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n            use 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)\n            have h₁₀ : (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) = 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n              have h₁₁ : (x + y + z + 6) ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n                -- Prove that x + y + z + 6 divides 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\n                use 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)\n                <;>\n                (try omega) <;>\n                (try ring_nf at h₅ ⊢ <;> omega)\n              exact by\n                have h₁₂ := h₁₁\n                have h₁₃ : (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) = 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n                  apply Int.mul_ediv_cancel'\n                  <;>\n                  (try omega) <;>\n                  (try ring_nf at h₅ ⊢ <;> omega)\n                exact h₁₃\n            exact by\n              linarith\n          have h₁₀ : (x + y + z + 6) ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := h₉\n          have h₁₁ : (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) = 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n            apply Int.mul_ediv_cancel'\n            <;>\n            (try omega) <;>\n            (try ring_nf at h₅ ⊢ <;> omega)\n          have h₁₂ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) = (x + y + z + 6) * ((x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) := by\n            have h₁₃ : (x + y + z + 6) ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := h₉\n            have h₁₄ : (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) = 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) := by\n              apply Int.mul_ediv_cancel'\n              <;>\n              (try omega) <;>\n              (try ring_nf at h₅ ⊢ <;> omega)\n            have h₁₅ : (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) = (x + y + z + 6) * ((x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) := by\n              have h₁₆ : (x + y"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 2,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 61,
+          "column": 31
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ')', ',' or ':'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 92
+        },
+        "endPos": {
+          "line": 36,
+          "column": 47
+        },
+        "data": "unsolved goals\ncase h\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\nh₄ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₆ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\n⊢ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) =\n    (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 39,
+          "column": 162
+        },
+        "endPos": {
+          "line": 43,
+          "column": 49
+        },
+        "data": "unsolved goals\ncase H\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\nh₄ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₆ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₁ h₁₂ : x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\n⊢ x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 48,
+          "column": 156
+        },
+        "endPos": {
+          "line": 52,
+          "column": 43
+        },
+        "data": "unsolved goals\ncase H\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\nh₄ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₆ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₉ h₁₀ : x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\n⊢ x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 55,
+          "column": 158
+        },
+        "endPos": {
+          "line": 59,
+          "column": 45
+        },
+        "data": "unsolved goals\ncase H\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\nh₄ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₆ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₉ h₁₀ : x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₁ :\n  (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) =\n    3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₃ : x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\n⊢ x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 60,
+          "column": 272
+        },
+        "endPos": {
+          "line": 61,
+          "column": 31
+        },
+        "data": "unsolved goals\ncase h₁₆\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\nh₄ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₆ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₉ h₁₀ : x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₁ :\n  (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) =\n    3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₃ : x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₄ :\n  (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) =\n    3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\n⊢ sorryAx (Sort ?u.68011) true\n\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\nh₄ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₆ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₉ h₁₀ : x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₁ :\n  (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) =\n    3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₃ : x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₄ :\n  (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) =\n    3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₆ : sorryAx (Sort ?u.68011) true\n⊢ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) =\n    (x + y + z + 6) *\n      (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 53,
+          "column": 270
+        },
+        "endPos": {
+          "line": 61,
+          "column": 31
+        },
+        "data": "unsolved goals\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\nh₄ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₆ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₉ h₁₀ : x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₁ :\n  (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) =\n    3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₃ : x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₄ :\n  (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) =\n    3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₅ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) =\n    (x + y + z + 6) *\n      (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6))\n⊢ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) =\n    (x + y + z + 6) *\n      (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 27,
+          "column": 267
+        },
+        "endPos": {
+          "line": 61,
+          "column": 31
+        },
+        "data": "unsolved goals\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\nh₄ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₆ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₉ h₁₀ : x + y + z + 6 ∣ 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₁ :\n  (x + y + z + 6) * (3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) =\n    3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₁₂ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) =\n    (x + y + z + 6) *\n      (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6))\n⊢ (x + y + z + 6) *\n      (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x +\n        3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 145
+        },
+        "endPos": {
+          "line": 61,
+          "column": 31
+        },
+        "data": "unsolved goals\ncase h\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\nh₄ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₆ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₈ :\n  (x + y + z + 6) *\n      (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x +\n        3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6)) =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\n⊢ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) =\n    (x + y + z + 6) *\n      (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2) / (x + y + z + 6))"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 111
+        },
+        "endPos": {
+          "line": 61,
+          "column": 31
+        },
+        "data": "unsolved goals\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\nh₄ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₅ : x * y * z = (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2\nh₆ :\n  (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z =\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\nh₇ :\n  x + y + z + 6 ∣\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)\n⊢ x + y + z + 6 ∣\n    (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * ((x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 53
+        },
+        "endPos": {
+          "line": 61,
+          "column": 31
+        },
+        "data": "unsolved goals\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\nh₃ : x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\n⊢ x + y + z + 6 ∣ (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 43
+        },
+        "endPos": {
+          "line": 61,
+          "column": 31
+        },
+        "data": "unsolved goals\nx y z : ℤ\nh₀ : (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 = x * y * z\nh₁ : x ^ 3 + y ^ 3 + z ^ 3 = (x + y + z) * (x ^ 2 + y ^ 2 + z ^ 2 - x * y - y * z - z * x) + 3 * x * y * z\nh₂ : x + y + z + 6 ∣ x ^ 3 + y ^ 3 + z ^ 3\n⊢ x + y + z + 6 ∣ x ^ 3 + y ^ 3 + z ^ 3"
+      }
+    ],
+    "error_step": 49,
+    "error_line": 56,
+    "audit": null
+  },
+  "source": "e687d08b859addc47ce28107b34b8546b4eef8f469a893cba897dad48daac0ab"
+}

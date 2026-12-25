@@ -1,0 +1,84 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove that if the product of two integers is even, then at least one of them is even.\n  -- We will use the definition of evenness and properties of integers to derive the result.\n  have h₁ : Even m ∨ Even n := by\n    by_contra! h₂\n    -- Assume both m and n are odd.\n    have h₃ : ¬Even m := h₂.1\n    have h₄ : ¬Even n := h₂.2\n    -- Use the fact that the product of two odd numbers is odd.\n    have h₅ : ¬Even (m * n) := by\n      -- Prove that if both m and n are odd, then m * n is odd.\n      simp [Int.even_iff, Int.odd_iff_not_even, Int.emod_eq_of_lt] at h₃ h₄ ⊢\n      <;>\n      (try omega) <;>\n      (try\n        {\n          have h₅ : m % 2 = 1 := by omega\n          have h₆ : n % 2 = 1 := by omega\n          have h₇ : (m * n) % 2 = 1 := by\n            simp [h₅, h₆, Int.mul_emod, Int.add_emod, Int.emod_emod]\n          omega\n        }) <;>\n      (try omega)\n    -- Contradiction arises as h states that m * n is even, but we derived that it is odd.\n    exact h₅ h\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 24,
+      "text": "  -- Plan: We need to prove that if the product of two integers is even, then at least one of them is even.\n  -- We will use the definition of evenness and properties of integers to derive the result.\n  have h₁ : Even m ∨ Even n := by\n    by_contra! h₂\n    -- Assume both m and n are odd.\n    have h₃ : ¬Even m := h₂.1\n    have h₄ : ¬Even n := h₂.2\n    -- Use the fact that the product of two odd numbers is odd.\n    have h₅ : ¬Even (m * n) := by\n      -- Prove that if both m and n are odd, then m * n is odd.\n      simp [Int.even_iff, Int.odd_iff_not_even, Int.emod_eq_of_lt] at h₃ h₄ ⊢\n      <;>\n      (try omega) <;>\n      (try\n        {\n          have h₅ : m % 2 = 1 := by omega\n          have h₆ : n % 2 = 1 := by omega\n          have h₇ : (m * n) % 2 = 1 := by\n            simp [h₅, h₆, Int.mul_emod, Int.add_emod, Int.emod_emod]\n          omega\n        }) <;>\n      (try omega)\n    -- Contradiction arises as h states that m * n is even, but we derived that it is odd.\n    exact h₅ h\n"
+    },
+    {
+      "start": 25,
+      "end": 26,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 25,
+          "column": 6
+        },
+        "endPos": {
+          "line": 25,
+          "column": 17
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 6
+        },
+        "endPos": {
+          "line": 15,
+          "column": 9
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 16,
+          "column": 18
+        },
+        "endPos": {
+          "line": 16,
+          "column": 21
+        },
+        "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_79087' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 0.3724812353029847,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "e893166443f95fe9d6826031930e3d99af36cb1844df3d0644d85ed91f14c274",
+  "offset": 3,
+  "pid": "lean_workbook_plus_79087",
+  "arm": "b",
+  "end": 337,
+  "source": "504a9a77ae04f08b10a6eacee80a91aecca6ec144862c71dcf0805287929cf4f"
+}

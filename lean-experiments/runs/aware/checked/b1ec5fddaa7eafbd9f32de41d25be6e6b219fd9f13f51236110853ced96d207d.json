@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_64102 (x : ℝ)\n  (h₀ : 0 < x)\n  (h₁ : 4 * x + (x / 2) * (4 + (x - 1) / 2) = 72) :\n  x^2 - x - 48 = 0 := by",
+ "body": "  -- Plan: Simplify the equation step by step to find x² - x - 48 = 0\n  have h₂ : x^2 - x - 48 = 0 := by\n    ring_nf at h₁ ⊢\n    nlinarith [sq_nonneg (x - 1), sq_nonneg (x - 4), sq_nonneg (x + 4), sq_nonneg (x + 1)]\n  exact h₂\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 4
+   },
+   "endPos": {
+    "line": 10,
+    "column": 90
+   },
+   "data": "linarith failed to find a contradiction\ncase h2.h\nx : ℝ\nh₀ : 0 < x\nh₁ : x * (23 / 4) + x ^ 2 * (1 / 4) = 72\na✝ : 0 < -48 - x + x ^ 2\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 4,
+ "audit": null,
+ "seconds": 0.6884799040853977,
+ "limit": 45
+}

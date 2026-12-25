@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_131 (a b : ℝ) (f : ℝ → ℝ) (h₀ : ∀ x, f x = 2 * x ^ 2 - 7 * x + 2)\n  (h₁ : f a = 0) (h₂ : f b = 0) (h₃ : a ≠ b) : 1 / (a - 1) + 1 / (b - 1) = -1 := by",
+ "body": "  -- Plan: Use the fact that a and b are roots of the quadratic equation to derive the sum and product of the roots.\n  -- Then, simplify the expression 1/(a - 1) + 1/(b - 1) using the sum and product.\n  have h₄ : 2 * a ^ 2 - 7 * a + 2 = 0 := by\n    have h₄₁ : f a = 0 := h₁\n    have h₄₂ : f a = 2 * a ^ 2 - 7 * a + 2 := by rw [h₀]\n    linarith\n  have h₅ : 2 * b ^ 2 - 7 * b + 2 = 0 := by\n    have h₅₁ : f b = 0 := h₂\n    have h₅₂ : f b = 2 * b ^ 2 - 7 * b + 2 := by rw [h₀]\n    linarith\n  have h₆ : a + b = 7 / 2 := by\n    apply mul_left_cancel₀ (sub_ne_zero.mpr h₃)\n    nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr h₃), sq_nonneg (a - b), sq_nonneg (a + b - 7 / 2)]\n  have h₇ : a * b = 1 := by\n    nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr h₃), sq_nonneg (a - b), sq_nonneg (a + b - 7 / 2)]\n  have h₈ : a - 1 ≠ 0 := by\n    by_contra h\n    have h₈₁ : a = 1 := by linarith\n    rw [h₈₁] at h₄\n    norm_num at h₄\n    <;> linarith\n  have h₉ : b - 1 ≠ 0 := by\n    by_contra h\n    have h₉₁ : b = 1 := by linarith\n    rw [h₉₁] at h₅\n    norm_num at h₅\n    <;> linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 81
+   },
+   "endPos": {
+    "line": 32,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℝ\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = 2 * x ^ 2 - 7 * x + 2\nh₁ : f a = 0\nh₂ : f b = 0\nh₃ : a ≠ b\nh₄ : 2 * a ^ 2 - 7 * a + 2 = 0\nh₅ : 2 * b ^ 2 - 7 * b + 2 = 0\nh₆ : a + b = 7 / 2\nh₇ : a * b = 1\nh₈ : a - 1 ≠ 0\nh₉ : b - 1 ≠ 0\n⊢ 1 / (a - 1) + 1 / (b - 1) = -1"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 3.337674392387271,
+ "limit": 45
+}

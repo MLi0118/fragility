@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_50118 : ∀ n, ∑ k in Finset.range n, k = n * (n + 1) / 2 := by",
+ "body": "  -- Plan: Prove the sum of the first n natural numbers is n(n + 1)/2 using induction.\n  intro n\n  have h : ∑ k in Finset.range n, k = n * (n + 1) / 2 := by\n    -- Use the known formula for the sum of the first n natural numbers.\n    have h₁ : ∑ k in Finset.range n, k = n * (n + 1) / 2 := by\n      -- Prove by induction on n.\n      induction n with\n      | zero => simp\n      | succ n ih =>\n        -- Base case: n = 0.\n        cases n with\n        | zero => simp [Finset.sum_range_succ]\n        | succ n =>\n          -- Inductive step: assume the statement holds for n, prove for n + 1.\n          simp_all [Finset.sum_range_succ, Nat.succ_eq_add_one, Nat.div_eq_of_lt, Nat.mul_succ]\n          <;> ring_nf at *\n          <;> omega\n    exact h₁\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 15,
+    "column": 15
+   },
+   "endPos": {
+    "line": 15,
+    "column": 46
+   },
+   "data": "unsolved goals\ncase succ.zero\nih : ∑ k ∈ Finset.range 0, k = 0 * (0 + 1) / 2\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 14
+   },
+   "endPos": {
+    "line": 20,
+    "column": 19
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a - 2*b + d ≥ 2\n  5 ≤ 5*a - 5*b - c + 2*d ≤ 6\n  c ≥ 0\n  a ≥ 0\n  a - b ≤ 0\n  1 ≤ 3*a - b - c ≤ 2\nwhere\n a := ↑(∑ k ∈ Finset.range n, k)\n b := ↑(2 + n * 3 + n ^ 2) / 2\n c := ↑(n ^ 2)\n d := ↑(6 + n * 5 + n ^ 2) / 2"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 17
+   },
+   "endPos": {
+    "line": 20,
+    "column": 19
+   },
+   "data": "unsolved goals\ncase succ.succ\nn : ℕ\nih : n + ∑ k ∈ Finset.range n, k = (2 + n * 3 + n ^ 2) / 2\n⊢ 1 + n + (2 + n * 3 + n ^ 2) / 2 = (6 + n * 5 + n ^ 2) / 2"
+  }
+ ],
+ "error_step": 8,
+ "error_line": 12,
+ "audit": null,
+ "seconds": 0.3574843294918537,
+ "limit": 45
+}

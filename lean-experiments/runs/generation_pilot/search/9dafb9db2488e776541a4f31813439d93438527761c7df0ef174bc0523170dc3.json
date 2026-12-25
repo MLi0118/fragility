@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_5816 : ∀ a b c : ℝ, (sin (a + b + c)) / (cos a * cos b * cos c) = tan a + tan b + tan c - tan a * tan b * tan c := by",
+ "body": "  -- Plan:\n  -- 1. Express tan a, tan b, and tan c in terms of sine and cosine.\n  -- 2. Simplify the left-hand side (LHS) by expanding sin(a + b + c).\n  -- 3. Compare the simplified LHS with the RHS.\n  intro a b c\n  by_cases h₁ : cos a = 0 <;> by_cases h₂ : cos b = 0 <;> by_cases h₃ : cos c = 0 <;>\n    field_simp [tan_eq_sin_div_cos, h₁, h₂, h₃, mul_assoc]\n  <;>\n\n  <;>\n    ring\n  <;>\n\n  <;>\n    (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 5
+   },
+   "endPos": {
+    "line": 13,
+    "column": 5
+   },
+   "data": "unexpected token '<;>'; expected '[' or tactic"
+  }
+ ],
+ "error_step": 4,
+ "error_line": 8,
+ "audit": null,
+ "seconds": 1.4962663128972054
+}

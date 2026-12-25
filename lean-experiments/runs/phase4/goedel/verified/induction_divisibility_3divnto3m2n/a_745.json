@@ -1,0 +1,108 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will use the fact that if n is congruent to 0, 1, or 2 modulo 3, then n^3 + 2n is divisible by 3.\n  have h : 3 ∣ n ^ 3 + 2 * n := by\n    have h₁ : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega\n    rcases h₁ with (h₁ | h₁ | h₁)\n    · -- Case: n ≡ 0 mod 3\n      have h₂ : 3 ∣ n := by\n        omega\n      have h₃ : 3 ∣ n ^ 3 + 2 * n := by\n        have h₄ : 3 ∣ n ^ 3 := by\n          exact dvd_pow h₂ (by omega)\n        have h₅ : 3 ∣ 2 * n := by\n          exact dvd_mul_of_dvd_right h₂ 2\n        exact dvd_add h₄ h₅\n      exact h₃\n    · -- Case: n ≡ 1 mod 3\n      have h₂ : n % 3 = 1 := by omega\n      have h₃ : 3 ∣ n ^ 3 + 2 * n := by\n        have h₄ : n ^ 3 % 3 = 1 := by\n          have h₅ : n % 3 = 1 := h₂\n          have h₆ : n ^ 3 % 3 = 1 := by\n            simp [h₅, pow_succ, Nat.mul_mod, Nat.add_mod]\n          exact h₆\n        have h₅ : (2 * n) % 3 = 2 := by\n          have h₆ : n % 3 = 1 := h₂\n          have h₇ : (2 * n) % 3 = 2 := by\n            simp [h₆, Nat.mul_mod]\n            <;> omega\n          exact h₇\n        have h₆ : (n ^ 3 + 2 * n) % 3 = 0 := by\n          omega\n        omega\n      exact h₃\n    · -- Case: n ≡ 2 mod 3\n      have h₂ : n % 3 = 2 := by omega\n      have h₃ : 3 ∣ n ^ 3 + 2 * n := by\n        have h₄ : n ^ 3 % 3 = 2 := by\n          have h₅ : n % 3 = 2 := h₂\n          have h₆ : n ^ 3 % 3 = 2 := by\n            simp [h₅, pow_succ, Nat.mul_mod, Nat.add_mod]\n            <;> omega\n          exact h₆\n        have h₅ : (2 * n) % 3 = 1 := by\n          have h₆ : n % 3 = 2 := h₂\n          have h₇ : (2 * n) % 3 = 1 := by\n            simp [h₆, Nat.mul_mod]\n            <;> omega\n          exact h₇\n        have h₆ : (n ^ 3 + 2 * n) % 3 = 0 := by\n          omega\n        omega\n      exact h₃\n  exact h\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 51,
+      "text": "  -- Plan: We will use the fact that if n is congruent to 0, 1, or 2 modulo 3, then n^3 + 2n is divisible by 3.\n  have h : 3 ∣ n ^ 3 + 2 * n := by\n    have h₁ : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega\n    rcases h₁ with (h₁ | h₁ | h₁)\n    · -- Case: n ≡ 0 mod 3\n      have h₂ : 3 ∣ n := by\n        omega\n      have h₃ : 3 ∣ n ^ 3 + 2 * n := by\n        have h₄ : 3 ∣ n ^ 3 := by\n          exact dvd_pow h₂ (by omega)\n        have h₅ : 3 ∣ 2 * n := by\n          exact dvd_mul_of_dvd_right h₂ 2\n        exact dvd_add h₄ h₅\n      exact h₃\n    · -- Case: n ≡ 1 mod 3\n      have h₂ : n % 3 = 1 := by omega\n      have h₃ : 3 ∣ n ^ 3 + 2 * n := by\n        have h₄ : n ^ 3 % 3 = 1 := by\n          have h₅ : n % 3 = 1 := h₂\n          have h₆ : n ^ 3 % 3 = 1 := by\n            simp [h₅, pow_succ, Nat.mul_mod, Nat.add_mod]\n          exact h₆\n        have h₅ : (2 * n) % 3 = 2 := by\n          have h₆ : n % 3 = 1 := h₂\n          have h₇ : (2 * n) % 3 = 2 := by\n            simp [h₆, Nat.mul_mod]\n            <;> omega\n          exact h₇\n        have h₆ : (n ^ 3 + 2 * n) % 3 = 0 := by\n          omega\n        omega\n      exact h₃\n    · -- Case: n ≡ 2 mod 3\n      have h₂ : n % 3 = 2 := by omega\n      have h₃ : 3 ∣ n ^ 3 + 2 * n := by\n        have h₄ : n ^ 3 % 3 = 2 := by\n          have h₅ : n % 3 = 2 := h₂\n          have h₆ : n ^ 3 % 3 = 2 := by\n            simp [h₅, pow_succ, Nat.mul_mod, Nat.add_mod]\n            <;> omega\n          exact h₆\n        have h₅ : (2 * n) % 3 = 1 := by\n          have h₆ : n % 3 = 2 := h₂\n          have h₇ : (2 * n) % 3 = 1 := by\n            simp [h₆, Nat.mul_mod]\n            <;> omega\n          exact h₇\n        have h₆ : (n ^ 3 + 2 * n) % 3 = 0 := by\n          omega\n        omega\n      exact h₃\n"
+    },
+    {
+      "start": 52,
+      "end": 53,
+      "text": "  exact h\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 26,
+          "column": 13
+        },
+        "endPos": {
+          "line": 26,
+          "column": 15
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 45,
+          "column": 13
+        },
+        "endPos": {
+          "line": 45,
+          "column": 15
+        },
+        "data": "unused variable `h₅`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 30,
+          "column": 16
+        },
+        "endPos": {
+          "line": 30,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 43,
+          "column": 16
+        },
+        "endPos": {
+          "line": 43,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 49,
+          "column": 16
+        },
+        "endPos": {
+          "line": 49,
+          "column": 21
+        },
+        "data": "this tactic is never executed\nnote: this linter can be disabled with `set_option linter.unreachableTactic false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'induction_divisibility_3divnto3m2n' depends on axioms: [propext, Quot.sound]"
+      }
+    ]
+  },
+  "seconds": 0.45739942137151957,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "5c5ba8dee94d3bb8dcd7c98f50e47e806272751e745b0ad4442370f8467acb51",
+  "offset": 3,
+  "pid": "induction_divisibility_3divnto3m2n",
+  "arm": "a",
+  "end": 745,
+  "source": "0d422a11fffc9bdfedcab4b2e3d5b889a94e3fbc2bec507d38164c476782de22"
+}

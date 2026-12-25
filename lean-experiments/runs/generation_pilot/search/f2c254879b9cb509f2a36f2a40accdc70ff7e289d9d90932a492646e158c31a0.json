@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_33080 : ∀ a b c d : ℝ, a + (ab)^(1/2) + (abc)^(1/3) + (abcd)^(1/4) ≤ (10/7)*(a + b + c + d) := by",
+ "body": "  try\n    intro a b c d\n  try\n    have h₁ : (ab : ℝ) ^ (1 / 2 : ℕ) = 1 := by norm_num\n  try\n    have h₂ : (abc : ℝ) ^ (1 / 3 : ℕ) = 1 := by norm_num\n  try\n    have h₃ : (abcd : ℝ) ^ (1 / 4 : ℕ) = 1 := by norm_num\n  try\n    simp_all only [h₁, h₂, h₃]\n    <;> ring_nf\n    <;> norm_num\n    <;>\n  try\n    (try norm_num) <;>\n  try\n    (try linarith) <;>\n  try\n    (try nlinarith [sq_nonneg (a + b + c + d), sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (a - d), sq_nonneg (b - c), sq_nonneg (b - d), sq_nonneg (c - d)])\n    <;>\n  try\n    (try ring_nf at *) <;>\n  try\n    (try norm_num at *) <;>\n  try\n    (try linarith) <;>\n  try\n    (try nlinarith [sq_nonneg (a + b + c + d), sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (a - d), sq_nonneg (b - c), sq_nonneg (b - d), sq_nonneg (c - d)])\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 122
+   },
+   "endPos": {
+    "line": 32,
+    "column": 182
+   },
+   "data": "unsolved goals\nab abc abcd a b c d : ℝ\nh₃ h₂ h₁ : True\n⊢ 3 + a ≤ a * (10 / 7) + b * (10 / 7) + c * (10 / 7) + d * (10 / 7)"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 2.9363267067819834
+}

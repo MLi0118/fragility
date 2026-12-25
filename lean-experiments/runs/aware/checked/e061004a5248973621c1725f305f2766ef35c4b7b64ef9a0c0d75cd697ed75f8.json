@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_30666 (f : ℤ → ℤ)\n  (h₀ : ∀ x, ∀ y, f (x + 1) = f 1 + (f 1) * f y)\n  (h₁ : ∀ x, ∀ y, -f (-x - 1) = 1 + (f 1) * f y) :\n  ∀ x, f x = -f (-x) := by",
+ "body": "  -- Plan: Prove that f(x) = -f(-x) for all integers x using the given conditions.\n  have h₂ : f 1 = 0 := by\n    have h₂₁ := h₀ 0 0\n    have h₂₂ := h₀ 0 1\n    have h₂₃ := h₀ 1 0\n    have h₂₄ := h₀ 1 1\n    have h₂₅ := h₁ 0 0\n    have h₂₆ := h₁ 0 1\n    have h₂₇ := h₁ 1 0\n    have h₂₈ := h₁ 1 1\n    have h₂₉ := h₀ (-1) 0\n    have h₃₀ := h₀ (-1) 1\n    have h₃₁ := h₁ (-1) 0\n    have h₃₂ := h₁ (-1) 1\n    have h₃₃ := h₀ 0 (-1)\n    have h₃₄ := h₀ 1 (-1)\n    have h₃₅ := h₁ 0 (-1)\n    have h₃₆ := h₁ 1 (-1)\n    -- Normalize the expressions to simplify the equations.\n    norm_num at h₂₁ h₂₂ h₂₃ h₂₄ h₂₅ h₂₆ h₂₇ h₂₈ h₂₉ h₃₀ h₃₁ h₃₂ h₃₃ h₃₄ h₃₅ h₃₆\n    -- Solve the resulting system of equations to find f(1) = 0.\n    <;>\n    (try omega) <;>\n    (try nlinarith) <;>\n    (try ring_nf at * <;> nlinarith) <;>\n    (try omega) <;>\n    (try nlinarith)\n    <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 38,
+    "column": 161
+   },
+   "endPos": {
+    "line": 38,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 24
+   },
+   "endPos": {
+    "line": 38,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℤ → ℤ\nh₀ : ∀ (x y : ℤ), f (x + 1) = f 1 + f 1 * f y\nh₁ : ∀ (x y : ℤ), -f (-x - 1) = 1 + f 1 * f y\nh₂ : f 1 = 0\n⊢ ∀ (x : ℤ), f x = -f (-x)"
+  }
+ ],
+ "error_step": 29,
+ "error_line": 32,
+ "audit": null,
+ "seconds": 1.3721331721171737,
+ "limit": 45
+}

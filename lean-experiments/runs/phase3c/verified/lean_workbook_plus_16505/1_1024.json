@@ -1,0 +1,114 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the fact that the power function is concave and the sum of non-negative numbers is non-negative.\n  have h₁ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n    -- Use the fact that the power function is concave and the sum of non-negative numbers is non-negative.\n    have h₂ : ∀ i : Fin n, y i ^ (3 / 2) ≤ y i := by\n      intro i\n      -- For each i, y_i^(3/2) ≤ y_i because y_i is a non-negative real number.\n      have h₃ : y i ^ (3 / 2) ≤ y i := by\n        -- Use the fact that y_i is a non-negative real number.\n        have h₄ : y i ≥ 0 := by exact NNReal.coe_nonneg (y i)\n        have h₅ : (y i : ℝ) ^ (3 / 2) ≤ (y i : ℝ) := by\n          -- Use the fact that y_i is a non-negative real number.\n          have h₆ : (y i : ℝ) ≥ 0 := by exact_mod_cast h₄\n          have h₇ : (y i : ℝ) ^ (3 / 2) ≤ (y i : ℝ) := by\n            -- Use the fact that y_i is a non-negative real number.\n            norm_num at h₆ ⊢\n            <;>\n            (try norm_num) <;>\n            (try\n              {\n                cases' le_or_lt (y i : ℝ) 1 with h₈ h₈ <;>\n                simp_all [pow_two, pow_three] <;>\n                nlinarith [sq_nonneg ((y i : ℝ) - 1)]\n              }) <;>\n            (try\n              {\n                simp_all [pow_two, pow_three] <;>\n                nlinarith [sq_nonneg ((y i : ℝ) - 1)]\n              }) <;>\n            (try\n              {\n                cases' le_or_lt (y i : ℝ) 1 with h₈ h₈ <;>\n                simp_all [pow_two, pow_three] <;>\n                nlinarith [sq_nonneg ((y i : ℝ) - 1)]\n              })\n          exact h₇\n        exact_mod_cast h₅\n      exact h₃\n    -- Use the fact that the sum of non-negative numbers is non-negative.\n    have h₃ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i := by\n      apply Finset.sum_le_sum\n      intro i _\n      exact h₂ i\n    -- Use the fact that the sum of non-negative numbers is non-negative.\n    have h₄ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n      calc\n        (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n          -- Use the fact that the sum of non-negative numbers is non-negative.\n          have h₅ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n            -- Use the fact that the sum of non-negative numbers is non-negative.\n            have h₆ : ∀ i : Fin n, y i ^ (3 / 2) ≤ y i := h₂\n            have h₇ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i := h₃\n            have h₈ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n              -- Use the fact that the sum of non-negative numbers is non-negative.\n              calc\n                (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i := by\n                  -- Use the fact that the sum of non-negative numbers is non-negative.\n                  have h₉ : (∑ i : Fin n, y i) ≥ 0 := by\n                    apply Finset.sum_nonneg\n                    intro i _\n                    exact NNReal.coe_nonneg (y i)\n                  have h₁₀ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y",
+  "steps": [
+    {
+      "start": 1,
+      "end": 61,
+      "text": "  -- Plan: Use the fact that the power function is concave and the sum of non-negative numbers is non-negative.\n  have h₁ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n    -- Use the fact that the power function is concave and the sum of non-negative numbers is non-negative.\n    have h₂ : ∀ i : Fin n, y i ^ (3 / 2) ≤ y i := by\n      intro i\n      -- For each i, y_i^(3/2) ≤ y_i because y_i is a non-negative real number.\n      have h₃ : y i ^ (3 / 2) ≤ y i := by\n        -- Use the fact that y_i is a non-negative real number.\n        have h₄ : y i ≥ 0 := by exact NNReal.coe_nonneg (y i)\n        have h₅ : (y i : ℝ) ^ (3 / 2) ≤ (y i : ℝ) := by\n          -- Use the fact that y_i is a non-negative real number.\n          have h₆ : (y i : ℝ) ≥ 0 := by exact_mod_cast h₄\n          have h₇ : (y i : ℝ) ^ (3 / 2) ≤ (y i : ℝ) := by\n            -- Use the fact that y_i is a non-negative real number.\n            norm_num at h₆ ⊢\n            <;>\n            (try norm_num) <;>\n            (try\n              {\n                cases' le_or_lt (y i : ℝ) 1 with h₈ h₈ <;>\n                simp_all [pow_two, pow_three] <;>\n                nlinarith [sq_nonneg ((y i : ℝ) - 1)]\n              }) <;>\n            (try\n              {\n                simp_all [pow_two, pow_three] <;>\n                nlinarith [sq_nonneg ((y i : ℝ) - 1)]\n              }) <;>\n            (try\n              {\n                cases' le_or_lt (y i : ℝ) 1 with h₈ h₈ <;>\n                simp_all [pow_two, pow_three] <;>\n                nlinarith [sq_nonneg ((y i : ℝ) - 1)]\n              })\n          exact h₇\n        exact_mod_cast h₅\n      exact h₃\n    -- Use the fact that the sum of non-negative numbers is non-negative.\n    have h₃ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i := by\n      apply Finset.sum_le_sum\n      intro i _\n      exact h₂ i\n    -- Use the fact that the sum of non-negative numbers is non-negative.\n    have h₄ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n      calc\n        (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n          -- Use the fact that the sum of non-negative numbers is non-negative.\n          have h₅ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n            -- Use the fact that the sum of non-negative numbers is non-negative.\n            have h₆ : ∀ i : Fin n, y i ^ (3 / 2) ≤ y i := h₂\n            have h₇ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i := h₃\n            have h₈ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2) := by\n              -- Use the fact that the sum of non-negative numbers is non-negative.\n              calc\n                (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i := by\n                  -- Use the fact that the sum of non-negative numbers is non-negative.\n                  have h₉ : (∑ i : Fin n, y i) ≥ 0 := by\n                    apply Finset.sum_nonneg\n                    intro i _\n                    exact NNReal.coe_nonneg (y i)\n                  have h₁₀ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 65,
+          "column": 29
+        },
+        "endPos": {
+          "line": 65,
+          "column": 57
+        },
+        "data": "failed to synthesize\n  HPow NNReal ℕ (Fin n → NNReal)\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 59,
+          "column": 67
+        },
+        "endPos": {
+          "line": 65,
+          "column": 74
+        },
+        "data": "unsolved goals\ncase h₁₀\nn : ℕ\ny : Fin n → NNReal\nh : 3 / 2 ≥ 1\nh₂ : ∀ (i : Fin n), y i ^ (3 / 2) ≤ y i\nh₃ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i\nh₆ : ∀ (i : Fin n), y i ^ (3 / 2) ≤ y i\nh₇ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i\nh₉ : ∑ i : Fin n, y i ≥ 0\n⊢ (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y\n\nn : ℕ\ny : Fin n → NNReal\nh : 3 / 2 ≥ 1\nh₂ : ∀ (i : Fin n), y i ^ (3 / 2) ≤ y i\nh₃ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i\nh₆ : ∀ (i : Fin n), y i ^ (3 / 2) ≤ y i\nh₇ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i\nh₉ : ∑ i : Fin n, y i ≥ 0\nh₁₀ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y\n⊢ (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 56,
+          "column": 83
+        },
+        "endPos": {
+          "line": 65,
+          "column": 74
+        },
+        "data": "unsolved goals\ncase calc.step\nn : ℕ\ny : Fin n → NNReal\nh : 3 / 2 ≥ 1\nh₂ : ∀ (i : Fin n), y i ^ (3 / 2) ≤ y i\nh₃ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i\nh₆ : ∀ (i : Fin n), y i ^ (3 / 2) ≤ y i\nh₇ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i\n⊢ ∑ i : Fin n, y i ≥ ∑ i : Fin n, y i ^ (3 / 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 52,
+          "column": 81
+        },
+        "endPos": {
+          "line": 65,
+          "column": 74
+        },
+        "data": "unsolved goals\nn : ℕ\ny : Fin n → NNReal\nh : 3 / 2 ≥ 1\nh₂ : ∀ (i : Fin n), y i ^ (3 / 2) ≤ y i\nh₃ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i\nh₆ : ∀ (i : Fin n), y i ^ (3 / 2) ≤ y i\nh₇ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i\nh₈ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2)\n⊢ (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 50,
+          "column": 69
+        },
+        "endPos": {
+          "line": 65,
+          "column": 74
+        },
+        "data": "unsolved goals\nn : ℕ\ny : Fin n → NNReal\nh : 3 / 2 ≥ 1\nh₂ : ∀ (i : Fin n), y i ^ (3 / 2) ≤ y i\nh₃ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i\nh₅ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2)\n⊢ (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 6,
+          "column": 73
+        },
+        "endPos": {
+          "line": 65,
+          "column": 74
+        },
+        "data": "unsolved goals\nn : ℕ\ny : Fin n → NNReal\nh : 3 / 2 ≥ 1\nh₂ : ∀ (i : Fin n), y i ^ (3 / 2) ≤ y i\nh₃ : ∑ i : Fin n, y i ^ (3 / 2) ≤ ∑ i : Fin n, y i\nh₄ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2)\n⊢ (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 4,
+          "column": 63
+        },
+        "endPos": {
+          "line": 65,
+          "column": 74
+        },
+        "data": "unsolved goals\nn : ℕ\ny : Fin n → NNReal\nh : 3 / 2 ≥ 1\nh₁ : (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2)\n⊢ (∑ i : Fin n, y i) ^ (3 / 2) ≥ ∑ i : Fin n, y i ^ (3 / 2)"
+      }
+    ],
+    "error_step": 49,
+    "error_line": 61,
+    "audit": null
+  },
+  "offset": 4,
+  "seconds": 0.2648813361302018,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "f364eb722b0441c695b512fe6a64ac6672dd73ad58fd459118268831a0ba8f4c",
+  "pid": "lean_workbook_plus_16505",
+  "arm": 1,
+  "end": 1024,
+  "source": "1b72dff846f621fccfee4b63aabd18de447829e19f26587f6b768840791596b5"
+}

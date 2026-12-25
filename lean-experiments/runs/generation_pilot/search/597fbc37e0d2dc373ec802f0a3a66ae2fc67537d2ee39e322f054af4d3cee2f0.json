@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_126 (x a : ℕ) (h₀ : 0 < x ∧ 0 < a) (h₁ : Nat.gcd a 40 = x + 3)\n  (h₂ : Nat.lcm a 40 = x * (x + 3))\n  (h₃ : ∀ b : ℕ, 0 < b → Nat.gcd b 40 = x + 3 ∧ Nat.lcm b 40 = x * (x + 3) → a ≤ b) : a = 8 := by",
+ "body": "  -- Plan: Use the properties of gcd and lcm to derive the value of `a`.\n  have h₄ := Nat.gcd_mul_lcm a 40\n  simp_all only [mul_comm]\n  ring_nf at h₁ h₂ h₄ ⊢\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 161
+   },
+   "endPos": {
+    "line": 10,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 95
+   },
+   "endPos": {
+    "line": 10,
+    "column": 182
+   },
+   "data": "unsolved goals\nx a : ℕ\nh₀ : 0 < x ∧ 0 < a\nh₃ : ∀ (b : ℕ), 0 < b → b.gcd 40 = x + 3 ∧ b.lcm 40 = x * (x + 3) → a ≤ b\nh₁ : a.gcd 40 = 3 + x\nh₂ : a.lcm 40 = x * 3 + x ^ 2\nh₄ : x * 9 + x ^ 2 * 6 + x ^ 3 = a * 40\n⊢ a = 8"
+  }
+ ],
+ "error_step": 4,
+ "error_line": 5,
+ "audit": null,
+ "seconds": 1.4398315912112594
+}

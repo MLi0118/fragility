@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_52536 :  ∀ a b c : ℝ, a^2 * b^2 * c^2 ≥ |(a^2 - b^2) * (b^2 - c^2) * (c^2 - a^2)| → a^4 * b^4 * c^4 ≥ (a^2 - b^2)^2 * (b^2 - c^2)^2 * (c^2 - a^2)^2 := by",
+ "body": "  -- Plan: We will use the given inequality to prove the desired inequality by considering the properties of squares and absolute values.\n  intro a b c h\n  have h₁ : a ^ 4 * b ^ 4 * c ^ 4 = (a ^ 2 * b ^ 2 * c ^ 2) ^ 2 := by\n    ring\n    <;> simp [mul_assoc, pow_two, pow_three]\n    <;> ring\n    <;> norm_num\n  rw [h₁]\n  have h₂ : (a ^ 2 - b ^ 2) ^ 2 * (b ^ 2 - c ^ 2) ^ 2 * (c ^ 2 - a ^ 2) ^ 2 = ((a ^ 2 - b ^ 2) * (b ^ 2 - c ^ 2) * (c ^ 2 - a ^ 2)) ^ 2 := by\n    ring\n    <;> simp [mul_assoc, pow_two, pow_three]\n    <;> ring\n    <;> norm_num\n  rw [h₂]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 178
+   },
+   "endPos": {
+    "line": 18,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nh : a ^ 2 * b ^ 2 * c ^ 2 ≥ |(a ^ 2 - b ^ 2) * (b ^ 2 - c ^ 2) * (c ^ 2 - a ^ 2)|\nh₁ : a ^ 4 * b ^ 4 * c ^ 4 = (a ^ 2 * b ^ 2 * c ^ 2) ^ 2\nh₂ :\n  (a ^ 2 - b ^ 2) ^ 2 * (b ^ 2 - c ^ 2) ^ 2 * (c ^ 2 - a ^ 2) ^ 2 =\n    ((a ^ 2 - b ^ 2) * (b ^ 2 - c ^ 2) * (c ^ 2 - a ^ 2)) ^ 2\n⊢ (a ^ 2 * b ^ 2 * c ^ 2) ^ 2 ≥ ((a ^ 2 - b ^ 2) * (b ^ 2 - c ^ 2) * (c ^ 2 - a ^ 2)) ^ 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 3.1492516212165356,
+ "limit": 45
+}

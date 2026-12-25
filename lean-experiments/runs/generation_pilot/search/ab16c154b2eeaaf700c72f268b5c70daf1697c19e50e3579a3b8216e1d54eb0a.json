@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_493 (f : ℝ → ℝ) (h₀ : ∀ x, f x = x ^ 2 - 4 * Real.sqrt x + 1) :\n    f (f 4) = 70 := by",
+ "body": "  try\n    have h₁ : f 4 = 13 := by\n      have h₂ : f 4 = (4 : ℝ) ^ 2 - 4 * Real.sqrt 4 + 1 := by\n        rw [h₀]\n        <;> norm_num\n      rw [h₂]\n      have h₃ : Real.sqrt 4 = 2 := by\n        rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n      rw [h₃]\n      <;> norm_num\n      <;> linarith\n  try\n    have h₂ : f (f 4) = f 13 := by rw [h₁]\n  try\n    rw [h₂]\n  try\n    have h₃ : f 13 = (13 : ℝ) ^ 2 - 4 * Real.sqrt 13 + 1 := by\n      rw [h₀]\n      <;> norm_num\n  try\n    rw [h₃]\n  try\n    have h₄ : Real.sqrt 13 ≥ 0 := Real.sqrt_nonneg 13\n  try\n    have h₅ : Real.sqrt 13 ^ 2 = 13 := Real.sq_sqrt (by positivity)\n  try\n    nlinarith [Real.sqrt_nonneg 13, Real.sq_sqrt (show 0 ≤ 13 by norm_num)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 32,
+    "column": 161
+   },
+   "endPos": {
+    "line": 32,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 20
+   },
+   "endPos": {
+    "line": 32,
+    "column": 182
+   },
+   "data": "unsolved goals\nf : ℝ → ℝ\nh₀ : ∀ (x : ℝ), f x = x ^ 2 - 4 * √x + 1\nh₃ : f 13 = 13 ^ 2 - 4 * √13 + 1\nh₄ : √13 ≥ 0\nh₅ : √13 ^ 2 = 13\n⊢ f (f 4) = 70"
+  }
+ ],
+ "error_step": 28,
+ "error_line": 28,
+ "audit": null,
+ "seconds": 0.9234975269064307
+}

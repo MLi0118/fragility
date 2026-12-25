@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_55873 (x y : ℤ) (h₁ : 0 < x ∧ 0 < y) (h₂ : 3*y^2 = x^4 + x) : False := by",
+ "body": "  -- Plan: Use inequalities to show a contradiction.\n  have h₃ : y > 0 := by linarith\n  have h₄ : x > 0 := by linarith\n  have h₅ : y ≤ x^2 := by\n    nlinarith [sq_nonneg (x^2 - y), sq_nonneg (x - 1), sq_nonneg (y - x^2)]\n  have h₆ : y ≥ x^2 - x := by\n    nlinarith [sq_nonneg (x^2 - y), sq_nonneg (x - 1), sq_nonneg (y - x^2)]\n  have h₇ : x ≤ 3 := by\n    nlinarith [sq_nonneg (x - 1), sq_nonneg (x + 1), sq_nonneg (x^2 - 1),\n      sq_nonneg (x^2 - 2), sq_nonneg (x^2 - 3)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 10,
+    "column": 4
+   },
+   "endPos": {
+    "line": 10,
+    "column": 75
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nx y : ℤ\nh₁ : 0 < x ∧ 0 < y\nh₂ : 3 * y ^ 2 = x ^ 4 + x\nh₃ : y > 0\nh₄ : x > 0\nh₅ : y ≤ x ^ 2\na✝ : x ^ 2 - x > y\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 161
+   },
+   "endPos": {
+    "line": 14,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 98
+   },
+   "endPos": {
+    "line": 14,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℤ\nh₁ : 0 < x ∧ 0 < y\nh₂ : 3 * y ^ 2 = x ^ 4 + x\nh₃ : y > 0\nh₄ : x > 0\nh₅ : y ≤ x ^ 2\nh₆ : y ≥ x ^ 2 - x\nh₇ : x ≤ 3\n⊢ False"
+  }
+ ],
+ "error_step": 6,
+ "error_line": 7,
+ "audit": null,
+ "seconds": 2.3248056434094906,
+ "limit": 45
+}

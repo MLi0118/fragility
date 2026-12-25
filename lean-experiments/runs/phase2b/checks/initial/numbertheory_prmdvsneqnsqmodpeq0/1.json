@@ -1,0 +1,39 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We will use the properties of prime numbers and divisibility to prove the equivalence.\n  have h₁ : (p : ℤ) ∣ n ↔ n ^ 2 % p = 0 := by\n    constructor\n    · -- Prove the forward direction: if p divides n, then n^2 % p = 0.\n      intro h\n      have h₂ : (p : ℤ) ∣ n := h\n      have h₃ : (p : ℤ) ∣ n ^ 2 := by\n        exact dvd_pow h₂ (by norm_num)\n      have h₄ : (n ^ 2 : ℤ) % p = 0 := by\n        exact Int.emod_eq_zero_of_dvd h₃\n      exact_mod_cast h₄\n    · -- Prove the backward direction: if n^2 % p = 0, then p divides n.\n      intro h\n      have h₂ : (n ^ 2 : ℤ) % p = 0 := h\n      have h₃ : (p : ℤ) ∣ n ^ 2 := by\n        exact Int.dvd_of_emod_eq_zero h₂\n      have h₄ : (p : ℤ) ∣ n := by\n        -- Use the fact that if p divides n^2 and p is prime, then p divides n.\n        have h₅ : (p : ℤ) ∣ n ^ 2 := h₃\n        have h₆ : (p : ℤ) ∣ n := by\n          -- Use the property of prime numbers to conclude that p divides n.\n          have h₇ : (p : ℕ).Prime := h₀\n          have h₈ : (p : ℤ) ∣ n ^ 2 := h₅\n          exact (Int.prime_iff_natAbs_prime.mpr (by simpa using h₇)).dvd_of_dvd_pow h₈\n        exact h₆\n      exact h₄\n  exact h₁\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 26,
+      "text": "  -- Plan: We will use the properties of prime numbers and divisibility to prove the equivalence.\n  have h₁ : (p : ℤ) ∣ n ↔ n ^ 2 % p = 0 := by\n    constructor\n    · -- Prove the forward direction: if p divides n, then n^2 % p = 0.\n      intro h\n      have h₂ : (p : ℤ) ∣ n := h\n      have h₃ : (p : ℤ) ∣ n ^ 2 := by\n        exact dvd_pow h₂ (by norm_num)\n      have h₄ : (n ^ 2 : ℤ) % p = 0 := by\n        exact Int.emod_eq_zero_of_dvd h₃\n      exact_mod_cast h₄\n    · -- Prove the backward direction: if n^2 % p = 0, then p divides n.\n      intro h\n      have h₂ : (n ^ 2 : ℤ) % p = 0 := h\n      have h₃ : (p : ℤ) ∣ n ^ 2 := by\n        exact Int.dvd_of_emod_eq_zero h₂\n      have h₄ : (p : ℤ) ∣ n := by\n        -- Use the fact that if p divides n^2 and p is prime, then p divides n.\n        have h₅ : (p : ℤ) ∣ n ^ 2 := h₃\n        have h₆ : (p : ℤ) ∣ n := by\n          -- Use the property of prime numbers to conclude that p divides n.\n          have h₇ : (p : ℕ).Prime := h₀\n          have h₈ : (p : ℤ) ∣ n ^ 2 := h₅\n          exact (Int.prime_iff_natAbs_prime.mpr (by simpa using h₇)).dvd_of_dvd_pow h₈\n        exact h₆\n      exact h₄\n"
+    },
+    {
+      "start": 27,
+      "end": 28,
+      "text": "  exact h₁\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'numbertheory_prmdvsneqnsqmodpeq0' depends on axioms: [propext, Quot.sound, Classical.choice]"
+      }
+    ]
+  },
+  "source": "749a19a12e018efdb2b9ded5df48d2b14018e0935b2c7d849b1b0c1a3bcbdeb7"
+}

@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_2806 (n : ℕ) (p : Polynomial (Fin n → ℤ)) : ∑ v in p.support, p.coeff v = p.eval (1 : Fin n → ℤ) := by",
+ "body": "  -- Plan: Use the definition of polynomial evaluation and the sum over the support of the coefficients.\n  have h₁ : p.eval (1 : Fin n → ℤ) = ∑ v in p.support, p.coeff v * (1 : ℤ) ^ (p.natDegree - v) := by\n    rw [Polynomial.eval_eq_sum]\n    <;> simp [Polynomial.sum_def, Finset.sum_filter]\n    <;>\n    (try ring_nf) <;>\n    (try simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]) <;>\n    (try aesop) <;>\n    (try norm_num) <;>\n    (try ring_nf) <;>\n    (try simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]) <;>\n    (try aesop) <;>\n    (try norm_num)\n    <;>\n    aesop\n  \n  have h₂ : ∑ v in p.support, p.coeff v * (1 : ℤ) ^ (p.natDegree - v) = ∑ v in p.support, p.coeff v := by\n    apply Finset.sum_congr rfl\n    intro v hv\n    have h₃ : (1 : ℤ) ^ (p.natDegree - v) = 1 := by\n      simp\n    try rw [h₃]\n    <;> ring_nf\n    <;> simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]\n    <;> aesop\n  \n  have h₃ : ∑ v in p.support, p.coeff v = p.eval (1 : Fin n → ℤ) := by\n    rw [h₁]\n    rw [h₂]\n    <;> simp_all [Polynomial.coeff_eq_zero_of_natDegree_lt]\n    <;> aesop\n  \n  exact h₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 103
+   },
+   "endPos": {
+    "line": 28,
+    "column": 13
+   },
+   "data": "unsolved goals\nn : ℕ\np : Polynomial (Fin n → ℤ)\nh₁ : Polynomial.eval 1 p = ∑ v ∈ p.support, p.coeff v * ↑1 ^ (p.natDegree - v)\nv : ℕ\nhv : v ∈ p.support\nh₃ : 1 ^ (p.natDegree - v) = 1\n⊢ p.coeff v * ↑1 ^ (p.natDegree - v) = p.coeff v"
+  }
+ ],
+ "error_step": 15,
+ "error_line": 17,
+ "audit": null,
+ "seconds": 0.20262547489255667
+}

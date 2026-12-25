@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_247 (t s : ℝ) (n : ℤ) (h₀ : t = 2 * s - s ^ 2) (h₁ : s = n ^ 2 - 2 ^ n + 1)\n  (_ : n = 3) : t = 0 := by",
+ "body": "  -- Plan: We need to prove that t = 0. Given the hypotheses, we can substitute n = 3 into the expressions for s and t.\n  -- First, we substitute n = 3 into the expression for s.\n  have h₂ : s = (3 : ℝ) ^ 2 - (2 : ℝ) ^ 3 + 1 := by\n    norm_num [h₁, pow_two, pow_three, Int.cast_add, Int.cast_mul, Int.cast_ofNat]\n    <;>\n    (try norm_num) <;>\n    (try ring_nf at * <;> norm_num at * <;> linarith) <;>\n    (try nlinarith)\n    <;>\n    (try linarith)\n    <;>\n    (try nlinarith)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 49
+   },
+   "endPos": {
+    "line": 16,
+    "column": 19
+   },
+   "data": "unsolved goals\nt s : ℝ\nn : ℤ\nh₀ : t = 2 * s - s ^ 2\nh₁ : s = ↑n ^ 2 - 2 ^ n + 1\nx✝ : n = 3\n⊢ ↑n * ↑n - 2 ^ n + 1 = 2"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 0.8133305227383971,
+ "limit": 45
+}

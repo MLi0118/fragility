@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_68662 (a b c : ℝ) (ha : a > 0) (hb : b > 0) (hc : c > 0) : √(a^2 + b^2) + √(b^2 + c^2) + √(c^2 + a^2) ≥ a + b + c := by",
+ "body": "  -- Plan: Use the fact that the square root of a sum of squares is greater than or equal to the sum of the variables divided by sqrt(2)\n  have h₁ : √(a^2 + b^2) ≥ (a + b) / √2 := by\n    apply Real.le_sqrt_of_sq_le\n    have h₁ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    field_simp [h₁.ne']\n    ring_nf\n    norm_num\n    nlinarith [sq_nonneg (a - b), Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n  have h₂ : √(b^2 + c^2) ≥ (b + c) / √2 := by\n    apply Real.le_sqrt_of_sq_le\n    have h₁ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    field_simp [h₁.ne']\n    ring_nf\n    norm_num\n    nlinarith [sq_nonneg (b - c), Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n  have h₃ : √(c^2 + a^2) ≥ (c + a) / √2 := by\n    apply Real.le_sqrt_of_sq_le\n    have h₁ : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)\n    field_simp [h₁.ne']\n    ring_nf\n    norm_num\n    nlinarith [sq_nonneg (c - a), Real.sq_sqrt (show 0 ≤ 2 by norm_num)]\n  -- Summing up the inequalities\n  have h₄ : √(a^2 + b^2) + √(b^2 + c^2) + √(c^2 + a^2) ≥ (a + b) / √2 + (b + c) / √2 + (c + a) / √2 := by\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 144
+   },
+   "endPos": {
+    "line": 29,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nha : a > 0\nhb : b > 0\nhc : c > 0\nh₁ : √(a ^ 2 + b ^ 2) ≥ (a + b) / √2\nh₂ : √(b ^ 2 + c ^ 2) ≥ (b + c) / √2\nh₃ : √(c ^ 2 + a ^ 2) ≥ (c + a) / √2\nh₄ : √(a ^ 2 + b ^ 2) + √(b ^ 2 + c ^ 2) + √(c ^ 2 + a ^ 2) ≥ (a + b) / √2 + (b + c) / √2 + (c + a) / √2\n⊢ √(a ^ 2 + b ^ 2) + √(b ^ 2 + c ^ 2) + √(c ^ 2 + a ^ 2) ≥ a + b + c"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 3.0381669867783785,
+ "limit": 45
+}

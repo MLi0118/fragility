@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2004_p3 (x y : ℕ) (h₀ : 2 ^ x * 3 ^ y = 1296) : x + y = 8 := by",
+ "body": "  -- Plan: Factorize 1296 and use the properties of exponents to deduce x and y.\n  have h₁ : x ≤ 10 := by\n    by_contra h\n    -- If x > 10, then 2^x > 1296, which contradicts h₀.\n    have h₂ : x ≥ 11 := by omega\n    have h₃ : 2 ^ x ≥ 2 ^ 11 := by\n      exact Nat.pow_le_pow_of_le_right (by norm_num) h₂\n    have h₄ : 2 ^ x * 3 ^ y > 1296 := by\n      have h₅ : 2 ^ x ≥ 2 ^ 11 := h₃\n      have h₆ : 3 ^ y ≥ 1 := by\n        exact Nat.one_le_pow y 3 (by norm_num)\n      have h₇ : 2 ^ x * 3 ^ y ≥ 2 ^ 11 * 1 := by\n        nlinarith\n      have h₈ : 2 ^ 11 * 1 > 1296 := by norm_num\n      nlinarith\n    linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 161
+   },
+   "endPos": {
+    "line": 20,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 76
+   },
+   "endPos": {
+    "line": 20,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℕ\nh₀ : 2 ^ x * 3 ^ y = 1296\nh₁ : x ≤ 10\n⊢ x + y = 8"
+  }
+ ],
+ "error_step": 15,
+ "error_line": 17,
+ "audit": null,
+ "seconds": 0.9497723830863833,
+ "limit": 45
+}

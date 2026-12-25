@@ -1,0 +1,25 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_6938 :\n  ∑ x in Finset.Icc 1 26, (x * (53 - x)) = ∑ x in Finset.Icc 1 26, (53 * x) - ∑ x in Finset.Icc 1 26, (x ^ 2) := by",
+ "body": "  -- Plan: We will prove this by showing that the left-hand side (LHS) and the right-hand side (RHS) are equal by simplifying both sides.\n  -- Step 1: Expand the LHS using the distributive property.\n  -- Step 2: Expand the RHS by distributing 53 over the sum and using the property of sums.\n  -- Step 3: Combine like terms and simplify both sides to show they are equal.\n  have h₁ : ∑ x in Finset.Icc 1 26, (x * (53 - x)) = ∑ x in Finset.Icc 1 26, (53 * x - x ^ 2) := by\n    apply Finset.sum_congr rfl\n    intro x hx\n    have h₂ : x ∈ Finset.Icc 1 26 := hx\n    have h₃ : 1 ≤ x ∧ x ≤ 26 := Finset.mem_Icc.mp h₂\n    have h₄ : x ≤ 53 := by\n      linarith\n    have h₅ : x ≥ 1 := by linarith\n    have h₆ : x * (53 - x) = 53 * x - x ^ 2 := by\n      have h₇ : x ≤ 53 := by linarith\n      have h₈ : x ≥ 1 := by linarith\n      have h₉ : 53 - x ≥ 0 := by omega\n      have h₁₀ : x * (53 - x) = 53 * x - x ^ 2 := by\n        have h₁₁ : x ≤ 53 := by linarith\n        have h₁₂ : x ≥ 1 := by linarith\n        interval_cases x <;> norm_num <;> ring_nf at * <;> omega\n      exact h₁₀\n    rw [h₆]\n    <;> ring_nf\n    <;> omega",
+ "independent": null,
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 113
+   },
+   "endPos": {
+    "line": 28,
+    "column": 13
+   },
+   "data": "unsolved goals\nh₁ : ∑ x ∈ Finset.Icc 1 26, x * (53 - x) = ∑ x ∈ Finset.Icc 1 26, (53 * x - x ^ 2)\n⊢ ∑ x ∈ Finset.Icc 1 26, x * (53 - x) = ∑ x ∈ Finset.Icc 1 26, 53 * x - ∑ x ∈ Finset.Icc 1 26, x ^ 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.820974862203002,
+ "limit": 45
+}

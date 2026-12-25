@@ -1,0 +1,63 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Use the definition of `logb` and properties of logarithms to derive the result.\n  have h_main : Real.logb 2 x = z → Real.logb x 2 = 1 / z := by\n    intro h\n    have h₁ : Real.logb 2 x = Real.log x / Real.log 2 := by\n      rw [Real.logb]\n    have h₂ : Real.logb x 2 = Real.log 2 / Real.log x := by\n      rw [Real.logb]\n      <;>\n      by_cases h₃ : x = 0 <;>\n      by_cases h₄ : Real.log x = 0 <;>\n      field_simp [h₃, h₄, Real.log_eq_zero] <;>\n      ring_nf <;>\n      simp_all [Real.logb, Real.log_mul, Real.log_rpow, Real.log_pow] <;>\n      field_simp [h₃, h₄, Real.log_eq_zero] <;>\n      ring_nf <;>\n      simp_all [Real.logb, Real.log_mul, Real.log_rpow, Real.log_pow] <;>\n      linarith\n    have h₃ : Real.logb 2 x = z := h\n    have h₄ : Real.logb x 2 = 1 / z := by\n      rw [h₂]\n      have h₅ : Real.logb 2 x = Real.log x / Real.log 2 := by rw [h₁]\n      have h₆ : Real.logb 2 x = z := h₃\n      have h₇ : Real.log x / Real.log 2 = z := by linarith\n      have h₈ : Real.log x = z * Real.log 2 := by\n        have h₉ : Real.log 2 ≠ 0 := by\n          exact Real.log_ne_zero_of_pos_of_ne_one (by norm_num) (by norm_num)\n        field_simp at h₇ ⊢\n        <;> nlinarith\n      rw [h₈]\n      have h₉ : Real.log 2 ≠ 0 := by\n        exact Real.log_ne_zero_of_pos_of_ne_one (by norm_num) (by norm_num)\n      field_simp [h₉]\n      <;> ring_nf\n      <;> field_simp [h₉]\n      <;>",
+  "steps": [
+    {
+      "start": 1,
+      "end": 35,
+      "text": "  -- Plan: Use the definition of `logb` and properties of logarithms to derive the result.\n  have h_main : Real.logb 2 x = z → Real.logb x 2 = 1 / z := by\n    intro h\n    have h₁ : Real.logb 2 x = Real.log x / Real.log 2 := by\n      rw [Real.logb]\n    have h₂ : Real.logb x 2 = Real.log 2 / Real.log x := by\n      rw [Real.logb]\n      <;>\n      by_cases h₃ : x = 0 <;>\n      by_cases h₄ : Real.log x = 0 <;>\n      field_simp [h₃, h₄, Real.log_eq_zero] <;>\n      ring_nf <;>\n      simp_all [Real.logb, Real.log_mul, Real.log_rpow, Real.log_pow] <;>\n      field_simp [h₃, h₄, Real.log_eq_zero] <;>\n      ring_nf <;>\n      simp_all [Real.logb, Real.log_mul, Real.log_rpow, Real.log_pow] <;>\n      linarith\n    have h₃ : Real.logb 2 x = z := h\n    have h₄ : Real.logb x 2 = 1 / z := by\n      rw [h₂]\n      have h₅ : Real.logb 2 x = Real.log x / Real.log 2 := by rw [h₁]\n      have h₆ : Real.logb 2 x = z := h₃\n      have h₇ : Real.log x / Real.log 2 = z := by linarith\n      have h₈ : Real.log x = z * Real.log 2 := by\n        have h₉ : Real.log 2 ≠ 0 := by\n          exact Real.log_ne_zero_of_pos_of_ne_one (by norm_num) (by norm_num)\n        field_simp at h₇ ⊢\n        <;> nlinarith\n      rw [h₈]\n      have h₉ : Real.log 2 ≠ 0 := by\n        exact Real.log_ne_zero_of_pos_of_ne_one (by norm_num) (by norm_num)\n      field_simp [h₉]\n      <;> ring_nf\n      <;> field_simp [h₉]\n      <;>"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 9
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected '['"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 61
+        },
+        "endPos": {
+          "line": 38,
+          "column": 9
+        },
+        "data": "unsolved goals\nx z : ℝ\nh : logb 2 x = z\nh₁ : logb 2 x = x.log / Real.log 2\nh₂ : x.logb 2 = Real.log 2 / x.log\nh₃ : logb 2 x = z\nh₄ : x.logb 2 = 1 / z\n⊢ x.logb 2 = 1 / z"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 90
+        },
+        "endPos": {
+          "line": 38,
+          "column": 9
+        },
+        "data": "unsolved goals\nx z : ℝ\nh_main : logb 2 x = z → x.logb 2 = 1 / z\n⊢ logb 2 x = z → x.logb 2 = 1 / z"
+      }
+    ],
+    "error_step": 34,
+    "error_line": 35,
+    "audit": null
+  },
+  "offset": 3,
+  "seconds": 0.5058460645377636,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "d197441f5bed0067037208b109b77193e0f6e1cd7c5b68586518a5afe14b3f24",
+  "pid": "lean_workbook_plus_48665",
+  "arm": 0,
+  "end": 512,
+  "source": "d20248faddd719e8f052fd945c0d7cc47dc93faa01b43582d9f61be5373d600e"
+}

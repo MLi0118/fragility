@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_10124 (f : ℝ → ℝ) (hf: f 0 = 1/2) (h: ∃ a:ℝ, ∀ x y:ℝ, f (a - y) * f x + f (a - x) * f y = f (x + y)) : ∃ k:ℝ, ∀ x:ℝ, f x = k * x := by",
+ "body": "  -- Plan:\n  -- 1. Use the given condition to derive a specific form for f(x).\n  -- 2. Use the derived form to show that f(x) is a linear function.\n  -- 3. Conclude that f(x) = kx for some constant k.\n  obtain ⟨a, ha⟩ := h\n  use 0\n  intro x\n  have h₁ := ha x 0\n  have h₂ := ha 0 x\n  have h₃ := ha x x\n  have h₄ := ha (-x) x\n  have h₅ := ha x (-x)\n  have h₆ := ha 0 0\n  have h₇ := ha x (-x + x)\n  have h₈ := ha (-x) (-x + x)\n  simp [hf] at h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈\n  ring_nf at h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 159
+   },
+   "endPos": {
+    "line": 22,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase h\nf : ℝ → ℝ\nhf : f 0 = 1 / 2\na : ℝ\nha : ∀ (x y : ℝ), f (a - y) * f x + f (a - x) * f y = f (x + y)\nx : ℝ\nh₁ h₂ : f a * f x + f (a - x) * (1 / 2) = f x\nh₃ : f x * f (a - x) * 2 = f (x * 2)\nh₄ h₅ : f x * f (a + x) + f (a - x) * f (-x) = 1 / 2\nh₆ : f a = 1 / 2\nh₇ : f a * f x + f (a - x) * (1 / 2) = f x\nh₈ : f a * f (-x) + f (a + x) * (1 / 2) = f (-x)\n⊢ f x = 0 * x"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 3.638975763693452
+}

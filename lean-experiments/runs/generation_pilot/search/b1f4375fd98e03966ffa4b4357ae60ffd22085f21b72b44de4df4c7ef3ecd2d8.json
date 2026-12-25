@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_70149 (x y z : ℝ) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) : (x^2 / (x^2 + x * y + y^2) + y^2 / (y^2 + y * z + z^2) + z^2 / (z^2 + z * x + x^2) ≥ 1) := by",
+ "body": "  -- Plan: Prove that each denominator is positive and each fraction is positive.\n  -- Then, use the AM-GM inequality to show that the sum is at least 1.\n  have h₁ : 0 < x^2 + x * y + y^2 := by nlinarith\n  have h₂ : 0 < y^2 + y * z + z^2 := by nlinarith\n  have h₃ : 0 < z^2 + z * x + x^2 := by nlinarith\n  have h₄ : 0 < x * y := by positivity\n  have h₅ : 0 < y * z := by positivity\n  have h₆ : 0 < z * x := by positivity\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 177
+   },
+   "endPos": {
+    "line": 12,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y z : ℝ\nhx : 0 < x\nhy : 0 < y\nhz : 0 < z\nh₁ : 0 < x ^ 2 + x * y + y ^ 2\nh₂ : 0 < y ^ 2 + y * z + z ^ 2\nh₃ : 0 < z ^ 2 + z * x + x ^ 2\nh₄ : 0 < x * y\nh₅ : 0 < y * z\nh₆ : 0 < z * x\n⊢ x ^ 2 / (x ^ 2 + x * y + y ^ 2) + y ^ 2 / (y ^ 2 + y * z + z ^ 2) + z ^ 2 / (z ^ 2 + z * x + x ^ 2) ≥ 1"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 3.191975485533476
+}

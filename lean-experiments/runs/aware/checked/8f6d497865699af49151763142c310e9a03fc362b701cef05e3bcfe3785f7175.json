@@ -1,0 +1,24 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_71483 (x y : ℝ) (h₁ : Real.cos x = Real.cos y) (h₂ : Real.sin x = -Real.sin y) : (Real.sin ((x + y) / 2))^2 = 0 := by",
+ "body": "  -- Plan: Use trigonometric identities to express sin((x + y)/2) in terms of sin x, cos x, sin y, cos y.\n  have h₃ : Real.sin ((x + y) / 2) = Real.sin (x / 2 + y / 2) := by\n    ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n    <;> linarith\n  \n  rw [h₃]\n  have h₄ : Real.sin (x / 2 + y / 2) = Real.sin (x / 2) * Real.cos (y / 2) + Real.cos (x / 2) * Real.sin (y / 2) := by\n    rw [Real.sin_add]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n    <;> linarith\n  \n  rw [h₄]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 142
+   },
+   "endPos": {
+    "line": 24,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y : ℝ\nh₁ : x.cos = y.cos\nh₂ : x.sin = -y.sin\nh₃ : ((x + y) / 2).sin = (x / 2 + y / 2).sin\nh₄ : (x / 2 + y / 2).sin = (x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin\n⊢ ((x / 2).sin * (y / 2).cos + (x / 2).cos * (y / 2).sin) ^ 2 = 0"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.0320817418396473,
+ "limit": 45
+}

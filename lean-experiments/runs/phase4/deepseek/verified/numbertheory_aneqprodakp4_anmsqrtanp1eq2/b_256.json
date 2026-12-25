@@ -1,0 +1,95 @@
+{
+  "status": "censored",
+  "body": "  -- Plan:\n  -- 1. Calculate the first few terms to identify a pattern.\n  -- 2. Use induction to prove the general case.\n  have h₂ : ∀ n, a n = 4 ^ n := by\n    intro n\n    induction n with\n    | zero => simp_all\n    | succ n ih =>\n      simp_all [Finset.prod_range_succ, pow_succ]\n      <;> ring_nf\n      <;> nlinarith [Real.sqrt_nonneg (a (n + 1))]\n  intro n hn\n  rw [h₂, h₂]\n  have h₃ : Real.sqrt ((4 : ℝ) ^ (n + 1)) = 4 ^ (n + 1 / 2) := by\n    rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num <;> ring_nf <;>\n    norm_cast <;>\n    simp_all [pow_add, pow_one, mul_comm] <;>\n    nlinarith\n  simp_all [h₃,",
+  "steps": [
+    {
+      "start": 1,
+      "end": 11,
+      "text": "  -- Plan:\n  -- 1. Calculate the first few terms to identify a pattern.\n  -- 2. Use induction to prove the general case.\n  have h₂ : ∀ n, a n = 4 ^ n := by\n    intro n\n    induction n with\n    | zero => simp_all\n    | succ n ih =>\n      simp_all [Finset.prod_range_succ, pow_succ]\n      <;> ring_nf\n      <;> nlinarith [Real.sqrt_nonneg (a (n + 1))]\n"
+    },
+    {
+      "start": 12,
+      "end": 12,
+      "text": "  intro n hn\n"
+    },
+    {
+      "start": 13,
+      "end": 13,
+      "text": "  rw [h₂, h₂]\n"
+    },
+    {
+      "start": 14,
+      "end": 18,
+      "text": "  have h₃ : Real.sqrt ((4 : ℝ) ^ (n + 1)) = 4 ^ (n + 1 / 2) := by\n    rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num <;> ring_nf <;>\n    norm_cast <;>\n    simp_all [pow_add, pow_one, mul_comm] <;>\n    nlinarith\n"
+    },
+    {
+      "start": 19,
+      "end": 19,
+      "text": "  simp_all [h₃,"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 5,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 24,
+          "column": 15
+        },
+        "endPos": null,
+        "data": "unexpected end of input; expected ']'"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 13,
+          "column": 16
+        },
+        "endPos": {
+          "line": 16,
+          "column": 50
+        },
+        "data": "unsolved goals\ncase succ\na : ℕ → ℝ\nh₀ : a 0 = 1\nn : ℕ\nh₁ : ∀ (n : ℕ), a (n + 1) = (∏ k ∈ Finset.range n, a k) * a n + 4\nih : a n = 4 ^ n\n⊢ 4 + (∏ k ∈ Finset.range n, a k) * 4 ^ n = 4 ^ n * 4"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 19,
+          "column": 63
+        },
+        "endPos": {
+          "line": 23,
+          "column": 13
+        },
+        "data": "unsolved goals\na : ℕ → ℝ\nn : ℕ\nh₁ : ∀ (n : ℕ), 4 * 4 ^ n = ∏ x ∈ Finset.range (n + 1), 4 ^ x + 4\nh₂ : ∀ (n : ℕ), a n = 4 ^ n\nhn : 1 ≤ n\n⊢ 4 ^ (n * 2) = 4 * 4 ^ n"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 46
+        },
+        "endPos": {
+          "line": 24,
+          "column": 15
+        },
+        "data": "unsolved goals\na : ℕ → ℝ\nn : ℕ\nh₁ : ∀ (n : ℕ), 4 ^ (n + 1) = ∏ x ∈ Finset.range (n + 1), 4 ^ x + 4\nh₂ : ∀ (n : ℕ), a n = 4 ^ n\nhn : 1 ≤ n\nh₃ : √(∏ x ∈ Finset.range (n + 1), 4 ^ x + 4) = 4 ^ n\n⊢ False"
+      }
+    ],
+    "error_step": 16,
+    "error_line": 19,
+    "audit": null
+  },
+  "seconds": 0.6002585245296359,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "56f54043e1ec38b00442eef19db6b92065162e506f77de1572d9a186eac21308",
+  "offset": 5,
+  "pid": "numbertheory_aneqprodakp4_anmsqrtanp1eq2",
+  "arm": "b",
+  "end": 256,
+  "source": "615faa2a03bf07942d9da25309e032b0ad27a41c4afeacc0c2cc22725119902c"
+}

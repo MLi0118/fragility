@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_66511 : ∀ a b c : ℝ, (1 - a) * (1 - b) * (1 - c) + (1 + a) * (1 + b) * (1 + c) ≥ 0 := by",
+ "body": "  -- Plan: Expand the expression and simplify it to a form where it is clearly non-negative.\n  intro a b c\n  have h₁ : (1 - a) * (1 - b) * (1 - c) + (1 + a) * (1 + b) * (1 + c) = 2 + 2 * a * b * c + a * b + a * c + b * c := by\n    ring_nf\n    <;>\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c), sq_nonneg (a + b), sq_nonneg (a + c), sq_nonneg (b + c)]\n  rw [h₁]\n  have h₂ : 2 + 2 * a * b * c + a * b + a * c + b * c ≥ 0 := by\n    nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c), sq_nonneg (a + b), sq_nonneg (a + c), sq_nonneg (b + c),\n      sq_nonneg (a * b + a * c + b * c), sq_nonneg (a * b - a * c), sq_nonneg (a * b - b * c), sq_nonneg (a * c - b * c)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 4
+   },
+   "endPos": {
+    "line": 9,
+    "column": 128
+   },
+   "data": "linarith failed to find a contradiction\ncase h1.h\na b c : ℝ\na✝ : 2 + a * b * 2 + a * c * 2 + b * c * 2 < 2 + a * b + a * b * c * 2 + a * c + b * c\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 6,
+    "column": 117
+   },
+   "endPos": {
+    "line": 9,
+    "column": 128
+   },
+   "data": "unsolved goals\na b c : ℝ\n⊢ 2 + a * b * 2 + a * c * 2 + b * c * 2 = 2 + a * b + a * b * c * 2 + a * c + b * c"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 12,
+    "column": 4
+   },
+   "endPos": {
+    "line": 13,
+    "column": 121
+   },
+   "data": "linarith failed to find a contradiction\ncase a\na b c : ℝ\nh₁ : (1 - a) * (1 - b) * (1 - c) + (1 + a) * (1 + b) * (1 + c) = 2 + 2 * a * b * c + a * b + a * c + b * c\na✝ : 0 > 2 + 2 * a * b * c + a * b + a * c + b * c\n⊢ False\nfailed"
+  }
+ ],
+ "error_step": 5,
+ "error_line": 6,
+ "audit": null,
+ "seconds": 2.6652784971520305,
+ "limit": 45
+}

@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_48665 (x z : ℝ) : Real.logb 2 x = z → Real.logb x 2 = 1 / z := by",
+ "body": "  try\n    have h_main : Real.logb 2 x = z → Real.logb x 2 = 1 / z := by\n      intro h\n      have h₁ : Real.logb 2 x = Real.log x / Real.log 2 := by\n        rw [Real.logb]\n      have h₂ : Real.logb x 2 = Real.log 2 / Real.log x := by\n        rw [Real.logb]\n        <;>\n        by_cases h₃ : x = 0 <;>\n        by_cases h₄ : Real.log x = 0 <;>\n        field_simp [h₃, h₄, Real.log_eq_zero] <;>\n        ring_nf <;>\n        simp_all [Real.logb, Real.log_mul, Real.log_rpow, Real.log_pow] <;>\n        field_simp [h₃, h₄, Real.log_eq_zero] <;>\n        ring_nf <;>\n        simp_all [Real.logb, Real.log_mul, Real.log_rpow, Real.log_pow] <;>\n        linarith\n      have h₃ : Real.logb 2 x = z := h\n      have h₄ : Real.logb x 2 = 1 / z := by\n        rw [h₂]\n        have h₅ : Real.logb 2 x = Real.log x / Real.log 2 := by rw [h₁]\n        have h₆ : Real.logb 2 x = z := h₃\n        have h₇ : Real.log x / Real.log 2 = z := by linarith\n        have h₈ : Real.log x = z * Real.log 2 := by\n          have h₉ : Real.log 2 ≠ 0 := by\n            exact Real.log_ne_zero_of_pos_of_ne_one (by norm_num) (by norm_num)\n          field_simp at h₇ ⊢\n          <;> nlinarith\n        rw [h₈]\n        have h₉ : Real.log 2 ≠ 0 := by\n          exact Real.log_ne_zero_of_pos_of_ne_one (by norm_num) (by norm_num)\n        field_simp [h₉]\n        <;> ring_nf\n        <;> field_simp [h₉]\n        <;> nlinarith\n      exact h₄\n  try\n    exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 42,
+    "column": 161
+   },
+   "endPos": {
+    "line": 42,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 90
+   },
+   "endPos": {
+    "line": 42,
+    "column": 182
+   },
+   "data": "unsolved goals\nx z : ℝ\n⊢ logb 2 x = z → x.logb 2 = 1 / z"
+  }
+ ],
+ "error_step": 39,
+ "error_line": 39,
+ "audit": null,
+ "seconds": 1.0007019815966487
+}

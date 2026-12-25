@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_60873 (n : ℕ) (x : ℝ) (hx : x > -1) : (1 + x) ^ n ≥ 1 + n * x := by",
+ "body": "  try\n    have h_main : (1 + x) ^ n ≥ 1 + n * x := by\n      have h : ∀ n : ℕ, (1 + x) ^ n ≥ 1 + n * x := by\n        intro n\n        induction n with\n        | zero =>\n          norm_num\n        | succ n ih =>\n          have h₁ : (1 + x) ^ (n + 1) = (1 + x) ^ n * (1 + x) := by\n            ring_nf\n          rw [h₁]\n          have h₂ : (1 + x) ^ n ≥ 1 + n * x := ih\n          have h₃ : (1 + x) ^ n * (1 + x) ≥ (1 + n * x) * (1 + x) := by\n            have h₄ : 1 + x > 0 := by linarith\n            have h₅ : (1 + x) ^ n * (1 + x) ≥ (1 + n * x) * (1 + x) := by\n              nlinarith\n            exact h₅\n          have h₄ : (1 + n * x) * (1 + x) = 1 + (n + 1) * x + n * x ^ 2 := by\n            ring_nf\n            <;> nlinarith\n          have h₅ : 1 + (n + 1) * x + n * x ^ 2 ≥ 1 + (n + 1) * x := by\n            nlinarith [sq_nonneg x]\n          nlinarith\n      exact h n\n  try\n    exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 92
+   },
+   "endPos": {
+    "line": 30,
+    "column": 182
+   },
+   "data": "unsolved goals\nn : ℕ\nx : ℝ\nhx : x > -1\n⊢ (1 + x) ^ n ≥ 1 + ↑n * x"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 1.4948312193155289
+}

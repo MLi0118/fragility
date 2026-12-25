@@ -1,0 +1,70 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: Prove that g is injective on the interval (0, 1) and use this to show x = y.\n  have h_main : ∀ (x : ℝ), 0 < x ∧ x < 1 → ∀ (y : ℝ), g x = g y → x = y := by\n    intro x hx y hxy\n    have h₃ : g x = f (2 * x - 1) := by rw [h₁]\n    have h₄ : g y = f (2 * y - 1) := by rw [h₁]\n    rw [h₃, h₄] at hxy\n    have h₅ : f (2 * x - 1) = f (2 * y - 1) := by linarith\n    have h₆ : f (2 * x - 1) = (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1)) := by\n      rw [h₂]\n      <;> ring_nf\n    have h₇ : f (2 * y - 1) = (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1)) := by\n      rw [h₂]\n      <;> ring_nf\n    rw [h₆, h₇] at h₅\n    have h₈ : 0 < x := hx.1\n    have h₉ : x < 1 := hx.2\n    have h₁₀ : 0 < y := by\n      by_contra h\n      have h₁₁ : y ≤ 0 := by linarith\n      have h₁₂ : (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1)) = (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1)) := by linarith\n      have h₁₃ : -4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1) ≠ 0 := by\n        nlinarith [sq_nonneg (2 * x - 1)]\n      have h₁₄ : -4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1) ≠ 0 := by\n        by_contra h₁₅\n        have h₁₆ : -4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1) = 0 := by linarith\n        have h₁₇ : y = 0 ∨ y = 1 := by\n          have h₁₈ : -4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1) = 0 := by linarith\n          have h₁₉ : (2 * y - 1) * (-4 * (2 * y - 1) + 4) = 0 := by linarith\n          have h₂₀ : 2 * y - 1 = 0 ∨ -4 * (2 * y - 1) + 4 = 0 := by\n            apply eq_zero_or_eq_zero_of_mul_eq_zero h₁₉\n          cases h₂₀ with\n          | inl h₂₁ =>\n            have h₂₂ : 2 * y - 1 = 0 := h₂₁\n            have h₂₃ : y = 1 / 2 := by linarith\n            have h₂₄ : y = 0 ∨ y = 1 := by\n              by_cases h₂₅ : y = 0\n              · exact Or.inl h₂₅\n              · have h₂₆ : y ≠ 0 := h₂₅\n                have h₂₇ : y > 0 := by\n                  by_contra h₂₈\n                  have h₂₉ : y ≤ 0 := by linarith\n                  have h₃₀ : y = 0 := by\n                    nlinarith\n                  contradiction\n                have h₃₁ : y = 1 := by\n                  nlinarith\n                exact Or.inr h₃₁\n            exact h₂₄\n          | inr h₂₁ =>\n            have h₂₂ : -4 * (2 * y - 1) + 4 = 0 := h₂₁\n            have h₂₃ : y = 1 := by linarith\n            exact Or.inr h₂₃\n        cases h₁₇ with\n        | inl h₁₈ =>\n          have h₁₉ : y = 0 := h₁₈\n          simp [h₁₉] at h₁₂\n          <;> norm_num at h₁₂ ⊢ <;>\n            (try { nlinarith }) <;>\n            (try { field_simp at h₁₂ ⊢ <;> nlinarith }) <;>\n            (try { ring_nf at h₁₂ ⊢ <;> nlinarith })\n        | inr h₁₈ =>\n          have h₁₉ : y = 1 := h₁₈\n          simp [h₁₉] at h₁₂\n          <;> norm_num at h₁₂ ⊢ <;>\n            (try { nlinarith }) <;>\n            (try { field_simp at h₁₂ ⊢ <;> nlinarith }) <;>\n            (try { ring_nf at h₁₂ ⊢ <;> nlinarith })\n      have h₂₀ : (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1)) = (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1)) := by linarith\n      field_simp [h₁₃, h₁₄] at h₂₀\n      <;> ring_nf at h₂₀ ⊢ <;>\n        (try { nlinarith }) <;>\n        (try { nlinarith [sq_nonneg (2 * x - 1), sq_nonneg (2 * y - 1)] }) <;>\n        (try { nlinarith [sq_nonneg (2 * x - 1), sq_nonneg (2 * y - 1)] }) <;>\n        (try { nlinarith [sq_nonneg (2 * x - 1), sq_nonneg (2 * y - 1)] })\n    have h₁₁ : x =",
+  "steps": [
+    {
+      "start": 1,
+      "end": 75,
+      "text": "  -- Plan: Prove that g is injective on the interval (0, 1) and use this to show x = y.\n  have h_main : ∀ (x : ℝ), 0 < x ∧ x < 1 → ∀ (y : ℝ), g x = g y → x = y := by\n    intro x hx y hxy\n    have h₃ : g x = f (2 * x - 1) := by rw [h₁]\n    have h₄ : g y = f (2 * y - 1) := by rw [h₁]\n    rw [h₃, h₄] at hxy\n    have h₅ : f (2 * x - 1) = f (2 * y - 1) := by linarith\n    have h₆ : f (2 * x - 1) = (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1)) := by\n      rw [h₂]\n      <;> ring_nf\n    have h₇ : f (2 * y - 1) = (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1)) := by\n      rw [h₂]\n      <;> ring_nf\n    rw [h₆, h₇] at h₅\n    have h₈ : 0 < x := hx.1\n    have h₉ : x < 1 := hx.2\n    have h₁₀ : 0 < y := by\n      by_contra h\n      have h₁₁ : y ≤ 0 := by linarith\n      have h₁₂ : (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1)) = (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1)) := by linarith\n      have h₁₃ : -4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1) ≠ 0 := by\n        nlinarith [sq_nonneg (2 * x - 1)]\n      have h₁₄ : -4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1) ≠ 0 := by\n        by_contra h₁₅\n        have h₁₆ : -4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1) = 0 := by linarith\n        have h₁₇ : y = 0 ∨ y = 1 := by\n          have h₁₈ : -4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1) = 0 := by linarith\n          have h₁₉ : (2 * y - 1) * (-4 * (2 * y - 1) + 4) = 0 := by linarith\n          have h₂₀ : 2 * y - 1 = 0 ∨ -4 * (2 * y - 1) + 4 = 0 := by\n            apply eq_zero_or_eq_zero_of_mul_eq_zero h₁₉\n          cases h₂₀ with\n          | inl h₂₁ =>\n            have h₂₂ : 2 * y - 1 = 0 := h₂₁\n            have h₂₃ : y = 1 / 2 := by linarith\n            have h₂₄ : y = 0 ∨ y = 1 := by\n              by_cases h₂₅ : y = 0\n              · exact Or.inl h₂₅\n              · have h₂₆ : y ≠ 0 := h₂₅\n                have h₂₇ : y > 0 := by\n                  by_contra h₂₈\n                  have h₂₉ : y ≤ 0 := by linarith\n                  have h₃₀ : y = 0 := by\n                    nlinarith\n                  contradiction\n                have h₃₁ : y = 1 := by\n                  nlinarith\n                exact Or.inr h₃₁\n            exact h₂₄\n          | inr h₂₁ =>\n            have h₂₂ : -4 * (2 * y - 1) + 4 = 0 := h₂₁\n            have h₂₃ : y = 1 := by linarith\n            exact Or.inr h₂₃\n        cases h₁₇ with\n        | inl h₁₈ =>\n          have h₁₉ : y = 0 := h₁₈\n          simp [h₁₉] at h₁₂\n          <;> norm_num at h₁₂ ⊢ <;>\n            (try { nlinarith }) <;>\n            (try { field_simp at h₁₂ ⊢ <;> nlinarith }) <;>\n            (try { ring_nf at h₁₂ ⊢ <;> nlinarith })\n        | inr h₁₈ =>\n          have h₁₉ : y = 1 := h₁₈\n          simp [h₁₉] at h₁₂\n          <;> norm_num at h₁₂ ⊢ <;>\n            (try { nlinarith }) <;>\n            (try { field_simp at h₁₂ ⊢ <;> nlinarith }) <;>\n            (try { ring_nf at h₁₂ ⊢ <;> nlinarith })\n      have h₂₀ : (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1)) = (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1)) := by linarith\n      field_simp [h₁₃, h₁₄] at h₂₀\n      <;> ring_nf at h₂₀ ⊢ <;>\n        (try { nlinarith }) <;>\n        (try { nlinarith [sq_nonneg (2 * x - 1), sq_nonneg (2 * y - 1)] }) <;>\n        (try { nlinarith [sq_nonneg (2 * x - 1), sq_nonneg (2 * y - 1)] }) <;>\n        (try { nlinarith [sq_nonneg (2 * x - 1), sq_nonneg (2 * y - 1)] })\n    have h₁₁ : x ="
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 78,
+          "column": 18
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 20,
+          "column": 24
+        },
+        "endPos": {
+          "line": 77,
+          "column": 74
+        },
+        "data": "unsolved goals\nf g : ℝ → ℝ\nh₁ : ∀ (x : ℝ), g x = f (2 * x - 1)\nh₂ : ∀ (x : ℝ), f x = (2 * x - 1) / (-4 * x ^ 2 + 4 * x)\nx : ℝ\nhx : 0 < x ∧ x < 1\ny : ℝ\nhxy : f (2 * x - 1) = f (2 * y - 1)\nh₃ : g x = f (2 * x - 1)\nh₄ : g y = f (2 * y - 1)\nh₅ :\n  (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1)) =\n    (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1))\nh₆ : f (2 * x - 1) = (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1))\nh₇ : f (2 * y - 1) = (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1))\nh₈ : 0 < x\nh₉ : x < 1\nh : ¬0 < y\nh₁₁ : y ≤ 0\nh₁₂ :\n  (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1)) =\n    (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1))\nh₁₃ : -4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1) ≠ 0\nh₁₄ : -4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1) ≠ 0\nh₂₀ :\n  x * (-8 + (x * 24 - x ^ 2 * 16))⁻¹ * 4 - (-8 + (x * 24 - x ^ 2 * 16))⁻¹ * 3 =\n    y * (-8 + (y * 24 - y ^ 2 * 16))⁻¹ * 4 - (-8 + (y * 24 - y ^ 2 * 16))⁻¹ * 3\n⊢ False"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 5,
+          "column": 75
+        },
+        "endPos": {
+          "line": 78,
+          "column": 18
+        },
+        "data": "unsolved goals\ncase h₁₁\nf g : ℝ → ℝ\nh₁ : ∀ (x : ℝ), g x = f (2 * x - 1)\nh₂ : ∀ (x : ℝ), f x = (2 * x - 1) / (-4 * x ^ 2 + 4 * x)\nx : ℝ\nhx : 0 < x ∧ x < 1\ny : ℝ\nhxy : f (2 * x - 1) = f (2 * y - 1)\nh₃ : g x = f (2 * x - 1)\nh₄ : g y = f (2 * y - 1)\nh₅ :\n  (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1)) =\n    (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1))\nh₆ : f (2 * x - 1) = (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1))\nh₇ : f (2 * y - 1) = (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1))\nh₈ : 0 < x\nh₉ : x < 1\nh₁₀ : 0 < y\n⊢ x = sorryAx ℝ true\n\nf g : ℝ → ℝ\nh₁ : ∀ (x : ℝ), g x = f (2 * x - 1)\nh₂ : ∀ (x : ℝ), f x = (2 * x - 1) / (-4 * x ^ 2 + 4 * x)\nx : ℝ\nhx : 0 < x ∧ x < 1\ny : ℝ\nhxy : f (2 * x - 1) = f (2 * y - 1)\nh₃ : g x = f (2 * x - 1)\nh₄ : g y = f (2 * y - 1)\nh₅ :\n  (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1)) =\n    (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1))\nh₆ : f (2 * x - 1) = (2 * (2 * x - 1) - 1) / (-4 * (2 * x - 1) ^ 2 + 4 * (2 * x - 1))\nh₇ : f (2 * y - 1) = (2 * (2 * y - 1) - 1) / (-4 * (2 * y - 1) ^ 2 + 4 * (2 * y - 1))\nh₈ : 0 < x\nh₉ : x < 1\nh₁₀ : 0 < y\nh₁₁ : x = sorryAx ℝ true\n⊢ x = y"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 191
+        },
+        "endPos": {
+          "line": 78,
+          "column": 18
+        },
+        "data": "unsolved goals\nf g : ℝ → ℝ\nh₁ : ∀ (x : ℝ), g x = f (2 * x - 1)\nh₂ : ∀ (x : ℝ), f x = (2 * x - 1) / (-4 * x ^ 2 + 4 * x)\nh_main : ∀ (x : ℝ), 0 < x ∧ x < 1 → ∀ (y : ℝ), g x = g y → x = y\n⊢ ∀ (x : ℝ), 0 < x ∧ x < 1 → ∀ (y : ℝ), g x = g y → x = y"
+      }
+    ],
+    "error_step": 74,
+    "error_line": 75,
+    "audit": null
+  },
+  "source": "3ee5b6b70077da65562c251bcad650badf667de2feee35ea8b248f8b389b92de",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 11.386312211863697
+}

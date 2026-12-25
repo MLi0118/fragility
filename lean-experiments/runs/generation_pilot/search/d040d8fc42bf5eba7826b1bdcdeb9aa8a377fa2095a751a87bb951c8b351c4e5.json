@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_46436 : ∀ x y z : ℝ, x + y + z = 3 → (x + y^2) * (y + z^2) * (z + x^2) ≤ (121808 + 8309 * (28:ℝ)^(1/3) - 5936 * (98:ℝ)^(1/3)) / 9375 := by",
+ "body": "  try\n    intro x y z h\n  try\n    have h₁ : (28:ℝ)^(1/3) = 1 := by norm_num\n  try\n    have h₂ : (98:ℝ)^(1/3) = 1 := by norm_num\n  try\n    have h₃ : (121808 + 8309 * (28:ℝ)^(1/3) - 5936 * (98:ℝ)^(1/3)) / 9375 = (121808 + 8309 * 1 - 5936 * 1) / 9375 := by\n      rw [h₁, h₂]\n      <;> norm_num\n  try\n    have h₄ : (121808 + 8309 * 1 - 5936 * 1 : ℝ) / 9375 = 124181 / 9375 := by norm_num\n  try\n    have h₅ : (x + y^2) * (y + z^2) * (z + x^2) ≤ 124181 / 9375 := by\n      have h₆ : x = 3 - y - z := by linarith\n      rw [h₆]\n      have h₇ : (3 - y - z + y ^ 2) * (y + z ^ 2) * (z + (3 - y - z) ^ 2) ≤ 124181 / 9375 := by\n        nlinarith [sq_nonneg (y - 1), sq_nonneg (z - 1), sq_nonneg (y - 2), sq_nonneg (z - 2),\n          sq_nonneg (y + z - 2), sq_nonneg (y + z - 1), sq_nonneg (y + z - 3),\n          sq_nonneg (y * z - 1), sq_nonneg (y * z - 2), sq_nonneg (y * z - 3),\n          sq_nonneg (y * z - 4), sq_nonneg (y * z - 5), sq_nonneg (y * z - 6),\n          sq_nonneg (y * z - 7), sq_nonneg (y * z - 8), sq_nonneg (y * z - 9)]\n      simpa [h₆] using h₇\n  try\n    have h₆ : (x + y^2) * (y + z^2) * (z + x^2) ≤ (121808 + 8309 * (28:ℝ)^(1/3) - 5936 * (98:ℝ)^(1/3)) / 9375 := by\n      rw [h₃, h₄]\n      exact h₅\n  try\n    exact h₆\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 163
+   },
+   "endPos": {
+    "line": 33,
+    "column": 182
+   },
+   "data": "unsolved goals\nx y z : ℝ\nh : x + y + z = 3\nh₁ : 28 ^ (1 / 3) = 1\nh₂ : 98 ^ (1 / 3) = 1\nh₃ : (121808 + 8309 * 28 ^ (1 / 3) - 5936 * 98 ^ (1 / 3)) / 9375 = (121808 + 8309 * 1 - 5936 * 1) / 9375\nh₄ : (121808 + 8309 * 1 - 5936 * 1) / 9375 = 124181 / 9375\n⊢ (x + y ^ 2) * (y + z ^ 2) * (z + x ^ 2) ≤ (121808 + 8309 * 28 ^ (1 / 3) - 5936 * 98 ^ (1 / 3)) / 9375"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 23.864286084659398
+}

@@ -1,0 +1,131 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will use the given conditions to derive the required properties of `a` and `b`.\n  have h₃ : a ≤ a := by linarith\n  have h₄ : b ≤ b := by linarith\n  have h₅ : a^2 - p * b^2 = 1 := h₁\n  have h₆ : a ≤ a ∧ b ≤ b := by\n    apply h₂ a b h₅\n  have h₇ : Even a := by\n    -- Prove that `a` is even\n    have h₇₁ : a^2 % 2 = 1 := by\n      have h₇₂ : a^2 - p * b^2 = 1 := h₁\n      have h₇₃ : a^2 = p * b^2 + 1 := by\n        have h₇₄ : a^2 ≥ p * b^2 + 1 := by\n          by_contra h\n          have h₇₅ : a^2 ≤ p * b^2 := by omega\n          have h₇₆ : a^2 - p * b^2 = 0 := by\n            have h₇₇ : a^2 ≤ p * b^2 := h₇₅\n            have h₇₈ : a^2 - p * b^2 = 0 := by\n              apply Nat.sub_eq_zero_of_le\n              exact h₇₇\n            exact h₇₈\n          omega\n        omega\n      have h₇₅ : (a^2) % 2 = 1 := by\n        have h₇₆ : p * b^2 % 2 = 0 ∨ p * b^2 % 2 = 1 := by omega\n        have h₇₇ : a^2 % 2 = 1 := by\n          have h₇₈ : p % 2 = 0 ∨ p % 2 = 1 := by omega\n          rcases h₇₈ with (h₇₈ | h₇₈)\n          · -- Case `p % 2 = 0`\n            have h₇₉ : p % 2 = 0 := h₇₈\n            have h₈₀ : p * b^2 % 2 =",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will use the given conditions to derive the required properties of `a` and `b`.\n  have h₃ : a ≤ a := by linarith\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₄ : b ≤ b := by linarith\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₅ : a^2 - p * b^2 = 1 := h₁\n"
+    },
+    {
+      "start": 5,
+      "end": 6,
+      "text": "  have h₆ : a ≤ a ∧ b ≤ b := by\n    apply h₂ a b h₅\n"
+    },
+    {
+      "start": 7,
+      "end": 30,
+      "text": "  have h₇ : Even a := by\n    -- Prove that `a` is even\n    have h₇₁ : a^2 % 2 = 1 := by\n      have h₇₂ : a^2 - p * b^2 = 1 := h₁\n      have h₇₃ : a^2 = p * b^2 + 1 := by\n        have h₇₄ : a^2 ≥ p * b^2 + 1 := by\n          by_contra h\n          have h₇₅ : a^2 ≤ p * b^2 := by omega\n          have h₇₆ : a^2 - p * b^2 = 0 := by\n            have h₇₇ : a^2 ≤ p * b^2 := h₇₅\n            have h₇₈ : a^2 - p * b^2 = 0 := by\n              apply Nat.sub_eq_zero_of_le\n              exact h₇₇\n            exact h₇₈\n          omega\n        omega\n      have h₇₅ : (a^2) % 2 = 1 := by\n        have h₇₆ : p * b^2 % 2 = 0 ∨ p * b^2 % 2 = 1 := by omega\n        have h₇₇ : a^2 % 2 = 1 := by\n          have h₇₈ : p % 2 = 0 ∨ p % 2 = 1 := by omega\n          rcases h₇₈ with (h₇₈ | h₇₈)\n          · -- Case `p % 2 = 0`\n            have h₇₉ : p % 2 = 0 := h₇₈\n            have h₈₀ : p * b^2 % 2 ="
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 5,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 38,
+          "column": 36
+        },
+        "endPos": null,
+        "data": "unexpected end of input"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 10
+        },
+        "endPos": {
+          "line": 36,
+          "column": 11
+        },
+        "data": "unsolved goals\ncase h₈₀\np a b : ℕ\nh₀ : p.Prime\nh₁ : a ^ 2 - p * b ^ 2 = 1\nh₂ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₃ : a ≤ a\nh₄ : b ≤ b\nh₅ : a ^ 2 - p * b ^ 2 = 1\nh₆ : a ≤ a ∧ b ≤ b\nh₇₂ : a ^ 2 - p * b ^ 2 = 1\nh₇₃ : a ^ 2 = p * b ^ 2 + 1\nh₇₆ : p * b ^ 2 % 2 = 0 ∨ p * b ^ 2 % 2 = 1\nh₇₈ h₇₉ : p % 2 = 0\n⊢ p * b ^ 2 % 2 = sorryAx ℕ true\n\ncase inl\np a b : ℕ\nh₀ : p.Prime\nh₁ : a ^ 2 - p * b ^ 2 = 1\nh₂ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₃ : a ≤ a\nh₄ : b ≤ b\nh₅ : a ^ 2 - p * b ^ 2 = 1\nh₆ : a ≤ a ∧ b ≤ b\nh₇₂ : a ^ 2 - p * b ^ 2 = 1\nh₇₃ : a ^ 2 = p * b ^ 2 + 1\nh₇₆ : p * b ^ 2 % 2 = 0 ∨ p * b ^ 2 % 2 = 1\nh₇₈ h₇₉ : p % 2 = 0\nh₈₀ : p * b ^ 2 % 2 = sorryAx ℕ true\n⊢ a ^ 2 % 2 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 33,
+          "column": 34
+        },
+        "endPos": {
+          "line": 38,
+          "column": 36
+        },
+        "data": "unsolved goals\ncase inr\np a b : ℕ\nh₀ : p.Prime\nh₁ : a ^ 2 - p * b ^ 2 = 1\nh₂ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₃ : a ≤ a\nh₄ : b ≤ b\nh₅ : a ^ 2 - p * b ^ 2 = 1\nh₆ : a ≤ a ∧ b ≤ b\nh₇₂ : a ^ 2 - p * b ^ 2 = 1\nh₇₃ : a ^ 2 = p * b ^ 2 + 1\nh₇₆ : p * b ^ 2 % 2 = 0 ∨ p * b ^ 2 % 2 = 1\nh₇₈ : p % 2 = 1\n⊢ a ^ 2 % 2 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 31,
+          "column": 34
+        },
+        "endPos": {
+          "line": 38,
+          "column": 36
+        },
+        "data": "unsolved goals\np a b : ℕ\nh₀ : p.Prime\nh₁ : a ^ 2 - p * b ^ 2 = 1\nh₂ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₃ : a ≤ a\nh₄ : b ≤ b\nh₅ : a ^ 2 - p * b ^ 2 = 1\nh₆ : a ≤ a ∧ b ≤ b\nh₇₂ : a ^ 2 - p * b ^ 2 = 1\nh₇₃ : a ^ 2 = p * b ^ 2 + 1\nh₇₆ : p * b ^ 2 % 2 = 0 ∨ p * b ^ 2 % 2 = 1\nh₇₇ : a ^ 2 % 2 = 1\n⊢ a ^ 2 % 2 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 17,
+          "column": 30
+        },
+        "endPos": {
+          "line": 38,
+          "column": 36
+        },
+        "data": "unsolved goals\np a b : ℕ\nh₀ : p.Prime\nh₁ : a ^ 2 - p * b ^ 2 = 1\nh₂ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₃ : a ≤ a\nh₄ : b ≤ b\nh₅ : a ^ 2 - p * b ^ 2 = 1\nh₆ : a ≤ a ∧ b ≤ b\nh₇₂ : a ^ 2 - p * b ^ 2 = 1\nh₇₃ : a ^ 2 = p * b ^ 2 + 1\nh₇₅ : a ^ 2 % 2 = 1\n⊢ a ^ 2 % 2 = 1"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 15,
+          "column": 22
+        },
+        "endPos": {
+          "line": 38,
+          "column": 36
+        },
+        "data": "unsolved goals\np a b : ℕ\nh₀ : p.Prime\nh₁ : a ^ 2 - p * b ^ 2 = 1\nh₂ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₃ : a ≤ a\nh₄ : b ≤ b\nh₅ : a ^ 2 - p * b ^ 2 = 1\nh₆ : a ≤ a ∧ b ≤ b\nh₇₁ : a ^ 2 % 2 = 1\n⊢ Even a"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 8,
+          "column": 20
+        },
+        "endPos": {
+          "line": 38,
+          "column": 36
+        },
+        "data": "unsolved goals\np a b : ℕ\nh₀ : p.Prime\nh₁ : a ^ 2 - p * b ^ 2 = 1\nh₂ : ∀ (x y : ℕ), x ^ 2 - p * y ^ 2 = 1 → a ≤ x ∧ b ≤ y\nh₃ : a ≤ a\nh₄ : b ≤ b\nh₅ : a ^ 2 - p * b ^ 2 = 1\nh₆ : a ≤ a ∧ b ≤ b\nh₇ : Even a\n⊢ Even a ∧ Odd b"
+      }
+    ],
+    "error_step": 28,
+    "error_line": 30,
+    "audit": null
+  },
+  "offset": 8,
+  "seconds": 0.3110902812331915,
+  "stopped": false,
+  "timeout": 45,
+  "raw_sha": "c59bab2d92c4242f5a9cf982598ff3113ab6261b7accaa81fba3344d177c37ee",
+  "pid": "lean_workbook_plus_18283",
+  "arm": 1,
+  "end": 512,
+  "source": "1e9b645487628f1d07a29fa7c6264cc820a751ec709c00413e63f2dd6ec8876d"
+}

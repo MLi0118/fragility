@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_32437 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : (a - b) ^ 4 / (a ^ 2 * b ^ 2) + (b - c) ^ 4 / (b ^ 2 * c ^ 2) + (c - a) ^ 4 / (c ^ 2 * a ^ 2) ≥ 1 / 2 * ((a - b) ^ 2 / (a * b) + (b - c) ^ 2 / (b * c) + (c - a) ^ 2 / (c * a)) ^ 2 := by",
+ "body": "  -- Plan: Use the fact that each term on the LHS is non-negative and the RHS is a square divided by 2.\n  -- The key observation is that each term on the LHS is greater than or equal to the corresponding term on the RHS.\n  -- This can be shown by considering the inequality (x^2)/(y^2) ≥ (x/y)^2 / 2 for each term.\n  -- Summing these inequalities will yield the desired result.\n  have h₁ : (a - b) ^ 4 / (a ^ 2 * b ^ 2) ≥ 1 / 2 * ((a - b) ^ 2 / (a * b)) ^ 2 := by\n    have h₁₁ : 0 < a * b := mul_pos ha hb\n    have h₁₂ : 0 < a ^ 2 * b ^ 2 := by positivity\n    have h₁₃ : (a - b) ^ 4 / (a ^ 2 * b ^ 2) = ((a - b) ^ 2 / (a * b)) ^ 2 := by\n      field_simp [h₁₁.ne', h₁₂.ne']\n      <;> ring_nf\n      <;> field_simp [h₁₁.ne', h₁₂.ne']\n      <;> ring_nf\n      <;> nlinarith\n    rw [h₁₃]\n    <;> nlinarith [sq_nonneg ((a - b) ^ 2 / (a * b))]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 269
+   },
+   "endPos": {
+    "line": 19,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nha : 0 < a\nhb : 0 < b\nhc : 0 < c\nh₁ : (a - b) ^ 4 / (a ^ 2 * b ^ 2) ≥ 1 / 2 * ((a - b) ^ 2 / (a * b)) ^ 2\n⊢ (a - b) ^ 4 / (a ^ 2 * b ^ 2) + (b - c) ^ 4 / (b ^ 2 * c ^ 2) + (c - a) ^ 4 / (c ^ 2 * a ^ 2) ≥\n    1 / 2 * ((a - b) ^ 2 / (a * b) + (b - c) ^ 2 / (b * c) + (c - a) ^ 2 / (c * a)) ^ 2"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 6.382993784733117
+}

@@ -1,0 +1,71 @@
+{
+  "status": "resource_failure",
+  "body": "  -- Plan: We will evaluate the sum by induction on n.\n  have h_main : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n    have h₁ : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n      intro n\n      induction n with\n      | zero =>\n        -- Base case: n = 0\n        norm_num [Finset.sum_Icc_succ_top]\n      | succ n ih =>\n        -- Inductive step: assume the statement holds for n, prove for n + 1\n        cases n with\n        | zero =>\n          -- Case n = 0\n          norm_num [Finset.sum_Icc_succ_top]\n        | succ n =>\n          -- Case n = k + 1 for some k ≥ 0\n          simp_all [Finset.sum_Icc_succ_top, Nat.div_eq_of_lt, Nat.succ_eq_add_one, Nat.mul_add, Nat.add_mul]\n          <;>\n            (try norm_num) <;>\n            (try ring_nf at *) <;>\n            (try norm_num at *) <;>\n            (try omega) <;>\n            (try\n              {\n                rcases n with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | n) <;>\n                  norm_num [Nat.div_eq_of_lt, Nat.succ_eq_add_one, Nat.mul_add, Nat.add_mul] at * <;>\n                  (try omega) <;>\n                  (try ring_nf at *) <;>\n                  (try norm_num at *) <;>\n                  (try omega)\n              })\n    exact h₁ n\n  exact h_main\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 32,
+      "text": "  -- Plan: We will evaluate the sum by induction on n.\n  have h_main : ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n    have h₁ : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (3 + k) / (k * (k + 1) * (k + 3)) = 1 / 6 * (29 / 6 - 4 / (n + 1) - 1 / (n + 2) - 1 / (n + 3)) := by\n      intro n\n      induction n with\n      | zero =>\n        -- Base case: n = 0\n        norm_num [Finset.sum_Icc_succ_top]\n      | succ n ih =>\n        -- Inductive step: assume the statement holds for n, prove for n + 1\n        cases n with\n        | zero =>\n          -- Case n = 0\n          norm_num [Finset.sum_Icc_succ_top]\n        | succ n =>\n          -- Case n = k + 1 for some k ≥ 0\n          simp_all [Finset.sum_Icc_succ_top, Nat.div_eq_of_lt, Nat.succ_eq_add_one, Nat.mul_add, Nat.add_mul]\n          <;>\n            (try norm_num) <;>\n            (try ring_nf at *) <;>\n            (try norm_num at *) <;>\n            (try omega) <;>\n            (try\n              {\n                rcases n with (_ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | n) <;>\n                  norm_num [Nat.div_eq_of_lt, Nat.succ_eq_add_one, Nat.mul_add, Nat.add_mul] at * <;>\n                  (try omega) <;>\n                  (try ring_nf at *) <;>\n                  (try norm_num at *) <;>\n                  (try omega)\n              })\n    exact h₁ n\n"
+    },
+    {
+      "start": 33,
+      "end": 34,
+      "text": "  exact h_main\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 1,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 18,
+          "column": 17
+        },
+        "endPos": {
+          "line": 34,
+          "column": 16
+        },
+        "data": "unsolved goals\ncase succ.succ\nn✝ n : ℕ\nih :\n  (∀ (x : ℕ), 1 ≤ x → x ≤ n → (3 + x) / (x * 3 + x ^ 2 * 4 + x ^ 3) = 0) ∧\n    (4 + n) / (8 + n * 14 + n ^ 2 * 7 + n ^ 3) = 0\n⊢ (5 + n) / (30 + n * 31 + n ^ 2 * 10 + n ^ 3) = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 35,
+          "column": 10
+        },
+        "endPos": {
+          "line": 35,
+          "column": 14
+        },
+        "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 36,
+          "column": 8
+        },
+        "endPos": {
+          "line": 36,
+          "column": 14
+        },
+        "data": "(deterministic) timeout at `elaborator`, maximum number of heartbeats (200000) has been reached\nuse `set_option maxHeartbeats <num>` to set the limit\nuse `set_option diagnostics true` to get diagnostic information"
+      }
+    ],
+    "error_step": 11,
+    "error_line": 15,
+    "audit": null
+  },
+  "seconds": 7.115338485687971,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "5072fd8060823a8d913a9e9c945761e04d7be7703ec21a6191e113e6beaabb78",
+  "offset": 3,
+  "pid": "lean_workbook_plus_35818",
+  "arm": "b",
+  "end": 500,
+  "source": "e8a3cae57c978b46ba422fa74cc4ed5a512e63309d0ecee07b6e22aecb7bfad5"
+}

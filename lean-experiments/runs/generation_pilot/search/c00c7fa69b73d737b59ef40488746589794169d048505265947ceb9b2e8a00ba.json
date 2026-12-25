@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_62543 : ∀ n : ℕ, ∑ k in Finset.Icc 1 n, (1 : ℝ) / ((3 * k - 2) * (2 * k + 1)) = n / (2 * n + 1) := by",
+ "body": "  -- Plan: We will prove the statement by induction on n.\n  intro n\n  have h_main : ∑ k in Finset.Icc 1 n, (1 : ℝ) / ((3 * k - 2) * (2 * k + 1)) = n / (2 * n + 1) := by\n    -- Base case: when n = 0\n    induction n with\n    | zero =>\n      norm_num\n    | succ n ih =>\n      -- Inductive step: assume the statement holds for n, prove for n + 1\n      rw [Finset.sum_Icc_succ_top (by norm_num : 1 ≤ n.succ)]\n      rw [ih]\n      cases n with\n      | zero =>\n        norm_num\n      | succ n =>\n        field_simp [Finset.sum_Icc_succ_top, Nat.cast_add, Nat.cast_one, Nat.cast_mul, Nat.cast_sub]\n        <;> ring_nf\n        <;> field_simp\n        <;> ring_nf\n        <;> norm_num\n        <;>\n        (try\n          norm_num) <;>\n        (try\n          ring_nf at * <;>\n          norm_num at * <;>\n          linarith)\n        <;>\n        (try\n          field_simp at * <;>\n          ring_nf at * <;>\n          norm_num at * <;>\n          linarith)\n  exact h_main\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 15
+   },
+   "endPos": {
+    "line": 36,
+    "column": 19
+   },
+   "data": "unsolved goals\ncase succ.succ\nn : ℕ\nih : ∑ k ∈ Finset.Icc 1 (n + 1), 1 / ((3 * ↑k - 2) * (2 * ↑k + 1)) = ↑(n + 1) / (2 * ↑(n + 1) + 1)\n⊢ 115 + ↑n * 271 + ↑n ^ 2 * 235 = 120 + ↑n * 278 + ↑n ^ 2 * 237"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 15,
+ "audit": null,
+ "seconds": 2.317119632847607
+}

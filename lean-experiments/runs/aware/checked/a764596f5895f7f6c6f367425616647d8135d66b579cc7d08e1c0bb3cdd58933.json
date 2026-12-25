@@ -1,0 +1,33 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1983_p9 (x : ℝ) (h₀ : 0 < x ∧ x < Real.pi) :\n  12 ≤ (9 * (x ^ 2 * Real.sin x ^ 2) + 4) / (x * Real.sin x) := by",
+ "body": "  -- Plan: Prove that 12 ≤ (9 * (x ^ 2 * Real.sin x ^ 2) + 4) / (x * Real.sin x)\n  -- Step 1: Show that 0 < x * sin x\n  have h₁ : 0 < x * Real.sin x := by\n    -- Prove that 0 < x * sin x using the fact that 0 < x < π and sin x > 0 for 0 < x < π\n    have h₁ : 0 < x := by linarith\n    have h₂ : 0 < Real.sin x := by\n      -- Prove that sin x > 0 for 0 < x < π\n      apply Real.sin_pos_of_pos_of_lt_pi\n      · linarith\n      · linarith\n    -- Since x > 0 and sin x > 0, their product is positive\n    exact mul_pos h₁ h₂\n    <;> try norm_num\n    <;> linarith\n  \n  -- Step 2: Prove the inequality using the fact that 0 < x * sin x\n  have h₂ : 12 ≤ (9 * (x ^ 2 * Real.sin x",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 21,
+    "column": 41
+   },
+   "endPos": null,
+   "data": "unexpected end of input; expected ')', ',' or ':'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 64
+   },
+   "endPos": {
+    "line": 21,
+    "column": 41
+   },
+   "data": "unsolved goals\ncase h₂\nx : ℝ\nh₀ : 0 < x ∧ x < π\nh₁ : 0 < x * x.sin\n⊢ 12 ≤ 9 * (x ^ 2 * x.sin)\n\nx : ℝ\nh₀ : 0 < x ∧ x < π\nh₁ : 0 < x * x.sin\nh₂ : 12 ≤ 9 * (x ^ 2 * x.sin)\n⊢ 12 ≤ (9 * (x ^ 2 * x.sin ^ 2) + 4) / (x * x.sin)"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 17,
+ "audit": null,
+ "seconds": 0.1318482980132103,
+ "limit": 45
+}

@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_510 (x y : ℝ) (h₀ : x + y = 13) (h₁ : x * y = 24) :\n  Real.sqrt (x ^ 2 + y ^ 2) = 11 := by",
+ "body": "  -- Plan: Calculate x² + y² using the given equations and then take the square root.\n  have h₂ : x ^ 2 + y ^ 2 = 169 := by\n    solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring)\n  -- Now we need to prove that sqrt(x² + y²) = 11.\n  have h₃ : Real.sqrt (x ^ 2 + y ^ 2) = 11 := by\n    rw [h₂]\n    rw [Real.sqrt_eq_iff_sq_eq] <;> norm_num\n    <;> nlinarith [sq_nonneg (x - y)]\n  exact h₃\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 152
+   },
+   "endPos": {
+    "line": 7,
+    "column": 162
+   },
+   "data": "simp made no progress"
+  }
+ ],
+ "error_step": 2,
+ "error_line": 3,
+ "audit": null,
+ "seconds": 0.45513663720339537
+}

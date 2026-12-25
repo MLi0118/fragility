@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_80943 (a b c : ℝ) :\n  Real.sin (a + b - 2 * c) * Real.cos b - Real.sin (a + c - 2 * b) * Real.cos c\n  = Real.sin (b - c) * (Real.cos (b + c - a) + Real.cos (a + c - b) + Real.cos (a + b - c)) := by",
+ "body": "  -- Plan: Simplify the left-hand side (LHS) and right-hand side (RHS) using trigonometric identities\n  have h1 : Real.sin (a + b - 2 * c) = Real.sin (a + b) * Real.cos (2 * c) - Real.cos (a + b) * Real.sin (2 * c) := by\n    rw [Real.sin_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n  \n  have h2 : Real.sin (a + c - 2 * b) = Real.sin (a + c) * Real.cos (2 * b) - Real.cos (a + c) * Real.sin (2 * b) := by\n    rw [Real.sin_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n  \n  have h3 : Real.sin (b - c) = Real.sin b * Real.cos c - Real.cos b * Real.sin c := by\n    rw [Real.sin_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n  \n  have h4 : Real.cos (b + c - a) = Real.cos (b + c) * Real.cos a + Real.sin (b + c) * Real.sin a := by\n    rw [Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_add, Real.cos_add, Real.sin_sub, Real.cos_sub]\n    <;> ring_nf\n    <;> simp [Real.sin_two_mul, Real.cos_two_mul]\n    <;> ring_nf\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 36,
+    "column": 161
+   },
+   "endPos": {
+    "line": 36,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 95
+   },
+   "endPos": {
+    "line": 36,
+    "column": 182
+   },
+   "data": "unsolved goals\na b c : ℝ\nh1 : (a + b - 2 * c).sin = (a + b).sin * (2 * c).cos - (a + b).cos * (2 * c).sin\nh2 : (a + c - 2 * b).sin = (a + c).sin * (2 * b).cos - (a + c).cos * (2 * b).sin\nh3 : (b - c).sin = b.sin * c.cos - b.cos * c.sin\nh4 : (b + c - a).cos = (b + c).cos * a.cos + (b + c).sin * a.sin\n⊢ (a + b - 2 * c).sin * b.cos - (a + c - 2 * b).sin * c.cos =\n    (b - c).sin * ((b + c - a).cos + (a + c - b).cos + (a + b - c).cos)"
+  }
+ ],
+ "error_step": 27,
+ "error_line": 31,
+ "audit": null,
+ "seconds": 1.7220575353130698,
+ "limit": 45
+}

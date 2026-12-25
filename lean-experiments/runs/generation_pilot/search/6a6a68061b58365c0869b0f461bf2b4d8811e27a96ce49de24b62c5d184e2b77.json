@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_50635 : ¬∃ x y z : ℤ, 2*x*z = y^2 ∧ x + z = 1994 := by",
+ "body": "  -- Plan: Assume the contrary and derive a contradiction.\n  intro h\n  rcases h with ⟨x, y, z, h1, h2⟩\n  -- Use the fact that 1994 is even to simplify the problem.\n  have h3 : z = 1994 - x := by linarith\n  rw [h3] at h1\n  -- Simplify the equation 2 * x * z = y^2 using z = 1994 - x.\n  have h4 : 2 * x * (1994 - x) = y ^ 2 := by linarith\n  -- Use the fact that squares modulo 4 are 0 or 1 to derive a contradiction.\n  have h5 : y ^ 2 % 4 = 0 ∨ y ^ 2 % 4 = 1 := by\n    have : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n    rcases this with (h | h | h | h) <;>\n    simp [h, pow_two, Int.mul_emod, Int.add_emod, Int.sub_emod]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 17,
+    "column": 161
+   },
+   "endPos": {
+    "line": 17,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 79
+   },
+   "endPos": {
+    "line": 17,
+    "column": 182
+   },
+   "data": "unsolved goals\ncase intro.intro.intro.intro\nx y z : ℤ\nh1 : 2 * x * (1994 - x) = y ^ 2\nh2 : x + z = 1994\nh3 : z = 1994 - x\nh4 : 2 * x * (1994 - x) = y ^ 2\nh5 : y ^ 2 % 4 = 0 ∨ y ^ 2 % 4 = 1\n⊢ False"
+  }
+ ],
+ "error_step": 10,
+ "error_line": 14,
+ "audit": null,
+ "seconds": 0.7452099192887545
+}

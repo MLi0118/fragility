@@ -1,0 +1,165 @@
+{
+  "status": "censored",
+  "body": "  -- Plan: We will prove the identity by expanding the left-hand side using trigonometric identities and simplifying.\n  intro a b c\n  have h₁ : sin (a + b + c) = sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c := by\n    -- Expand sin(a + b + c) using the sine addition formula twice.\n    have h₁ : sin (a + b + c) = sin (a + b) * cos c + cos (a + b) * sin c := by\n      rw [sin_add]\n      <;> ring_nf\n      <;> simp [sin_add, cos_add]\n      <;> ring_nf\n    rw [h₁]\n    have h₂ : sin (a + b) = sin a * cos b + cos a * sin b := by\n      rw [sin_add]\n    have h₃ : cos (a + b) = cos a * cos b - sin a * sin b := by\n      rw [cos_add]\n    rw [h₂, h₃]\n    ring_nf\n    <;>\n    simp [sin_add, cos_add, mul_assoc]\n    <;>\n    ring_nf\n    <;>\n    linarith [sin_le_one (a + b + c), sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one (a + b + c), cos_le_one a, cos_le_one b, cos_le_one c]\n  have h₂ : cos a * cos b * cos c ≠ 0 → (sin (a + b + c)) / (cos a * cos b * cos c) = (sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c) / (cos a * cos b * cos c) := by\n    intro h\n    rw [h₁]\n    <;> field_simp [h]\n    <;> ring_nf\n    <;> linarith [sin_le_one (a + b + c), sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one (a + b + c), cos_le_one a, cos_le_one b, cos_le_one c]\n  have h₃ : (sin (a + b + c)) / (cos a * cos b * cos c) = tan a + tan b + tan c - tan a * tan b * tan c := by\n    by_cases h₄ : cos a * cos b * cos c = 0\n    · -- Case: cos a * cos b * cos c = 0\n      have h₅ : (sin (a + b + c)) / (cos a * cos b * cos c) = 0 := by\n        rw [h₄]\n        simp\n      have h₆ : tan a + tan b + tan c - tan a * tan b * tan c = 0 := by\n        -- Prove that the right-hand side is also 0\n        have h₇ : cos a = 0 ∨ cos b = 0 ∨ cos c = 0 := by\n          by_contra h₇\n          push_neg at h₇\n          have h₈ : cos a ≠ 0 := by tauto\n          have h₉ : cos b ≠ 0 := by tauto\n          have h₁₀ : cos c ≠ 0 := by tauto\n          have h₁₁ : cos a * cos b * cos c ≠ 0 := by positivity\n          tauto\n        rcases h₇ with (h₇ | h₇ | h₇)\n        · -- Subcase: cos a = 0\n          have h₈ : tan a = sin a / cos a := by\n            rw [tan_eq_sin_div_cos]\n          rw [h₈]\n          have h₉ : cos a = 0 := by tauto\n          rw [h₉]\n          simp [tan_eq_sin_div_cos]\n          <;>\n          ring_nf\n          <;>\n          field_simp [h₉]\n          <;>\n          nlinarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c, sin_sq_add_cos_sq a, sin_sq_add_cos_sq b, sin_sq_add_cos_sq c]\n        · -- Subcase: cos b = 0\n          have h₈ : tan b = sin b / cos b := by\n            rw [tan_eq_sin_div_cos]\n          rw [h₈]\n          have h₉ : cos b = 0 := by tauto\n          rw [h₉]\n          simp [tan_eq_sin_div_cos]\n          <;>\n          ring_nf\n          <;>\n          field_simp [h₉]\n          <;>\n          nlinarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c, sin_sq_add_cos_sq a, sin_sq_add_cos_sq b, sin_sq_add_cos_sq c]\n        · -- Subcase: cos c = 0\n          have h₈ : tan c = sin c / cos c := by\n            rw [tan_eq_sin_div_cos]\n          rw [h₈]\n          have h₉ : cos c = 0 := by tauto\n          rw [h₉]\n          simp [tan_eq_sin_div_cos]\n          <;>\n          ring_nf\n          <;>\n          field_simp [h₉]\n          <;>\n          nlinarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c, sin_sq_add_cos_sq a, sin_sq_add_cos_sq b, sin_sq_add_cos_sq c]\n      linarith\n    · -- Case: cos a * cos b * cos c ≠ 0\n      have h₅ : (sin (a + b + c)) / (cos a * cos b * cos c) = (sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c) / (cos a * cos b * cos c) := by\n        apply h₂\n        exact h₄\n      rw [h₅]\n      have h₆ : tan a + tan b + tan c - tan a * tan b * tan c = (sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c) / (cos a * cos b * cos c) := by\n        have h₇ : tan a = sin a / cos a := by\n          rw [tan_eq_sin_div_cos]\n        have h₈ : tan b = sin b / cos b := by\n          rw [tan_eq_sin_div_cos]\n        have h₉ : tan c = sin",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We will prove the identity by expanding the left-hand side using trigonometric identities and simplifying.\n  intro a b c\n"
+    },
+    {
+      "start": 3,
+      "end": 22,
+      "text": "  have h₁ : sin (a + b + c) = sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c := by\n    -- Expand sin(a + b + c) using the sine addition formula twice.\n    have h₁ : sin (a + b + c) = sin (a + b) * cos c + cos (a + b) * sin c := by\n      rw [sin_add]\n      <;> ring_nf\n      <;> simp [sin_add, cos_add]\n      <;> ring_nf\n    rw [h₁]\n    have h₂ : sin (a + b) = sin a * cos b + cos a * sin b := by\n      rw [sin_add]\n    have h₃ : cos (a + b) = cos a * cos b - sin a * sin b := by\n      rw [cos_add]\n    rw [h₂, h₃]\n    ring_nf\n    <;>\n    simp [sin_add, cos_add, mul_assoc]\n    <;>\n    ring_nf\n    <;>\n    linarith [sin_le_one (a + b + c), sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one (a + b + c), cos_le_one a, cos_le_one b, cos_le_one c]\n"
+    },
+    {
+      "start": 23,
+      "end": 28,
+      "text": "  have h₂ : cos a * cos b * cos c ≠ 0 → (sin (a + b + c)) / (cos a * cos b * cos c) = (sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c) / (cos a * cos b * cos c) := by\n    intro h\n    rw [h₁]\n    <;> field_simp [h]\n    <;> ring_nf\n    <;> linarith [sin_le_one (a + b + c), sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one (a + b + c), cos_le_one a, cos_le_one b, cos_le_one c]\n"
+    },
+    {
+      "start": 29,
+      "end": 96,
+      "text": "  have h₃ : (sin (a + b + c)) / (cos a * cos b * cos c) = tan a + tan b + tan c - tan a * tan b * tan c := by\n    by_cases h₄ : cos a * cos b * cos c = 0\n    · -- Case: cos a * cos b * cos c = 0\n      have h₅ : (sin (a + b + c)) / (cos a * cos b * cos c) = 0 := by\n        rw [h₄]\n        simp\n      have h₆ : tan a + tan b + tan c - tan a * tan b * tan c = 0 := by\n        -- Prove that the right-hand side is also 0\n        have h₇ : cos a = 0 ∨ cos b = 0 ∨ cos c = 0 := by\n          by_contra h₇\n          push_neg at h₇\n          have h₈ : cos a ≠ 0 := by tauto\n          have h₉ : cos b ≠ 0 := by tauto\n          have h₁₀ : cos c ≠ 0 := by tauto\n          have h₁₁ : cos a * cos b * cos c ≠ 0 := by positivity\n          tauto\n        rcases h₇ with (h₇ | h₇ | h₇)\n        · -- Subcase: cos a = 0\n          have h₈ : tan a = sin a / cos a := by\n            rw [tan_eq_sin_div_cos]\n          rw [h₈]\n          have h₉ : cos a = 0 := by tauto\n          rw [h₉]\n          simp [tan_eq_sin_div_cos]\n          <;>\n          ring_nf\n          <;>\n          field_simp [h₉]\n          <;>\n          nlinarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c, sin_sq_add_cos_sq a, sin_sq_add_cos_sq b, sin_sq_add_cos_sq c]\n        · -- Subcase: cos b = 0\n          have h₈ : tan b = sin b / cos b := by\n            rw [tan_eq_sin_div_cos]\n          rw [h₈]\n          have h₉ : cos b = 0 := by tauto\n          rw [h₉]\n          simp [tan_eq_sin_div_cos]\n          <;>\n          ring_nf\n          <;>\n          field_simp [h₉]\n          <;>\n          nlinarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c, sin_sq_add_cos_sq a, sin_sq_add_cos_sq b, sin_sq_add_cos_sq c]\n        · -- Subcase: cos c = 0\n          have h₈ : tan c = sin c / cos c := by\n            rw [tan_eq_sin_div_cos]\n          rw [h₈]\n          have h₉ : cos c = 0 := by tauto\n          rw [h₉]\n          simp [tan_eq_sin_div_cos]\n          <;>\n          ring_nf\n          <;>\n          field_simp [h₉]\n          <;>\n          nlinarith [sin_le_one a, sin_le_one b, sin_le_one c, cos_le_one a, cos_le_one b, cos_le_one c, sin_sq_add_cos_sq a, sin_sq_add_cos_sq b, sin_sq_add_cos_sq c]\n      linarith\n    · -- Case: cos a * cos b * cos c ≠ 0\n      have h₅ : (sin (a + b + c)) / (cos a * cos b * cos c) = (sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c) / (cos a * cos b * cos c) := by\n        apply h₂\n        exact h₄\n      rw [h₅]\n      have h₆ : tan a + tan b + tan c - tan a * tan b * tan c = (sin a * cos b * cos c + cos a * sin b * cos c + cos a * cos b * sin c - sin a * sin b * sin c) / (cos a * cos b * cos c) := by\n        have h₇ : tan a = sin a / cos a := by\n          rw [tan_eq_sin_div_cos]\n        have h₈ : tan b = sin b / cos b := by\n          rw [tan_eq_sin_div_cos]\n        have h₉ : tan c = sin"
+    }
+  ],
+  "truncated": true,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 61,
+          "column": 10
+        },
+        "endPos": {
+          "line": 61,
+          "column": 167
+        },
+        "data": "linarith failed to find a contradiction\ncase inl.h1.h\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ :\n  a.cos * b.cos * c.cos ≠ 0 →\n    (a + b + c).sin / (a.cos * b.cos * c.cos) =\n      (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n        (a.cos * b.cos * c.cos)\nh₄ : a.cos * b.cos * c.cos = 0\nh₅ : (a + b + c).sin / (a.cos * b.cos * c.cos) = 0\nh₇ : a.cos = 0\nh₈ : a.tan = a.sin / a.cos\nh₉ : a.cos = 0\na✝ : b.sin / b.cos + c.sin / c.cos < 0\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 49,
+          "column": 8
+        },
+        "endPos": {
+          "line": 49,
+          "column": 9
+        },
+        "data": "unsolved goals\ncase inl\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ :\n  a.cos * b.cos * c.cos ≠ 0 →\n    (a + b + c).sin / (a.cos * b.cos * c.cos) =\n      (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n        (a.cos * b.cos * c.cos)\nh₄ : a.cos * b.cos * c.cos = 0\nh₅ : (a + b + c).sin / (a.cos * b.cos * c.cos) = 0\nh₇ : a.cos = 0\nh₈ : a.tan = a.sin / a.cos\nh₉ : a.cos = 0\n⊢ b.sin / b.cos + c.sin / c.cos = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 74,
+          "column": 10
+        },
+        "endPos": {
+          "line": 74,
+          "column": 167
+        },
+        "data": "linarith failed to find a contradiction\ncase inr.inl.h1.h\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ :\n  a.cos * b.cos * c.cos ≠ 0 →\n    (a + b + c).sin / (a.cos * b.cos * c.cos) =\n      (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n        (a.cos * b.cos * c.cos)\nh₄ : a.cos * b.cos * c.cos = 0\nh₅ : (a + b + c).sin / (a.cos * b.cos * c.cos) = 0\nh₇ : b.cos = 0\nh₈ : b.tan = b.sin / b.cos\nh₉ : b.cos = 0\na✝ : a.sin / a.cos + c.sin / c.cos < 0\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 62,
+          "column": 8
+        },
+        "endPos": {
+          "line": 62,
+          "column": 9
+        },
+        "data": "unsolved goals\ncase inr.inl\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ :\n  a.cos * b.cos * c.cos ≠ 0 →\n    (a + b + c).sin / (a.cos * b.cos * c.cos) =\n      (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n        (a.cos * b.cos * c.cos)\nh₄ : a.cos * b.cos * c.cos = 0\nh₅ : (a + b + c).sin / (a.cos * b.cos * c.cos) = 0\nh₇ : b.cos = 0\nh₈ : b.tan = b.sin / b.cos\nh₉ : b.cos = 0\n⊢ a.sin / a.cos + c.sin / c.cos = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 87,
+          "column": 10
+        },
+        "endPos": {
+          "line": 87,
+          "column": 167
+        },
+        "data": "linarith failed to find a contradiction\ncase inr.inr.h1.h\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ :\n  a.cos * b.cos * c.cos ≠ 0 →\n    (a + b + c).sin / (a.cos * b.cos * c.cos) =\n      (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n        (a.cos * b.cos * c.cos)\nh₄ : a.cos * b.cos * c.cos = 0\nh₅ : (a + b + c).sin / (a.cos * b.cos * c.cos) = 0\nh₇ : c.cos = 0\nh₈ : c.tan = c.sin / c.cos\nh₉ : c.cos = 0\na✝ : a.sin / a.cos + b.sin / b.cos < 0\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 75,
+          "column": 8
+        },
+        "endPos": {
+          "line": 75,
+          "column": 9
+        },
+        "data": "unsolved goals\ncase inr.inr\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ :\n  a.cos * b.cos * c.cos ≠ 0 →\n    (a + b + c).sin / (a.cos * b.cos * c.cos) =\n      (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n        (a.cos * b.cos * c.cos)\nh₄ : a.cos * b.cos * c.cos = 0\nh₅ : (a + b + c).sin / (a.cos * b.cos * c.cos) = 0\nh₇ : c.cos = 0\nh₈ : c.tan = c.sin / c.cos\nh₉ : c.cos = 0\n⊢ a.sin / a.cos + b.sin / b.cos = 0"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 99,
+          "column": 26
+        },
+        "endPos": {
+          "line": 99,
+          "column": 29
+        },
+        "data": "type mismatch\n  sin\nhas type\n  ℝ → ℝ : Type\nbut is expected to have type\n  ℝ : Type"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 94,
+          "column": 189
+        },
+        "endPos": {
+          "line": 99,
+          "column": 29
+        },
+        "data": "unsolved goals\ncase h₉\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ :\n  a.cos * b.cos * c.cos ≠ 0 →\n    (a + b + c).sin / (a.cos * b.cos * c.cos) =\n      (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n        (a.cos * b.cos * c.cos)\nh₄ : ¬a.cos * b.cos * c.cos = 0\nh₅ :\n  (a + b + c).sin / (a.cos * b.cos * c.cos) =\n    (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n      (a.cos * b.cos * c.cos)\nh₇ : a.tan = a.sin / a.cos\nh₈ : b.tan = b.sin / b.cos\n⊢ sorryAx (Sort ?u.224616) true\n\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ :\n  a.cos * b.cos * c.cos ≠ 0 →\n    (a + b + c).sin / (a.cos * b.cos * c.cos) =\n      (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n        (a.cos * b.cos * c.cos)\nh₄ : ¬a.cos * b.cos * c.cos = 0\nh₅ :\n  (a + b + c).sin / (a.cos * b.cos * c.cos) =\n    (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n      (a.cos * b.cos * c.cos)\nh₇ : a.tan = a.sin / a.cos\nh₈ : b.tan = b.sin / b.cos\nh₉ : sorryAx (Sort ?u.224616) true\n⊢ a.tan + b.tan + c.tan - a.tan * b.tan * c.tan =\n    (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n      (a.cos * b.cos * c.cos)"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 89,
+          "column": 4
+        },
+        "endPos": {
+          "line": 89,
+          "column": 5
+        },
+        "data": "unsolved goals\ncase neg\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ :\n  a.cos * b.cos * c.cos ≠ 0 →\n    (a + b + c).sin / (a.cos * b.cos * c.cos) =\n      (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n        (a.cos * b.cos * c.cos)\nh₄ : ¬a.cos * b.cos * c.cos = 0\nh₅ :\n  (a + b + c).sin / (a.cos * b.cos * c.cos) =\n    (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n      (a.cos * b.cos * c.cos)\nh₆ :\n  a.tan + b.tan + c.tan - a.tan * b.tan * c.tan =\n    (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n      (a.cos * b.cos * c.cos)\n⊢ (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n      (a.cos * b.cos * c.cos) =\n    a.tan + b.tan + c.tan - a.tan * b.tan * c.tan"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 3,
+          "column": 142
+        },
+        "endPos": {
+          "line": 99,
+          "column": 29
+        },
+        "data": "unsolved goals\na b c : ℝ\nh₁ : (a + b + c).sin = a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin\nh₂ :\n  a.cos * b.cos * c.cos ≠ 0 →\n    (a + b + c).sin / (a.cos * b.cos * c.cos) =\n      (a.sin * b.cos * c.cos + a.cos * b.sin * c.cos + a.cos * b.cos * c.sin - a.sin * b.sin * c.sin) /\n        (a.cos * b.cos * c.cos)\nh₃ : (a + b + c).sin / (a.cos * b.cos * c.cos) = a.tan + b.tan + c.tan - a.tan * b.tan * c.tan\n⊢ (a + b + c).sin / (a.cos * b.cos * c.cos) = a.tan + b.tan + c.tan - a.tan * b.tan * c.tan"
+      }
+    ],
+    "error_step": 55,
+    "error_line": 58,
+    "audit": null
+  },
+  "seconds": 18.76927471999079,
+  "timeout": 45,
+  "stopped": false,
+  "raw_sha": "5bdc15addf99a66cbf8690bf9d3ce71ea8518d1cc6b432debc1af282049eca53",
+  "offset": 3,
+  "pid": "lean_workbook_plus_5816",
+  "arm": "keep2",
+  "end": 768,
+  "source": "fd41cb37edf956193b652883c52c9994af3a9924d53ce06f72ce7f8f95faa3ee"
+}

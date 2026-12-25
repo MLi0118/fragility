@@ -1,0 +1,84 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_7740 (n : ℕ) (hn : 2 ≤ n) :\n  ∏ k in Finset.Icc 2 n, (1 - 1 / k ^ 3) > 13 / 24 ∧ 13 / 24 > 1 / 2 := by",
+ "body": "  -- Plan: Prove that the product is greater than 13/24 and that 13/24 > 1/2.\n  -- Step 1: Prove that 13/24 > 1/2.\n  have h₁ : 13 / 24 > 1 / 2 := by\n    norm_num\n    <;> simp_all [Nat.div_eq_of_lt]\n    <;> norm_num\n    <;> omega\n  \n  -- Step 2: Prove that the product is greater than 13/24.\n  have h₂ : ∏ k in Finset.Icc 2 n, (1 - 1 / k ^ 3) > 13 / 24 := by\n    -- Use the fact that the product is decreasing and the first term is greater than 13/24.\n    have h₃ : ∀ k : ℕ, k ∈ Finset.Icc 2 n → (1 - 1 / k ^ 3) = 1 := by\n      intro k hk\n      have h₄ : k ≥ 2 := by\n        simp [Finset.mem_Icc] at hk\n        linarith\n",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 9,
+    "column": 8
+   },
+   "endPos": {
+    "line": 9,
+    "column": 35
+   },
+   "data": "simp_all made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 11,
+    "column": 8
+   },
+   "endPos": {
+    "line": 11,
+    "column": 13
+   },
+   "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 2\nwhere\n a := ↑n"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 31
+   },
+   "endPos": {
+    "line": 11,
+    "column": 13
+   },
+   "data": "unsolved goals\nn : ℕ\nhn : 2 ≤ n\n⊢ False"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 16,
+    "column": 67
+   },
+   "endPos": {
+    "line": 20,
+    "column": 16
+   },
+   "data": "unsolved goals\nn : ℕ\nhn : 2 ≤ n\nh₁ : 13 / 24 > 1 / 2\nk : ℕ\nhk : k ∈ Finset.Icc 2 n\nh₄ : k ≥ 2\n⊢ 1 - 1 / k ^ 3 = 1"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 14,
+    "column": 64
+   },
+   "endPos": {
+    "line": 20,
+    "column": 16
+   },
+   "data": "unsolved goals\nn : ℕ\nhn : 2 ≤ n\nh₁ : 13 / 24 > 1 / 2\nh₃ : ∀ k ∈ Finset.Icc 2 n, 1 - 1 / k ^ 3 = 1\n⊢ ∏ k ∈ Finset.Icc 2 n, (1 - 1 / k ^ 3) > 13 / 24"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 72
+   },
+   "endPos": {
+    "line": 20,
+    "column": 16
+   },
+   "data": "unsolved goals\nn : ℕ\nhn : 2 ≤ n\nh₁ : 13 / 24 > 1 / 2\nh₂ : ∏ k ∈ Finset.Icc 2 n, (1 - 1 / k ^ 3) > 13 / 24\n⊢ ∏ k ∈ Finset.Icc 2 n, (1 - 1 / k ^ 3) > 13 / 24 ∧ 13 / 24 > 1 / 2"
+  }
+ ],
+ "error_step": 3,
+ "error_line": 5,
+ "audit": null,
+ "seconds": 0.17122921254485846,
+ "limit": 45
+}

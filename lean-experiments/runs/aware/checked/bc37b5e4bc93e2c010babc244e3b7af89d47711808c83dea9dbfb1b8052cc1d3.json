@@ -1,0 +1,60 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_21227 :\n  ∀ (A B C : ℝ), (Real.pi / 2 < A ∧ Real.pi / 2 < B ∧ Real.pi / 2 < C ∧ A + B + C = Real.pi) →\n    Real.sin (A / 2) * Real.sin (B / 2) * Real.sin (C / 2) ≤ (1 / 8) * (Real.cos ((B - C) / 2))^2 := by",
+ "body": "  -- Plan: Use trigonometric identities and inequalities to bound the product of sines\n  intro A B C h\n  have h₁ : Real.pi / 2 < A := h.1\n  have h₂ : Real.pi / 2 < B := h.2.1\n  have h₃ : Real.pi / 2 < C := h.2.2.1\n  have h₄ : A + B + C = Real.pi := h.2.2.2\n  have h₅ : A = Real.pi - (B + C) := by linarith\n  have h₆ : Real.sin (A / 2) = Real.sin (Real.pi / 2 - (B + C) / 2) := by\n    rw [h₅]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n  have h₇ : Real.sin (A / 2) = Real.cos ((B + C) / 2) := by\n    rw [h₆]\n    rw [Real.sin_sub, Real.sin_pi_div_two, Real.cos_pi_div_two]\n    <;> ring_nf\n    <;> field_simp\n    <;> ring_nf\n  have h₈ : Real.sin (B / 2) * Real.sin (C / 2) ≤ (1 / 4) := by\n    have h₈₁ : Real.sin (B / 2) * Real.sin (C / 2) = (Real.cos ((B - C) / 2) - Real.cos ((B + C) / 2)) / 2 := by\n      have h₈₂ : Real.cos ((B - C) / 2) = Real.cos (B / 2 - C / 2) := by ring\n      have h₈₃ : Real.cos ((B + C) / 2) = Real.cos (B / 2 + C / 2) := by ring\n      rw [h₈₂, h₈₃]\n      have h₈₄ : Real.cos (B / 2 - C / 2) - Real.cos (B / 2 + C / 2) = 2 * Real.sin (B / 2) * Real.sin (C / 2) := by\n        have h₈₅ : Real.cos (B / 2 - C / 2) = Real.cos (B / 2) * Real.cos (C / 2) + Real.sin (B / 2) * Real.sin (C / 2) := by\n          rw [Real.cos_sub]\n        have h₈₆ : Real.cos (B / 2 + C / 2) = Real.cos (B / 2) * Real.cos (C / 2) - Real.sin (B / 2) * Real.sin (C / 2) := by\n          rw [Real.cos_add]\n        rw [h₈₅, h₈₆]\n        ring_nf\n        <;>\n        linarith [Real.sin_le_one (B / 2), Real.sin_le_one (C / 2), Real.cos_le_one (B / 2), Real.cos_le_one (C / 2)]\n      linarith\n    rw [h₈₁]\n    have h₈₇ : Real.cos ((B + C) / 2) ≥ 0 := by\n      apply Real.cos_nonneg_of_mem_Icc\n      constructor <;> linarith [Real.pi_pos, Real.pi_div_two_pos]\n    have h₈₈ : Real.cos ((B - C) / 2) ≤ 1 := Real.cos_le_one _\n    nlinarith [Real.cos_le_one ((B - C) / 2), Real.cos_le_one ((B + C) / 2)]\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "info",
+   "pos": {
+    "line": 26,
+    "column": 73
+   },
+   "endPos": {
+    "line": 26,
+    "column": 77
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "info",
+   "pos": {
+    "line": 27,
+    "column": 73
+   },
+   "endPos": {
+    "line": 27,
+    "column": 77
+   },
+   "data": "Try this: ring_nf"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 44,
+    "column": 4
+   },
+   "endPos": {
+    "line": 44,
+    "column": 76
+   },
+   "data": "linarith failed to find a contradiction\ncase a\nA B C : ℝ\nh : π / 2 < A ∧ π / 2 < B ∧ π / 2 < C ∧ A + B + C = π\nh₁ : π / 2 < A\nh₂ : π / 2 < B\nh₃ : π / 2 < C\nh₄ : A + B + C = π\nh₅ : A = π - (B + C)\nh₆ : (A / 2).sin = (π / 2 - (B + C) / 2).sin\nh₇ : (A / 2).sin = ((B + C) / 2).cos\nh₈₁ : (B / 2).sin * (C / 2).sin = (((B - C) / 2).cos - ((B + C) / 2).cos) / 2\nh₈₇ : ((B + C) / 2).cos ≥ 0\nh₈₈ : ((B - C) / 2).cos ≤ 1\na✝ : (((B - C) / 2).cos - ((B + C) / 2).cos) / 2 > 1 / 4\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 101
+   },
+   "endPos": {
+    "line": 45,
+    "column": 182
+   },
+   "data": "unsolved goals\nA B C : ℝ\nh : π / 2 < A ∧ π / 2 < B ∧ π / 2 < C ∧ A + B + C = π\nh₁ : π / 2 < A\nh₂ : π / 2 < B\nh₃ : π / 2 < C\nh₄ : A + B + C = π\nh₅ : A = π - (B + C)\nh₆ : (A / 2).sin = (π / 2 - (B + C) / 2).sin\nh₇ : (A / 2).sin = ((B + C) / 2).cos\nh₈ : (B / 2).sin * (C / 2).sin ≤ 1 / 4\n⊢ (A / 2).sin * (B / 2).sin * (C / 2).sin ≤ 1 / 8 * ((B - C) / 2).cos ^ 2"
+  }
+ ],
+ "error_step": 38,
+ "error_line": 39,
+ "audit": null,
+ "seconds": 3.7004757029935718,
+ "limit": 45
+}

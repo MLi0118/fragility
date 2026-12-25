@@ -1,0 +1,36 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem aime_1983_p9 (x : ℝ) (h₀ : 0 < x ∧ x < Real.pi) :\n  12 ≤ (9 * (x ^ 2 * Real.sin x ^ 2) + 4) / (x * Real.sin x) := by",
+ "body": "  -- Plan: Use the AM-GM inequality to prove the inequality.\n  have h₁ : 0 < x := by linarith\n  have h₂ : 0 < Real.sin x := by\n    -- Prove that sin x is positive in the given interval.\n    apply Real.sin_pos_of_pos_of_lt_pi\n    · linarith\n    · linarith\n  have h₃ : 0 < x * Real.sin x := by positivity\n  have h₄ : 0 < x * Real.sin x := by positivity\n  -- Use the division inequality to transform the goal.\n  have h₅ : 12 * (x * Real.sin x) ≤ 9 * (x ^ 2 * Real.sin x ^ 2) + 4 := by\n    -- Prove the inequality using nlinarith and the fact that sin x is positive.\n    nlinarith [Real.sin_le_one x, Real.sin_le_one x, sq_nonneg (3 * x * Real.sin x - 2),\n      sq_nonneg (3 * x * Real.sin x + 2), Real.sin_sq_add_cos_sq x,\n      mul_pos h₁ h₂, mul_pos (sq_pos_of_pos h₁) (sq\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 20,
+    "column": 18
+   },
+   "endPos": {
+    "line": 20,
+    "column": 20
+   },
+   "data": "unexpected token '|'; expected ')', ',' or ':'"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 4,
+    "column": 64
+   },
+   "endPos": {
+    "line": 20,
+    "column": 18
+   },
+   "data": "unsolved goals\nx : ℝ\nh₀ : 0 < x ∧ x < π\nh₁ : 0 < x\nh₂ : 0 < x.sin\nh₃ h₄ : 0 < x * x.sin\nh₅ : 12 * (x * x.sin) ≤ 9 * (x ^ 2 * x.sin ^ 2) + 4\n⊢ 12 ≤ (9 * (x ^ 2 * x.sin ^ 2) + 4) / (x * x.sin)"
+  }
+ ],
+ "error_step": 12,
+ "error_line": 16,
+ "audit": null,
+ "seconds": 0.1322295367717743,
+ "limit": 45
+}

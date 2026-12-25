@@ -1,0 +1,84 @@
+{
+  "status": "failed",
+  "body": "  -- Plan: Use inequalities to show a contradiction.\n  have h₃ : y > 0 := by linarith\n  have h₄ : x > 0 := by linarith\n  have h₅ : y ≤ x^2 := by\n    nlinarith [sq_nonneg (x^2 - y), sq_nonneg (x - 1), sq_nonneg (y - x^2)]\n  have h₆ : y ≥ x^2 - x := by\n    nlinarith [sq_nonneg (x^2 - y), sq_nonneg (x - 1), sq_nonneg (y - x^2)]\n  have h₇ : x ≤ 3 := by\n    nlinarith [sq_nonneg (x - 1), sq_nonneg (x + 1), sq_nonneg (x^2 - 1),\n      sq_nonneg (x^2 - 2), sq_nonneg (x^2 - 3)]\n  have h₈ : x = 1 ∨ x = 2 ∨ x = 3 := by\n    have h₈₁ : x ≤ 3 := h₇\n    have h₈₂ : x ≥ 1 := by linarith\n    omega\n  -- Check each possible value of x to find a contradiction.\n  rcases h₈ with (rfl | rfl | rfl)\n  · -- Case x = 1\n    norm_num at h₂ ⊢\n    <;>\n    (try omega) <;>\n    (try nlinarith)\n  · -- Case x = 2\n    norm_num at h₂ ⊢\n    <;>\n    (try omega) <;>\n    (try nlinarith)\n  · -- Case x = 3\n    norm_num at h₂ ⊢\n    <;>\n    (try omega) <;>\n    (try nlinarith)\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use inequalities to show a contradiction.\n  have h₃ : y > 0 := by linarith\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₄ : x > 0 := by linarith\n"
+    },
+    {
+      "start": 4,
+      "end": 5,
+      "text": "  have h₅ : y ≤ x^2 := by\n    nlinarith [sq_nonneg (x^2 - y), sq_nonneg (x - 1), sq_nonneg (y - x^2)]\n"
+    },
+    {
+      "start": 6,
+      "end": 7,
+      "text": "  have h₆ : y ≥ x^2 - x := by\n    nlinarith [sq_nonneg (x^2 - y), sq_nonneg (x - 1), sq_nonneg (y - x^2)]\n"
+    },
+    {
+      "start": 8,
+      "end": 10,
+      "text": "  have h₇ : x ≤ 3 := by\n    nlinarith [sq_nonneg (x - 1), sq_nonneg (x + 1), sq_nonneg (x^2 - 1),\n      sq_nonneg (x^2 - 2), sq_nonneg (x^2 - 3)]\n"
+    },
+    {
+      "start": 11,
+      "end": 14,
+      "text": "  have h₈ : x = 1 ∨ x = 2 ∨ x = 3 := by\n    have h₈₁ : x ≤ 3 := h₇\n    have h₈₂ : x ≥ 1 := by linarith\n    omega\n"
+    },
+    {
+      "start": 15,
+      "end": 32,
+      "text": "  -- Check each possible value of x to find a contradiction.\n  rcases h₈ with (rfl | rfl | rfl)\n  · -- Case x = 1\n    norm_num at h₂ ⊢\n    <;>\n    (try omega) <;>\n    (try nlinarith)\n  · -- Case x = 2\n    norm_num at h₂ ⊢\n    <;>\n    (try omega) <;>\n    (try nlinarith)\n  · -- Case x = 3\n    norm_num at h₂ ⊢\n    <;>\n    (try omega) <;>\n    (try nlinarith)\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": 4,
+  "verification": {
+    "ok": false,
+    "messages": [
+      {
+        "severity": "error",
+        "pos": {
+          "line": 10,
+          "column": 4
+        },
+        "endPos": {
+          "line": 10,
+          "column": 75
+        },
+        "data": "linarith failed to find a contradiction\ncase a\nx y : ℤ\nh₁ : 0 < x ∧ 0 < y\nh₂ : 3 * y ^ 2 = x ^ 4 + x\nh₃ : y > 0\nh₄ : x > 0\nh₅ : y ≤ x ^ 2\na✝ : x ^ 2 - x > y\n⊢ False\nfailed"
+      },
+      {
+        "severity": "error",
+        "pos": {
+          "line": 25,
+          "column": 2
+        },
+        "endPos": {
+          "line": 25,
+          "column": 3
+        },
+        "data": "unsolved goals\ncase inr.inl\ny : ℤ\nh₃ : y > 0\nh₁ : 0 < 2 ∧ 0 < y\nh₄ : 2 > 0\nh₅ : y ≤ 2 ^ 2\nh₆ : y ≥ 2 ^ 2 - 2\nh₇ : 2 ≤ 3\nh₂ : 3 * y ^ 2 = 18\n⊢ False"
+      }
+    ],
+    "error_step": 6,
+    "error_line": 7,
+    "audit": null
+  },
+  "seconds": 2.1017088498920202,
+  "timeout": 45,
+  "stopped": true,
+  "raw_sha": "00118e28f956f7152f9fed86aa22ea857bf6f3b46718a111208bbf523e0a28a4",
+  "offset": 3,
+  "pid": "lean_workbook_plus_55873",
+  "arm": "a",
+  "end": 406,
+  "source": "62c719ed2392f9e0e7a4ae103f5a63a0e146940f42d80327948651b95e672ea1"
+}

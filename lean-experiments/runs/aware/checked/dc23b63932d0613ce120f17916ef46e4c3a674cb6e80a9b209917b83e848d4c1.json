@@ -1,0 +1,48 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2019_p9 (a : ℕ → ℚ) (h₀ : a 1 = 1) (h₁ : a 2 = 3 / 7)\n  (h₂ : ∀ n, a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))) :\n  ↑(a 2019).den + (a 2019).num = 8078 := by",
+ "body": "  -- Plan: Compute the sequence terms and find a pattern or periodicity.\n  have h₃ : a 3 = 3 / 7 := by\n    have h₄ := h₂ 1\n    have h₅ := h₂ 0\n    have h₆ := h₂ 2\n    have h₇ := h₂ 3\n    norm_num [h₀, h₁] at h₄ h₅ h₆ h₇ ⊢\n    <;>\n    (try norm_num at * <;>\n    try linarith) <;>\n    (try ring_nf at * <;>\n    try field_simp at * <;>\n    try norm_num at * <;>\n    try linarith) <;>\n    (try nlinarith)\n    <;>\n    (try nlinarith)\n    <;>\n    (try nlinarith)\n    <;>\n    (try nlinarith)\n  \n  have h₄ : a 4 = 9 / 49 := by\n    have h₅ := h₂ 2\n    have h₆ := h₂ 3\n    have h₇ := h₂ 1\n    have h₈ := h₂ 0\n    norm_num [h₀, h₁, h₃] at h₅ h₆ h₇ h₈ ⊢\n    <;>\n    (try norm_num at * <;>\n    try linarith) <;>\n    (try ring_nf at * <;>\n    try field_simp at * <;>\n    try norm_num at * <;>\n    try linarith) <;>\n    (try nlinarith)\n    <;>\n    (try nlinarith)\n    <;>\n    (try nlinarith)\n    <;>\n    (try nlinarith)\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 7,
+    "column": 27
+   },
+   "endPos": {
+    "line": 26,
+    "column": 19
+   },
+   "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 * 7 = 3\nh₄ : a 3 * 11 = 3\nh₆ : a 4 = a 3 * 7 * 3 / ((6 - 7 * a 3) * 7)\nh₅ : 3 = a 0 * 7 / (-1 + a 0 * 2)\nh₇ : a 5 = a 3 * a 4 / (a 3 * 2 - a 4)\nh₂ : ∀ (n : ℕ), a (2 + n) = a n * a (1 + n) / (a n * 2 - a (1 + n))\n⊢ a 3 * 7 = 3"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 48,
+    "column": 161
+   },
+   "endPos": {
+    "line": 48,
+    "column": 171
+   },
+   "data": "simp made no progress"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 5,
+    "column": 41
+   },
+   "endPos": {
+    "line": 48,
+    "column": 182
+   },
+   "data": "unsolved goals\na : ℕ → ℚ\nh₀ : a 1 = 1\nh₁ : a 2 = 3 / 7\nh₂ : ∀ (n : ℕ), a (n + 2) = a n * a (n + 1) / (2 * a n - a (n + 1))\nh₃ : a 3 = 3 / 7\nh₄ : a 4 = 9 / 49\n⊢ ↑(a 2019).den + (a 2019).num = 8078"
+  }
+ ],
+ "error_step": 1,
+ "error_line": 2,
+ "audit": null,
+ "seconds": 3.1052394714206457,
+ "limit": 45
+}

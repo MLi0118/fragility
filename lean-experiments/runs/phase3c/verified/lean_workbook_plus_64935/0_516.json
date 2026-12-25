@@ -1,0 +1,72 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to evaluate the infinite sum ∑' i : ℕ, (1/2)^i. However, Lean interprets (1/2)^i as 0 for i ≥ 1 because of integer division.\n  -- Specifically, for i ≥ 1, (1/2)^i = 0 because 1/2 = 0 in integer arithmetic. Thus, the sum reduces to the first term when i = 0, which is (1/2)^0 = 1.\n  -- Therefore, the sum is 1.\n  have h : (∑' i : ℕ, (1 / 2 : ℕ) ^ i) = 1 := by\n    -- We need to show that the sum is 1.\n    -- The sum is a geometric series where the first term a = 1 and the common ratio r = 1/2.\n    -- However, since Lean interprets (1/2)^i as 0 for i ≥ 1, we can directly compute the sum.\n    rw [tsum_eq_single 0]\n    · -- For i = 0, the term is (1/2)^0 = 1.\n      norm_num\n    · -- For i ≠ 0, we need to show that the term is 0.\n      intro i hi\n      -- Since i ≠ 0, i ≥ 1.\n      have h₁ : i ≥ 1 := by\n        by_contra h₁\n        -- If i < 1, then i = 0 because i is a natural number.\n        have h₂ : i = 0 := by omega\n        contradiction\n      -- For i ≥ 1, (1/2)^i = 0.\n      have h₂ : (1 / 2 : ℕ) ^ i = 0 := by\n        have h₃ : i ≥ 1 := h₁\n        have h₄ : (1 / 2 : ℕ) ^ i = 0 := by\n          have h₅ : (1 / 2 : ℕ) = 0 := by norm_num\n          rw [h₅]\n          have h₆ : i ≥ 1 := h₃\n          have h₇ : (0 : ℕ) ^ i = 0 := by\n            cases i with\n            | zero => contradiction\n            | succ i => simp\n          simp_all\n        exact h₄\n      simp_all\n  exact h\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 32,
+      "text": "  -- Plan: We need to evaluate the infinite sum ∑' i : ℕ, (1/2)^i. However, Lean interprets (1/2)^i as 0 for i ≥ 1 because of integer division.\n  -- Specifically, for i ≥ 1, (1/2)^i = 0 because 1/2 = 0 in integer arithmetic. Thus, the sum reduces to the first term when i = 0, which is (1/2)^0 = 1.\n  -- Therefore, the sum is 1.\n  have h : (∑' i : ℕ, (1 / 2 : ℕ) ^ i) = 1 := by\n    -- We need to show that the sum is 1.\n    -- The sum is a geometric series where the first term a = 1 and the common ratio r = 1/2.\n    -- However, since Lean interprets (1/2)^i as 0 for i ≥ 1, we can directly compute the sum.\n    rw [tsum_eq_single 0]\n    · -- For i = 0, the term is (1/2)^0 = 1.\n      norm_num\n    · -- For i ≠ 0, we need to show that the term is 0.\n      intro i hi\n      -- Since i ≠ 0, i ≥ 1.\n      have h₁ : i ≥ 1 := by\n        by_contra h₁\n        -- If i < 1, then i = 0 because i is a natural number.\n        have h₂ : i = 0 := by omega\n        contradiction\n      -- For i ≥ 1, (1/2)^i = 0.\n      have h₂ : (1 / 2 : ℕ) ^ i = 0 := by\n        have h₃ : i ≥ 1 := h₁\n        have h₄ : (1 / 2 : ℕ) ^ i = 0 := by\n          have h₅ : (1 / 2 : ℕ) = 0 := by norm_num\n          rw [h₅]\n          have h₆ : i ≥ 1 := h₃\n          have h₇ : (0 : ℕ) ^ i = 0 := by\n            cases i with\n            | zero => contradiction\n            | succ i => simp\n          simp_all\n        exact h₄\n      simp_all\n"
+    },
+    {
+      "start": 33,
+      "end": 34,
+      "text": "  exact h\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 23,
+          "column": 11
+        },
+        "endPos": {
+          "line": 23,
+          "column": 13
+        },
+        "data": "unused variable `h₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 29,
+          "column": 15
+        },
+        "endPos": {
+          "line": 29,
+          "column": 17
+        },
+        "data": "unused variable `h₇`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_64935' depends on axioms: [Quot.sound, propext, Classical.choice]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 0.3069873610511422,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "3efc226960b1ac8fcda604e77e17c2fce5bbdfd9fcbb0e399c3e32cb3f5ead70",
+  "pid": "lean_workbook_plus_64935",
+  "arm": 0,
+  "end": 516,
+  "source": "1af963b8da8feffe8c8c45a0bc58ee3f52bf24357d5d6ebe5f45e08be7246966"
+}

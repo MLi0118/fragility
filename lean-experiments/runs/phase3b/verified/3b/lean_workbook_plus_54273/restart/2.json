@@ -1,0 +1,140 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: Use the AM-GM inequality and the given conditions to derive the desired inequality.\n  have h₁ : 0 < a * b := by positivity\n  have h₂ : 0 < a * c := by positivity\n  have h₃ : 0 < b * c := by positivity\n  have h₄ : 0 < a * b * c := by positivity\n  -- Use the given condition to find a relationship between a, b, and c.\n  have h₅ : a * b + a * c + b * c ≥ 99 + 21 * Real.sqrt 21 := by\n    -- Use the method of Lagrange multipliers or symmetry to find the minimum.\n    have h₅₁ : 0 < Real.sqrt 21 := by positivity\n    have h₅₂ : 0 < Real.sqrt 21 * a := by positivity\n    have h₅₃ : 0 < Real.sqrt 21 * b := by positivity\n    have h₅₄ : 0 < Real.sqrt 21 * c := by positivity\n    -- Use the given condition to find a relationship between a, b, and c.\n    have h₅₅ : 1 / a + 2 / b + 2 / c = 1 := h\n    have h₅₆ : a * b * c = 1 := hab\n    -- Use the AM-GM inequality to find the minimum.\n    have h₅₇ : a * b + a * c + b * c ≥ 99 + 21 * Real.sqrt 21 := by\n      -- Use the method of Lagrange multipliers or symmetry to find the minimum.\n      field_simp [ha.ne', hb.ne', hc.ne'] at h₅₅\n      nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c),\n        Real.sq_sqrt (show 0 ≤ 21 by norm_num),\n        Real.sqrt_nonneg 21,\n        sq_nonneg (a * b - a * c), sq_nonneg (a * b - b * c), sq_nonneg (a * c - b * c),\n        mul_pos ha hb, mul_pos ha hc, mul_pos hb hc,\n        mul_pos (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 21)) ha,\n        mul_pos (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 21)) hb,\n        mul_pos (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 21)) hc]\n    exact h₅₇\n  -- Use the derived inequality to prove the main result.\n  have h₆ : (a + 1) * (b + 1) * (c + 1) ≥ 99 + 21 * Real.sqrt 21 := by\n    have h₆₁ : (a + 1) * (b + 1) * (c + 1) = a * b * c + a * b + a * c + b * c + a + b + c + 1 := by\n      ring\n    rw [h₆₁]\n    have h₆₂ : a * b * c = 1 := hab\n    rw [h₆₂]\n    nlinarith [h₅, sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c)]\n  exact h₆\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: Use the AM-GM inequality and the given conditions to derive the desired inequality.\n  have h₁ : 0 < a * b := by positivity\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₂ : 0 < a * c := by positivity\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₃ : 0 < b * c := by positivity\n"
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "text": "  have h₄ : 0 < a * b * c := by positivity\n"
+    },
+    {
+      "start": 6,
+      "end": 28,
+      "text": "  -- Use the given condition to find a relationship between a, b, and c.\n  have h₅ : a * b + a * c + b * c ≥ 99 + 21 * Real.sqrt 21 := by\n    -- Use the method of Lagrange multipliers or symmetry to find the minimum.\n    have h₅₁ : 0 < Real.sqrt 21 := by positivity\n    have h₅₂ : 0 < Real.sqrt 21 * a := by positivity\n    have h₅₃ : 0 < Real.sqrt 21 * b := by positivity\n    have h₅₄ : 0 < Real.sqrt 21 * c := by positivity\n    -- Use the given condition to find a relationship between a, b, and c.\n    have h₅₅ : 1 / a + 2 / b + 2 / c = 1 := h\n    have h₅₆ : a * b * c = 1 := hab\n    -- Use the AM-GM inequality to find the minimum.\n    have h₅₇ : a * b + a * c + b * c ≥ 99 + 21 * Real.sqrt 21 := by\n      -- Use the method of Lagrange multipliers or symmetry to find the minimum.\n      field_simp [ha.ne', hb.ne', hc.ne'] at h₅₅\n      nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c),\n        Real.sq_sqrt (show 0 ≤ 21 by norm_num),\n        Real.sqrt_nonneg 21,\n        sq_nonneg (a * b - a * c), sq_nonneg (a * b - b * c), sq_nonneg (a * c - b * c),\n        mul_pos ha hb, mul_pos ha hc, mul_pos hb hc,\n        mul_pos (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 21)) ha,\n        mul_pos (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 21)) hb,\n        mul_pos (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 21)) hc]\n    exact h₅₇\n"
+    },
+    {
+      "start": 29,
+      "end": 36,
+      "text": "  -- Use the derived inequality to prove the main result.\n  have h₆ : (a + 1) * (b + 1) * (c + 1) ≥ 99 + 21 * Real.sqrt 21 := by\n    have h₆₁ : (a + 1) * (b + 1) * (c + 1) = a * b * c + a * b + a * c + b * c + a + b + c + 1 := by\n      ring\n    rw [h₆₁]\n    have h₆₂ : a * b * c = 1 := hab\n    rw [h₆₂]\n    nlinarith [h₅, sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c)]\n"
+    },
+    {
+      "start": 37,
+      "end": 38,
+      "text": "  exact h₆\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 7
+        },
+        "endPos": {
+          "line": 8,
+          "column": 9
+        },
+        "data": "unused variable `h₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 12,
+          "column": 9
+        },
+        "endPos": {
+          "line": 12,
+          "column": 12
+        },
+        "data": "unused variable `h₅₁`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 13,
+          "column": 9
+        },
+        "endPos": {
+          "line": 13,
+          "column": 12
+        },
+        "data": "unused variable `h₅₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 14,
+          "column": 9
+        },
+        "endPos": {
+          "line": 14,
+          "column": 12
+        },
+        "data": "unused variable `h₅₃`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 15,
+          "column": 9
+        },
+        "endPos": {
+          "line": 15,
+          "column": 12
+        },
+        "data": "unused variable `h₅₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 18,
+          "column": 9
+        },
+        "endPos": {
+          "line": 18,
+          "column": 12
+        },
+        "data": "unused variable `h₅₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_54273' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "source": "1e3a1ae9aff8383208398154c3d42b62d2e626ded0871bda9ef32caa62ddefeb",
+  "ceiling": null,
+  "timeout": 45,
+  "seconds": 16.723146830685437
+}

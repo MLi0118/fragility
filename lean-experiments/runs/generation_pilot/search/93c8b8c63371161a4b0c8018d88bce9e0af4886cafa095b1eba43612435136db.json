@@ -1,0 +1,35 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_247 (t s : ℝ) (n : ℤ) (h₀ : t = 2 * s - s ^ 2) (h₁ : s = n ^ 2 - 2 ^ n + 1)\n  (_ : n = 3) : t = 0 := by",
+ "body": "  -- Plan: We will use the given hypotheses to simplify and compute the value of `t`.\n  -- First, substitute `n = 3` into the expression for `s` and simplify.\n  -- Then, substitute the simplified expression for `s` into the expression for `t` and simplify to find that `t = 0`.\n\n  have h₂ : s = (3 : ℝ) ^ 2 - 2 ^ (3 : ℤ) + 1 := by\n    rw [h₁]\n    <;> norm_num [zpow_ofNat]\n    <;> ring_nf at *\n    <;> norm_cast at *\n    <;> simp_all\n    <;> norm_num\n    <;> linarith\n  \n  have h₃ : s = 6 := by\n    rw [h₂]\n    <;> norm_num\n    <;> ring_nf at *\n    <;> norm_cast at *\n    <;> simp_all\n    <;> norm_num\n    <;> linarith\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 25,
+    "column": 8
+   },
+   "endPos": {
+    "line": 25,
+    "column": 16
+   },
+   "data": "linarith failed to find a contradiction\nt s : ℝ\nn : ℤ\nx✝ : n = 3\nh₂ : 1 + (9 - 2 ^ 3) = 2\nh₀ : t = 2 * 2 - 2 ^ 2\nh₁ : s = 2\n⊢ False\nfailed"
+  },
+  {
+   "severity": "error",
+   "pos": {
+    "line": 18,
+    "column": 21
+   },
+   "endPos": {
+    "line": 25,
+    "column": 16
+   },
+   "data": "unsolved goals\nt s : ℝ\nn : ℤ\nx✝ : n = 3\nh₂ : 1 + (9 - 2 ^ 3) = 2\nh₀ : t = 2 * 2 - 2 ^ 2\nh₁ : s = 2\n⊢ False"
+  }
+ ],
+ "error_step": 16,
+ "error_line": 21,
+ "audit": null,
+ "seconds": 0.9604136049747467
+}

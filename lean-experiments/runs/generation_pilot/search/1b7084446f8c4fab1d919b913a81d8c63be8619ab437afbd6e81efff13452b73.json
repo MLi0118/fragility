@@ -1,0 +1,23 @@
+{
+ "statement": "open BigOperators Real Nat Topology Rat\n\ntheorem lean_workbook_plus_4863 (a b : ℕ) (ha : 1 < a) : a^b ≥ a * b := by",
+ "body": "  try\n    have h_main : ∀ (b : ℕ), a ^ b ≥ a * b := by\n      intro b\n      induction b with\n      | zero =>\n        simp [ha]\n        <;> nlinarith\n      | succ b ih =>\n        have h₁ : a ^ (b + 1) = a ^ b * a := by\n          simp [pow_succ]\n          <;> ring\n        rw [h₁]\n        have h₂ : a ^ b * a ≥ a * b * a := by\n          have h₃ : a ^ b ≥ a * b := ih\n          have h₄ : a ^ b * a ≥ (a * b) * a := by\n            exact Nat.mul_le_mul_right a h₃\n          have h₅ : (a * b) * a = a * b * a := by ring\n          rw [h₅] at h₄\n          exact h₄\n        have h₃ : a * b * a ≥ a * (b + 1) := by\n          have h₄ : a * b * a = a * (b * a) := by ring\n          rw [h₄]\n          have h₅ : a * (b * a) ≥ a * (b + 1) := by\n            have h₆ : a ≥ 2 := by linarith\n            have h₇ : b * a ≥ b + 1 := by\n              nlinarith\n            have h₈ : a * (b * a) ≥ a * (b + 1) := by\n              exact Nat.mul_le_mul_left a h₇\n            exact h₈\n          exact h₅\n        nlinarith\n  try\n    exact h_main b\n  all_goals (solve | assumption | rfl | positivity | ring | omega | norm_num | linarith | nlinarith | (norm_num at * <;> nlinarith) | (simp_all <;> try ring) | (field_simp <;> ring))",
+ "ok": false,
+ "messages": [
+  {
+   "severity": "error",
+   "pos": {
+    "line": 3,
+    "column": 72
+   },
+   "endPos": {
+    "line": 37,
+    "column": 182
+   },
+   "data": "unsolved goals\na b : ℕ\nha : 1 < a\n⊢ a ^ b ≥ a * b"
+  }
+ ],
+ "error_step": null,
+ "error_line": 0,
+ "audit": null,
+ "seconds": 0.9483265252783895
+}

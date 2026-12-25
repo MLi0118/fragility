@@ -1,0 +1,114 @@
+{
+  "status": "solved",
+  "body": "  -- Plan: We need to prove that (2 * (1 - x)) / (x * (2 - x)) ≥ (1 / 25) * (138 - 234 * x)\n  have h₁ : 0 < x := by linarith\n  have h₂ : x < 1 := by linarith\n  have h₃ : 0 < 2 - x := by linarith\n  have h₄ : 0 < x * (2 - x) := by positivity\n  have h₅ : 0 < 1 - x := by linarith\n  have h₆ : 0 < 2 * (1 - x) := by positivity\n  -- Use the division inequality to transform the goal into a polynomial inequality\n  have h₇ : (2 * (1 - x)) / (x * (2 - x)) ≥ (1 / 25) * (138 - 234 * x) := by\n    -- Prove the polynomial inequality\n    have h₇₁ : (2 * (1 - x)) / (x * (2 - x)) - (1 / 25) * (138 - 234 * x) ≥ 0 := by\n      -- Use the fact that the denominator is positive to clear the denominator\n      have h₇₂ : 0 < x * (2 - x) := by positivity\n      field_simp [h₇₂.ne']\n      rw [le_div_iff (by positivity)]\n      -- Expand and simplify the inequality\n      nlinarith [sq_nonneg (x - 1 / 5), sq_nonneg (x - 2 / 3), sq_nonneg (x - 3 / 5),\n        sq_nonneg (x - 4 / 5), sq_nonneg (x - 1 / 3), sq_nonneg (x - 2 / 5),\n        sq_nonneg (x - 3 / 10), sq_nonneg (x - 4 / 10), sq_nonneg (x - 1 / 2),\n        sq_nonneg (x - 3 / 10), sq_nonneg (x - 4 / 10), sq_nonneg (x - 1 / 4),\n        sq_nonneg (x - 3 / 10), sq_nonneg (x - 4 / 10)]\n    -- Use the fact that the difference is non-negative to prove the inequality\n    linarith\n  -- The final result follows from the established inequality\n  exact h₇\n",
+  "steps": [
+    {
+      "start": 1,
+      "end": 2,
+      "text": "  -- Plan: We need to prove that (2 * (1 - x)) / (x * (2 - x)) ≥ (1 / 25) * (138 - 234 * x)\n  have h₁ : 0 < x := by linarith\n"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "text": "  have h₂ : x < 1 := by linarith\n"
+    },
+    {
+      "start": 4,
+      "end": 4,
+      "text": "  have h₃ : 0 < 2 - x := by linarith\n"
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "text": "  have h₄ : 0 < x * (2 - x) := by positivity\n"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "text": "  have h₅ : 0 < 1 - x := by linarith\n"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "text": "  have h₆ : 0 < 2 * (1 - x) := by positivity\n"
+    },
+    {
+      "start": 8,
+      "end": 23,
+      "text": "  -- Use the division inequality to transform the goal into a polynomial inequality\n  have h₇ : (2 * (1 - x)) / (x * (2 - x)) ≥ (1 / 25) * (138 - 234 * x) := by\n    -- Prove the polynomial inequality\n    have h₇₁ : (2 * (1 - x)) / (x * (2 - x)) - (1 / 25) * (138 - 234 * x) ≥ 0 := by\n      -- Use the fact that the denominator is positive to clear the denominator\n      have h₇₂ : 0 < x * (2 - x) := by positivity\n      field_simp [h₇₂.ne']\n      rw [le_div_iff (by positivity)]\n      -- Expand and simplify the inequality\n      nlinarith [sq_nonneg (x - 1 / 5), sq_nonneg (x - 2 / 3), sq_nonneg (x - 3 / 5),\n        sq_nonneg (x - 4 / 5), sq_nonneg (x - 1 / 3), sq_nonneg (x - 2 / 5),\n        sq_nonneg (x - 3 / 10), sq_nonneg (x - 4 / 10), sq_nonneg (x - 1 / 2),\n        sq_nonneg (x - 3 / 10), sq_nonneg (x - 4 / 10), sq_nonneg (x - 1 / 4),\n        sq_nonneg (x - 3 / 10), sq_nonneg (x - 4 / 10)]\n    -- Use the fact that the difference is non-negative to prove the inequality\n    linarith\n"
+    },
+    {
+      "start": 24,
+      "end": 26,
+      "text": "  -- The final result follows from the established inequality\n  exact h₇\n"
+    }
+  ],
+  "truncated": false,
+  "macro_error_step": null,
+  "verification": {
+    "ok": true,
+    "messages": [
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 6,
+          "column": 7
+        },
+        "endPos": {
+          "line": 6,
+          "column": 9
+        },
+        "data": "unused variable `h₂`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 8,
+          "column": 7
+        },
+        "endPos": {
+          "line": 8,
+          "column": 9
+        },
+        "data": "unused variable `h₄`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      },
+      {
+        "severity": "warning",
+        "pos": {
+          "line": 10,
+          "column": 7
+        },
+        "endPos": {
+          "line": 10,
+          "column": 9
+        },
+        "data": "unused variable `h₆`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+      }
+    ],
+    "error_step": null,
+    "error_line": null,
+    "audit": [
+      {
+        "severity": "info",
+        "pos": {
+          "line": 1,
+          "column": 0
+        },
+        "endPos": {
+          "line": 1,
+          "column": 6
+        },
+        "data": "'lean_workbook_plus_3034' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ]
+  },
+  "offset": 3,
+  "seconds": 2.2943132082000375,
+  "stopped": true,
+  "timeout": 45,
+  "raw_sha": "218c4c4d3372eb4a57a014bda75c014706320bae2d9b65297f8e237d61cfe6d7",
+  "pid": "lean_workbook_plus_3034",
+  "arm": 1,
+  "end": 556,
+  "source": "9f7beaa38e575e562478d4dfef777fda36663443c6fe07b286766ff02d0e4d64"
+}
