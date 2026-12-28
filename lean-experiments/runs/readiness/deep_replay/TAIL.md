@@ -1,0 +1,3 @@
+# Exploratory extension after the original study
+
+Complete first-passage information through step 32 on every saved flag. Use all flags surviving the first 16 comparisons that lack steps 17 to 32. There are seven on each model. Use new keyed samples for the missing comparisons. Always take 16 full comparisons regardless of clearance. Do not alter any original data, rescore old statuses, substitute seeds, or use the new observations in the common-depth fit, permutation or pairing analyses. The endpoint remains 50,000 heartbeats. Report clearance by 32, conditional additional clearances and any new unknowns. A path already cleared needs no further simulation. This is an adaptive development check.

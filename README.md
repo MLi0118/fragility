@@ -1,6 +1,54 @@
 # Lean proof fragility, restart and reuse
 
-**Where we landed.** Predicting where a proof goes wrong did not reliably help us prove more theorems. Restarting gives the model another strategy. Continuing helps when a cutoff interrupts promising work and there is little time to start over. Simple rules captured most of the benefit we measured. Our best remaining lead is to extract useful mathematical hints from failed proofs and test them on other problems. Those hints demonstrably helped, but strong symbolic search still matched or beat them.
+## How close is restarting to the best retry?
+
+**On DeepSeek-Prover-V2-7B and the 242 eligible miniF2F test statements, an oracle choosing among three retry actions improves success over restart by 0.58 to 1.83 percentage points.** This is a simultaneous 95% confidence interval from a fresh 4,800-draw follow-up, conditional on the sampling and verification assumptions. Restart is within two points of this oracle. The positive lower limit also rules out exact optimality in this setting.
+
+[Full results and limitations](lean-experiments/runs/readiness/isolated/RESULTS.md) · [Mathematical guarantees](lean-experiments/runs/readiness/isolated/GUARANTEES.md) · [Reproduction guide](lean-experiments/runs/readiness/isolated/README.md) · [Earlier studies](#reading-the-numbers)
+
+Each initial proof has a 256-token limit. After failure, restarting spends the next 256 tokens on a fresh proof. A **midpoint oracle** can instead buy two independent endings from token 128. The **expanded oracle** can also buy a single 192-token ending from token 64, leaving 64 tokens unused. The oracle knows conditional success probabilities before acting. It cannot see future outcomes. Replays measure those probabilities offline. The gain is averaged over all initial attempts, including successes.
+
+![Upper limits for both models and workloads, followed by the independent DeepSeek interval](lean-experiments/runs/readiness/isolated/bounds.png)
+
+### First study
+
+The [frozen plan](lean-experiments/runs/readiness/isolated/PLAN.md) covers eight one-sided upper limits with simultaneous 95% coverage. All entries below are percentage points. Draws sample statements uniformly with replacement, so the draw count exceeds the number of distinct theorems.
+
+| Model and workload | Draws | Midpoint upper limit | Expanded upper limit |
+|---|---:|---:|---:|
+| [DeepSeek on miniF2F](lean-experiments/runs/readiness/isolated/dm-results.json) | 3,840 | **1.49** | 2.34 |
+| [DeepSeek on Lean-Workbook](lean-experiments/runs/readiness/isolated/dw-results.json) | 1,440 | **1.75** | 2.72 |
+| [Goedel on miniF2F](lean-experiments/runs/readiness/isolated/gm-results.json) | 1,440 | **1.88** | 2.63 |
+| [Goedel on Lean-Workbook](lean-experiments/runs/readiness/isolated/gw-results.json) | 2,400 | 2.57 | 3.59 |
+
+Three midpoint bounds met the two-point target. All four expanded tests were inconclusive. An upper limit above two leaves open whether the true gain is smaller. The [auxiliary lower tests](lean-experiments/runs/readiness/isolated/AUXILIARY.md) have their own error allocation.
+
+### Why the follow-up changed the conclusion
+
+In the first DeepSeek miniF2F run, two statements accounted for 28 of 34 draws with unresolved checks. We derived a sharp ceiling on the gain for any theorem under these three actions. At their original population weights, those two statements can contribute at most **0.1314 points** together. The [follow-up protocol](lean-experiments/runs/readiness/isolated/STRATA.md) charged that worst case to the upper bound and zero to the lower bound, then independently sampled the other 240 statements. The target still covers all 242. The original 2.34-point result remains in the table.
+
+| [Follow-up results](lean-experiments/runs/readiness/isolated/sd-results.json) | Upper limit | Shared lower limit from 16 replays | Output equivalents |
+|---|---:|---:|---:|
+| 8 replays | 1.92 | 0.58 | 19,149.5 |
+| 16 replays | 1.83 | 0.58 | 23,747.5 |
+
+These bounds have a separate simultaneous 95% guarantee. Both depths use the same sample and the eight-replay cost is included in the sixteen-replay cost. One output equivalent reserves 256 generated tokens. Prompt processing, padding and verification add real cost.
+
+Across the five runs we recorded **13,920 draws, 13,780,210 generated tokens and 84,909 paired endpoint evaluations** after local deduplication. Lean checks ran in fresh, single-threaded processes. No resolved grades conflicted on repeated inputs. Unresolved labels were included conservatively. The [audit](lean-experiments/runs/readiness/isolated/overview.log) checks for dependence and repeated verdicts. It cannot prove sampler independence or rule out systematic grading errors.
+
+The conclusions apply to the measured decoder, capped Lean verifier and fixed empirical distributions. The same benchmarks had been used in development. A learned selector may fall short of the oracle. Arbitrary editing, different token budgets and adaptive search after a retry fall outside this analysis.
+
+### Research trail
+
+| Question | Evidence and code |
+|---|---|
+| How does cost change the fixed-cut theorem? | [Cost-aware theory](lean-experiments/COST_AWARE_RESTART_THEORY.md), [workload bounds](lean-experiments/WORKLOAD_RESTART_CERTIFICATES.md), [sparse moments](lean-experiments/SPARSE_MOMENT_CERTIFICATES.md), [literature review](lean-experiments/RESTART_NOVELTY_REVIEW.md) |
+| How many samples and where should they branch? | [Finite-sample simulations](lean-experiments/runs/finite_cert/REPORT.md), [allocation](lean-experiments/runs/branching/REPORT.md), [independent audit](lean-experiments/runs/branching/audit/AUDIT.md) |
+| What did the first model runs show? | [Validation pilot](lean-experiments/runs/validation_pilot/REPORT.md), [readiness checks](lean-experiments/runs/readiness/REPORT.md), [initial confirmation](lean-experiments/runs/readiness/findings/REPORT.md), [oracle analysis](lean-experiments/runs/readiness/oracle/REPORT.md) |
+| What made certification feasible? | [Replay design](lean-experiments/runs/readiness/design2/REPORT.md), [proof audit](lean-experiments/runs/readiness/design2/audit/AUDIT.md), [multilevel comparisons](lean-experiments/runs/readiness/design2/multilevel/REPORT.md), [deep replay](lean-experiments/runs/readiness/deep_replay/REPORT.md) |
+| Why isolate verification? | [DeepSeek confirmation](lean-experiments/runs/readiness/overnight/REPORT.md), [earlier verifier discrepancies](lean-experiments/runs/readiness/extension/RESULTS.md), [prospective study](lean-experiments/runs/readiness/isolated/RESULTS.md) |
+
+### Earlier experiments
 
 This branch preserves the two original studies from [restart-study at 59c7700](https://github.com/MLi0118/fragility/tree/59c7700df14567626610d66c6b0aa90234650a0f) and adds the [Lean experiment archive](lean-experiments/README.md). The original studies and the new runs have different models, datasets and evaluation protocols. This is a research record, not a single leaderboard.
 
@@ -115,13 +163,13 @@ See [methods and overlap controls](lean-experiments/runs/transfer_lab/METHODS.md
 
 **[Verifier scheduling](lean-experiments/runs/transfer_lab/schedules.csv) and [deadline extensions](lean-experiments/runs/transfer_lab/deadlines.csv).** We trained on 800 earlier attempts and replayed six candidates on each of 240 problems. At three seconds per problem, predicted success per verification second reached 174 versus 171 shortest-first and 160.1 expected random. At ten seconds it trailed shortest-first 182 to 183. Extending half of late jobs after three seconds also gave no consistent gain. These replays use recorded durations and assume cheap interruption. They do not establish live throughput improvements.
 
-## What we would test next
+## Earlier open question about hint transfer
 
 The strongest open question is whether **training on which hints actually change outcomes** can beat an equally funded symbolic method on new mathematical families. Require independent targets, equally sized synthetic and successful-proof libraries, a current SOS solver, and actual end-to-end timing. Stop if a mathematical heuristic explains the gain. A separate idea, certifying that an intermediate claim is false under its local assumptions, has no completed pilot here. Compiler rejection by itself cannot establish falsity.
 
 ## Archive and verification
 
-- [Project setup, generation and phase commands](lean-experiments/README.md) and [data provenance](lean-experiments/data/README.md). The new runs used miniF2F validation and screened Lean-Workbook, with the final miniF2F test split excluded from evaluation. The runtime and tokenizers must be provisioned separately.
+- [Project setup, generation and phase commands](lean-experiments/README.md) and [data provenance](lean-experiments/data/README.md). The earlier phases used miniF2F validation and screened Lean-Workbook. The later certification studies also used the eligible miniF2F test statements. The runtime and tokenizers must be provisioned separately.
 - [All experimental records](lean-experiments/runs) include raw attempts, verdicts, plans, predictions, analyses, tests and logs. Some directories exceed GitHub's file listing limit. Clone the branch for a complete local view. Historical scripts and manifests can include original machine paths. Run regeneration in a separate working copy.
 - To check the archived evidence without a GPU, model download or Lean install, run the following from this branch's repository root.
 
@@ -129,4 +177,15 @@ The strongest open question is whether **training on which hints actually change
 python3 verify_archive.py
 ```
 
-The checker validates this README's local links, 15,472 manifest entries, the standalone claim checks and selected transfer counts. It normalizes the line endings of two Phase 3A CSVs and checks the Phase 3C README snapshot before Phase 4 was appended. This is a file-integrity and recount check. The actual Lean audits are recorded separately in the phase reports. We omitted installed runtimes, weights, compiled executables, transient locks, caches and duplicate ZIP bundles.
+The checker validates this README's local links, the restart study manifests, 15,472 earlier manifest entries, the standalone claim checks and selected transfer counts. It normalizes the line endings of two Phase 3A CSVs and checks the Phase 3C README snapshot before Phase 4 was appended. This is a file-integrity and recount check. The actual Lean audits are recorded separately in the phase reports. We omitted installed runtimes, weights, compiled executables, transient locks, caches and duplicate ZIP bundles.
+
+
+For the mathematical checks, use a Python environment with NumPy, SciPy and SymPy. The recorded analysis environment used Python 3.14.8, NumPy 2.5.4, SciPy 1.18.1 and SymPy 1.14.0.
+
+```bash
+cd lean-experiments/runs/readiness/isolated
+OPENBLAS_NUM_THREADS=1 python3 -B final_checks.py
+python3 -B ceiling.py
+```
+
+Each study folder contains its own schedule and tickets. Numbered raw batches store generated tokens and stream records. Matching Lean files store verdicts and the corresponding raw batch digest. Treat generated proofs as data. See the [CPU replay instructions](lean-experiments/runs/readiness/isolated/README.md) for rebuilding the result tables without rerunning the models.

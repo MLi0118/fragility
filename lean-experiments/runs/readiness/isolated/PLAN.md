@@ -1,0 +1,32 @@
+# Isolated verification study • pre-generation record
+
+## Questions and scope
+
+The primary scientific question is whether an oracle choosing a new 256-token restart, two independent midpoint endings (128 tokens each), or one ending from token 64 (192 tokens, remainder expires) can gain two percentage points over always restarting after original failure. Bound absolute gain per initial workload draw, including original successes. Only the original 64 and 128 prefixes are available to this oracle. It knows conditional probabilities before retry randomness. Also replicate the earlier midpoint-only oracle. No mid-retry adaptation, pooled spare budget, arbitrary cut or editing is covered.
+
+Fresh independent uniform draws with replacement on the two earlier screened empirical workloads, both already used in development. Use the 242 compatible miniF2F test statements and the 1,888 Lean-Workbook fold 4 statements, exactly as in the preceding study. No claim of untouched benchmark generalization. Each occurrence has a separate stream. Model names refer to DeepSeek-Prover-V2-7B and Goedel-Prover-V2-8B. The four runs measure both models on both workloads.
+
+| Tag | Model | Workload | Draws | Total cap in output equivalents |
+|---|---|---|---:|---:|
+| dm | DeepSeek | miniF2F | 3840 | 30000 |
+| gw | Goedel | Workbook | 2400 | 20000 |
+| dw | DeepSeek | Workbook | 1440 | 12000 |
+| gm | Goedel | miniF2F | 1440 | 12000 |
+
+The largest sample targets the expanded DeepSeek miniF2F bound, near the previous decision boundary. The second prioritizes precision on Goedel where a positive two-point decision is uncertain. The crossed cells measure transfer, including failures. Report all eight tests regardless of results. Allocate error 1/40 to dm expanded and 1/280 to each remaining test, totaling 0.05. Compute simultaneous one-sided upper bounds, plus labeled nominal 95% endpoints. No joint inference with earlier experiments. Do not change the design based on interim rates. Technical restarts reuse all completed ledgers, tickets and schedules. Abort affected decisions on unresolved sampler or integrity faults or if the next stage will exceed budget.
+
+## Sampling and verification
+
+Frozen original BF16 decoder, padded 12-slot geometry, resets at 64 and 128, absorbing EOS, endpoint at 256. For each distinct string within a draw and batch run the parser twice. For every call requiring Lean, start clean independent REPLs for both checks, environment zero, one Lean thread, 50,000 heartbeats, maxRecDepth 1000, 120-second watchdog. Previously verified tokens from other draws cannot supply a label. Reuse absorbed labels. Verification disagreement, worker failures or unresolved audits give unknown. The grade is capped Lean acceptance. Guard streams, saved tokens, role assignments, first-token draws, double checks and repeated verdicts. Conflicting resolved labels require investigation.
+
+The four midpoint endings are A (the original), S, T, U. If all solve, stop. Otherwise collect an independent fresh B and, when live at 64, independent early E. This includes control observations for policy comparisons even when unnecessary to the certificate. A live prefix has no EOS through its checkpoint. For a possible trigger measure eight complete comparisons, each (B,E,S,T) on fresh streams. A possible trigger means some completion of any unresolved binary observations permits B failure and either a mixed midpoint screen or four midpoint failures with early success. A terminal prefix at 64 can never trigger. A terminal midpoint after 64 can only trigger via early success. Charge allowances of 1 per original or fresh, .75 per early and .5 per extra midpoint ending, including absorption. No verifier cost is hidden inside this metric. Report time and token use separately.
+
+## Decision
+
+The midpoint score uses the previously locked degree-elevated score at depth eight and its original gate. The expanded score uses sliced-4.json. It is fitted on historical data only with elevation to degrees 36,20,36. A higher-dimensional optimization is exploratory and cannot enter the decision. Check both sets of inequalities by exact integers. Use all 9 fresh, 20 midpoint and 9 early failure counts on eligible paths, including screens, allowing no credit from optional early clearance. The midpoint decision ignores early-only triggers. The maximum possible score among feasible count completions under unresolved verdicts replaces missing scores, including trigger eligibility and fixed EOS constraints. Unobserved off-trigger score is zero. This protects against missing verdicts under the independent potential-sample assumption.
+
+Use separate independent uniform integer tickets in the range from zero through table scale minus one. For integer value u and ticket R let Z = 1[R < 2u] + 1[R + scale < 2u]. Price Z=0,1,2 by 0,9,20 respectively. The null mean boundary is .02 for expanded and .04 for midpoint, corresponding to an absolute two-point oracle gain. Use the maximum conditional binomial convolution over the number of half-score components, verified with outward-rounded 96-bit fixed-point arithmetic. Certify only at or below the frozen cutoff. Round endpoints up to .01 percentage point with outward verification. Primary decisions and simultaneous intervals come from report.py.
+
+## Controls
+
+Compare the original closed-form expanded score and new score on identical complete samples and matched tickets. Report price, mean, uncertainty from paired resampling of whole draws and simulation sensitivity to ticket randomness. Analyze gate incidence, missingness, elapsed work and generative cost excluding optional controls. Compare against adaptive midpoint replay counting with saved coin, first clearance through eight and early stopping on successful endings. This is a different, smaller action space. Also compare restart against always taking two midpoint endings or one earlier ending when available, falling back to restart on terminal prefixes. Report actual paired differences and conservative missing ranges. Evaluate a descriptive learned selector with out-of-fold predictions by theorem template, based only on original-trace features. No post hoc comparator or alternative calibration can replace the primary decision. Include diagnostics for serial and cross-arm dependence, batch slot and role associations. Recompute the ledger and confidence arithmetic independently. Keep findings in technical logs only.

@@ -90,11 +90,41 @@ def transfer():
     print("Recounted transfer results on 231 distinct targets")
 
 
+def restart_studies():
+    count = 0
+    for directory in (RUNS / "validation_pilot", RUNS / "readiness"):
+        for manifest in sorted(directory.rglob("SHA256SUMS")):
+            root = manifest.parent
+            if root == RUNS / "readiness" / "findings":
+                root = root.parent
+            for line in manifest.read_text().splitlines():
+                expected, name = line.split(maxsplit=1)
+                path = root / name
+                ensure(digest(path.read_bytes()) == expected, path)
+                count += 1
+    study = RUNS / "readiness" / "isolated"
+    draws = 0
+    for tag in ("dm", "dw", "gm", "gw", "sd"):
+        result = read(study / f"{tag}-results.json")
+        with (study / f"{tag}-results.csv").open(newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        ensure(len(rows) == result["n"], tag)
+        draws += len(rows)
+        for key in (("8", "16") if tag == "sd" else ("mid", "wide")):
+            column = "p" + key if tag == "sd" else key + "_price"
+            points = sum(int(row[column]) for row in rows)
+            ensure(points == result[key]["points"], (tag, key))
+            ensure((points <= result[key]["cut"]) == result[key]["passed"], (tag, key))
+    ensure(draws == 13920, draws)
+    print(f"Matched {count:,} restart manifest entries and recounted {draws:,} draws")
+
+
 def main():
     for target in re.findall(r'\]\(([^)]+)\)', (BASE / "README.md").read_text()):
         if not target.startswith(("https:", "#")):
             ensure((BASE / target.split("#")[0]).exists(), target)
     manifests()
+    restart_studies()
     discovery()
     transfer()
 

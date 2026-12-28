@@ -1,0 +1,7 @@
+# Small synthetic power study
+
+No model, Lean, archive or benchmark inputs. All outcomes are generated on the CPU from tiny categorical distributions. Sample sizes 200, 400 and 1000 independent theorem units, 500 Monte Carlo repeats per cell. Primary endpoint is whether a standalone one-sided 95% upper bound on unconditional oracle gain is at most 2 pp. Also report 1, 3 and 5 pp and coverage. No post-hoc minimum over tests. Simulations are for method development. Technical corrections or extra diagnostics are recorded in the report.
+
+Compare exact staged binomial tests with 3 and 4 calls, the cubic correction, exchangeable sibling outcomes using all roles, the simultaneous moment-box approach and a fixed alternative betting test for the Bernstein coefficients. Include an equal mix over branching designs in the moment-box diagnostic. Estimate the box method's limits by exhibiting compatible adverse populations. Use synthetic populations with low, moderate, and high disagreement and the previously constructed A/B pair. Include an unsafe positive-gain case and one near the 2 pp boundary. No simulation result is evidence of any real prover's performance.
+
+Costs: fresh 1, additional suffix 0.5, no recycling. Generate a single independent fresh outcome first for exchangeable tests and stop if it succeeds whenever the statistic permits. Reusing random outcomes across evaluation methods is for pairing only, never for multiplying the independent sample size.

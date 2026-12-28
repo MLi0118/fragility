@@ -1,0 +1,6 @@
+# Follow-up on fresh batch position
+
+Exploratory follow-up after the primary result and seven common-depth permutation tests per sample. Fresh failures were positively associated with first segment slot in both groups (two-sided p ≈ .058 and .051). These diagnostics were selected after seeing the common-depth results.
+
+1. Recompute every requested independent reference and every fresh comparison used in the primary score, with the same keys, model, precision and decoder. Repack across batches and roles to force first-segment slot changes of at least three. Compare all tokens, all segment scores via stream hashes, and all first logits. Any discrepancy raises an implementation concern and must be disclosed and investigated. Intentional repeated streams add no evidence to certification.
+2. Use every fresh outcome in the follow-up from steps 17 to 32 in both samples. Membership was determined before those slots were assigned. Center failures within each draw. The primary diagnostic statistic sums centered failure times first slot. Test a positive association by shuffling within each draw (99,999 permutations plus observed, seed 243497). This is an exploratory replication, with no change to the primary analysis. Report separately as well as jointly. No further slot hypotheses.
